@@ -17,6 +17,7 @@ style.css       CSS dùng chung cho mọi trang
 
 data/           Nội dung bài: đề luyện tập, bài giảng, lộ trình
 img/            Ảnh (ảnh nền, ảnh minh họa trong đề)
+apps-script/    Mã Google Apps Script để lưu bảng điểm vào Google Sheet
 ```
 
 ## Thêm một bài luyện tập mới
@@ -24,11 +25,18 @@ img/            Ảnh (ảnh nền, ảnh minh họa trong đề)
 1. Upload file `<id>.js` vào thư mục **data/**. File có dạng `window.QUIZ={"id":"<id>", ...}`
    (xem mẫu `data/b1-unit1.js`). `<id>` chỉ gồm chữ thường, số và dấu `-`.
 2. Ảnh dùng trong đề (nếu có) upload vào **img/**, trong file đề ghi `"img/ten-anh.jpg"`.
-3. Mở `index.html`, thêm một dòng vào `LIST`.
+3. Mở `index.html`, thêm một dòng vào `LIST`: `g` là thư mục (`'b1'`, `'flyers'`…), `sec` là nhóm bài
+   (`'Bài học'`, `'Review'`, `'Đề luyện'`). Thêm `hide:true` để ẩn bài khỏi trang chủ (vẫn mở được bằng link
+   `quiz.html?id=<id>`, tiện để thử bài trước khi công bố). Muốn thêm thư mục mới (ví dụ lớp A2) thì thêm vào `GROUPS`.
 4. Mở `config.js`, **tăng `version` lên 1** để máy học sinh tải bản mới.
 
 Bài giảng làm tương tự với file `data/lesson-<id>.js` (dạng `window.LESSON={...}`) và thêm
 `lesson:1` vào dòng tương ứng trong `LIST`.
+
+## Bảng điểm qua Google Sheet
+
+Làm theo [apps-script/HUONG-DAN.md](apps-script/HUONG-DAN.md), rồi dán URL vào `sheet` trong `config.js`.
+Học sinh nộp bài là điểm tự ghi vào Google Sheet; trang `teacher.html` tải lại được bằng mật khẩu.
 
 ## Cập nhật lộ trình
 

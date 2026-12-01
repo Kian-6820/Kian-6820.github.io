@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="style.css">
 <style>
 .bank{background:var(--soft);border-radius:14px;padding:10px 12px;margin:8px 0;line-height:1.9}.bank .chip{margin:2px 3px;font-size:.9rem;background:var(--card)}.imgs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0}.imgs img{flex:1 1 200px;max-width:260px;border-radius:12px;box-shadow:var(--sh)}.imgs img:only-child{flex:0 1 auto;max-width:100%}select.sel{max-width:100%}
+.sent{border-radius:12px;padding:10px 14px;margin-bottom:8px;font-weight:700;background:var(--soft)}.sent.ok{background:var(--okb);color:var(--ok)}.sent.fail{background:var(--badb);color:var(--bad)}.sent button{margin-left:6px}#sbox details summary{cursor:pointer}
 </style><script src="config.js"></script><script src="theme.js"></script></head><body><main id="app"></main>
 <script>
 const id=(new URLSearchParams(location.search).get('id')||'').toLowerCase(),A=document.getElementById('app');
@@ -56,7 +57,7 @@ function secHTML(i){const s=Q.sections[i];let h=`<div class="card"><h2>${esc(s.k
  if(s.type==='mcq'||s.type==='reading')h+=s.items.map(mcq).join('');
  return h+'</div>'}
 function render(){
- if(view==='start'){const has=Object.keys(ans).length;A.innerHTML=`${home}<h1>${esc(Q.title)}</h1><p class="mut">${esc(Q.desc||'')} · ${Q.sections.reduce((a,s)=>a+qsOf(s).length,0)} câu · ${maxOf()} điểm</p><div class="card"><label for="nm"><b>Họ và tên</b></label><br><input id="nm" class="t wide" value="${esc(name)}" placeholder="Ví dụ: Nguyễn Văn A – Lớp 9A"><p class="mut">Tên này nằm trong mã kết quả để giáo viên biết bài của bạn.</p><button class="pri" id="go">${has?'Tiếp tục bài đang làm':'Bắt đầu làm bài'}</button><div class="fb" id="er"></div></div>`;
+ if(view==='start'){const has=Object.keys(ans).length;A.innerHTML=`${home}<h1>${esc(Q.title)}</h1><p class="mut">${esc(Q.desc||'')} · ${Q.sections.reduce((a,s)=>a+qsOf(s).length,0)} câu · ${maxOf()} điểm</p><div class="card"><label for="nm"><b>Họ và tên</b></label><br><input id="nm" class="t wide" value="${esc(name)}" placeholder="Ví dụ: Nguyễn Văn A – Lớp 9A"><p class="mut">Tên này được gửi kèm kết quả để giáo viên biết bài của bạn.</p><button class="pri" id="go">${has?'Tiếp tục bài đang làm':'Bắt đầu làm bài'}</button><div class="fb" id="er"></div></div>`;
   document.getElementById('go').onclick=()=>{const v=document.getElementById('nm').value.trim();if(!v){document.getElementById('er').textContent='Vui lòng nhập họ tên.';return}name=v;put('name',v);save();view='test';render()};return}
  const tabs=Q.sections.length>1?`<div class="tabs">`+Q.sections.map((s,i)=>`<button class="${i===sec?'on':''}" data-t="${i}">${esc(s.k)} ${rev()?'':cnt(i)}</button>`).join('')+`</div>`:'';
  if(view==='test'){const last=sec===Q.sections.length-1;A.innerHTML=`<div class="row">${home}<b>${esc(name)}</b></div><div class="bar"><i id="pb" style="width:${pct()}%"></i></div>${tabs}${secHTML(sec)}<div class="row"><button id="pv" ${sec===0?'disabled':''}>← Phần trước</button>${last?'<button class="pri" id="sb"></button>':'<button class="pri" id="nx">Phần sau →</button>'}</div>`;
@@ -64,9 +65,8 @@ function render(){
   if(last){const b=document.getElementById('sb');b.textContent=sure&&left()?`Còn ${left()} câu trống – bấm lần nữa để nộp`:'Nộp bài';b.onclick=()=>{if(left()&&!sure){sure=true;render();return}submit()}}
   else document.getElementById('nx').onclick=()=>{sec++;sure=false;render();scrollTo(0,0)}}
  if(view==='result'){A.innerHTML=`<div class="row">${home}</div><h1>Kết quả</h1><div class="card"><div class="score">${res.t} / ${res.x}</div><table><tr>${Q.sections.filter(s=>qsOf(s).length).map(s=>`<th>${esc(s.k)}</th>`).join('')}</tr><tr>${Q.sections.filter(s=>qsOf(s).length).map(s=>`<td>${res.s[s.k]}/${s.m*qsOf(s).length}</td>`).join('')}</tr></table>
-  <div style="margin:12px 0"><b>Mã kết quả</b><div class="mut">Gửi mã này cho giáo viên (Zalo/email).</div><textarea id="cd" class="t wide" rows="3" readonly style="font-size:.8rem;max-width:100%">${esc(res.code)}</textarea><button id="cp">Sao chép mã</button> <span class="mut" id="cm"></span></div><button id="rt">Làm lại từ đầu</button></div>${tabs}${secHTML(sec)}`;
-  document.getElementById('cd').onclick=e=>e.target.select();
-  document.getElementById('cp').onclick=()=>{const c=document.getElementById('cd');c.select();let o=false;try{o=document.execCommand('copy')}catch(e){}try{if(navigator.clipboard){navigator.clipboard.writeText(c.value);o=true}}catch(e){}document.getElementById('cm').textContent=o?'Đã sao chép.':'Hãy chép mã trong ô.'};
+  <div id="sbox" style="margin:12px 0"></div><button id="rt">Làm lại từ đầu</button></div>${tabs}${secHTML(sec)}`;
+  box();
   document.getElementById('rt').onclick=()=>{ans={};save();view='start';sec=0;res=null;sure=false;render()}}
  A.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{sec=+b.dataset.t;sure=false;render()});updWc()}
 document.addEventListener('input',e=>{const q=e.target.dataset&&e.target.dataset.q;if(!q||rev()||e.target.type==='radio')return;ans[q]=e.target.value;save();upd();if(q==='wr')updWc()});
@@ -74,5 +74,17 @@ document.addEventListener('change',e=>{const t=e.target;if((t.type==='radio'||t.
 const pct=()=>{const t=Q.sections.reduce((a,s)=>a+qsOf(s).length,0);return Math.round((t-left())/t*100)};
 function upd(){const pb=document.getElementById('pb');if(pb)pb.style.width=pct()+'%';document.querySelectorAll('[data-t]').forEach(b=>{const i=+b.dataset.t;b.textContent=Q.sections[i].k+' '+cnt(i)})}
 function submit(){let t=0,s={},w=[];Q.sections.forEach(x=>{s[x.k]=0;qsOf(x).forEach(q=>{if(ok(q))s[x.k]+=x.m;else w.push((x.pre||'')+dn(q))});t+=s[x.k]});
- const x=maxOf(),ts=Date.now();res={t,x,s,w,code:btoa(unescape(encodeURIComponent(JSON.stringify({i:id,n:name,t,x,s,w,ts,wr:(ans.wr||'').slice(0,700)}))))};put('done:'+id,{t,x,ts});view='result';sec=0;render();scrollTo(0,0)}
+ const x=maxOf(),ts=Date.now(),p={i:id,n:name,t,x,s,w,ts,wr:(ans.wr||'').slice(0,700)};res={t,x,s,w,p:Object.assign({title:Q.title},p),code:btoa(unescape(encodeURIComponent(JSON.stringify(p))))};put('done:'+id,{t,x,ts});view='result';sec=0;st='';render();scrollTo(0,0);send()}
+// Gửi kết quả lên Google Sheet (nếu đã cài sheet trong config.js). Luôn giữ mã kết quả để gửi tay khi lỗi mạng.
+const SHEET=(window.SITE||{}).sheet||'';let st='';
+function send(){if(!SHEET||!res||st==='sending'||st==='ok')return;st='sending';box();
+ fetch(SHEET,{method:'POST',body:JSON.stringify(res.p)}).then(r=>r.json()).then(j=>{if(!j||!j.ok)throw 0;st='ok'}).catch(()=>{st='fail'}).then(box)}
+function box(){const b=document.getElementById('sbox');if(!b||!res)return;
+ const code=`<b>Mã kết quả</b><div class="mut">Gửi mã này cho giáo viên (Zalo/email).</div><textarea id="cd" class="t wide" rows="3" readonly style="font-size:.8rem;max-width:100%">${esc(res.code)}</textarea><button id="cp">Sao chép mã</button> <span class="mut" id="cm"></span>`;
+ if(!SHEET)b.innerHTML=code;
+ else{const m={sending:'⏳ Đang gửi kết quả cho giáo viên…',ok:'✅ Đã gửi kết quả cho giáo viên.',fail:'⚠️ Chưa gửi được kết quả. Kiểm tra mạng rồi bấm Gửi lại, hoặc sao chép mã bên dưới gửi cho giáo viên.'}[st]||'';
+  b.innerHTML=`<div class="sent ${st}">${m}${st==='fail'?' <button id="rs" class="pri">Gửi lại</button>':''}</div><details${st==='fail'?' open':''}><summary class="mut">Mã kết quả dự phòng</summary>${code}</details>`;
+  const r=document.getElementById('rs');if(r)r.onclick=send}
+ document.getElementById('cd').onclick=e=>e.target.select();
+ document.getElementById('cp').onclick=()=>{const c=document.getElementById('cd');c.select();let o=false;try{o=document.execCommand('copy')}catch(e){}try{if(navigator.clipboard){navigator.clipboard.writeText(c.value);o=true}}catch(e){}document.getElementById('cm').textContent=o?'Đã sao chép.':'Hãy chép mã trong ô.'}}
 </script></body></html>
