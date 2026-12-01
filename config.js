@@ -7,7 +7,7 @@ window.SITE = {
 
   // Link Google Sheet để lưu bảng điểm tự động (xem apps-script/HUONG-DAN.md).
   // Dán URL ứng dụng web dạng 'https://script.google.com/macros/s/.../exec'. Để trống '' = học sinh gửi mã kết quả như cũ.
-  sheet: '',
+  sheet: 'https://script.google.com/macros/s/AKfycbxyqMsJtAfFuEhgC9Yd8rqYAilqojmoWLmrgK55i9ADd3Xu_tawRV_8Pw8NgpkXpU24/exec',
 
   // Tên và dòng mô tả ở banner trang chủ (để trống '' nếu muốn giữ mặc định)
   title: 'Cùng học Tiếng Anh với Kian nhé',
