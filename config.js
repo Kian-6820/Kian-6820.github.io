@@ -1,6 +1,10 @@
 // ===== CẤU HÌNH GIAO DIỆN – chỉ cần sửa file này =====
 // Sau khi sửa: bấm Commit trên GitHub, chờ 1–2 phút, rồi nhấn Ctrl+F5 để xem.
 window.SITE = {
+  // Số phiên bản: mỗi lần sửa/thêm bài trong thư mục data/, tăng số này lên 1 (ví dụ '2', '3'…)
+  // để máy học sinh tải bản mới thay vì dùng bản cũ đã lưu.
+  version: '1',
+
   // Tên và dòng mô tả ở banner trang chủ (để trống '' nếu muốn giữ mặc định)
   title: 'Cùng học Tiếng Anh với Kian nhé',
   subtitle: 'Chọn một đề bài phù hợp và bắt đầu ngay.',
@@ -17,13 +21,13 @@ window.SITE = {
 
   // Ảnh nền toàn trang
   background: {
-    image: 'hachiware-chiikawa-3840x2160-15906.jpg',    // tên file trong repository (ví dụ 'bg.jpg') hoặc link ảnh (https://...). Để trống '' = không dùng ảnh
+    image: 'img/bg-hachiware.jpg',    // tên file trong thư mục img/ (ví dụ 'img/bg.jpg', nên rộng ≤1920px, dưới 300 KB) hoặc link ảnh (https://...). Để trống '' = không dùng ảnh
     overlay: 0.92 // độ phủ màu nền lên ảnh, từ 0 đến 1. Số càng lớn ảnh càng mờ, chữ càng dễ đọc. Gợi ý 0.8–0.92
   },
 
   // Ảnh trong banner ở đầu trang chủ (không bắt buộc)
   hero: {
-    image: 'momonga-nanka-3840x2160-15924.png',    // tên file hoặc link ảnh. Để trống '' = dùng màu xanh chuyển sắc
+    image: 'img/hero-momonga.jpg',    // tên file hoặc link ảnh. Để trống '' = dùng màu xanh chuyển sắc
     layout: 'split', // 'split' = tiêu đề bên trái, mô tả bên phải, chừa giữa cho ảnh. 'left' = cả hai dòng xếp bên trái như cũ
     height: 170,     // chiều cao banner (px), từ 100 đến 400
     position: 'center' // phần ảnh nào hiện ở giữa banner, ví dụ 'center', 'top', 'center 30%'
