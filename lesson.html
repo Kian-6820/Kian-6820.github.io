@@ -24,7 +24,8 @@ const id=(new URLSearchParams(location.search).get('id')||'').toLowerCase(),A=do
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let L,t=0,hid=false;
 if(!/^[a-z0-9-]+$/.test(id))A.innerHTML=`<p>Không tìm thấy bài. ${home}</p>`;
-else{const s=document.createElement('script');s.src='data/lesson-'+id+'.js';s.onload=()=>{L=window.LESSON;document.title=L.title;draw()};s.onerror=()=>A.innerHTML=`<p>Không tìm thấy bài “${esc(id)}”. ${home}</p>`;document.head.appendChild(s)}
+else load('data/lesson-'+id+'.js',()=>load('lesson-'+id+'.js',()=>A.innerHTML=`<p>Không tìm thấy bài “${esc(id)}”. Cần có file data/lesson-${esc(id)}.js trong repository. ${home}</p>`));
+function load(src,fail){const s=document.createElement('script');s.src=src;s.onload=()=>{L=window.LESSON;document.title=L.title;draw()};s.onerror=fail;document.head.appendChild(s)}
 function blk(b){
  if(b.type==='grammar')return b.sections.map(s=>`<div class="card"><h2>${esc(s.h)}</h2><div class="sc"><table><tr><th>Cách dùng</th><th>Ví dụ</th></tr>${s.rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table></div>${s.form?`<p class="mut">${esc(s.form)}</p>`:''}${s.watch?`<div class="watch"><b>Watch out!</b> ${esc(s.watch)}</div>`:''}</div>`).join('');
  if(b.type==='vocab')return `<div class="card"><div class="row"><h2>${esc(b.title||'Vocabulary')}</h2><button id="hv">${hid?'Hiện nghĩa':'Ẩn nghĩa (tự kiểm tra)'}</button></div><div class="sc"><table class="${hid?'hide':''}"><tr><th>Word</th><th>Loại</th><th>Nghĩa</th><th>Example</th></tr>${b.items.map(i=>`<tr><td><b>${esc(i[0])}</b></td><td>${esc(i[1])}</td><td class="h">${esc(i[2])}</td><td class="h">${esc(i[3])}</td></tr>`).join('')}</table></div></div>`;
