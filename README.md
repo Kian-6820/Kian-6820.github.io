@@ -33,6 +33,15 @@ apps-script/    Mã Google Apps Script để lưu bảng điểm vào Google She
 Bài giảng làm tương tự với file `data/lesson-<id>.js` (dạng `window.LESSON={...}`) và thêm
 `lesson:1` vào dòng tương ứng trong `LIST`.
 
+## Bảng tin và linh vật (cột hai bên trang chủ)
+
+Sửa trong `config.js`:
+- `news`: các tin hiện ở **Bảng tin** (lịch nghỉ, bài tập về nhà, lời nhắn). Tin mới để trên cùng.
+- `cheers`: câu cổ vũ của linh vật. Để `[]` thì dùng câu mặc định.
+
+**Buổi học tới** tự tính từ `data/b1-plan.js`. **Tiến độ của em** và **chuỗi tuần luyện tập** tự tính
+từ các bài học sinh đã nộp trên máy của em đó.
+
 ## Bảng điểm qua Google Sheet
 
 Làm theo [apps-script/HUONG-DAN.md](apps-script/HUONG-DAN.md), rồi dán URL vào `sheet` trong `config.js`.

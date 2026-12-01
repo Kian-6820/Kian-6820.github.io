@@ -74,7 +74,7 @@ document.addEventListener('change',e=>{const t=e.target;if((t.type==='radio'||t.
 const pct=()=>{const t=Q.sections.reduce((a,s)=>a+qsOf(s).length,0);return Math.round((t-left())/t*100)};
 function upd(){const pb=document.getElementById('pb');if(pb)pb.style.width=pct()+'%';document.querySelectorAll('[data-t]').forEach(b=>{const i=+b.dataset.t;b.textContent=Q.sections[i].k+' '+cnt(i)})}
 function submit(){let t=0,s={},w=[];Q.sections.forEach(x=>{s[x.k]=0;qsOf(x).forEach(q=>{if(ok(q))s[x.k]+=x.m;else w.push((x.pre||'')+dn(q))});t+=s[x.k]});
- const x=maxOf(),ts=Date.now(),p={i:id,n:name,t,x,s,w,ts,wr:(ans.wr||'').slice(0,700)};res={t,x,s,w,p:Object.assign({title:Q.title},p),code:btoa(unescape(encodeURIComponent(JSON.stringify(p))))};put('done:'+id,{t,x,ts});view='result';sec=0;st='';render();scrollTo(0,0);send()}
+ const x=maxOf(),ts=Date.now(),p={i:id,n:name,t,x,s,w,ts,wr:(ans.wr||'').slice(0,700)};res={t,x,s,w,p:Object.assign({title:Q.title},p),code:btoa(unescape(encodeURIComponent(JSON.stringify(p))))};put('done:'+id,{t,x,ts});{const d=new Date(ts),k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),D=get('days')||[];if(!D.includes(k))put('days',D.concat(k).slice(-400))}view='result';sec=0;st='';render();scrollTo(0,0);send()}
 // Gửi kết quả lên Google Sheet (nếu đã cài sheet trong config.js). Luôn giữ mã kết quả để gửi tay khi lỗi mạng.
 const SHEET=(window.SITE||{}).sheet||'';let st='';
 function send(){if(!SHEET||!res||st==='sending'||st==='ok')return;st='sending';box();
