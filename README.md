@@ -18,6 +18,7 @@ style.css       CSS dùng chung cho mọi trang
 data/           Nội dung bài: đề luyện tập, bài giảng, lộ trình
 img/            Ảnh (ảnh nền, ảnh minh họa trong đề)
 apps-script/    Mã Google Apps Script để lưu bảng điểm vào Google Sheet
+giao-an/        Giáo án theo tuần cho từng học sinh (đọc trực tiếp trên GitHub)
 ```
 
 ## Thêm một bài luyện tập mới
@@ -32,6 +33,14 @@ apps-script/    Mã Google Apps Script để lưu bảng điểm vào Google She
 
 Bài giảng làm tương tự với file `data/lesson-<id>.js` (dạng `window.LESSON={...}`) và thêm
 `lesson:1` vào dòng tương ứng trong `LIST`.
+
+## Giao bài về nhà và buổi học
+
+Trong `LIST` của `index.html`:
+- **Buổi học:** `sec:'Buổi học', lesson:1, date:'2026-12-03'`. Hiện ngày giờ học và ở ô *Buổi học tới*.
+- **Bài về nhà:** `sec:'Bài về nhà', due:'2026-12-05', from:'2026-12-03'`. Bài chỉ hiện từ ngày `from`,
+  có nhãn hạn nộp (đỏ khi quá hạn, xanh khi đã nộp) và được gợi ý trong ô *Tiến độ của em*.
+- Câu điền từ có gợi ý chữ cái đầu: thêm `"hint": {"9": "t _ _ _"}` vào phần (section) của đề.
 
 ## Bảng tin và linh vật (cột hai bên trang chủ)
 

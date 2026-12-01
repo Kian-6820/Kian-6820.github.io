@@ -45,7 +45,8 @@ function sel(q,opts,short){let c='t sel',fb='';if(rev()){c+=ok(q)?' ok':' bad';i
  return `<select class="${c}" data-q="${q}" ${rev()?'disabled':''}><option value="">— chọn —</option>`+opts.map(o=>`<option value="${esc(o[0])}" ${ans[q]===o[0]?'selected':''}>${esc(short?o[0]:o[1])}</option>`).join('')+`</select>${fb}`}
 function updWc(){const e=document.getElementById('wc'),s=Q.sections.find(s=>s.type==='write');if(!e||!s)return;const n=(ans.wr||'').trim().split(/\s+/).filter(Boolean).length;e.textContent=n+' từ'+(n>=s.min?' ✓':' (cần ít nhất '+s.min+')')}
 function inp(q){let c='t gap',fb='';if(rev()){c+=ok(q)?' ok':' bad';if(!ok(q))fb=`<span class="fb"> → ${esc(shown(q))}</span>`}
- return `<input class="${c}" data-q="${q}" value="${esc(ans[q]||'')}" autocomplete="off" autocapitalize="off" spellcheck="false" ${rev()?'disabled':''}>${fb}`}
+ const hn=((secOfQ(q)||{}).hint||{})[q];
+ return `<input class="${c}" data-q="${q}" value="${esc(ans[q]||'')}"${hn?` placeholder="${esc(hn)}"`:''} autocomplete="off" autocapitalize="off" spellcheck="false" ${rev()?'disabled':''}>${fb}`}
 function mcq([q,x,o]){const opts=o.map((t,i)=>{const L='ABCD'[i];let c='opt';if(rev()){if(L===Q.key[q])c+=' ok';else if(ans[q]===L)c+=' bad'}
  return `<label class="${c}"><input type="radio" name="q${q}" value="${L}" data-q="${q}" ${ans[q]===L?'checked':''} ${rev()?'disabled':''}>${L}. ${esc(t)}</label>`}).join('');
  return `<div class="q"><span class="n">${dn(q)}</span>${esc(x)}<div class="opts">${opts}</div>${rev()&&!ok(q)?`<div class="fb">${ans[q]?'':'Chưa trả lời. '}Đáp án: ${esc(shown(q))}</div>`:''}</div>`}
