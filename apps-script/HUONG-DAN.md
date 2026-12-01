@@ -14,7 +14,9 @@ Không cần gửi mã qua Zalo nữa. Cài một lần, mất khoảng 5 phút.
    (tiếng Anh: *Extensions → Apps Script*).
 2. Xóa hết nội dung có sẵn trong ô soạn thảo, dán toàn bộ nội dung file `apps-script/Code.gs`.
 3. Ở dòng `const TEACHER_KEY = 'doi-mat-khau-nay';` đổi `doi-mat-khau-nay` thành mật khẩu của bạn.
-4. Bấm biểu tượng 💾 **Lưu**.
+4. (Nên làm) Ở dòng `const TEACHER_EMAIL = '';` điền email của bạn, ví dụ `'tenban@gmail.com'`,
+   để nhận một email cho mỗi bài học sinh nộp, có nút **Xem bài làm chi tiết**.
+5. Bấm biểu tượng 💾 **Lưu**.
 
 ## Bước 3. Triển khai thành ứng dụng web
 
@@ -43,6 +45,28 @@ Bấm Commit. Xong!
 1. Mở một bài trên website, làm thử và nộp. Màn hình kết quả hiện **✅ Đã gửi kết quả cho giáo viên**.
 2. Mở Google Sheet: có trang tính **Kết quả** với một dòng mới.
 3. Mở `teacher.html`, nhập mật khẩu ở Bước 2, bấm **Tải từ Google Sheet**.
+
+## Cập nhật Apps Script lên phiên bản mới
+
+Khi file `apps-script/Code.gs` trên GitHub có bản mới (ví dụ thêm tính năng xem bài làm, gửi email):
+
+1. Mở Google Sheet → **Tiện ích mở rộng → Apps Script**.
+2. **Trước khi xóa**, chép lại mật khẩu ở dòng `TEACHER_KEY` (và email ở `TEACHER_EMAIL` nếu có).
+3. Xóa hết mã cũ, dán toàn bộ nội dung `Code.gs` mới, điền lại mật khẩu và email. Bấm 💾 **Lưu**.
+4. **Triển khai → Quản lý triển khai** → ✏️ (bút chì) → ô *Phiên bản* chọn **Phiên bản mới** → **Triển khai**.
+   Nếu Google hỏi cấp quyền (ví dụ quyền gửi email), làm như Bước 3 ở trên.
+5. URL giữ nguyên, **không cần** sửa `config.js`.
+
+## Xem bài làm của học sinh
+
+Mỗi bài nộp có link mở lại đúng bài làm: câu nào đúng (xanh), sai (đỏ), đáp án đúng, bài viết,
+điểm, phần trăm và danh sách câu sai. Có 3 chỗ để mở:
+
+- **Email** (nếu đã điền `TEACHER_EMAIL`): nút *Xem bài làm chi tiết*.
+- **Google Sheet**: cột *Xem bài làm*.
+- **teacher.html**: nút *Xem bài* ở từng dòng.
+
+Trang xem bài có nút **In / Lưu PDF** để gửi lại bản đã chữa cho học sinh.
 
 ## Lưu ý
 

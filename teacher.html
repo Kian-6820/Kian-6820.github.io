@@ -1,26 +1,29 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Bảng điểm</title>
 <link rel="stylesheet" href="style.css">
-<script src="config.js"></script><script src="theme.js"></script></head><body><main>
+<style>a.btn.vb{padding:4px 12px;font-size:.85rem;white-space:nowrap;margin:0}main{max-width:1100px}</style><script src="config.js"></script><script src="theme.js"></script></head><body><main>
 <div class="row"><a href="index.html">← Trang chủ</a></div><h1>Bảng điểm</h1>
 <div class="card" id="gs"></div>
 <div class="card"><b>Thêm bằng mã kết quả</b><div class="mut">Mỗi mã một dòng. Dữ liệu chỉ lưu trên trình duyệt của bạn.</div><textarea id="pc" class="t wide" rows="3" style="max-width:100%"></textarea><button class="pri" id="ad">Thêm vào bảng</button> <span class="mut" id="pm"></span></div>
 <div class="card sc"><div class="row"><select id="fl" class="t"></select><span><button id="cv">Tải CSV</button> <button id="cl">Xóa tất cả</button></span></div><div id="bt"></div></div></main>
 <script>
+// Bài làm chi tiết (đáp án từng câu) – dùng để mở lại bài trong quiz.html
+const cleanA=a=>{if(typeof a==='string'){try{a=JSON.parse(a)}catch(e){return null}}if(!a||typeof a!=='object'||Array.isArray(a))return null;const o={};Object.keys(a).slice(0,400).forEach(k=>{o[String(k).slice(0,10)]=String(a[k]).slice(0,200)});return o};
+const viewUrl=r=>'quiz.html?id='+encodeURIComponent(r.i)+'#xem='+btoa(unescape(encodeURIComponent(JSON.stringify({n:r.n,ts:r.ts,a:r.a,wr:r.wr})))).replace(/\+/g,'-').replace(/\//g,'_');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let rows=[],sure=false;try{rows=JSON.parse(localStorage.getItem('codes')||'[]')}catch(e){}
 const put=()=>{try{localStorage.setItem('codes',JSON.stringify(rows))}catch(e){}};
 const fmt=t=>new Date(t).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
 function add(){const tx=document.getElementById('pc');let n=0,bad=0;tx.value.split(/\s+/).filter(Boolean).forEach(c=>{try{const o=JSON.parse(decodeURIComponent(escape(atob(c))));
  if(typeof o.i!=='string'||typeof o.t!=='number'||typeof o.x!=='number'||!o.s||typeof o.s!=='object'||!Array.isArray(o.w))throw 0;
- const r={i:o.i.slice(0,60),n:String(o.n||'?').slice(0,80),t:o.t,x:o.x,s:o.s,w:o.w.slice(0,100),ts:Number(o.ts)||Date.now(),wr:String(o.wr||'').slice(0,800)};
+ const r={i:o.i.slice(0,60),n:String(o.n||'?').slice(0,80),t:o.t,x:o.x,s:o.s,w:o.w.slice(0,100),ts:Number(o.ts)||Date.now(),wr:String(o.wr||'').slice(0,1500),a:cleanA(o.a)};
  if(!rows.some(y=>y.n===r.n&&y.i===r.i&&y.ts===r.ts)){rows.push(r);n++}}catch(e){bad++}});put();tx.value='';
  document.getElementById('pm').textContent='Đã thêm '+n+' bài'+(bad?', '+bad+' mã không hợp lệ':'')+'.';draw()}
 const cur=()=>{const f=document.getElementById('fl').value;return rows.filter(r=>!f||r.i===f).sort((a,b)=>b.ts-a.ts)};
 function draw(){const fl=document.getElementById('fl'),v=fl.value;const ids=[...new Set(rows.map(r=>r.i))];
  fl.innerHTML='<option value="">Tất cả bài</option>'+ids.map(i=>`<option value="${esc(i)}">${esc(i)}</option>`).join('');fl.value=ids.includes(v)?v:'';
  const b=cur(),t=document.getElementById('bt');if(!b.length){t.innerHTML='<p class="mut">Chưa có dữ liệu.</p>';return}
- t.innerHTML=`<p class="mut">${b.length} bài nộp</p><table><tr><th>Học sinh</th><th>Bài</th><th>Điểm</th><th>Từng phần</th><th>Nộp lúc</th><th>Câu sai</th><th>Bài viết</th></tr>`+b.map(r=>`<tr><td>${esc(r.n)}</td><td>${esc(r.i)}</td><td><b>${esc(r.t)}/${esc(r.x)}</b></td><td>${Object.entries(r.s).map(([k,v])=>esc(k)+':'+esc(v)).join(' ')}</td><td>${fmt(r.ts)}</td><td>${esc(r.w.join(', '))}</td><td>${esc(r.wr||'')}</td></tr>`).join('')+'</table>'}
+ t.innerHTML=`<p class="mut">${b.length} bài nộp</p><table><tr><th>Học sinh</th><th>Bài</th><th>Điểm</th><th></th><th>Từng phần</th><th>Nộp lúc</th><th>Câu sai</th><th>Bài viết</th></tr>`+b.map(r=>`<tr><td>${esc(r.n)}</td><td>${esc(r.i)}</td><td style="white-space:nowrap"><b>${esc(r.t)}/${esc(r.x)}</b> <span class="mut">${r.x?Math.round(r.t/r.x*100):0}%</span></td><td>${r.a?`<a class="btn vb" target="_blank" rel="noopener" href="${esc(viewUrl(r))}">Xem bài</a>`:'<span class="mut" title="Bài nộp trước khi có tính năng xem bài">—</span>'}</td><td>${Object.entries(r.s).map(([k,v])=>esc(k)+':'+esc(v)).join(' ')}</td><td>${fmt(r.ts)}</td><td>${esc(r.w.join(', '))}</td><td>${esc(r.wr||'')}</td></tr>`).join('')+'</table>'}
 document.getElementById('ad').onclick=add;document.getElementById('fl').onchange=draw;
 document.getElementById('cv').onclick=()=>{const q=v=>'"'+String(v).replace(/"/g,'""')+'"';const l=[['Học sinh','Bài','Điểm','Tối đa','Từng phần','Nộp lúc','Câu sai','Bài viết'].map(q).join(',')].concat(cur().map(r=>[r.n,r.i,r.t,r.x,Object.entries(r.s).map(([k,v])=>k+':'+v).join(' '),new Date(r.ts).toISOString(),r.w.join(' '),r.wr||''].map(q).join(',')));
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+l.join('\n')],{type:'text/csv'}));a.download='bang-diem.csv';a.click()};
@@ -29,7 +32,7 @@ document.getElementById('cl').onclick=e=>{if(!sure){sure=true;e.target.textConte
 const SHEET=(window.SITE||{}).sheet||'';
 const toRow=o=>({i:String(o.i||'').slice(0,60),n:String(o.n||'?').slice(0,80),t:Number(o.t)||0,x:Number(o.x)||0,
  s:typeof o.s==='string'?Object.fromEntries(o.s.split(' ').filter(Boolean).map(p=>{const k=p.lastIndexOf(':');return [p.slice(0,k),p.slice(k+1)]})):(o.s||{}),
- w:Array.isArray(o.w)?o.w:String(o.w||'').split(', ').filter(Boolean),ts:Number(o.ts)||0,wr:String(o.wr||'').slice(0,1500)});
+ w:Array.isArray(o.w)?o.w:String(o.w||'').split(', ').filter(Boolean),ts:Number(o.ts)||0,wr:String(o.wr||'').slice(0,1500),a:cleanA(o.a)});
 function gsUI(){const g=document.getElementById('gs');
  if(!SHEET){g.innerHTML='<b>Google Sheet</b><div class="mut">Chưa kết nối. Làm theo hướng dẫn trong file <code>apps-script/HUONG-DAN.md</code> trên GitHub để điểm của học sinh tự động lưu vào Google Sheet.</div>';return}
  let k='';try{k=localStorage.getItem('tkey')||''}catch(e){}
@@ -39,7 +42,7 @@ function gsLoad(){const k=document.getElementById('tk').value.trim(),m=document.
  m.textContent='Đang tải…';fetch(SHEET+(SHEET.includes('?')?'&':'?')+'key='+encodeURIComponent(k)).then(r=>r.json()).then(j=>{
   if(!j.ok){m.textContent=j.error==='key'?'Sai mật khẩu.':'Lỗi khi tải.';return}
   try{localStorage.setItem('tkey',k)}catch(e){}
-  let n=0;(j.rows||[]).map(toRow).forEach(r=>{if(r.i&&!rows.some(y=>y.n===r.n&&y.i===r.i&&y.ts===r.ts)){rows.push(r);n++}});put();
+  let n=0;(j.rows||[]).map(toRow).forEach(r=>{const y=rows.find(y=>y.n===r.n&&y.i===r.i&&y.ts===r.ts);if(y){if(!y.a&&r.a)y.a=r.a}else if(r.i){rows.push(r);n++}});put();
   m.textContent=`Đã tải ${j.rows.length} bài (${n} bài mới).`;draw()}).catch(()=>m.textContent='Không kết nối được Google Sheet.')}
 gsUI();draw();
 </script></body></html>
