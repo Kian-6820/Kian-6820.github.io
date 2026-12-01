@@ -20,6 +20,23 @@
 .fbody{padding:4px 18px 18px;background:color-mix(in srgb,var(--soft) 35%,var(--card))}
 .fhead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin:12px 0 4px}
 .fbody h3{font-size:1rem;margin:18px 0 10px;font-weight:800}
+/* ===== Màu riêng từng thư mục (c1, c2 trong GROUPS): nút, viền thẻ, chữ nhấn, nền đều theo cùng một tông ===== */
+.fold.themed{--pri:var(--fc1);--pri2:color-mix(in srgb,var(--fc2) 78%,var(--tx));--soft:color-mix(in srgb,var(--fc1) 13%,var(--card));border-color:color-mix(in srgb,var(--fc1) 35%,var(--bd));box-shadow:0 6px 22px color-mix(in srgb,var(--fc1) 18%,transparent)}
+.fold.themed>summary{position:relative;overflow:hidden;background:linear-gradient(115deg,color-mix(in srgb,var(--fc1) 16%,var(--card)) 0%,color-mix(in srgb,var(--fc2) 12%,var(--card)) 100%)}
+.fold.themed>summary:hover{background:linear-gradient(115deg,color-mix(in srgb,var(--fc1) 24%,var(--card)),color-mix(in srgb,var(--fc2) 18%,var(--card)))}
+.fold.themed>summary>*:not(.stk){position:relative}
+.fold.themed .fi{background:linear-gradient(135deg,var(--fc1),var(--fc2));box-shadow:0 4px 12px color-mix(in srgb,var(--fc1) 35%,transparent)}
+.fold.themed .ft b{font-size:1.3rem;background:linear-gradient(90deg,var(--pri2),color-mix(in srgb,var(--fc1) 80%,var(--tx)));-webkit-background-clip:text;background-clip:text;color:transparent}
+.fold.themed .lv{display:inline-block;font-weight:800;font-size:.75rem;border-radius:999px;padding:0 8px;background:var(--fc1);color:#fff}
+.fold.themed .arr{color:var(--pri2)}
+.fold.themed .fbody{background:linear-gradient(180deg,color-mix(in srgb,var(--fc1) 7%,var(--card)),color-mix(in srgb,var(--fc2) 5%,var(--card)))}
+.fold.themed .grid .card{border-color:color-mix(in srgb,var(--fc1) 22%,var(--bd))}
+.fold.themed a.btn{background:linear-gradient(135deg,var(--fc1),var(--fc2));color:#fff}
+.fold.themed .fhead a{color:var(--pri2)}
+.stk{position:absolute;inset:0;pointer-events:none}.st{position:absolute;font-style:normal;opacity:.55;filter:saturate(.9);line-height:1}
+.st0{right:9%;top:-6px;font-size:2.4rem;transform:rotate(-14deg)}.st1{right:22%;bottom:-10px;font-size:2rem;transform:rotate(12deg)}.st2{right:35%;top:8px;font-size:1.3rem;transform:rotate(-6deg);opacity:.4}
+.st3{right:3%;bottom:-4px;font-size:1.5rem;transform:rotate(18deg)}.st4{right:47%;bottom:4px;font-size:1.1rem;opacity:.35}
+@media(max-width:520px){.st2,.st4{display:none}.st0{right:12%}.st1{right:30%}}
 /* ===== Bố cục 3 cột: trái (buổi học tới, bảng tin) – giữa (bài học) – phải (tiến độ, linh vật) ===== */
 main.home{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "l" "c" "r";gap:0 22px}
 main.home>.hero{grid-area:hero}main.home>.center{grid-area:c;min-width:0}.sl{grid-area:l}.sr{grid-area:r}
@@ -46,10 +63,14 @@ main.home>.hero{grid-area:hero}main.home>.center{grid-area:c;min-width:0}.sl{gri
 <aside class="side sr"><div class="card w" id="wProg"></div><div class="card w mascot" id="wPet"></div></aside></main>
 <script>
 // ===== THƯ MỤC (mỗi trình độ / lớp là một thư mục) =====
-// open: true = mở sẵn khi học sinh vào lần đầu. links: các đường link hiện ở đầu thư mục.
+// who: dòng tiêu đề lớn. name: trình độ (hiện ở dòng nhỏ). open: true = mở sẵn khi vào lần đầu.
+// links: các đường link ở đầu thư mục. c1, c2: hai màu chủ đạo (#rrggbb) – nút, viền thẻ, nền đều theo hai màu này.
+// stickers: các hình trang trí trên tiêu đề thư mục (emoji).
 const GROUPS=[
- {id:'b1',icon:'🎓',name:'Lớp B1',desc:'Ngữ pháp và từ vựng theo từng Unit, kèm bài Review sau mỗi 2 Unit.',open:true,links:[['schedule.html','📅 Lộ trình lớp B1']]},
- {id:'flyers',icon:'🎈',name:'A2 Flyers',desc:'Luyện đề Cambridge A2 Flyers.'}];
+ {id:'b1',who:'Dành cho Nhã',icon:'🌷',name:'Lớp B1',c1:'#d45d8c',c2:'#8b5cf6',stickers:['🌸','☕','📖','✨','🌙'],
+  desc:'Ngữ pháp và từ vựng theo từng Unit, kèm bài Review sau mỗi 2 Unit. Mỗi ngày một chút nhé ☕',open:true,links:[['schedule.html','📅 Lộ trình lớp B1']]},
+ {id:'flyers',who:'Dành cho Tan',icon:'🦖',name:'A2 Flyers',c1:'#0ea5e9',c2:'#16a34a',stickers:['🚀','⚽','⭐','🦕','🎈'],
+  desc:'Luyện đề Cambridge A2 Flyers. Sẵn sàng chưa nào? 🚀'}];
 // Thứ tự và biểu tượng các nhóm bài trong một thư mục
 const SECS={'Bài học':'📘','Review':'📝','Đề luyện':'🧩'};
 
@@ -72,10 +93,12 @@ function card(x){const d=done(x);
  return `<div class="card"><b>${esc(x.title)}</b><div class="mut">${esc(x.desc)}</div>${x.pts?`<ul class="pts">${x.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}<div class="mut">${x.n} câu · ${x.max} điểm</div>${d?`<div class="done">✓ Đã làm: ${d.t}/${d.x}</div>`:''}<a class="btn" href="${x.lesson?'lesson':'quiz'}.html?id=${encodeURIComponent(x.id)}">${x.lesson?'Vào học':d?'Làm lại':'Làm bài'}</a></div>`}
 function draw(){const f=document.getElementById('sr').value.toLowerCase().trim();let h='';
  GROUPS.forEach(g=>{const all=LIST.filter(x=>x.g===g.id&&!x.hide);
-  const it=all.filter(x=>(g.name+' '+x.sec+' '+x.title+' '+x.desc+' '+(x.pts||[]).join(' ')).toLowerCase().includes(f));if(!it.length)return;
+  const it=all.filter(x=>(g.name+' '+(g.who||'')+' '+x.sec+' '+x.title+' '+x.desc+' '+(x.pts||[]).join(' ')).toLowerCase().includes(f));if(!it.length)return;
   const nd=all.filter(done).length,saved=get('open:'+g.id),open=f||(saved==null?g.open:saved);
   const secs=[...new Set(it.map(x=>x.sec))].sort((a,b)=>Object.keys(SECS).indexOf(a)-Object.keys(SECS).indexOf(b));
-  h+=`<details class="fold" data-g="${esc(g.id)}"${open?' open':''}><summary><span class="fi">${g.icon||'📁'}</span><span class="ft"><b>${esc(g.name)}</b><span class="mut">${secs.map(s=>all.filter(x=>x.sec===s).length+' '+s.toLowerCase()).join(' · ')}${nd?` · <span class="done">đã làm ${nd}/${all.length}</span>`:''}</span></span><span class="arr">›</span></summary><div class="fbody">`+
+  const hx=/^#[0-9a-f]{6}$/i,sty=hx.test(g.c1||'')?` style="--fc1:${g.c1};--fc2:${hx.test(g.c2||'')?g.c2:g.c1}"`:'';
+  const stk=(g.stickers||[]).slice(0,5).map((e,i)=>`<i class="st st${i}">${esc(e)}</i>`).join('');
+  h+=`<details class="fold${sty?' themed':''}" data-g="${esc(g.id)}"${sty}${open?' open':''}><summary><span class="stk" aria-hidden="true">${stk}</span><span class="fi">${g.icon||'📁'}</span><span class="ft"><b>${esc(g.who||g.name)}</b><span class="mut">${g.who?`<span class="lv">${esc(g.name)}</span> · `:''}${secs.map(s=>all.filter(x=>x.sec===s).length+' '+s.toLowerCase()).join(' · ')}${nd?` · <span class="done">đã làm ${nd}/${all.length}</span>`:''}</span></span><span class="arr">›</span></summary><div class="fbody">`+
    `<div class="fhead"><span class="mut">${esc(g.desc||'')}</span>${(g.links||[]).map(([u,t])=>`<a href="${esc(u)}">${esc(t)}</a>`).join('')}</div>`+
    secs.map(s=>`<h3>${SECS[s]||'📚'} ${esc(s)}</h3><div class="grid">${it.filter(x=>x.sec===s).map(card).join('')}</div>`).join('')+'</div></details>'});
  const L=document.getElementById('ls');L.innerHTML=h||'<p class="mut">Không có bài phù hợp.</p>';
@@ -110,7 +133,7 @@ function weekStreak(days){const wk=t=>{const d=new Date(t+'T00:00:00');d.setDate
 function drawProg(){const all=LIST.filter(x=>!x.hide),ds=all.map(x=>[x,done(x)]).filter(([,d])=>d),nm=get('name');
  const pct=all.length?Math.round(ds.length/all.length*100):0,avg=ds.length?Math.round(ds.reduce((a,[,d])=>a+d.t/d.x,0)/ds.length*100):0;
  const last=ds.sort((a,b)=>b[1].ts-a[1].ts)[0],nx=all.find(x=>!done(x));
- const href=x=>`${x.lesson?'lesson':'quiz'}.html?id=${encodeURIComponent(x.id)}`,G=id=>(GROUPS.find(g=>g.id===id)||{}).name||'';
+ const href=x=>`${x.lesson?'lesson':'quiz'}.html?id=${encodeURIComponent(x.id)}`,G=id=>(g=>g.who||g.name||'')(GROUPS.find(g=>g.id===id)||{});
  show('wProg',`<h2>⭐ Tiến độ của em</h2>${nm?`<div class="mut" style="margin:-4px 0 8px">Chào ${esc(nm)}!</div>`:''}<div class="pg-n">${ds.length}<small> / ${all.length} bài</small></div><div class="bar"><i style="width:${pct}%"></i></div>
  ${ds.length?`<div class="pg-l"><span class="mut">Điểm trung bình</span><b>${avg}%</b></div><div class="mut" style="margin-top:6px;font-size:.85rem">Bài gần nhất</div><div class="pg-l" style="padding-top:0"><span>${esc(last[0].title)}</span><b style="white-space:nowrap">${last[1].t}/${last[1].x}</b></div>`:'<p class="mut" style="margin:8px 0">Em chưa làm bài nào trên máy này. Bắt đầu thôi!</p>'}
  ${nx?`<div class="mut" style="margin-top:10px;font-size:.85rem">Bài nên làm tiếp</div><div style="font-weight:700;margin-bottom:8px">${esc(nx.title)} <span class="mut">· ${esc(G(nx.g))}</span></div><a class="btn" href="${href(nx)}">${nx.lesson?'Vào học':'Làm bài'}</a>`:'<p class="done" style="margin-top:10px">Em đã làm hết các bài! 🏆</p>'}`)}
