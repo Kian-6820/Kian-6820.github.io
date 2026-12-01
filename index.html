@@ -1,5 +1,13 @@
 <!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Luyện thi tiếng Anh</title>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Cùng học Tiếng Anh với Kian nhé</title>
+<!-- ===== THÔNG TIN HIỆN KHI CHIA SẺ LINK (Zalo, Facebook, Messenger…) – sửa các dòng dưới đây ===== -->
+<meta property="og:title" content="Cùng học Tiếng Anh với Kian nhé">
+<meta property="og:description" content="Chọn một đề bài phù hợp và bắt đầu ngay.">
+<meta property="og:type" content="website">
+<meta name="description" content="Chọn một đề bài phù hợp và bắt đầu ngay.">
+<!-- Ảnh xem trước (không bắt buộc): upload ảnh preview.jpg (khoảng 1200x630, dưới 300 KB) lên repository rồi xóa hai dấu chú thích ở đầu và cuối dòng dưới
+<meta property="og:image" content="https://phanphukhanh2000-sketch.github.io/kianphan.github.io/preview.jpg">
+-->
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
 :root{--bg:#f1f6ff;--card:#fff;--tx:#1d2742;--mut:#667195;--pri:#2f6bff;--pri2:#1f4fd8;--pt:#fff;--ok:#15803d;--okb:#e6f7ec;--bad:#c62828;--badb:#fdecec;--bd:#d9e3f7;--sh:0 4px 18px rgba(47,107,255,.10);--soft:#eaf1ff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -47,9 +55,10 @@ a.btn{display:inline-block;text-decoration:none;text-align:center;border-radius:
 // Thêm bài mới: thêm một dòng vào LIST và một file trong thư mục data/
 const LIST=[
  {id:'review1',tag:'Review',title:'Review 1 – Units 1 & 2',desc:'Điền từ, đổi dạng từ, viết lại câu, trắc nghiệm.',n:42,max:50},
+ {id:'flyers-rw',tag:'Flyers',title:'A2 Flyers – Reading & Writing',desc:'Chọn từ, ghép hội thoại, điền từ vào truyện, viết theo tranh.',n:26,max:26},
  {id:'reading-slow-travel',tag:'Reading',title:'Reading: Slow Travel',desc:'Bài đọc hiểu mẫu, 8 câu trắc nghiệm.',n:8,max:8}];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ic=t=>({Review:'📝',Reading:'📖',Grammar:'✏️',IELTS:'🎯',Listening:'🎧'}[t]||'📚');
+const ic=t=>({Review:'📝',Reading:'📖',Grammar:'✏️',IELTS:'🎯',Listening:'🎧',Flyers:'🎈'}[t]||'📚');
 function draw(){const f=document.getElementById('sr').value.toLowerCase().trim();const tags=[...new Set(LIST.map(x=>x.tag))];let h='';
  tags.forEach(t=>{const it=LIST.filter(x=>x.tag===t&&(x.title+' '+x.desc+' '+x.tag).toLowerCase().includes(f));if(!it.length)return;
   h+=`<h2 style="margin-top:24px">${ic(t)} ${esc(t)}</h2><div class="grid">`+it.map(x=>{let d=null;try{d=JSON.parse(localStorage.getItem('done:'+x.id))}catch(e){}

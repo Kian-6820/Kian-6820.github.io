@@ -50,16 +50,16 @@ const put=()=>{try{localStorage.setItem('codes',JSON.stringify(rows))}catch(e){}
 const fmt=t=>new Date(t).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
 function add(){const tx=document.getElementById('pc');let n=0,bad=0;tx.value.split(/\s+/).filter(Boolean).forEach(c=>{try{const o=JSON.parse(decodeURIComponent(escape(atob(c))));
  if(typeof o.i!=='string'||typeof o.t!=='number'||typeof o.x!=='number'||!o.s||typeof o.s!=='object'||!Array.isArray(o.w))throw 0;
- const r={i:o.i.slice(0,60),n:String(o.n||'?').slice(0,80),t:o.t,x:o.x,s:o.s,w:o.w.slice(0,100),ts:Number(o.ts)||Date.now()};
+ const r={i:o.i.slice(0,60),n:String(o.n||'?').slice(0,80),t:o.t,x:o.x,s:o.s,w:o.w.slice(0,100),ts:Number(o.ts)||Date.now(),wr:String(o.wr||'').slice(0,800)};
  if(!rows.some(y=>y.n===r.n&&y.i===r.i&&y.ts===r.ts)){rows.push(r);n++}}catch(e){bad++}});put();tx.value='';
  document.getElementById('pm').textContent='Đã thêm '+n+' bài'+(bad?', '+bad+' mã không hợp lệ':'')+'.';draw()}
 const cur=()=>{const f=document.getElementById('fl').value;return rows.filter(r=>!f||r.i===f).sort((a,b)=>b.ts-a.ts)};
 function draw(){const fl=document.getElementById('fl'),v=fl.value;const ids=[...new Set(rows.map(r=>r.i))];
  fl.innerHTML='<option value="">Tất cả bài</option>'+ids.map(i=>`<option value="${esc(i)}">${esc(i)}</option>`).join('');fl.value=ids.includes(v)?v:'';
  const b=cur(),t=document.getElementById('bt');if(!b.length){t.innerHTML='<p class="mut">Chưa có dữ liệu.</p>';return}
- t.innerHTML=`<p class="mut">${b.length} bài nộp</p><table><tr><th>Học sinh</th><th>Bài</th><th>Điểm</th><th>Từng phần</th><th>Nộp lúc</th><th>Câu sai</th></tr>`+b.map(r=>`<tr><td>${esc(r.n)}</td><td>${esc(r.i)}</td><td><b>${esc(r.t)}/${esc(r.x)}</b></td><td>${Object.entries(r.s).map(([k,v])=>esc(k)+':'+esc(v)).join(' ')}</td><td>${fmt(r.ts)}</td><td>${esc(r.w.join(', '))}</td></tr>`).join('')+'</table>'}
+ t.innerHTML=`<p class="mut">${b.length} bài nộp</p><table><tr><th>Học sinh</th><th>Bài</th><th>Điểm</th><th>Từng phần</th><th>Nộp lúc</th><th>Câu sai</th><th>Bài viết</th></tr>`+b.map(r=>`<tr><td>${esc(r.n)}</td><td>${esc(r.i)}</td><td><b>${esc(r.t)}/${esc(r.x)}</b></td><td>${Object.entries(r.s).map(([k,v])=>esc(k)+':'+esc(v)).join(' ')}</td><td>${fmt(r.ts)}</td><td>${esc(r.w.join(', '))}</td><td>${esc(r.wr||'')}</td></tr>`).join('')+'</table>'}
 document.getElementById('ad').onclick=add;document.getElementById('fl').onchange=draw;
-document.getElementById('cv').onclick=()=>{const q=v=>'"'+String(v).replace(/"/g,'""')+'"';const l=[['Học sinh','Bài','Điểm','Tối đa','Từng phần','Nộp lúc','Câu sai'].map(q).join(',')].concat(cur().map(r=>[r.n,r.i,r.t,r.x,Object.entries(r.s).map(([k,v])=>k+':'+v).join(' '),new Date(r.ts).toISOString(),r.w.join(' ')].map(q).join(',')));
+document.getElementById('cv').onclick=()=>{const q=v=>'"'+String(v).replace(/"/g,'""')+'"';const l=[['Học sinh','Bài','Điểm','Tối đa','Từng phần','Nộp lúc','Câu sai','Bài viết'].map(q).join(',')].concat(cur().map(r=>[r.n,r.i,r.t,r.x,Object.entries(r.s).map(([k,v])=>k+':'+v).join(' '),new Date(r.ts).toISOString(),r.w.join(' '),r.wr||''].map(q).join(',')));
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+l.join('\n')],{type:'text/csv'}));a.download='bang-diem.csv';a.click()};
 document.getElementById('cl').onclick=e=>{if(!sure){sure=true;e.target.textContent='Bấm lần nữa để xóa';return}rows=[];put();sure=false;e.target.textContent='Xóa tất cả';draw()};
 draw();

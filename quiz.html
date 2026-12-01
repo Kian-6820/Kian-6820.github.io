@@ -1,5 +1,13 @@
 <!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Làm bài</title>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Làm bài – Cùng học Tiếng Anh với Kian</title>
+<!-- ===== THÔNG TIN HIỆN KHI CHIA SẺ LINK (Zalo, Facebook, Messenger…) – sửa các dòng dưới đây ===== -->
+<meta property="og:title" content="Làm bài – Cùng học Tiếng Anh với Kian">
+<meta property="og:description" content="Làm bài trực tiếp và nhận kết quả ngay.">
+<meta property="og:type" content="website">
+<meta name="description" content="Làm bài trực tiếp và nhận kết quả ngay.">
+<!-- Ảnh xem trước (không bắt buộc): upload ảnh preview.jpg (khoảng 1200x630, dưới 300 KB) lên repository rồi xóa hai dấu chú thích ở đầu và cuối dòng dưới
+<meta property="og:image" content="https://phanphukhanh2000-sketch.github.io/kianphan.github.io/preview.jpg">
+-->
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
 :root{--bg:#f1f6ff;--card:#fff;--tx:#1d2742;--mut:#667195;--pri:#2f6bff;--pri2:#1f4fd8;--pt:#fff;--ok:#15803d;--okb:#e6f7ec;--bad:#c62828;--badb:#fdecec;--bd:#d9e3f7;--sh:0 4px 18px rgba(47,107,255,.10);--soft:#eaf1ff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -39,7 +47,7 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:8px 10px
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}.grid .card{margin:0;display:flex;flex-direction:column;gap:6px;border-top:4px solid var(--pri);transition:transform .15s}.grid .card:hover{transform:translateY(-3px)}
 a.btn{display:inline-block;text-decoration:none;text-align:center;border-radius:12px;padding:9px 14px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:var(--pt);font-weight:700;margin-top:auto}
 .done{color:var(--ok);font-size:.88rem;font-weight:700}
-</style><script src="config.js"></script><script src="theme.js"></script></head><body><main id="app"></main>
+.bank{background:var(--soft);border-radius:14px;padding:10px 12px;margin:8px 0;line-height:1.9}.bank .chip{margin:2px 3px;font-size:.9rem;background:var(--card)}.imgs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0}.imgs img{flex:1 1 200px;max-width:260px;border-radius:12px;box-shadow:var(--sh)}.imgs img:only-child{flex:0 1 auto;max-width:100%}select.sel{max-width:100%}</style><script src="config.js"></script><script src="theme.js"></script></head><body><main id="app"></main>
 <script>
 const id=(new URLSearchParams(location.search).get('id')||'').toLowerCase(),A=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -53,20 +61,31 @@ function load(src,fail){const s=document.createElement('script');s.src=src;s.onl
 function init(){Q=window.QUIZ;document.title=Q.title;const d=get('draft:'+id)||{};ans=d.ans||{};name=d.name||get('name')||'';render()}
 const save=()=>put('draft:'+id,{ans,name});
 const rev=()=>view==='result';
-const qsOf=s=>s.type==='cloze'?[...s.paras.join(' ').matchAll(/\{(\d+)\}/g)].map(m=>+m[1]):s.items.map(i=>i[0]);
-const optsOf=q=>{for(const s of Q.sections)if(s.items&&s.type!=='cloze'){const i=s.items.find(i=>i[0]===q);if(i&&Array.isArray(i[2]))return i[2]}};
+const qsOf=s=>s.type==='write'?[]:s.type==='cloze'?[...s.paras.join(' ').matchAll(/\{(\d+)\}/g)].map(m=>+m[1]).concat((s.mcq||[]).map(i=>i[0])):s.items.map(i=>i[0]);
+const optsOf=q=>{for(const s of Q.sections)for(const i of [...(s.type==='cloze'?[]:s.items||[]),...(s.mcq||[])])if(i[0]===q&&Array.isArray(i[2]))return i[2]};
+const secOfQ=q=>Q.sections.find(s=>qsOf(s).includes(q));
+const dn=q=>q-((secOfQ(q)||{}).off||0);
 const ok=q=>{const k=Q.key[q];return typeof k==='string'?ans[q]===k:k.includes(norm(ans[q]))};
-const shown=q=>{const k=Q.key[q];return typeof k==='string'?k+'. '+optsOf(q)['ABCD'.indexOf(k)]:((Q.show||{})[q]||k.join(' / '))};
+const shown=q=>{const k=Q.key[q],o=optsOf(q);if(typeof k==='string'){if(o)return k+'. '+o['ABCD'.indexOf(k)];const x=(secOfQ(q).opts||[]).find(x=>x[0]===k);return x?k+'. '+x[1].replace(/ \(example\)$/,''):k}return (Q.show||{})[q]||k.join(' / ')};
 const maxOf=()=>Q.sections.reduce((a,s)=>a+s.m*qsOf(s).length,0);
-const cnt=i=>{const q=qsOf(Q.sections[i]);return q.filter(x=>norm(ans[x])).length+'/'+q.length};
+const cnt=i=>{const q=qsOf(Q.sections[i]);if(!q.length)return '';return q.filter(x=>norm(ans[x])).length+'/'+q.length};
 const left=()=>Q.sections.reduce((a,s,i)=>a+qsOf(s).length-parseInt(cnt(i)),0);
+function sel(q,opts,short){let c='t sel',fb='';if(rev()){c+=ok(q)?' ok':' bad';if(!ok(q))fb=`<span class="fb"> → ${esc(shown(q))}</span>`}
+ return `<select class="${c}" data-q="${q}" ${rev()?'disabled':''}><option value="">— chọn —</option>`+opts.map(o=>`<option value="${esc(o[0])}" ${ans[q]===o[0]?'selected':''}>${esc(short?o[0]:o[1])}</option>`).join('')+`</select>${fb}`}
+function updWc(){const e=document.getElementById('wc'),s=Q.sections.find(s=>s.type==='write');if(!e||!s)return;const n=(ans.wr||'').trim().split(/\s+/).filter(Boolean).length;e.textContent=n+' từ'+(n>=s.min?' ✓':' (cần ít nhất '+s.min+')')}
 function inp(q){let c='t gap',fb='';if(rev()){c+=ok(q)?' ok':' bad';if(!ok(q))fb=`<span class="fb"> → ${esc(shown(q))}</span>`}
  return `<input class="${c}" data-q="${q}" value="${esc(ans[q]||'')}" autocomplete="off" autocapitalize="off" spellcheck="false" ${rev()?'disabled':''}>${fb}`}
 function mcq([q,x,o]){const opts=o.map((t,i)=>{const L='ABCD'[i];let c='opt';if(rev()){if(L===Q.key[q])c+=' ok';else if(ans[q]===L)c+=' bad'}
  return `<label class="${c}"><input type="radio" name="q${q}" value="${L}" data-q="${q}" ${ans[q]===L?'checked':''} ${rev()?'disabled':''}>${L}. ${esc(t)}</label>`}).join('');
- return `<div class="q"><span class="n">${q}</span>${esc(x)}<div class="opts">${opts}</div>${rev()&&!ok(q)?`<div class="fb">${ans[q]?'':'Chưa trả lời. '}Đáp án: ${esc(shown(q))}</div>`:''}</div>`}
+ return `<div class="q"><span class="n">${dn(q)}</span>${esc(x)}<div class="opts">${opts}</div>${rev()&&!ok(q)?`<div class="fb">${ans[q]?'':'Chưa trả lời. '}Đáp án: ${esc(shown(q))}</div>`:''}</div>`}
 function secHTML(i){const s=Q.sections[i];let h=`<div class="card"><h2>${esc(s.k)}. ${esc(s.title)} <span class="mut">(${s.m} mark${s.m>1?'s':''} per answer)</span></h2>`;
- if(s.type==='cloze')h+=(s.head?`<p><b>${esc(s.head)}</b></p>`:'')+s.paras.map(p=>`<p style="line-height:2.3">${esc(p).replace(/\{(\d+)\}/g,(_,n)=>'<b>('+n+')</b>'+inp(+n))}</p>`).join('');
+ if(s.img)h+=`<div class="imgs">${s.img.map(u=>`<img src="${esc(u)}" alt="" loading="lazy">`).join('')}</div>`;
+ if(s.opts&&s.list)h+=s.list==='lines'?`<div class="bank">${s.opts.map(o=>`<div><b>${esc(o[0])}</b>&nbsp; ${esc(o[1])}</div>`).join('')}</div>`:`<div class="bank">${s.opts.map(o=>`<span class="chip">${esc(o[1])}</span>`).join(' ')}</div>`;
+ if(s.ex)h+=`<p><b>Example:</b> ${esc(s.ex)}</p>`;
+ if(s.type==='select')h+=s.items.map(([q,x])=>`<div class="q"><span class="n">${dn(q)}</span>${esc(x)}<div style="margin-top:6px">${s.reply?esc(s.reply)+' ':''}${sel(q,s.opts,s.list==='lines')}</div></div>`).join('');
+ if(s.type==='write')h+=`<textarea class="t wide" data-q="wr" rows="7" style="max-width:100%" ${rev()?'disabled':''}>${esc(ans.wr||'')}</textarea><div class="mut" id="wc"></div><p class="mut">Phần viết do giáo viên chấm; bài viết được đính kèm trong mã kết quả.</p>`;
+ if(s.type==='cloze')h+=(s.head?`<p><b>${esc(s.head)}</b></p>`:'')+s.paras.map(p=>`<p style="line-height:2.3">${esc(p).replace(/\{(\d+)\}/g,(_,n)=>'<b>('+dn(+n)+')</b>'+(s.opts?sel(+n,s.opts,s.list==='lines'):inp(+n)))}</p>`).join('');
+ if(s.type==='cloze'&&s.mcq)h+=s.mcq.map(mcq).join('');
  if(s.type==='fill')h+=s.items.map(([q,x,w,z])=>`<div class="q"><span class="n">${q}</span>${esc(x)} ${inp(q)} <span class="key">${esc(w)}</span> ${esc(z)}</div>`).join('');
  if(s.type==='rewrite')h+=s.items.map(([q,t,w,a,b])=>`<div class="q"><span class="n">${q}</span>${esc(t)} <span class="key">${esc(w)}</span><div style="margin-top:6px">${esc(a)} ${inp(q)} ${esc(b)}</div></div>`).join('');
  if(s.passage)h+=`<div class="q">${s.passage.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`;
@@ -80,16 +99,16 @@ function render(){
   document.getElementById('pv').onclick=()=>{sec--;render();scrollTo(0,0)};
   if(last){const b=document.getElementById('sb');b.textContent=sure&&left()?`Còn ${left()} câu trống – bấm lần nữa để nộp`:'Nộp bài';b.onclick=()=>{if(left()&&!sure){sure=true;render();return}submit()}}
   else document.getElementById('nx').onclick=()=>{sec++;sure=false;render();scrollTo(0,0)}}
- if(view==='result'){A.innerHTML=`<div class="row">${home}</div><h1>Kết quả</h1><div class="card"><div class="score">${res.t} / ${res.x}</div><table><tr>${Q.sections.map(s=>`<th>${esc(s.k)}</th>`).join('')}</tr><tr>${Q.sections.map(s=>`<td>${res.s[s.k]}/${s.m*qsOf(s).length}</td>`).join('')}</tr></table>
+ if(view==='result'){A.innerHTML=`<div class="row">${home}</div><h1>Kết quả</h1><div class="card"><div class="score">${res.t} / ${res.x}</div><table><tr>${Q.sections.filter(s=>qsOf(s).length).map(s=>`<th>${esc(s.k)}</th>`).join('')}</tr><tr>${Q.sections.filter(s=>qsOf(s).length).map(s=>`<td>${res.s[s.k]}/${s.m*qsOf(s).length}</td>`).join('')}</tr></table>
   <div style="margin:12px 0"><b>Mã kết quả</b><div class="mut">Gửi mã này cho giáo viên (Zalo/email).</div><textarea id="cd" class="t wide" rows="3" readonly style="font-size:.8rem;max-width:100%">${esc(res.code)}</textarea><button id="cp">Sao chép mã</button> <span class="mut" id="cm"></span></div><button id="rt">Làm lại từ đầu</button></div>${tabs}${secHTML(sec)}`;
   document.getElementById('cd').onclick=e=>e.target.select();
   document.getElementById('cp').onclick=()=>{const c=document.getElementById('cd');c.select();let o=false;try{o=document.execCommand('copy')}catch(e){}try{if(navigator.clipboard){navigator.clipboard.writeText(c.value);o=true}}catch(e){}document.getElementById('cm').textContent=o?'Đã sao chép.':'Hãy chép mã trong ô.'};
   document.getElementById('rt').onclick=()=>{ans={};save();view='start';sec=0;res=null;sure=false;render()}}
- A.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{sec=+b.dataset.t;sure=false;render()})}
-document.addEventListener('input',e=>{const q=e.target.dataset&&e.target.dataset.q;if(!q||rev()||e.target.type==='radio')return;ans[q]=e.target.value;save();upd()});
-document.addEventListener('change',e=>{const t=e.target;if(t.type==='radio'&&!rev()){ans[t.dataset.q]=t.value;save();upd()}});
+ A.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{sec=+b.dataset.t;sure=false;render()});updWc()}
+document.addEventListener('input',e=>{const q=e.target.dataset&&e.target.dataset.q;if(!q||rev()||e.target.type==='radio')return;ans[q]=e.target.value;save();upd();if(q==='wr')updWc()});
+document.addEventListener('change',e=>{const t=e.target;if((t.type==='radio'||t.tagName==='SELECT')&&!rev()){ans[t.dataset.q]=t.value;save();upd()}});
 const pct=()=>{const t=Q.sections.reduce((a,s)=>a+qsOf(s).length,0);return Math.round((t-left())/t*100)};
 function upd(){const pb=document.getElementById('pb');if(pb)pb.style.width=pct()+'%';document.querySelectorAll('[data-t]').forEach(b=>{const i=+b.dataset.t;b.textContent=Q.sections[i].k+' '+cnt(i)})}
-function submit(){let t=0,s={},w=[];Q.sections.forEach(x=>{s[x.k]=0;qsOf(x).forEach(q=>{if(ok(q))s[x.k]+=x.m;else w.push(q)});t+=s[x.k]});
- const x=maxOf(),ts=Date.now();res={t,x,s,w,code:btoa(unescape(encodeURIComponent(JSON.stringify({i:id,n:name,t,x,s,w,ts}))))};put('done:'+id,{t,x,ts});view='result';sec=0;render();scrollTo(0,0)}
+function submit(){let t=0,s={},w=[];Q.sections.forEach(x=>{s[x.k]=0;qsOf(x).forEach(q=>{if(ok(q))s[x.k]+=x.m;else w.push((x.pre||'')+dn(q))});t+=s[x.k]});
+ const x=maxOf(),ts=Date.now();res={t,x,s,w,code:btoa(unescape(encodeURIComponent(JSON.stringify({i:id,n:name,t,x,s,w,ts,wr:(ans.wr||'').slice(0,700)}))))};put('done:'+id,{t,x,ts});view='result';sec=0;render();scrollTo(0,0)}
 </script></body></html>
