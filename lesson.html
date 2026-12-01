@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Bài giảng – Cùng học Tiếng Anh với Kian</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+:root{--bg:#f1f6ff;--card:#fff;--tx:#1d2742;--mut:#667195;--pri:#2f6bff;--pri2:#1f4fd8;--pt:#fff;--bd:#d9e3f7;--sh:0 4px 18px rgba(47,107,255,.10);--soft:#eaf1ff;--ok:#15803d;--okb:#e6f7ec;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1526;--card:#182038;--tx:#e8ecf8;--mut:#9aa6c8;--pri:#7aa2ff;--pri2:#5b86f5;--pt:#0d1426;--bd:#2c3858;--sh:0 4px 18px rgba(0,0,0,.35);--soft:#1f2a4a;--ok:#6ee7a0;--okb:#173526;color-scheme:dark}}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Nunito,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:820px;margin:0 auto;padding:18px 14px 80px}a{color:var(--pri2);font-weight:600}
+h1{font-size:1.5rem;margin:8px 0 2px;font-weight:800}h2{font-size:1.1rem;margin:0 0 10px;font-weight:800}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;margin:14px 0;box-shadow:var(--sh)}.mut{color:var(--mut);font-size:.9rem}
+button{font:inherit;font-weight:600;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 16px;cursor:pointer}
+button.pri,a.btn{background:linear-gradient(135deg,var(--pri),var(--pri2));color:var(--pt);border-color:transparent;font-weight:700}
+a.btn{display:inline-block;text-decoration:none;border-radius:12px;padding:9px 18px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+.tabs button{flex:0 0 auto;border-radius:999px;padding:6px 16px}.tabs button.on{background:var(--pri);color:var(--pt);border-color:var(--pri)}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{color:var(--mut)}
+.sc{overflow-x:auto}.watch{background:var(--okb);border-left:4px solid var(--ok);border-radius:10px;padding:8px 12px;margin:10px 0}
+.hide td.h{color:transparent;background:var(--soft);cursor:pointer;user-select:none}
+body.pr{font-size:1.3rem}body.pr main{max-width:1000px}body.pr .np{display:none}body.pr table{font-size:1.2rem}
+</style><script src="config.js"></script><script src="theme.js"></script></head><body><main id="app"></main>
+<script>
+const id=(new URLSearchParams(location.search).get('id')||'').toLowerCase(),A=document.getElementById('app'),home='<a href="index.html">← Trang chủ</a>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let L,t=0,hid=false;
+if(!/^[a-z0-9-]+$/.test(id))A.innerHTML=`<p>Không tìm thấy bài. ${home}</p>`;
+else{const s=document.createElement('script');s.src='data/lesson-'+id+'.js';s.onload=()=>{L=window.LESSON;document.title=L.title;draw()};s.onerror=()=>A.innerHTML=`<p>Không tìm thấy bài “${esc(id)}”. ${home}</p>`;document.head.appendChild(s)}
+function blk(b){
+ if(b.type==='grammar')return b.sections.map(s=>`<div class="card"><h2>${esc(s.h)}</h2><div class="sc"><table><tr><th>Cách dùng</th><th>Ví dụ</th></tr>${s.rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table></div>${s.form?`<p class="mut">${esc(s.form)}</p>`:''}${s.watch?`<div class="watch"><b>Watch out!</b> ${esc(s.watch)}</div>`:''}</div>`).join('');
+ if(b.type==='vocab')return `<div class="card"><div class="row"><h2>${esc(b.title||'Vocabulary')}</h2><button id="hv">${hid?'Hiện nghĩa':'Ẩn nghĩa (tự kiểm tra)'}</button></div><div class="sc"><table class="${hid?'hide':''}"><tr><th>Word</th><th>Loại</th><th>Nghĩa</th><th>Example</th></tr>${b.items.map(i=>`<tr><td><b>${esc(i[0])}</b></td><td>${esc(i[1])}</td><td class="h">${esc(i[2])}</td><td class="h">${esc(i[3])}</td></tr>`).join('')}</table></div></div>`;
+ return `<div class="card"><h2>${esc(b.title||'Practice')}</h2><p>${esc(b.desc||'')}</p><a class="btn" href="quiz.html?id=${encodeURIComponent(b.quiz)}">Làm bài luyện tập</a></div>`}
+function draw(){
+ A.innerHTML=`<div class="row np">${home}<button id="pm">🖥️ Chế độ trình chiếu</button></div><h1>${esc(L.title)}</h1><p class="mut np">${esc(L.desc||'')}</p><div class="tabs">${L.blocks.map((b,i)=>`<button data-t="${i}" class="${i===t?'on':''}">${esc(b.k)}</button>`).join('')}</div>${blk(L.blocks[t])}<div class="row np"><button id="pv" ${t?'':'disabled'}>← Trước</button><button id="nx" class="pri" ${t<L.blocks.length-1?'':'disabled'}>Sau →</button></div>`;
+ A.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{t=+b.dataset.t;draw()});
+ const go=d=>{t=Math.max(0,Math.min(L.blocks.length-1,t+d));draw();scrollTo(0,0)};
+ document.getElementById('pv').onclick=()=>go(-1);document.getElementById('nx').onclick=()=>go(1);
+ document.getElementById('pm').onclick=()=>{document.body.classList.toggle('pr');draw()};
+ const h=document.getElementById('hv');if(h)h.onclick=()=>{hid=!hid;draw()};
+ A.querySelectorAll('td.h').forEach(c=>c.onclick=()=>c.style.color='var(--tx)')}
+document.addEventListener('keydown',e=>{if(!L)return;if(e.key==='ArrowRight'&&t<L.blocks.length-1){t++;draw()}if(e.key==='ArrowLeft'&&t>0){t--;draw()}});
+</script></body></html>

@@ -54,15 +54,16 @@ a.btn{display:inline-block;text-decoration:none;text-align:center;border-radius:
 <script>
 // Thêm bài mới: thêm một dòng vào LIST và một file trong thư mục data/
 const LIST=[
+ {id:'b1-unit1',tag:'B1',lesson:1,title:'B1 – Unit 1: Present time',desc:'Bài giảng ngữ pháp, từ vựng du lịch và luyện tập.',n:10,max:10},
  {id:'review1',tag:'Review',title:'Review 1 – Units 1 & 2',desc:'Điền từ, đổi dạng từ, viết lại câu, trắc nghiệm.',n:42,max:50},
  {id:'flyers-rw',tag:'Flyers',title:'A2 Flyers – Reading & Writing',desc:'Chọn từ, ghép hội thoại, điền từ vào truyện, viết theo tranh.',n:26,max:26},
  {id:'reading-slow-travel',tag:'Reading',title:'Reading: Slow Travel',desc:'Bài đọc hiểu mẫu, 8 câu trắc nghiệm.',n:8,max:8}];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ic=t=>({Review:'📝',Reading:'📖',Grammar:'✏️',IELTS:'🎯',Listening:'🎧',Flyers:'🎈'}[t]||'📚');
+const ic=t=>({Review:'📝',Reading:'📖',Grammar:'✏️',IELTS:'🎯',Listening:'🎧',Flyers:'🎈',B1:'🎓'}[t]||'📚');
 function draw(){const f=document.getElementById('sr').value.toLowerCase().trim();const tags=[...new Set(LIST.map(x=>x.tag))];let h='';
  tags.forEach(t=>{const it=LIST.filter(x=>x.tag===t&&(x.title+' '+x.desc+' '+x.tag).toLowerCase().includes(f));if(!it.length)return;
   h+=`<h2 style="margin-top:24px">${ic(t)} ${esc(t)}</h2><div class="grid">`+it.map(x=>{let d=null;try{d=JSON.parse(localStorage.getItem('done:'+x.id))}catch(e){}
-   return `<div class="card"><div><span class="chip">${ic(x.tag)} ${esc(x.tag)}</span></div><b>${esc(x.title)}</b><div class="mut">${esc(x.desc)}</div><div class="mut">${x.n} câu · ${x.max} điểm</div>${d?`<div class="done">Đã làm: ${d.t}/${d.x}</div>`:''}<a class="btn" href="quiz.html?id=${encodeURIComponent(x.id)}">${d?'Làm lại':'Làm bài'}</a></div>`}).join('')+'</div>'});
+   return `<div class="card"><div><span class="chip">${ic(x.tag)} ${esc(x.tag)}</span></div><b>${esc(x.title)}</b><div class="mut">${esc(x.desc)}</div><div class="mut">${x.n} câu · ${x.max} điểm</div>${d?`<div class="done">Đã làm: ${d.t}/${d.x}</div>`:''}<a class="btn" href="${x.lesson?'lesson':'quiz'}.html?id=${encodeURIComponent(x.id)}">${x.lesson?'Vào học':d?'Làm lại':'Làm bài'}</a></div>`}).join('')+'</div>'});
  document.getElementById('ls').innerHTML=h||'<p class="mut">Không có bài phù hợp.</p>'}
 document.getElementById('sr').oninput=draw;draw();
 </script></body></html>

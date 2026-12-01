@@ -4,8 +4,8 @@
   var url = function (u) { return 'url("' + String(u).replace(/["\\\n\r]/g, '') + '")'; };
   var hex = /^#[0-9a-f]{6}$/i, KEY = 'site-mode', DEFOV = 'rgba(20,60,170,.78),rgba(47,107,255,.3)';
   var PAL = {
-    pastel: { bg: '#efe9f7', card: '#fbf9fe', tx: '#3a3256', mut: '#7a7296', pri: '#a78bfa', pri2: '#7c3aed', pt: '#ffffff', ok: '#238a5c', okb: '#e2f7ec', bad: '#d0436a', badb: '#ffe7ee', bd: '#ddd2f0', soft: '#e8e0f5', sh: '0 6px 20px rgba(167,139,250,.18)', hero: 'linear-gradient(135deg,#a78bfa,#f9a8d4 65%,#fcd34d)', ov: 'rgba(139,92,246,.6),rgba(249,168,212,.15)', bar: 'linear-gradient(90deg,#a78bfa,#f9a8d4)' },
-    neon: { bg: '#e8eef7', card: '#f8fafd', tx: '#1f2340', mut: '#6a7090', pri: '#ff2fa3', pri2: '#7a3cff', pt: '#ffffff', ok: '#00916e', okb: '#dcfff4', bad: '#e11d48', badb: '#ffe4ec', bd: '#c9d8ee', soft: '#dde8f5', sh: '0 6px 22px rgba(122,60,255,.18)', hero: 'linear-gradient(135deg,#7a3cff,#ff2fa3 60%,#18d6ff)', ov: 'rgba(90,30,200,.6),rgba(255,47,163,.2)', bar: 'linear-gradient(90deg,#ff2fa3,#18d6ff)' }
+    pastel: { bg: '#fbf7ff', card: '#ffffff', tx: '#3a3256', mut: '#7a7296', pri: '#a78bfa', pri2: '#7c3aed', pt: '#ffffff', ok: '#238a5c', okb: '#e2f7ec', bad: '#d0436a', badb: '#ffe7ee', bd: '#e7defa', soft: '#f1eaff', sh: '0 6px 20px rgba(167,139,250,.18)', hero: 'linear-gradient(135deg,#a78bfa,#f9a8d4 65%,#fcd34d)', ov: 'rgba(139,92,246,.6),rgba(249,168,212,.15)', bar: 'linear-gradient(90deg,#a78bfa,#f9a8d4)' },
+    neon: { bg: '#f6fbff', card: '#ffffff', tx: '#1f2340', mut: '#6a7090', pri: '#ff2fa3', pri2: '#7a3cff', pt: '#ffffff', ok: '#00916e', okb: '#dcfff4', bad: '#e11d48', badb: '#ffe4ec', bd: '#d7e9ff', soft: '#e9f6ff', sh: '0 6px 22px rgba(122,60,255,.18)', hero: 'linear-gradient(135deg,#7a3cff,#ff2fa3 60%,#18d6ff)', ov: 'rgba(90,30,200,.6),rgba(255,47,163,.2)', bar: 'linear-gradient(90deg,#ff2fa3,#18d6ff)' }
   };
   var MODES = [['auto', '💻', 'Theo thiết bị'], ['pastel', '🌸', 'Pastel'], ['neon', '⚡', 'Neon']];
   var valid = function (m) { return MODES.some(function (x) { return x[0] === m; }); };
