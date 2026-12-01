@@ -22,8 +22,8 @@ body.pr{font-size:1.3rem}body.pr main{max-width:1000px}body.pr .np{display:none}
 <script>
 const A=document.getElementById('app'),home='<a href="index.html">← Trang chủ</a>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const s=document.createElement('script');s.src='data/b1-plan.js?v='+((window.SITE||{}).version||'');
-s.onload=draw;s.onerror=()=>A.innerHTML='<p>Không tìm thấy data/b1-plan.js. '+home+'</p>';document.head.appendChild(s);
+function load(src,fail){const s=document.createElement('script');s.src=src+'?v='+((window.SITE||{}).version||'');s.onload=draw;s.onerror=fail;document.head.appendChild(s)}
+load('data/b1-plan.js',()=>load('b1-plan.js',()=>A.innerHTML='<p>Không tìm thấy file b1-plan.js trong repository. '+home+'</p>'));
 const WD=['CN','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'];
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function draw(){const P=window.PLAN,skip=new Set(P.skip||[]);let d=new Date(P.start+'T00:00:00');const today=iso(new Date());let nextSet=false,rows='';
