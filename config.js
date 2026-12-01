@@ -3,7 +3,7 @@
 window.SITE = {
   // Số phiên bản: mỗi lần sửa/thêm bài trong thư mục data/, tăng số này lên 1 (ví dụ '2', '3'…)
   // để máy học sinh tải bản mới thay vì dùng bản cũ đã lưu.
-  version: '2',
+  version: '3',
 
   // Link Google Sheet để lưu bảng điểm tự động (xem apps-script/HUONG-DAN.md).
   // Dán URL ứng dụng web dạng 'https://script.google.com/macros/s/.../exec'. Để trống '' = học sinh gửi mã kết quả như cũ.
@@ -16,6 +16,16 @@ window.SITE = {
   // Giao diện mặc định khi học sinh mở trang lần đầu: 'auto' (theo thiết bị, máy bật chế độ tối sẽ ra nền tối), 'pastel' hoặc 'neon'.
   // Học sinh có thể tự đổi bằng nút 🎨 ở góc phải dưới, và lựa chọn được nhớ trên thiết bị của em đó.
   mode: 'pastel',
+
+  // Bảng tin ở cột trái trang chủ. Mỗi tin một dòng { date: 'ngày', text: 'nội dung' } (date có thể bỏ trống).
+  // Tin mới nhất nên để trên cùng. Để news: [] nếu không muốn hiện bảng tin.
+  news: [
+    { date: '01/12', text: 'Lớp B1 học Thứ 3 và Thứ 5 hằng tuần. Các em nhớ làm bài luyện tập sau mỗi buổi nhé!' },
+    { date: '', text: 'Làm xong bài, bấm Nộp bài là điểm tự gửi cho cô/thầy.' }
+  ],
+
+  // Câu cổ vũ của linh vật (bấm vào linh vật để đổi câu). Để cheers: [] = dùng các câu mặc định.
+  cheers: [],
 
   // Hiện nút đổi giao diện cho học sinh: true hoặc false
   toggle: true,
