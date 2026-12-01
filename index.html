@@ -47,25 +47,25 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:8px 10px
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}.grid .card{margin:0;display:flex;flex-direction:column;gap:6px;border-top:4px solid var(--pri);transition:transform .15s}.grid .card:hover{transform:translateY(-3px)}
 a.btn{display:inline-block;text-decoration:none;text-align:center;border-radius:12px;padding:9px 14px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:var(--pt);font-weight:700;margin-top:auto}
 .done{color:var(--ok);font-size:.88rem;font-weight:700}
-</style><script>["config.js","theme.js"].forEach(function(f){document.write('<script src="'+f+'?t='+Date.now()+'"><\/script>')})</script></head><body><main>
+.pts{margin:2px 0 4px;padding-left:18px;font-size:.88rem;color:var(--mut)}.pts li{margin:1px 0}</style><script>["config.js","theme.js"].forEach(function(f){document.write('<script src="'+f+'?t='+Date.now()+'"><\/script>')})</script></head><body><main>
 <div class="hero"><h1 data-site="title">Luyện thi tiếng Anh</h1><p data-site="subtitle">Chọn một bài, làm trực tiếp và nhận kết quả ngay.</p></div>
 <input id="sr" class="t wide" placeholder="Tìm bài…" style="max-width:100%"><div id="ls"></div>
 <p style="margin-top:18px"><a href="schedule.html">📅 Lộ trình lớp B1</a></p><p class="mut" style="margin-top:28px"><a href="teacher.html">Dành cho giáo viên</a></p></main>
 <script>
 // Thêm bài mới: thêm một dòng vào LIST và một file trong thư mục data/
 const LIST=[
- {id:'b1-unit1',tag:'B1',lesson:1,title:'B1 – Unit 1: Present time',desc:'Bài giảng ngữ pháp đầy đủ và luyện tập: thì hiện tại, present perfect, stative verbs.',n:59,max:64},
- {id:'b1-unit3',tag:'B1',lesson:1,title:'B1 – Unit 3: Past time',desc:'Bài giảng ngữ pháp đầy đủ và luyện tập: các thì quá khứ, would, used to.',n:60,max:65},
- {id:'b1-unit4',tag:'B1',lesson:1,title:'B1 – Unit 4: Hobbies, sport and games',desc:'Từ vựng đủ 5 phần như sách và luyện tập.',n:56,max:62},
+ {id:'b1-unit1',tag:'B1',lesson:1,title:'B1 – Unit 1: Present time',desc:'Bài ngữ pháp. Sách: trang 8–11.',pts:["Present simple & present continuous", "Present perfect simple & continuous", "Stative verbs, động từ có hai nghĩa (have, think, see...)", "Khác biệt Anh–Mỹ và lỗi thường gặp"],n:59,max:64},
+ {id:'b1-unit3',tag:'B1',lesson:1,title:'B1 – Unit 3: Past time',desc:'Bài ngữ pháp. Sách: trang 18–23.',pts:["Past simple & past continuous", "Past perfect simple & continuous", "would, used to, be/get used to", "Lỗi thường gặp"],n:60,max:65},
+ {id:'b1-unit4',tag:'B1',lesson:1,title:'B1 – Unit 4: Hobbies, sport and games',desc:'Bài từ vựng. Sách: trang 24–27.',pts:["18 nhóm từ dễ nhầm (pitch/court/course, win/beat/score...)", "14 phrasal verbs (put off, take up, go in for...)", "Collocations, word patterns, word formation"],n:56,max:62},
  {id:'review1',tag:'Review',title:'Review 1 – Units 1 & 2',desc:'Điền từ, đổi dạng từ, viết lại câu, trắc nghiệm.',n:42,max:50},
  {id:'flyers-rw',tag:'Flyers',title:'A2 Flyers – Reading & Writing',desc:'Chọn từ, ghép hội thoại, điền từ vào truyện, viết theo tranh.',n:26,max:26},
  {id:'reading-slow-travel',tag:'Reading',title:'Reading: Slow Travel',desc:'Bài đọc hiểu mẫu, 8 câu trắc nghiệm.',n:8,max:8}];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ic=t=>({Review:'📝',Reading:'📖',Grammar:'✏️',IELTS:'🎯',Listening:'🎧',Flyers:'🎈',B1:'🎓'}[t]||'📚');
 function draw(){const f=document.getElementById('sr').value.toLowerCase().trim();const tags=[...new Set(LIST.map(x=>x.tag))];let h='';
- tags.forEach(t=>{const it=LIST.filter(x=>x.tag===t&&(x.title+' '+x.desc+' '+x.tag).toLowerCase().includes(f));if(!it.length)return;
+ tags.forEach(t=>{const it=LIST.filter(x=>x.tag===t&&(x.title+' '+x.desc+' '+x.tag+' '+(x.pts||[]).join(' ')).toLowerCase().includes(f));if(!it.length)return;
   h+=`<h2 style="margin-top:24px">${ic(t)} ${esc(t)}</h2><div class="grid">`+it.map(x=>{let d=null;try{d=JSON.parse(localStorage.getItem('done:'+x.id))}catch(e){}
-   return `<div class="card"><div><span class="chip">${ic(x.tag)} ${esc(x.tag)}</span></div><b>${esc(x.title)}</b><div class="mut">${esc(x.desc)}</div><div class="mut">${x.n} câu · ${x.max} điểm</div>${d?`<div class="done">Đã làm: ${d.t}/${d.x}</div>`:''}<a class="btn" href="${x.lesson?'lesson':'quiz'}.html?id=${encodeURIComponent(x.id)}">${x.lesson?'Vào học':d?'Làm lại':'Làm bài'}</a></div>`}).join('')+'</div>'});
+   return `<div class="card"><div><span class="chip">${ic(x.tag)} ${esc(x.tag)}</span></div><b>${esc(x.title)}</b><div class="mut">${esc(x.desc)}</div>${x.pts?`<ul class="pts">${x.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}<div class="mut">${x.n} câu · ${x.max} điểm</div>${d?`<div class="done">Đã làm: ${d.t}/${d.x}</div>`:''}<a class="btn" href="${x.lesson?'lesson':'quiz'}.html?id=${encodeURIComponent(x.id)}">${x.lesson?'Vào học':d?'Làm lại':'Làm bài'}</a></div>`}).join('')+'</div>'});
  document.getElementById('ls').innerHTML=h||'<p class="mut">Không có bài phù hợp.</p>'}
 document.getElementById('sr').oninput=draw;draw();
 </script></body></html>
