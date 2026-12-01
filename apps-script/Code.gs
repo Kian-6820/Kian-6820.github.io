@@ -4,8 +4,16 @@
 // Đổi mật khẩu dưới đây. Giáo viên nhập mật khẩu này ở trang teacher.html để xem bảng điểm.
 // (Không ghi mật khẩu này vào bất kỳ file nào trên GitHub.)
 const TEACHER_KEY = 'doi-mat-khau-nay';
+
+// Email nhận bản sao mỗi bài nộp (điểm, câu sai, bài viết và nút "Xem bài làm").
+// Để trống '' nếu không muốn nhận email. Gmail cá nhân gửi được khoảng 100 email/ngày.
+const TEACHER_EMAIL = '';
+
+// Địa chỉ website (dùng để tạo link xem bài làm)
+const SITE_URL = 'https://kian-6820.github.io/';
+
 const SHEET_NAME = 'Kết quả';
-const HEAD = ['Nộp lúc', 'Học sinh', 'Mã bài', 'Tên bài', 'Điểm', 'Tối đa', 'Từng phần', 'Câu sai', 'Bài viết', 'ts'];
+const HEAD = ['Nộp lúc', 'Học sinh', 'Mã bài', 'Tên bài', 'Điểm', 'Tối đa', 'Từng phần', 'Câu sai', 'Bài viết', 'ts', 'Bài làm', 'Xem bài làm'];
 
 function sheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -15,6 +23,9 @@ function sheet_() {
     s.appendRow(HEAD);
     s.setFrozenRows(1);
     s.getRange(1, 1, 1, HEAD.length).setFontWeight('bold');
+  } else if (s.getLastColumn() < HEAD.length) {
+    // Sheet tạo từ phiên bản cũ: thêm tiêu đề các cột mới
+    s.getRange(1, 1, 1, HEAD.length).setValues([HEAD]).setFontWeight('bold');
   }
   return s;
 }
@@ -23,6 +34,41 @@ function sheet_() {
 function text_(v, max) {
   v = String(v == null ? '' : v).slice(0, max);
   return /^[=+\-@]/.test(v) ? "'" + v : v;
+}
+
+function html_(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+}
+
+// Bài làm chi tiết: { số câu: đáp án học sinh chọn }
+function answers_(a) {
+  const o = {};
+  if (a && typeof a === 'object' && !Array.isArray(a))
+    Object.keys(a).slice(0, 400).forEach(function (k) { o[String(k).slice(0, 10)] = String(a[k]).slice(0, 200); });
+  return o;
+}
+
+// Link mở lại đúng bài làm của học sinh trên website (đáp án đúng/sai hiện đầy đủ)
+function viewUrl_(o, a) {
+  const data = JSON.stringify({ n: String(o.n).slice(0, 80), ts: o.ts, a: a, wr: String(o.wr || '').slice(0, 1500) });
+  return SITE_URL + 'quiz.html?id=' + encodeURIComponent(o.i) + '#xem=' + Utilities.base64EncodeWebSafe(data, Utilities.Charset.UTF_8);
+}
+
+function mail_(o, parts, wrong, link) {
+  if (!TEACHER_EMAIL) return;
+  const pc = o.x ? Math.round(o.t / o.x * 100) : 0;
+  const title = String(o.title || o.i).slice(0, 120);
+  const row = function (k, v) { return '<tr><td style="padding:6px 12px 6px 0;color:#667195;vertical-align:top">' + k + '</td><td style="padding:6px 0">' + v + '</td></tr>'; };
+  const body = '<div style="font-family:Arial,sans-serif;font-size:15px;color:#1d2742;max-width:600px">' +
+    '<h2 style="margin:0 0 4px">' + html_(o.n) + '</h2><div style="color:#667195">' + html_(title) + ' · ' +
+    Utilities.formatDate(new Date(o.ts), Session.getScriptTimeZone(), 'HH:mm dd/MM/yyyy') + '</div>' +
+    '<div style="font-size:32px;font-weight:bold;color:#7c3aed;margin:12px 0">' + o.t + ' / ' + o.x + ' <span style="font-size:18px;color:#667195">(' + pc + '%)</span></div>' +
+    '<table style="border-collapse:collapse">' + row('Từng phần', html_(parts)) + row('Câu sai', html_(wrong) || 'Không có 🎉') +
+    (o.wr ? row('Bài viết', '<div style="white-space:pre-wrap">' + html_(String(o.wr).slice(0, 1500)) + '</div>') : '') + '</table>' +
+    '<p style="margin:20px 0"><a href="' + html_(link) + '" style="background:#7c3aed;color:#fff;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:bold">Xem bài làm chi tiết</a></p></div>';
+  try {
+    MailApp.sendEmail({ to: TEACHER_EMAIL, subject: '[Bài nộp] ' + String(o.n).slice(0, 80) + ' – ' + title + ': ' + o.t + '/' + o.x + ' (' + pc + '%)', htmlBody: body, name: 'Cùng học Tiếng Anh với Kian' });
+  } catch (err) { console.error(err); } // Lỗi gửi mail (ví dụ hết hạn mức) không làm mất bài nộp
 }
 
 function json_(o) {
@@ -37,6 +83,8 @@ function doPost(e) {
     return json_({ ok: false, error: 'data' });
   const parts = Object.keys(o.s || {}).slice(0, 30).map(function (k) { return k + ':' + o.s[k]; }).join(' ');
   const wrong = Array.isArray(o.w) ? o.w.slice(0, 100).join(', ') : '';
+  const a = answers_(o.a);
+  const link = viewUrl_(o, a);
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
@@ -46,10 +94,15 @@ function doPost(e) {
     const recent = s.getRange(last, 1, s.getLastRow() - last + 1, HEAD.length).getValues();
     if (recent.some(function (r) { return r[9] === o.ts && r[1] === text_(o.n, 80) && r[2] === text_(o.i, 60); }))
       return json_({ ok: true, dup: true });
-    s.appendRow([new Date(o.ts), text_(o.n, 80), text_(o.i, 60), text_(o.title, 120), o.t, o.x, text_(parts, 300), text_(wrong, 1000), text_(o.wr, 1500), o.ts]);
+    s.appendRow([new Date(o.ts), text_(o.n, 80), text_(o.i, 60), text_(o.title, 120), o.t, o.x, text_(parts, 300), text_(wrong, 1000), text_(o.wr, 1500), o.ts, JSON.stringify(a), link]);
+    // Hiện chữ "Xem bài" bấm được thay cho đường link dài
+    try {
+      s.getRange(s.getLastRow(), HEAD.length).setRichTextValue(SpreadsheetApp.newRichTextValue().setText('Xem bài').setLinkUrl(link).build());
+    } catch (err) { console.error(err); }
   } finally {
     lock.releaseLock();
   }
+  mail_(o, parts, wrong, link);
   return json_({ ok: true });
 }
 
@@ -61,7 +114,7 @@ function doGet(e) {
   return json_({
     ok: true,
     rows: rows.map(function (r) {
-      return { ts: Number(r[9]) || new Date(r[0]).getTime(), n: r[1], i: r[2], title: r[3], t: r[4], x: r[5], s: r[6], w: r[7], wr: r[8] };
+      return { ts: Number(r[9]) || new Date(r[0]).getTime(), n: r[1], i: r[2], title: r[3], t: r[4], x: r[5], s: r[6], w: r[7], wr: r[8], a: r[10] || '' };
     })
   });
 }
