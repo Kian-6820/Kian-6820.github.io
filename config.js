@@ -5,8 +5,15 @@ window.SITE = {
   title: 'Cùng học Tiếng Anh với Kian nhé',
   subtitle: 'Chọn một đề bài phù hợp và bắt đầu ngay.',
 
-  // Màu chủ đạo, dạng #rrggbb. Ví dụ: xanh dương '#2f6bff', xanh lá '#16a34a', tím '#7c3aed', cam '#ea580c'
-  color: '#2f6bff',
+  // Giao diện mặc định khi học sinh mở trang lần đầu: 'auto' (theo thiết bị, máy bật chế độ tối sẽ ra nền tối), 'pastel' hoặc 'neon'.
+  // Học sinh có thể tự đổi bằng nút 🎨 ở góc phải dưới, và lựa chọn được nhớ trên thiết bị của em đó.
+  mode: 'pastel',
+
+  // Hiện nút đổi giao diện cho học sinh: true hoặc false
+  toggle: true,
+
+  // Màu chủ đạo riêng cho chế độ 'Theo thiết bị', dạng #rrggbb (ví dụ xanh dương '#2f6bff'). Để trống '' = dùng màu xanh mặc định. Pastel và Neon luôn dùng màu riêng của chúng.
+  color: '',
 
   // Ảnh nền toàn trang
   background: {
