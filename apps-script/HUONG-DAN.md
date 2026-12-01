@@ -57,6 +57,18 @@ Khi file `apps-script/Code.gs` trên GitHub có bản mới (ví dụ thêm tín
    Nếu Google hỏi cấp quyền (ví dụ quyền gửi email), làm như Bước 3 ở trên.
 5. URL giữ nguyên, **không cần** sửa `config.js`.
 
+## Không nhận được email?
+
+1. Mở Google Sheet, xem cột **Email** (cột cuối) ở dòng bài vừa nộp:
+   - **Đã gửi** → email đã đi. Tìm trong Gmail mục *Thư rác*, *Tất cả thư*, hoặc tìm `Bài nộp`.
+   - **Chưa điền TEACHER_EMAIL** → điền email vào dòng `TEACHER_EMAIL`, lưu, rồi tạo **Phiên bản mới** như trên.
+   - **Lỗi: … permission … / quyền …** → Apps Script chưa được cấp quyền gửi email. Làm bước 2 dưới đây.
+   - **Ô trống / không có cột Email** → Google vẫn đang chạy mã cũ: chưa tạo **Phiên bản mới** khi triển khai.
+2. **Cấp quyền gửi email:** trong Apps Script, ở thanh trên cùng chọn hàm **testEmail** → bấm **▶ Chạy**.
+   Google hỏi cấp quyền → chọn tài khoản → *Nâng cao* → *Đi tới …* → **Cho phép**.
+   Kiểm tra hộp thư: có email *[Bài nộp] Học sinh thử*. Nếu lỗi, xem dòng báo lỗi ở *Nhật ký thực thi* bên dưới.
+3. Sau khi cấp quyền, tạo **Phiên bản mới** một lần nữa (Triển khai → Quản lý triển khai → ✏️ → Phiên bản mới).
+
 ## Xem bài làm của học sinh
 
 Mỗi bài nộp có link mở lại đúng bài làm: câu nào đúng (xanh), sai (đỏ), đáp án đúng, bài viết,
