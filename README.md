@@ -5,7 +5,7 @@ Trang luyện tập tiếng Anh tĩnh, chạy trên GitHub Pages: https://kian-6
 ## Cấu trúc thư mục
 
 ```
-index.html      Trang chủ – danh sách bài (biến LIST)
+index.html      Trang chủ – danh sách bài (đọc từ data/catalog.js)
 quiz.html       Làm bài:   quiz.html?id=<id>    → đọc data/<id>.js
 lesson.html     Bài giảng: lesson.html?id=<id>  → đọc data/lesson-<id>.js
 schedule.html   Lộ trình lớp B1                  → đọc data/b1-plan.js
