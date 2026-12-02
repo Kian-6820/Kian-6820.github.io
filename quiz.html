@@ -95,14 +95,16 @@ function submit(){const {t,s,w}=grade();
 // Gửi kết quả lên Google Sheet (nếu đã cài sheet trong config.js). Luôn giữ mã kết quả để gửi tay khi lỗi mạng.
 const SHEET=(window.SITE||{}).sheet||'';let st='';
 function send(){if(!SHEET||!res||st==='sending'||st==='ok')return;st='sending';box();
- fetch(SHEET,{method:'POST',body:JSON.stringify(res.p)}).then(r=>r.json()).then(j=>{if(!j||!j.ok)throw 0;st='ok'}).catch(()=>{st='fail'}).then(box)}
+ // Lưu vào hộp thư đi trước khi gửi: nếu gửi không được (hoặc em đóng trang giữa chừng) thì lần mở website sau tự gửi lại.
+ if(window.OUTBOX)OUTBOX.add(res.p);
+ fetch(SHEET,{method:'POST',body:JSON.stringify(res.p)}).then(r=>r.json()).then(j=>{if(!j||!j.ok)throw 0;st='ok';if(window.OUTBOX)OUTBOX.remove(res.p)}).catch(()=>{st='fail'}).then(box)}
 function wrongList(){if(!res.w.length)return '<p class="done" style="margin:10px 0 0">Không có câu sai. 🎉</p>';
  const by={};res.w.forEach(q=>{const s=Q.sections.find(x=>qsOf(x).some(n=>(x.pre||'')+dn(n)===q));const k=s?s.k:'';(by[k]=by[k]||[]).push(q)});
  return `<div style="margin-top:12px"><b>Câu sai / chưa làm (${res.w.length})</b>${Object.entries(by).map(([k,v])=>`<div class="mut" style="margin-top:2px">Phần ${esc(k)}: ${v.map(esc).join(', ')}</div>`).join('')}</div>`}
 function box(){const b=document.getElementById('sbox');if(!b||!res)return;
  const code=`<b>Mã kết quả</b><div class="mut">Gửi mã này cho giáo viên (Zalo/email).</div><textarea id="cd" class="t wide" rows="3" readonly style="font-size:.8rem;max-width:100%">${esc(res.code)}</textarea><button id="cp">Sao chép mã</button> <span class="mut" id="cm"></span>`;
  if(!SHEET)b.innerHTML=code;
- else{const m={sending:'⏳ Đang gửi kết quả cho giáo viên…',ok:'✅ Đã gửi kết quả cho giáo viên.',fail:'⚠️ Chưa gửi được kết quả. Kiểm tra mạng rồi bấm Gửi lại, hoặc sao chép mã bên dưới gửi cho giáo viên.'}[st]||'';
+ else{const m={sending:'⏳ Đang gửi kết quả cho giáo viên…',ok:'✅ Đã gửi kết quả cho giáo viên.',fail:'⚠️ Chưa gửi được kết quả. Bài làm đã được lưu trên máy này và sẽ <b>tự gửi lại</b> khi em mở website lần sau. Em có thể bấm Gửi lại ngay khi có mạng.'}[st]||'';
   b.innerHTML=`<div class="sent ${st}">${m}${st==='fail'?' <button id="rs" class="pri">Gửi lại</button>':''}</div><details${st==='fail'?' open':''}><summary class="mut">Mã kết quả dự phòng</summary>${code}</details>`;
   const r=document.getElementById('rs');if(r)r.onclick=send}
  document.getElementById('cd').onclick=e=>e.target.select();

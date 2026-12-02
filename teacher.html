@@ -13,7 +13,7 @@
 <div class="card" id="gs"></div>
 <div class="card" id="cmc" hidden></div>
 <div class="card" id="fee" hidden></div>
-<div class="card"><b>Thêm bằng mã kết quả</b><div class="mut">Mỗi mã một dòng. Dữ liệu chỉ lưu trên trình duyệt của bạn.</div><textarea id="pc" class="t wide" rows="3" style="max-width:100%"></textarea><button class="pri" id="ad">Thêm vào bảng</button> <span class="mut" id="pm"></span></div>
+<div class="card"><b>Thêm bằng mã kết quả</b><div class="mut">Mỗi mã một dòng (mã học sinh gửi qua Zalo/email khi bài chưa tự gửi được). Bài được ghi vào Google Sheet – có trong bảng điểm, trang phụ huynh, báo cáo – và bạn nhận email bản sao.</div><textarea id="pc" class="t wide" rows="3" style="max-width:100%"></textarea><button class="pri" id="ad">Thêm vào bảng</button> <span class="mut" id="pm"></span></div>
 <div class="card sc"><div class="row"><select id="fl" class="t"></select><span><button id="cv">Tải CSV</button> <button id="cl">Xóa tất cả</button></span></div><div id="bt"></div></div></main>
 <script>
 // Bài làm chi tiết (đáp án từng câu) – dùng để mở lại bài trong quiz.html
@@ -23,11 +23,19 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let rows=[],sure=false;try{rows=JSON.parse(localStorage.getItem('codes')||'[]')}catch(e){}
 const put=()=>{try{localStorage.setItem('codes',JSON.stringify(rows))}catch(e){}};
 const fmt=t=>new Date(t).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
-function add(){const tx=document.getElementById('pc');let n=0,bad=0;tx.value.split(/\s+/).filter(Boolean).forEach(c=>{try{const o=JSON.parse(decodeURIComponent(escape(atob(c))));
+function add(){const tx=document.getElementById('pc'),pm=document.getElementById('pm');let n=0,bad=0;const toSheet=[];
+ tx.value.split(/\s+/).filter(Boolean).forEach(c=>{try{const o=JSON.parse(decodeURIComponent(escape(atob(c))));
  if(typeof o.i!=='string'||typeof o.t!=='number'||typeof o.x!=='number'||!o.s||typeof o.s!=='object'||!Array.isArray(o.w))throw 0;
  const r={i:o.i.slice(0,60),n:String(o.n||'?').slice(0,80),t:o.t,x:o.x,s:o.s,w:o.w.slice(0,100),ts:Number(o.ts)||Date.now(),wr:String(o.wr||'').slice(0,1500),a:cleanA(o.a)};
- if(!rows.some(y=>y.n===r.n&&y.i===r.i&&y.ts===r.ts)){rows.push(r);n++}}catch(e){bad++}});put();tx.value='';
- document.getElementById('pm').textContent='Đã thêm '+n+' bài'+(bad?', '+bad+' mã không hợp lệ':'')+'.';draw()}
+ if(!rows.some(y=>y.n===r.n&&y.i===r.i&&y.ts===r.ts)){rows.push(r);n++}
+ toSheet.push(Object.assign({title:quizTitle(r.i),sid:typeof o.sid==='string'?o.sid.slice(0,20):''},r,{a:r.a||{}}))}catch(e){bad++}});put();tx.value='';
+ const msg='Đã thêm '+n+' bài vào bảng'+(bad?', '+bad+' mã không hợp lệ':'')+'.';pm.textContent=msg;draw();
+ if(!SHEET||!toSheet.length)return;
+ // Ghi vào Google Sheet (Apps Script bỏ qua bài đã có: trùng mã bài + thời điểm nộp)
+ let ok=0,dup=0,fail=0;pm.textContent=msg+' Đang ghi vào Google Sheet…';
+ toSheet.reduce((pr,p)=>pr.then(()=>fetch(SHEET,{method:'POST',body:JSON.stringify(p)}).then(r=>r.json()).then(j=>{if(j&&j.ok){j.dup?dup++:ok++}else fail++}).catch(()=>{fail++})),Promise.resolve())
+  .then(()=>{pm.textContent=msg+' Google Sheet: '+ok+' bài mới'+(dup?', '+dup+' bài đã có':'')+(fail?', '+fail+' bài chưa ghi được (kiểm tra mạng rồi thêm lại)':'')+'.'})}
+const quizTitle=i=>{const x=(((window.CATALOG||{}).list)||[]).find(y=>y.id===i||y.qid===i);return x?x.title:i};
 const cur=()=>{const f=document.getElementById('fl').value;return rows.filter(r=>!f||r.i===f).sort((a,b)=>b.ts-a.ts)};
 function draw(){const fl=document.getElementById('fl'),v=fl.value;const ids=[...new Set(rows.map(r=>r.i))];
  fl.innerHTML='<option value="">Tất cả bài</option>'+ids.map(i=>`<option value="${esc(i)}">${esc(i)}</option>`).join('');fl.value=ids.includes(v)?v:'';
