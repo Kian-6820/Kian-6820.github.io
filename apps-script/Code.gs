@@ -67,7 +67,9 @@ const SS_HEAD = ['Ngày', 'Mã HS', 'Học sinh', 'Tính phí', 'Đánh giá (1�
 const CI_NAME = 'ClassIn';
 const CI_HEAD = ['Ngày', 'Mã HS', 'Tên buổi', 'Bắt đầu', 'Số phút', 'Có mặt', 'Sĩ số', 'Cập nhật lúc'];
 const HP_NAME = 'Học phí';
-const HP_HEAD = ['Số hóa đơn', 'Tháng', 'Phụ huynh', 'Học sinh', 'Số buổi', 'Thành tiền', 'Trạng thái', 'Gửi lúc', 'Gửi tới'];
+const HP_HEAD = ['Số hóa đơn', 'Tháng', 'Phụ huynh', 'Học sinh', 'Số buổi', 'Thành tiền', 'Trạng thái', 'Gửi lúc', 'Gửi tới', 'Biên nhận lúc', 'Đã nhận (₫)'];
+const TT_NAME = 'Thanh toán';
+const TT_HEAD = ['Nhận lúc', 'Nguồn', 'Nội dung', 'Số tiền', 'Hóa đơn', 'Kết quả'];
 
 function sheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -94,6 +96,8 @@ function namedSheet_(name, head) {
     s.appendRow(head);
     s.setFrozenRows(1);
     s.getRange(1, 1, 1, head.length).setFontWeight('bold');
+  } else if (s.getLastColumn() < head.length) {
+    s.getRange(1, 1, 1, head.length).setValues([head]).setFontWeight('bold'); // thêm tiêu đề cột mới
   }
   return s;
 }
@@ -196,6 +200,8 @@ function mail_(o, parts, wrong, link) {
 function doPost(e) {
   let o;
   try { o = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, error: 'json' }); }
+  const q = (e && e.parameter) || {};
+  if (q.pay || (o && o.action === 'payment')) return json_(payment_(o || {}, q));
   if (o && o.action === 'comment') return json_(saveComment_(o));
   if (o && o.action === 'session') return json_(saveSession_(o));
   if (o && o.action === 'invoiceMail') return json_(mailInvoice_(o));
@@ -879,7 +885,7 @@ function feeStatus_(no) {
   const s = feeSheet_();
   if (s.getLastRow() < 2) return { status: '', sent: '' };
   const r = s.getRange(2, 1, s.getLastRow() - 1, HP_HEAD.length).getValues().find(function (r) { return String(r[0]) === no; });
-  return r ? { status: String(r[6]), sent: r[7] instanceof Date ? r[7].getTime() : 0 } : { status: '', sent: '' };
+  return r ? { status: String(r[6]), sent: r[7] instanceof Date ? r[7].getTime() : 0, receipt: r[9] instanceof Date ? r[9].getTime() : 0, received: Number(r[10]) || 0 } : { status: '', sent: '' };
 }
 
 function invoice_(P, ctx) {
@@ -896,7 +902,7 @@ function invoice_(P, ctx) {
     ok: true, no: no, month: M.m, monthLabel: M.label, from: M.from, to: M.to, parent: P.name,
     issued: day_(new Date()), due: addDays_(M.to, PAY_DAYS), provisional: day_(new Date()) <= M.to,
     fee: FEE_PER_SESSION, count: count, total: total, students: students, bank: bank,
-    paid: fs.status === 'Đã thanh toán', sent: fs.sent || 0,
+    paid: fs.status === 'Đã thanh toán', sent: fs.sent || 0, receipt: fs.receipt || 0, received: fs.received || 0,
     calendar: CALENDAR_ID ? 'Google Calendar' : 'Lịch trên website', zoom: !!ctx.zoom,
     link: SITE_URL + 'invoice.html#k=' + P.key + '&m=' + M.m
   };
@@ -1008,8 +1014,86 @@ function setPaid_(o) {
   if (!isTeacher_(o.key)) return { ok: false, error: 'key' };
   const P = parentByKey_(o.pkey);
   if (!P || !monthOf_(o.month)) return { ok: false, error: 'data' };
-  upsertFee_(invoice_(P, ctx_(o.month)), { 6: o.paid ? 'Đã thanh toán' : 'Chưa thanh toán' });
-  return { ok: true };
+  const v = invoice_(P, ctx_(o.month));
+  if (!o.paid) { upsertFee_(v, { 6: 'Chưa thanh toán' }); return { ok: true }; }
+  return markPaid_(P, v, v.total, o.receipt === false ? 'no-receipt' : 'Giáo viên xác nhận');
+}
+
+// Đánh dấu đã thanh toán và gửi email biên nhận cho phụ huynh (một lần cho mỗi hóa đơn)
+function markPaid_(P, v, amount, via) {
+  const before = feeStatus_(v.no);
+  upsertFee_(v, { 6: 'Đã thanh toán', 10: amount || v.total });
+  if (before.receipt || via === 'no-receipt') return { ok: true, receipt: before.receipt ? 'đã gửi trước đó' : 'không gửi' };
+  const r = sendReceipt_(P, v, amount || v.total);
+  if (r.ok) upsertFee_(v, { 9: new Date() });
+  return { ok: true, receipt: r.ok ? 'đã gửi tới ' + r.to : r.error };
+}
+
+function sendReceipt_(P, v, amount) {
+  if (!P.email) return { ok: false, error: 'phụ huynh chưa có email' };
+  const names = v.students.map(function (s) { return s.name; }).join(' & ');
+  const now = new Date();
+  const body = '<div style="font-family:Arial,sans-serif;font-size:15px;color:#1d2742;max-width:600px">' +
+    '<h2 style="margin:0 0 4px;color:#15803d">✓ Đã nhận học phí</h2><div style="color:#667195">Biên nhận cho hóa đơn ' + v.no + '</div>' +
+    '<p>Kính gửi ' + html_(P.name) + ',</p><p>Giáo viên xác nhận đã nhận học phí tháng <b>' + v.monthLabel + '</b> của ' + html_(names) + '. Cảm ơn quý phụ huynh!</p>' +
+    '<table style="border-collapse:collapse;font-size:15px">' +
+    [['Số hóa đơn', v.no], ['Kỳ học phí', dm_(v.from) + ' – ' + dm_(v.to) + '/' + v.to.slice(0, 4)], ['Số buổi', v.count + ' buổi × ' + vnd_(v.fee)],
+     ['Số tiền đã nhận', '<b style="font-size:18px;color:#15803d">' + vnd_(amount) + '</b>'], ['Ngày xác nhận', Utilities.formatDate(now, Session.getScriptTimeZone(), 'HH:mm dd/MM/yyyy')]]
+      .map(function (r) { return '<tr><td style="padding:5px 16px 5px 0;color:#667195">' + r[0] + '</td><td style="padding:5px 0">' + r[1] + '</td></tr>'; }).join('') + '</table>' +
+    '<p style="margin:20px 0"><a href="' + html_(v.link) + '" style="background:#15803d;color:#fff;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:bold">Xem hóa đơn</a></p>' +
+    '<p style="color:#667195;font-size:13px">Email tự động từ website Cùng học Tiếng Anh với Kian.</p></div>';
+  const msg = { to: P.email, subject: '[Biên nhận] Học phí tháng ' + v.monthLabel + ' – ' + names + ' – ' + vnd_(amount), htmlBody: body, name: 'Cùng học Tiếng Anh với Kian' };
+  if (TEACHER_EMAIL) msg.cc = TEACHER_EMAIL;
+  try { MailApp.sendEmail(msg); return { ok: true, to: P.email }; } catch (err) { console.error(err); return { ok: false, error: String(err.message || err).slice(0, 200) }; }
+}
+
+// ---------- Nhận thông báo tiền về (MacroDroid trên Android, SePay/Casso webhook…) ----------
+// Gửi POST tới URL web app kèm ?pay=<PAYMENT_SECRET>, nội dung JSON có một trong các trường:
+//   {"text": "<nội dung thông báo của app ngân hàng>"}                          (MacroDroid)
+//   {"content": "...", "transferAmount": 1400000, "transferType": "in"}          (SePay)
+// Hệ thống tìm mã hóa đơn (HP202611-01, ngân hàng có thể bỏ dấu "-") và số tiền, rồi đánh dấu đã thanh toán.
+function amountOf_(t) {
+  t = String(t || '');
+  const m = t.match(/\+\s*([\d][\d.,]*)/) || t.match(/([\d]{1,3}(?:[.,]\d{3})+|\d{4,})\s*(?:VND|VNĐ|đ|₫|dong)/i);
+  return m ? Number(m[1].replace(/[.,](?=\d{3}(\D|$))/g, '').replace(/[.,]\d{1,2}$/, '')) || 0 : 0;
+}
+function payment_(o, q) {
+  const secret = String(PROPS_.PAYMENT_SECRET || '');
+  if (secret.length < 12 || String(q.pay || o.secret || '') !== secret) return { ok: false, error: 'key' };
+  if (o.transferType && String(o.transferType).toLowerCase() !== 'in') return { ok: true, ignored: 'tiền ra' };
+  const text = String(o.content || o.text || o.description || o.message || '').slice(0, 1000);
+  const amount = Number(o.transferAmount || o.amount) || amountOf_(text);
+  const src = o.gateway ? String(o.gateway).slice(0, 40) : (o.source ? String(o.source).slice(0, 40) : 'Thông báo app');
+  const m = text.replace(/[\s.]/g, '').match(/HP(\d{4})(\d{2})-?(\d{2})/i);
+  let result = '', no = '';
+  try {
+    if (!m) result = 'Không có mã hóa đơn trong nội dung';
+    else {
+      const month = m[1] + '-' + m[2], P = PARENTS[+m[3] - 1];
+      no = 'HP' + m[1] + m[2] + '-' + m[3];
+      if (!P || !monthOf_(month)) result = 'Mã hóa đơn không đúng';
+      else {
+        const v = invoice_(P, ctx_(month));
+        if (feeStatus_(v.no).status === 'Đã thanh toán') result = 'Hóa đơn đã thanh toán trước đó';
+        else if (amount && amount >= v.total) { const r = markPaid_(P, v, amount, src); result = 'ĐÃ THANH TOÁN · biên nhận ' + r.receipt; }
+        else result = 'Số tiền ' + vnd_(amount) + ' chưa đủ (hóa đơn ' + vnd_(v.total) + ') – cần kiểm tra tay';
+      }
+    }
+  } catch (err) { console.error(err); result = 'Lỗi: ' + String(err.message || err).slice(0, 200); }
+  namedSheet_(TT_NAME, TT_HEAD).appendRow([new Date(), text_(src, 40), text_(text, 1000), amount || '', no, result]);
+  if (TEACHER_EMAIL && no && !/^ĐÃ THANH TOÁN|đã thanh toán trước/i.test(result)) { // tiền về không có mã hóa đơn: chỉ ghi sổ
+    try { MailApp.sendEmail({ to: TEACHER_EMAIL, subject: '[Thanh toán cần kiểm tra] ' + (no || 'không rõ hóa đơn') + ' – ' + (amount ? vnd_(amount) : '?'), body: result + '\n\nNội dung: ' + text, name: 'Cùng học Tiếng Anh với Kian' }); } catch (err) { console.error(err); }
+  }
+  return { ok: true, invoice: no, amount: amount, result: result };
+}
+
+// ===== TIỆN ÍCH: tạo mã bí mật cho địa chỉ nhận thông báo thanh toán (chép vào thuộc tính PAYMENT_SECRET) =====
+function taoMaThanhToan() {
+  const c = 'abcdefghijkmnpqrstuvwxyz23456789';
+  let k = '';
+  for (let i = 0; i < 24; i++) k += c[Math.floor(Math.random() * c.length)];
+  console.log('Mã mới: ' + k + '\n1) Thêm thuộc tính tập lệnh PAYMENT_SECRET = ' + k +
+    '\n2) Địa chỉ nhận thông báo (dán vào MacroDroid / SePay): ' + ScriptApp.getService().getUrl() + '?pay=' + k);
 }
 
 function lastMonth_() { const t = day_(new Date()); return addDays_(t.slice(0, 7) + '-01', -1).slice(0, 7); }
