@@ -75,3 +75,32 @@
     apply(mode);
   });
 })();
+
+// ===== Hộp thư đi: bài nộp chưa gửi được lên Google Sheet (mất mạng, máy chủ lỗi…) được lưu trên máy học sinh
+// và tự gửi lại mỗi khi mở website. Máy chủ bỏ qua bài đã nhận (trùng mã bài + thời điểm nộp).
+(function () {
+  var SHEET_URL = (window.SITE || {}).sheet || '', KEY = 'outbox';
+  function get() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
+  function set(a) { try { localStorage.setItem(KEY, JSON.stringify(a.slice(-50))); } catch (e) { } }
+  function same(a, b) { return a && b && a.i === b.i && a.ts === b.ts; }
+  var O = window.OUTBOX = {
+    add: function (p) { var a = get().filter(function (x) { return !same(x, p); }); a.push(p); set(a); },
+    remove: function (p) { set(get().filter(function (x) { return !same(x, p); })); },
+    count: function () { return get().length; },
+    flush: function () {
+      var a = get();
+      if (!SHEET_URL || O.busy || !window.fetch || !a.length) return Promise.resolve(0);
+      O.busy = true;
+      var sent = 0;
+      return a.reduce(function (pr, p) {
+        return pr.then(function () {
+          return fetch(SHEET_URL, { method: 'POST', body: JSON.stringify(p) }).then(function (r) { return r.json(); }).then(function (j) {
+            // ok = đã ghi (hoặc đã có từ trước); error 'data' = bài hỏng, gửi lại cũng vô ích
+            if (j && (j.ok || j.error === 'data')) { O.remove(p); if (j.ok) sent++; }
+          }).catch(function () { });
+        });
+      }, Promise.resolve()).then(function () { O.busy = false; return sent; });
+    }
+  };
+  if (SHEET_URL) window.addEventListener('load', function () { setTimeout(O.flush, 1500); });
+})();
