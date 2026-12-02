@@ -166,21 +166,22 @@ rồi tính **học phí = số buổi thực tế × 100.000 ₫** và tạo h�
 
 ### Học sinh học trên ClassIn (Tan)
 
-ClassIn chỉ cấp API cho tài khoản tổ chức (trường), nên dùng cách **dán lịch sử buổi học**. Trong `STUDENTS`, học sinh có
-`platform: 'classin'` (Tan đã đặt sẵn) được kiểm tra bằng ClassIn thay cho Zoom.
+Học sinh có `platform: 'classin'` trong `STUDENTS` (Tan đã đặt sẵn) được kiểm tra bằng **báo cáo học tập (learning report) của ClassIn**
+thay cho Zoom. Không cần tài khoản tổ chức hay khóa API: Apps Script đọc thẳng link chia sẻ báo cáo.
 
-1. Trên ClassIn mở danh sách buổi học của lớp (ví dụ *2026-11 (7) · Titan's Place-Lessons-101 · Lesson | Ended 11/3 Tue 19:00 Start (40min) · Present 1/1*).
-2. Bôi đen cả danh sách của tháng (gồm dòng *2026-11* ở đầu), **Ctrl+C**.
-3. `teacher.html` → **🧾 Buổi học & học phí** → chọn tháng → mục **📋 Dán lịch sử buổi học ClassIn** dưới tên học sinh → dán → **Đọc**
-   → kiểm tra bảng → **Lưu vào Google Sheet**. Dán lại nhiều lần không bị trùng (lưu ở trang tính **ClassIn**).
+1. Trên ClassIn: lớp học → **Learning report** của học sinh (theo tháng, ví dụ *2026-11*) → **Share** → sao chép link (`https://t.classin.com/…`).
+2. `teacher.html` → **🧾 Buổi học & học phí** → chọn tháng → ô **🔗 Link báo cáo ClassIn** dưới tên học sinh → dán → **Nhập buổi học**.
+   Trang báo lại tên học sinh trên ClassIn và số buổi đọc được (ví dụ *Duy Khang · Titan's Place: 7 buổi (0 vắng)*).
+3. Các buổi lưu ở trang tính **ClassIn**; link được lưu (3 link mới nhất) và **tự đọc lại** mỗi khi mở hóa đơn (tối đa 30 phút/lần),
+   nên link tháng đang học chỉ cần dán một lần.
 
 Cách tính: buổi trên Google Calendar được ghép với buổi ClassIn cùng ngày; buổi có trên ClassIn mà không có trên lịch vẫn được thêm vào.
-Buổi **vắng mặt** (Present 0/1) hoặc ngắn hơn `ZOOM_MIN_MINUTES` phút thì không tính. Khi đã dán dữ liệu tháng đó, buổi trên lịch mà
-không có trên ClassIn bị đánh dấu *Không thấy buổi này trên ClassIn*. Chưa dán thì tính theo Calendar.
+Buổi **vắng mặt** trên ClassIn hoặc ngắn hơn `ZOOM_MIN_MINUTES` phút thì không tính. Khi tháng đó đã có dữ liệu ClassIn, buổi trên lịch
+mà không có trên ClassIn bị đánh dấu *Không thấy buổi này trên ClassIn*. Chưa có dữ liệu thì tính theo Calendar.
 
 ### Hằng tháng
 
-1. Cuối tháng: dán lịch sử ClassIn của Tan (mục trên). Sau mỗi buổi (hoặc cuối tháng): `teacher.html` → **🧾 Buổi học & học phí** → chọn tháng → mỗi buổi chọn **Đánh giá**,
+1. Đầu tháng: dán link báo cáo ClassIn của Tan cho tháng đó (mục trên). Sau mỗi buổi (hoặc cuối tháng): `teacher.html` → **🧾 Buổi học & học phí** → chọn tháng → mỗi buổi chọn **Đánh giá**,
    viết **Nhận xét buổi**, bấm **Lưu**. Kiểm tra các buổi *Không tính* (nghỉ, không thấy Zoom) và sửa ô *Tính phí* nếu cần.
 2. Bấm **Mở hóa đơn** để xem lại, **Gửi thử cho tôi**, rồi **Gửi phụ huynh** (email kèm QR, cc giáo viên).
    Hoặc trong Apps Script chạy **guiHoaDonThangTruoc** để gửi hóa đơn tháng trước cho tất cả phụ huynh.
