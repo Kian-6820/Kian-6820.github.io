@@ -63,7 +63,8 @@ function render(data,sel){const s=data.students.find(x=>x.id===sel)||data.studen
  const due=hw.filter(h=>h.x.due<=TODAY||h.subs.length),sub=due.filter(h=>h.subs.length),ontime=sub.filter(h=>h.st==='ok').length,miss=hw.filter(h=>h.st==='miss').length;
  const avg=sub.length?Math.round(sub.reduce((a,h)=>a+pc(h.best),0)/sub.length):null;
  const tag={ok:'<span class="tag ok">✓ Nộp đúng hạn</span>',late:'<span class="tag late">Nộp trễ</span>',miss:'<span class="tag miss">✗ Chưa nộp</span>',todo:'<span class="tag">Chưa đến hạn</span>'};
- A.innerHTML=`<div class="ph-head"><h1>📊 Theo dõi học tập</h1><p class="mut">Xin chào ${esc(data.parent||'')}. Trang tự cập nhật mỗi khi con nộp bài. Báo cáo tuần được gửi qua email vào Chủ nhật 20:00.</p></div>
+ A.innerHTML=`<div class="ph-head"><h1>📊 Theo dõi học tập</h1><p class="mut">Xin chào ${esc(data.parent||'')}. Trang tự cập nhật mỗi khi con nộp bài. Báo cáo tuần được gửi qua email vào Chủ nhật 20:00.</p>
+ <p><a class="btn" href="invoice.html#k=${esc(key)}&m=${TODAY.slice(0,7)}">🧾 Học phí & tổng kết buổi học theo tháng</a></p></div>
  <div class="stu-tabs">${tabs}</div>
  <div class="sw" style="--fc1:${esc(g.c1||'#7c3aed')};--fc2:${esc(g.c2||g.c1||'#7c3aed')}">
  <div class="card"><h2>${esc(g.icon||'')} ${esc(s.name)} · Tổng quan</h2><dl class="kv">

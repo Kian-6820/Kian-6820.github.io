@@ -17,13 +17,30 @@ const PARENTS = [
 ];
 
 // Học sinh: tên, và các cách học sinh từng tự gõ tên (để nhận cả những bài nộp trước khi có mã học sinh).
+// cal = cách nhận ra buổi học của em trên Google Calendar: từ có trong tiêu đề sự kiện (ví dụ 'Tan'),
+//   hoặc email của khách mời (ví dụ 'hocsinh@gmail.com'). Để [] = dùng tên và aliases ở trên.
 const STUDENTS = {
-  tan: { name: 'Tan', aliases: ['tan'] },
-  nha: { name: 'Nhã', aliases: ['nha'] }
+  tan: { name: 'Tan', aliases: ['tan'], cal: [] },
+  nha: { name: 'Nhã', aliases: ['nha'], cal: [] }
 };
 
 // Địa chỉ website
 const SITE_URL = 'https://kian-6820.github.io/';
+
+// ----- Học phí (xem mục "Hóa đơn học phí" trong HUONG-DAN.md) -----
+// Học phí mỗi buổi (VND). Số buổi = số buổi thực tế trong tháng trên Google Calendar (đã kiểm tra với Zoom nếu có).
+const FEE_PER_SESSION = 100000;
+// Lịch chứa các buổi dạy: 'primary' = lịch chính của tài khoản Google này. Để '' = đếm theo lịch học trên website.
+const CALENDAR_ID = 'primary';
+// Buổi học chỉ được tính khi phòng Zoom mở trùng giờ buổi học ít nhất chừng này phút (chỉ áp dụng khi đã kết nối Zoom).
+const ZOOM_MIN_MINUTES = 15;
+// Hạn thanh toán: số ngày sau ngày cuối tháng.
+const PAY_DAYS = 5;
+// Tài khoản nhận học phí, hiện trên hóa đơn kèm mã QR chuyển khoản (VietQR).
+// bin = mã ngân hàng: Vietcombank 970436, Techcombank 970407, MB 970422, ACB 970416, VietinBank 970415, BIDV 970418, TPBank 970423, VPBank 970432.
+// Để account: '' nếu không muốn hiện.
+const BANK = { bin: '', account: '', holder: '', name: '' };
+// Zoom: điền ZOOM_ACCOUNT_ID, ZOOM_CLIENT_ID, ZOOM_CLIENT_SECRET trong Cài đặt dự án → Thuộc tính tập lệnh (không điền ở đây).
 
 // ============================================================================
 
@@ -32,6 +49,10 @@ const HEAD = ['Nộp lúc', 'Học sinh', 'Mã bài', 'Tên bài', 'Điểm', 'T
 const C = { n: 2, i: 3, wr: 9, ts: 10, a: 11, link: 12, mail: 13, sid: 14 }; // số cột (bắt đầu từ 1)
 const CM_NAME = 'Nhận xét';
 const CM_HEAD = ['Tuần (thứ 2)', 'Mã HS', 'Học sinh', 'Nhận xét', 'Cập nhật lúc'];
+const SS_NAME = 'Buổi học';
+const SS_HEAD = ['Ngày', 'Mã HS', 'Học sinh', 'Tính phí', 'Đánh giá (1–5)', 'Nhận xét buổi', 'Nội dung (sửa tay)', 'Cập nhật lúc'];
+const HP_NAME = 'Học phí';
+const HP_HEAD = ['Số hóa đơn', 'Tháng', 'Phụ huynh', 'Học sinh', 'Số buổi', 'Thành tiền', 'Trạng thái', 'Gửi lúc', 'Gửi tới'];
 
 function sheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -48,18 +69,20 @@ function sheet_() {
   return s;
 }
 
-function commentSheet_() {
+// Trang tính có cột A là ngày/tháng dạng chữ (yyyy-mm-dd hoặc yyyy-mm)
+function namedSheet_(name, head) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  let s = ss.getSheetByName(CM_NAME);
+  let s = ss.getSheetByName(name);
   if (!s) {
-    s = ss.insertSheet(CM_NAME);
-    s.appendRow(CM_HEAD);
+    s = ss.insertSheet(name);
+    s.getRange('A:B').setNumberFormat('@');
+    s.appendRow(head);
     s.setFrozenRows(1);
-    s.getRange(1, 1, 1, CM_HEAD.length).setFontWeight('bold');
-    s.getRange('A:A').setNumberFormat('@'); // giữ tuần dạng chữ yyyy-mm-dd
+    s.getRange(1, 1, 1, head.length).setFontWeight('bold');
   }
   return s;
 }
+function commentSheet_() { return namedSheet_(CM_NAME, CM_HEAD); }
 
 // Chặn chữ bắt đầu bằng = + - @ để không bị Google Sheet hiểu thành công thức
 function text_(v, max) {
@@ -159,6 +182,9 @@ function doPost(e) {
   let o;
   try { o = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, error: 'json' }); }
   if (o && o.action === 'comment') return json_(saveComment_(o));
+  if (o && o.action === 'session') return json_(saveSession_(o));
+  if (o && o.action === 'invoiceMail') return json_(mailInvoice_(o));
+  if (o && o.action === 'paid') return json_(setPaid_(o));
   return submit_(o);
 }
 
@@ -219,6 +245,13 @@ function saveComment_(o) {
 // ---------- Gửi dữ liệu cho website ----------
 function doGet(e) {
   const p = e.parameter || {};
+  if (p.invoice) {
+    try {
+      if (p.parent) return json_(parentInvoice_(p.parent, p.invoice));
+      if ((p.key || '') === TEACHER_KEY) return json_(teacherInvoices_(p.invoice));
+    } catch (err) { console.error(err); return json_({ ok: false, error: 'server', message: String(err && err.message || err).slice(0, 300) }); }
+    return json_({ ok: false, error: 'key' });
+  }
   if (p.parent) return json_(parentData_(p.parent));
   if ((p.key || '') !== TEACHER_KEY) return json_({ ok: false, error: 'key' });
   return json_({ ok: true, rows: rows_(), comments: comments_() });
@@ -363,4 +396,483 @@ function taoMaPhuHuynh() {
   let k = '';
   for (let i = 0; i < 20; i++) k += c[Math.floor(Math.random() * c.length)];
   console.log('Mã phụ huynh mới: ' + k + '\nLink: ' + SITE_URL + 'phuhuynh.html#k=' + k);
+}
+
+// =====================================================================================
+// ============ HÓA ĐƠN HỌC PHÍ: buổi học thực tế (Calendar + Zoom), điểm, đánh giá ============
+// =====================================================================================
+
+const RATE = ['', 'Cần cố gắng', 'Trung bình', 'Khá', 'Tốt', 'Xuất sắc'];
+const SKIP_WORDS = ['nghi', 'huy', 'cancel', 'cancelled', 'off']; // sự kiện có từ này trong tiêu đề = buổi nghỉ, không tính
+
+function sessionSheet_() { return namedSheet_(SS_NAME, SS_HEAD); }
+function feeSheet_() { return namedSheet_(HP_NAME, HP_HEAD); }
+function str_(v) { return v instanceof Date ? day_(v) : String(v == null ? '' : v); }
+function vnd_(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' ₫'; }
+function hm_(ms) { return Utilities.formatDate(new Date(ms), Session.getScriptTimeZone(), 'HH:mm'); }
+function monthOf_(m) {
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(m || '')) return null;
+  const p = m.split('-'), next = (+p[1] === 12 ? (+p[0] + 1) + '-01' : p[0] + '-' + ('0' + (+p[1] + 1)).slice(-2)) + '-01';
+  return { m: m, from: m + '-01', to: addDays_(next, -1), label: p[1] + '/' + p[0] };
+}
+function rowView_(r) {
+  let a = {};
+  try { a = JSON.parse(r.a || '{}'); } catch (e) { }
+  const data = JSON.stringify({ n: r.n, ts: r.ts, a: a, wr: r.wr || '' });
+  return SITE_URL + 'quiz.html?id=' + encodeURIComponent(r.i) + '#xem=' + Utilities.base64EncodeWebSafe(data, Utilities.Charset.UTF_8);
+}
+
+// ---------- Đánh giá từng buổi (trang tính "Buổi học") ----------
+function sessionNotes_() {
+  const s = sessionSheet_(), out = {};
+  if (s.getLastRow() < 2) return out;
+  s.getRange(2, 1, s.getLastRow() - 1, SS_HEAD.length).getValues().forEach(function (r) {
+    const d = str_(r[0]), sid = String(r[1]);
+    if (!d || !sid) return;
+    out[d + '|' + sid] = { date: d, sid: sid, bill: String(r[3]), rating: Number(r[4]) || 0, note: String(r[5]), content: String(r[6]) };
+  });
+  return out;
+}
+
+// Giáo viên lưu đánh giá / nội dung / tính phí của một buổi (trang teacher.html)
+function saveSession_(o) {
+  if ((o.key || '') !== TEACHER_KEY) return { ok: false, error: 'key' };
+  if (!STUDENTS[o.sid] || !/^\d{4}-\d{2}-\d{2}$/.test(o.date || '')) return { ok: false, error: 'data' };
+  const bill = ['Có', 'Không'].indexOf(o.bill) >= 0 ? o.bill : '';
+  const rating = Math.max(0, Math.min(5, Math.round(Number(o.rating) || 0)));
+  const row = [o.date, o.sid, STUDENTS[o.sid].name, bill, rating || '', text_(o.note, 2000), text_(o.content, 500), new Date()];
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const s = sessionSheet_(), n = s.getLastRow();
+    const vals = n > 1 ? s.getRange(2, 1, n - 1, 2).getValues() : [];
+    let at = 0;
+    vals.forEach(function (r, k) { if (str_(r[0]) === o.date && String(r[1]) === o.sid) at = k + 2; });
+    if (at) s.getRange(at, 1, 1, SS_HEAD.length).setValues([row]); else s.appendRow(row);
+  } finally {
+    lock.releaseLock();
+  }
+  return { ok: true };
+}
+
+// ---------- Google Calendar ----------
+function calEvents_(from, to) {
+  const cal = CALENDAR_ID === 'primary' ? CalendarApp.getDefaultCalendar() : CalendarApp.getCalendarById(CALENDAR_ID);
+  if (!cal) throw new Error('Không tìm thấy Google Calendar "' + CALENDAR_ID + '"');
+  const p = from.split('-'), q = to.split('-');
+  return cal.getEvents(new Date(+p[0], +p[1] - 1, +p[2]), new Date(+q[0], +q[1] - 1, +q[2] + 1)).filter(function (e) {
+    return !e.isAllDayEvent();
+  }).map(function (e) {
+    return {
+      title: e.getTitle() || '', desc: e.getDescription() || '', loc: e.getLocation() || '',
+      guests: e.getGuestList().map(function (g) { return g.getEmail().toLowerCase(); }),
+      start: e.getStartTime().getTime(), end: e.getEndTime().getTime()
+    };
+  });
+}
+function word_(text, w) {
+  w = norm_(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return !!w && new RegExp('(^|[^a-z0-9])' + w + '([^a-z0-9]|$)').test(norm_(text));
+}
+// Sự kiện này có phải buổi học của học sinh sid không
+function isStudentEvent_(ev, sid) {
+  const st = STUDENTS[sid];
+  const keys = st.cal && st.cal.length ? st.cal : [st.name].concat(st.aliases || []);
+  if (SKIP_WORDS.some(function (w) { return word_(ev.title, w); })) return false;
+  return keys.some(function (k) {
+    k = String(k).trim();
+    return k.indexOf('@') > 0 ? ev.guests.indexOf(k.toLowerCase()) >= 0 : word_(ev.title, k);
+  });
+}
+
+// ---------- Zoom (Server-to-Server OAuth, khóa lưu trong Thuộc tính tập lệnh) ----------
+function zoomConf_() {
+  const p = PropertiesService.getScriptProperties();
+  const a = p.getProperty('ZOOM_ACCOUNT_ID'), c = p.getProperty('ZOOM_CLIENT_ID'), s = p.getProperty('ZOOM_CLIENT_SECRET');
+  return a && c && s ? { a: a.trim(), c: c.trim(), s: s.trim(), user: (p.getProperty('ZOOM_USER') || 'me').trim() } : null;
+}
+function zoomToken_(z) {
+  const cache = CacheService.getScriptCache();
+  const t = cache.get('zoom_token');
+  if (t) return t;
+  const r = UrlFetchApp.fetch('https://zoom.us/oauth/token?grant_type=account_credentials&account_id=' + encodeURIComponent(z.a), {
+    method: 'post', headers: { Authorization: 'Basic ' + Utilities.base64Encode(z.c + ':' + z.s) }, muteHttpExceptions: true
+  });
+  let j = {};
+  try { j = JSON.parse(r.getContentText()); } catch (e) { }
+  if (!j.access_token) throw new Error('Zoom từ chối đăng nhập: ' + (j.reason || j.error || r.getResponseCode()));
+  cache.put('zoom_token', j.access_token, Math.max(60, Math.min(3000, (j.expires_in || 3600) - 300)));
+  return j.access_token;
+}
+function zoomGet_(z, path) {
+  const r = UrlFetchApp.fetch('https://api.zoom.us/v2' + path, { headers: { Authorization: 'Bearer ' + zoomToken_(z) }, muteHttpExceptions: true });
+  let j = {};
+  try { j = JSON.parse(r.getContentText() || '{}'); } catch (e) { }
+  if (r.getResponseCode() >= 300) throw new Error('Zoom ' + r.getResponseCode() + ': ' + (j.message || ''));
+  return j;
+}
+// Mã phòng Zoom ghi trong sự kiện (link .../j/123... hoặc "ID cuộc họp: 822 5129 4704")
+function zoomId_(ev) {
+  const t = ev.loc + '\n' + ev.desc;
+  const m = t.match(/zoom\.us\/(?:j|w|s)\/(\d{9,12})/) || t.match(/(?:ID cuộc họp|Meeting ID)\s*:?\s*(\d[\d ]{7,14}\d)/i);
+  return m ? m[1].replace(/\s/g, '') : '';
+}
+// Các lần phòng Zoom thực sự mở trong khoảng [from, to]: [{s, e}] (mili giây)
+function zoomRuns_(z, id, from, to, memo) {
+  const k = id + '|' + from;
+  if (memo[k]) return memo[k];
+  const lo = new Date(addDays_(from, -1) + 'T00:00:00Z').getTime(), hi = new Date(addDays_(to, 2) + 'T00:00:00Z').getTime();
+  const cache = CacheService.getScriptCache(), out = [];
+  if (id === '*') {
+    // Phòng không ghi mã trong lịch: dùng báo cáo cuộc họp (cần tài khoản Zoom Pro trở lên)
+    let tok = '';
+    do {
+      const j = zoomGet_(z, '/report/users/' + encodeURIComponent(z.user) + '/meetings?type=past&page_size=300&from=' + addDays_(from, -1) + '&to=' + addDays_(to, 1) + (tok ? '&next_page_token=' + tok : ''));
+      (j.meetings || []).forEach(function (m) { const s = Date.parse(m.start_time); out.push({ s: s, e: Date.parse(m.end_time) || s + (m.duration || 0) * 60000 }); });
+      tok = j.next_page_token || '';
+    } while (tok);
+  } else {
+    (zoomGet_(z, '/past_meetings/' + id + '/instances').meetings || []).forEach(function (m) {
+      const st = Date.parse(m.start_time);
+      if (!(st >= lo && st <= hi)) return;
+      const ck = 'zm_' + m.uuid;
+      let v = cache.get(ck);
+      if (v) { out.push(JSON.parse(v)); return; }
+      const u = m.uuid.charAt(0) === '/' || m.uuid.indexOf('//') >= 0 ? encodeURIComponent(encodeURIComponent(m.uuid)) : encodeURIComponent(m.uuid);
+      const d = zoomGet_(z, '/past_meetings/' + u);
+      const s = Date.parse(d.start_time) || st, e = Date.parse(d.end_time) || s + (d.duration || 0) * 60000;
+      out.push({ s: s, e: e });
+      if (d.end_time) cache.put(ck, JSON.stringify({ s: s, e: e }), 21600);
+    });
+  }
+  memo[k] = out;
+  return out;
+}
+
+// ---------- Buổi học thực tế của một học sinh trong khoảng [from, to] ----------
+// Trả về [{date, start, end, title, src, zoomMin, counted, status, flag}]
+function actualSessions_(sid, from, to, ctx) {
+  const now = Date.now(), notes = ctx.notes, out = [];
+  if (CALENDAR_ID) {
+    ctx.events = ctx.events || {};
+    const ek = from + '|' + to;
+    if (!ctx.events[ek]) ctx.events[ek] = calEvents_(from, to);
+    ctx.events[ek].filter(function (ev) { return isStudentEvent_(ev, sid); }).forEach(function (ev) {
+      out.push({ date: day_(new Date(ev.start)), start: ev.start, end: ev.end, title: ev.title, src: 'Google Calendar', zoomId: zoomId_(ev), desc: ev.desc });
+    });
+  } else {
+    lessonsOf_(sid, ctx).forEach(function (l) { if (l.date && l.date >= from && l.date <= to) out.push({ date: l.date, start: 0, end: 0, title: l.title, src: 'Lịch trên website' }); });
+  }
+  // Buổi học bù giáo viên tự thêm (Tính phí = Có ở ngày không có trên lịch)
+  Object.keys(notes).forEach(function (k) {
+    const n = notes[k];
+    if (n.sid === sid && n.bill === 'Có' && n.date >= from && n.date <= to && !out.some(function (x) { return x.date === n.date; }))
+      out.push({ date: n.date, start: 0, end: 0, title: 'Buổi học thêm', src: 'Giáo viên thêm' });
+  });
+  out.sort(function (a, b) { return (a.date + a.start) < (b.date + b.start) ? -1 : 1; });
+  const z = ctx.zoom;
+  out.forEach(function (x) {
+    const n = notes[x.date + '|' + sid] || {};
+    const over = x.end ? x.end <= now : x.date < day_(new Date()) || (x.date === day_(new Date()) && x.src === 'Giáo viên thêm');
+    x.status = 'ok'; x.flag = ''; x.zoomMin = null;
+    if (!over) x.status = 'future';
+    else if (z && x.start) {
+      try {
+        const runs = zoomRuns_(z, x.zoomId || '*', ctx.from, ctx.to, ctx.zmemo);
+        let best = 0;
+        runs.forEach(function (r) { best = Math.max(best, (Math.min(r.e, x.end) - Math.max(r.s, x.start)) / 60000); });
+        x.zoomMin = Math.round(best);
+        if (best < ZOOM_MIN_MINUTES) { x.status = 'nozoom'; x.flag = best > 0 ? 'Zoom chỉ mở ' + Math.round(best) + ' phút' : 'Không thấy cuộc họp Zoom'; }
+      } catch (err) {
+        console.error(err);
+        x.flag = 'Chưa kiểm tra được Zoom (' + String(err.message || err).slice(0, 120) + ')';
+      }
+    }
+    // Giáo viên quyết định cuối cùng
+    if (n.bill === 'Có') { x.counted = true; if (x.status !== 'ok') x.flag = (x.flag ? x.flag + ' · ' : '') + 'giáo viên xác nhận tính phí'; x.status = 'ok'; }
+    else if (n.bill === 'Không') { x.counted = false; x.status = 'off'; x.flag = 'Không tính phí'; }
+    else x.counted = x.status === 'ok';
+  });
+  return out;
+}
+
+// ---------- Nội dung bài học trên website ----------
+// Danh sách bài theo thứ tự: [{date, k, title, desc, pts, qids, link}]
+function lessonsOf_(sid, ctx) {
+  ctx.lessons = ctx.lessons || {};
+  if (ctx.lessons[sid]) return ctx.lessons[sid];
+  const cat = ctx.cat, plan = ctx.plan;
+  const st = (cat.students || []).find(function (x) { return x.id === sid; }) || {};
+  const item = function (id) { return (cat.list || []).find(function (y) { return y.id === id; }); };
+  let out = [];
+  if (st.g === 'b1' && plan && plan.sessions) {
+    const skip = plan.skip || [];
+    let d = plan.start;
+    out = plan.sessions.map(function (x) {
+      while (plan.days.indexOf(dow_(d)) < 0 || skip.indexOf(d) >= 0) d = addDays_(d, 1);
+      const it = x.id ? item(x.id) : null, date = d;
+      d = addDays_(d, 1);
+      return { date: date, k: x.k, title: x.title, desc: it ? it.desc : x.type || '', pts: it && it.pts || [], qids: it ? [it.id] : [], link: x.id ? SITE_URL + 'lesson.html?id=' + x.id : '' };
+    });
+    out.seq = plan.start; // lớp theo lộ trình: buổi thứ n từ ngày bắt đầu = bài thứ n (đúng cả khi dời lịch)
+  } else {
+    out = (cat.list || []).filter(function (x) { return x.g === st.g && x.date; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; }).map(function (x) {
+      return { date: x.date, k: '', title: x.title, desc: x.desc || '', pts: x.pts || [], qids: x.qid ? [x.qid] : [], link: x.lesson ? SITE_URL + 'lesson.html?id=' + x.id : '' };
+    });
+  }
+  ctx.lessons[sid] = out;
+  return out;
+}
+
+// ---------- Dữ liệu hóa đơn ----------
+function ctx_(m) {
+  const M = monthOf_(m);
+  if (!M) throw new Error('Tháng không đúng dạng yyyy-mm');
+  const cat = fetchJson_('data/catalog.js') || {}, plan = fetchJson_('data/b1-plan.js');
+  return { M: M, from: M.from, to: M.to, cat: cat, plan: plan, rows: rows_(), cms: comments_(), notes: sessionNotes_(), zoom: zoomConf_(), zmemo: {} };
+}
+
+function studentInvoice_(sid, ctx) {
+  const M = ctx.M, today = day_(new Date());
+  const st = (ctx.cat.students || []).find(function (x) { return x.id === sid; }) || {};
+  const g = (ctx.cat.groups || []).find(function (x) { return x.id === st.g; }) || {};
+  const lessons = lessonsOf_(sid, ctx);
+  const mine = ctx.rows.filter(function (r) { return r.sid === sid; });
+  const pc = function (r) { return r.x ? Math.round(r.t / r.x * 100) : 0; };
+  const score = function (r) { return r ? { t: r.t, x: r.x, pc: pc(r), date: day_(new Date(r.ts)), link: rowView_(r) } : null; };
+
+  let ses = actualSessions_(sid, M.from, M.to, ctx);
+  // Lớp theo lộ trình: đếm các buổi đã học từ ngày bắt đầu lộ trình để biết buổi trong tháng ứng với bài nào
+  let seqBase = 0;
+  if (lessons.seq && M.from > lessons.seq) {
+    seqBase = actualSessions_(sid, lessons.seq, addDays_(M.from, -1), { notes: ctx.notes, zoom: null, cat: ctx.cat, plan: ctx.plan, lessons: ctx.lessons, events: ctx.events })
+      .filter(function (x) { return x.counted; }).length;
+  }
+  let seq = seqBase;
+  ses = ses.map(function (x) {
+    const n = ctx.notes[x.date + '|' + sid] || {};
+    let L = null;
+    if (lessons.seq) { if (x.date >= lessons.seq && x.status !== 'off' && x.status !== 'nozoom') L = lessons[seq++] || null; }
+    else L = lessons.find(function (l) { return l.date === x.date; }) || null;
+    // Điểm bài kiểm tra trong buổi: lần nộp đầu tiên từ ngày học trở đi
+    let sc = null;
+    if (L && L.qids.length) {
+      const subs = mine.filter(function (r) { return L.qids.indexOf(r.i) >= 0; }).sort(function (a, b) { return a.ts - b.ts; });
+      sc = score(subs.find(function (r) { return day_(new Date(r.ts)) >= x.date; }) || subs[subs.length - 1]);
+    }
+    // Bài về nhà giao trong buổi
+    const hw = (ctx.cat.list || []).filter(function (h) { return h.g === st.g && h.due && h.from === x.date; }).map(function (h) {
+      const subs = mine.filter(function (r) { return r.i === h.id; }).sort(function (a, b) { return a.ts - b.ts; });
+      const best = subs.slice().sort(function (a, b) { return pc(b) - pc(a); })[0];
+      return { title: h.title, due: h.due, st: !subs.length ? (h.due < today ? 'miss' : 'todo') : day_(new Date(subs[0].ts)) > h.due ? 'late' : 'ok', score: score(best) };
+    });
+    return {
+      date: x.date, time: x.start ? hm_(x.start) + '–' + hm_(x.end) : '', src: x.src, zoomMin: x.zoomMin, status: x.status, counted: !!x.counted, flag: x.flag,
+      lesson: n.content ? { k: '', title: n.content, desc: '', pts: [], link: '' } : L ? { k: L.k, title: L.title, desc: L.desc, pts: L.pts, link: L.link } : { k: '', title: x.title, desc: '', pts: [], link: '' },
+      score: sc, hw: hw, rating: n.rating || 0, ratingText: RATE[n.rating || 0] || '', note: n.note || '', custom: n.content || '', bill: n.bill || ''
+    };
+  });
+
+  // Bài về nhà có hạn trong tháng
+  const hws = (ctx.cat.list || []).filter(function (h) { return h.g === st.g && h.due && h.due >= M.from && h.due <= M.to; });
+  const hwDone = hws.filter(function (h) { return mine.some(function (r) { return r.i === h.id; }); }).length;
+  const counted = ses.filter(function (x) { return x.counted; });
+  const scs = counted.filter(function (x) { return x.score; }).map(function (x) { return x.score.pc; });
+  const rts = counted.filter(function (x) { return x.rating; }).map(function (x) { return x.rating; });
+  const avg = function (a) { return a.length ? Math.round(a.reduce(function (s, v) { return s + v; }, 0) / a.length * 10) / 10 : null; };
+  return {
+    id: sid, name: STUDENTS[sid].name, group: { name: g.name || '', icon: g.icon || '', c1: g.c1 || '#7c3aed', c2: g.c2 || g.c1 || '#7c3aed', time: g.time || '' },
+    sessions: ses, count: counted.length, amount: counted.length * FEE_PER_SESSION,
+    summary: {
+      upcoming: ses.filter(function (x) { return x.status === 'future'; }).length,
+      flagged: ses.filter(function (x) { return !x.counted && x.status !== 'future'; }).length,
+      avgScore: avg(scs) == null ? null : Math.round(avg(scs)), avgRating: avg(rts),
+      hwDone: hwDone, hwTotal: hws.length, subs: mine.filter(function (r) { const d = day_(new Date(r.ts)); return d >= M.from && d <= M.to; }).length
+    },
+    comments: ctx.cms.filter(function (c) { return c.sid === sid && c.text && c.week >= monday_(M.from) && c.week <= M.to; }).sort(function (a, b) { return a.week < b.week ? -1 : 1; })
+  };
+}
+
+function invoiceNo_(P, M) { return 'HP' + M.m.replace('-', '') + '-' + ('0' + (PARENTS.indexOf(P) + 1)).slice(-2); }
+
+function feeStatus_(no) {
+  const s = feeSheet_();
+  if (s.getLastRow() < 2) return { status: '', sent: '' };
+  const r = s.getRange(2, 1, s.getLastRow() - 1, HP_HEAD.length).getValues().find(function (r) { return String(r[0]) === no; });
+  return r ? { status: String(r[6]), sent: r[7] instanceof Date ? r[7].getTime() : 0 } : { status: '', sent: '' };
+}
+
+function invoice_(P, ctx) {
+  const M = ctx.M, no = invoiceNo_(P, M);
+  const students = P.students.filter(function (id) { return STUDENTS[id]; }).map(function (id) { return studentInvoice_(id, ctx); });
+  const total = students.reduce(function (s, x) { return s + x.amount; }, 0), count = students.reduce(function (s, x) { return s + x.count; }, 0);
+  const memo = (no + ' ' + students.map(function (x) { return norm_(x.name); }).join(' ')).toUpperCase().slice(0, 50);
+  const bank = BANK.account ? {
+    name: BANK.name, account: BANK.account, holder: BANK.holder, memo: memo,
+    qr: BANK.bin ? 'https://img.vietqr.io/image/' + BANK.bin + '-' + BANK.account + '-compact2.png?amount=' + total + '&addInfo=' + encodeURIComponent(memo) + '&accountName=' + encodeURIComponent(BANK.holder) : ''
+  } : null;
+  const fs = feeStatus_(no);
+  return {
+    ok: true, no: no, month: M.m, monthLabel: M.label, from: M.from, to: M.to, parent: P.name,
+    issued: day_(new Date()), due: addDays_(M.to, PAY_DAYS), provisional: day_(new Date()) <= M.to,
+    fee: FEE_PER_SESSION, count: count, total: total, students: students, bank: bank,
+    paid: fs.status === 'Đã thanh toán', sent: fs.sent || 0,
+    calendar: CALENDAR_ID ? 'Google Calendar' : 'Lịch trên website', zoom: !!ctx.zoom,
+    link: SITE_URL + 'invoice.html#k=' + P.key + '&m=' + M.m
+  };
+}
+
+// Phụ huynh xem hóa đơn (chỉ tháng hiện tại và trước đó)
+function parentInvoice_(key, m) {
+  const P = PARENTS.find(function (x) { return x.key && x.key.length >= 8 && x.key === key; });
+  if (!P) return { ok: false, error: 'key' };
+  if (!monthOf_(m) || m > day_(new Date()).slice(0, 7)) return { ok: false, error: 'month' };
+  const inv = invoice_(P, ctx_(m));
+  inv.students.forEach(function (s) { s.sessions.forEach(function (x) { if (x.status === 'nozoom') x.flag = 'Không tính phí'; }); });
+  return inv;
+}
+
+// Giáo viên: hóa đơn của mọi phụ huynh trong tháng (kèm mã link)
+function teacherInvoices_(m) {
+  const ctx = ctx_(m);
+  return {
+    ok: true, month: m, fee: FEE_PER_SESSION, zoom: !!ctx.zoom, calendar: CALENDAR_ID || '',
+    invoices: PARENTS.map(function (P) { const v = invoice_(P, ctx); v.key = P.key; v.email = P.email; return v; })
+  };
+}
+
+// ---------- Email hóa đơn ----------
+function invoiceHtml_(v) {
+  const td = 'style="padding:8px 6px;border-bottom:1px solid #e6e3f5;vertical-align:top"';
+  const th = 'style="padding:8px 6px;border-bottom:2px solid #d9d3f5;text-align:left;color:#667195;font-size:13px"';
+  let h = '<div style="font-family:Arial,sans-serif;font-size:15px;color:#1d2742;max-width:680px">' +
+    '<h2 style="margin:0">Hóa đơn học phí tháng ' + v.monthLabel + '</h2>' +
+    '<div style="color:#667195">Số ' + v.no + ' · Ngày lập ' + dm_(v.issued) + '/' + v.issued.slice(0, 4) + (v.provisional ? ' · <b style="color:#b45309">Tạm tính (tháng chưa kết thúc)</b>' : '') + '</div>' +
+    '<p>Kính gửi ' + html_(v.parent) + ',</p><p>Giáo viên xin gửi tổng kết buổi học và học phí tháng ' + v.monthLabel + ' của các con. Học phí: <b>' + vnd_(v.fee) + '/buổi</b>, tính theo số buổi học thực tế.</p>';
+  v.students.forEach(function (s) {
+    h += '<div style="background:#f6f4ff;border-radius:12px;padding:14px 16px;margin:14px 0">' +
+      '<div style="font-size:19px;font-weight:bold;color:' + html_(s.group.c1) + '">' + html_(s.group.icon + ' ' + s.name) + ' <span style="font-size:13px;color:#667195;font-weight:normal">' + html_(s.group.name) + '</span></div>' +
+      '<div style="color:#667195;font-size:14px;margin:4px 0 8px">' + s.count + ' buổi đã học' +
+      (s.summary.avgScore != null ? ' · Điểm TB bài kiểm tra trên lớp ' + s.summary.avgScore + '%' : '') +
+      (s.summary.hwTotal ? ' · Bài về nhà ' + s.summary.hwDone + '/' + s.summary.hwTotal : '') +
+      (s.summary.avgRating ? ' · Đánh giá TB ' + s.summary.avgRating + '/5' : '') + '</div>' +
+      '<table style="border-collapse:collapse;width:100%;font-size:14px"><tr><th ' + th + '>Ngày</th><th ' + th + '>Nội dung</th><th ' + th + '>Điểm</th><th ' + th + '>Đánh giá</th><th ' + th + ' align="right">Học phí</th></tr>';
+    s.sessions.filter(function (x) { return x.status !== 'future'; }).forEach(function (x) {
+      h += '<tr' + (x.counted ? '' : ' style="color:#9aa0b5"') + '><td ' + td + ' nowrap>' + WD[dow_(x.date)].replace('Thứ ', 'T').replace('Chủ nhật', 'CN') + ', ' + dm_(x.date) + '</td>' +
+        '<td ' + td + '>' + (x.lesson.k ? '<b>' + html_(x.lesson.k) + '</b> · ' : '') + html_(x.lesson.title) + (x.counted ? '' : '<br><i>' + html_(x.flag || 'Không tính phí') + '</i>') + '</td>' +
+        '<td ' + td + '>' + (x.score ? '<a href="' + html_(x.score.link) + '">' + x.score.t + '/' + x.score.x + '</a>' : '—') + '</td>' +
+        '<td ' + td + '>' + (x.rating ? '★'.repeat(x.rating) + '<br><span style="color:#667195">' + RATE[x.rating] + '</span>' : '') + (x.note ? '<div style="font-size:13px">' + html_(x.note) + '</div>' : '') + '</td>' +
+        '<td ' + td + ' align="right" nowrap>' + (x.counted ? vnd_(v.fee) : '0 ₫') + '</td></tr>';
+    });
+    h += '<tr><td colspan="4" style="padding:8px 6px;font-weight:bold">Cộng ' + html_(s.name) + ' (' + s.count + ' buổi)</td><td align="right" nowrap style="padding:8px 6px;font-weight:bold">' + vnd_(s.amount) + '</td></tr></table>';
+    if (s.summary.upcoming) h += '<div style="color:#667195;font-size:13px;margin-top:6px">Còn ' + s.summary.upcoming + ' buổi trong tháng chưa học (chưa tính phí).</div>';
+    if (s.comments.length) h += '<div style="margin-top:10px"><b>💬 Nhận xét của giáo viên</b>' + s.comments.map(function (c) { return '<div style="margin:6px 0;white-space:pre-wrap"><span style="color:#667195">Tuần ' + dm_(c.week) + ':</span> ' + html_(c.text) + '</div>'; }).join('') + '</div>';
+    h += '</div>';
+  });
+  h += '<div style="border:2px solid #7c3aed;border-radius:12px;padding:14px 16px;margin:14px 0"><div style="font-size:14px;color:#667195">Tổng cộng ' + v.count + ' buổi × ' + vnd_(v.fee) + '</div>' +
+    '<div style="font-size:28px;font-weight:bold;color:#7c3aed">' + vnd_(v.total) + '</div>' +
+    (v.paid ? '<div style="color:#15803d;font-weight:bold">✓ Đã thanh toán – cảm ơn quý phụ huynh!</div>' : '<div>Hạn thanh toán: <b>' + dm_(v.due) + '/' + v.due.slice(0, 4) + '</b></div>') + '</div>';
+  if (v.bank && !v.paid && v.total > 0) {
+    h += '<table style="margin:10px 0"><tr>' + (v.bank.qr ? '<td style="padding-right:16px"><img src="' + html_(v.bank.qr) + '" width="180" alt="QR chuyển khoản"></td>' : '') +
+      '<td style="vertical-align:top;font-size:14px;line-height:1.8">Ngân hàng: <b>' + html_(v.bank.name) + '</b><br>Số tài khoản: <b>' + html_(v.bank.account) + '</b><br>Chủ tài khoản: <b>' + html_(v.bank.holder) + '</b><br>Số tiền: <b>' + vnd_(v.total) + '</b><br>Nội dung: <b>' + html_(v.bank.memo) + '</b></td></tr></table>';
+  }
+  h += '<p style="margin:20px 0"><a href="' + html_(v.link) + '" style="background:#7c3aed;color:#fff;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:bold">Xem chi tiết / In hóa đơn</a></p>' +
+    '<p style="color:#667195;font-size:13px">Email tự động từ website Cùng học Tiếng Anh với Kian. Nếu có sai sót về số buổi, quý phụ huynh vui lòng phản hồi email này.</p></div>';
+  return h;
+}
+
+// Gửi hóa đơn tháng m cho một phụ huynh (preview = chỉ gửi cho giáo viên)
+function sendInvoice_(P, ctx, preview) {
+  const v = invoice_(P, ctx);
+  const to = preview ? TEACHER_EMAIL : P.email;
+  if (!to) return { ok: false, error: preview ? 'Chưa điền TEACHER_EMAIL' : 'Phụ huynh ' + P.name + ' chưa có email' };
+  const names = v.students.map(function (s) { return s.name; }).join(' & ');
+  const msg = { to: to, subject: (preview ? '[XEM THỬ] ' : '') + '[Học phí tháng ' + v.monthLabel + '] ' + names + ' – ' + vnd_(v.total), htmlBody: invoiceHtml_(v), name: 'Cùng học Tiếng Anh với Kian' };
+  if (!preview && TEACHER_EMAIL) msg.cc = TEACHER_EMAIL;
+  MailApp.sendEmail(msg);
+  if (!preview) upsertFee_(v, { 7: new Date(), 8: to });
+  return { ok: true, to: to, total: v.total, count: v.count };
+}
+
+// Ghi/cập nhật dòng hóa đơn trong trang tính "Học phí". set = {chỉ số cột (0-based): giá trị}
+function upsertFee_(v, set) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const s = feeSheet_(), n = s.getLastRow();
+    const vals = n > 1 ? s.getRange(2, 1, n - 1, HP_HEAD.length).getValues() : [];
+    const k = vals.findIndex(function (r) { return String(r[0]) === v.no; });
+    const row = k >= 0 ? vals[k] : [v.no, v.month, v.parent, '', '', '', 'Chưa thanh toán', '', ''];
+    row[3] = v.students.map(function (x) { return x.name + ' (' + x.count + ')'; }).join(', ');
+    row[4] = v.count; row[5] = v.total;
+    Object.keys(set).forEach(function (i) { row[+i] = set[i]; });
+    if (k >= 0) s.getRange(k + 2, 1, 1, HP_HEAD.length).setValues([row]); else s.appendRow(row);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function parentByKey_(k) { return PARENTS.find(function (x) { return x.key === k; }); }
+
+// teacher.html: gửi hóa đơn cho một phụ huynh
+function mailInvoice_(o) {
+  if ((o.key || '') !== TEACHER_KEY) return { ok: false, error: 'key' };
+  const P = parentByKey_(o.pkey);
+  if (!P || !monthOf_(o.month)) return { ok: false, error: 'data' };
+  try { return sendInvoice_(P, ctx_(o.month), !!o.preview); } catch (err) { console.error(err); return { ok: false, error: String(err.message || err).slice(0, 300) }; }
+}
+
+// teacher.html: đánh dấu đã/chưa thanh toán
+function setPaid_(o) {
+  if ((o.key || '') !== TEACHER_KEY) return { ok: false, error: 'key' };
+  const P = parentByKey_(o.pkey);
+  if (!P || !monthOf_(o.month)) return { ok: false, error: 'data' };
+  upsertFee_(invoice_(P, ctx_(o.month)), { 6: o.paid ? 'Đã thanh toán' : 'Chưa thanh toán' });
+  return { ok: true };
+}
+
+function lastMonth_() { const t = day_(new Date()); return addDays_(t.slice(0, 7) + '-01', -1).slice(0, 7); }
+
+// ===== CHẠY THỬ: gửi hóa đơn THÁNG NÀY (tạm tính) chỉ cho giáo viên – cũng dùng để cấp quyền Calendar =====
+function testInvoice() {
+  const ctx = ctx_(day_(new Date()).slice(0, 7));
+  PARENTS.forEach(function (P) { console.log(P.name + ': ' + JSON.stringify(sendInvoice_(P, ctx, true))); });
+}
+
+// ===== KIỂM TRA: liệt kê buổi học tìm thấy trong tháng này (xem ở Nhật ký thực thi, không gửi email) =====
+function kiemTraBuoiHoc() {
+  const ctx = ctx_(day_(new Date()).slice(0, 7));
+  console.log('Calendar: ' + (CALENDAR_ID || '(không dùng)') + ' · Zoom: ' + (ctx.zoom ? 'đã kết nối' : 'chưa kết nối'));
+  Object.keys(STUDENTS).forEach(function (sid) {
+    const v = studentInvoice_(sid, ctx);
+    console.log('\n' + v.name + ': ' + v.count + ' buổi tính phí = ' + vnd_(v.amount));
+    v.sessions.forEach(function (x) {
+      console.log('  ' + x.date + ' ' + x.time + ' [' + (x.counted ? 'TÍNH' : x.status === 'future' ? 'chưa học' : 'không tính') + ']' +
+        (x.zoomMin != null ? ' Zoom ' + x.zoomMin + ' phút' : '') + ' · ' + (x.lesson.k ? x.lesson.k + ': ' : '') + x.lesson.title + (x.flag ? ' (' + x.flag + ')' : ''));
+    });
+  });
+  if (CALENDAR_ID) {
+    const ev = calEvents_(ctx.from, ctx.to).filter(function (e) { return !SKIP_WORDS.some(function (w) { return word_(e.title, w); }) && !Object.keys(STUDENTS).some(function (sid) { return isStudentEvent_(e, sid); }); });
+    if (ev.length) console.log('\nSự kiện KHÔNG gắn với học sinh nào (thêm tên học sinh vào tiêu đề, hoặc điền cal trong STUDENTS):\n' +
+      ev.map(function (e) { return '  ' + day_(new Date(e.start)) + ' ' + hm_(e.start) + ' ' + e.title + (e.guests.length ? ' · khách: ' + e.guests.join(', ') : ''); }).join('\n'));
+  }
+}
+
+// ===== GỬI THẬT: gửi hóa đơn THÁNG TRƯỚC cho tất cả phụ huynh (cc giáo viên) =====
+function guiHoaDonThangTruoc() {
+  const ctx = ctx_(lastMonth_());
+  PARENTS.forEach(function (P) { try { console.log(P.name + ': ' + JSON.stringify(sendInvoice_(P, ctx, false))); } catch (err) { console.error(P.name + ': ' + err); } });
+}
+
+// Chạy tự động ngày 1 hằng tháng: gửi BẢN XEM THỬ hóa đơn tháng trước cho giáo viên để kiểm tra trước khi gửi phụ huynh
+function monthlyInvoicePreview() {
+  const ctx = ctx_(lastMonth_());
+  PARENTS.forEach(function (P) { try { sendInvoice_(P, ctx, true); } catch (err) { console.error(err); } });
+}
+
+// ===== CHẠY MỘT LẦN: cài lịch gửi bản xem thử hóa đơn tháng trước vào 8:00 ngày 1 hằng tháng =====
+function installMonthlyInvoiceTrigger() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'monthlyInvoicePreview') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('monthlyInvoicePreview').timeBased().onMonthDay(1).atHour(8).create();
+  console.log('Đã cài lịch: 8:00–9:00 ngày 1 hằng tháng gửi bản xem thử hóa đơn tháng trước tới ' + (TEACHER_EMAIL || '(chưa điền TEACHER_EMAIL)'));
 }
