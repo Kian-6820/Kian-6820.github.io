@@ -209,6 +209,11 @@ Mọi thông báo nhận được ghi ở trang tính **Thanh toán**.
 3. Thử: chuyển 1.000 ₫ vào tài khoản với nội dung có mã hóa đơn → trang tính **Thanh toán** có một dòng mới
    (báo *chưa đủ*, bạn nhận email kiểm tra).
 
+**Thông báo không có nội dung chuyển khoản** (VIB không hiện "ND"): hệ thống khớp **theo số tiền** với hóa đơn
+**đã gửi cho phụ huynh** (trang tính *Học phí* có *Gửi lúc*), chưa thanh toán, trong 4 tháng gần nhất. Đúng một hóa đơn → đánh dấu
+đã thanh toán, gửi biên nhận và email báo giáo viên *[Đã thanh toán – khớp theo số tiền]* để kiểm tra. Nhiều hóa đơn cùng số tiền → chỉ
+email giáo viên xác nhận tay. App **FinTrack** (Android, đọc thông báo MyVIB) gửi vào cùng địa chỉ này.
+
 Dịch vụ webhook ngân hàng (SePay, Casso…) cũng gửi được vào cùng địa chỉ (đọc trường `content`, `transferAmount`, `transferType`).
 Điện thoại iPhone không cho app đọc thông báo của app khác: dùng cách thủ công hoặc dịch vụ webhook.
 

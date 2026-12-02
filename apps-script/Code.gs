@@ -1065,10 +1065,23 @@ function payment_(o, q) {
   const amount = Number(o.transferAmount || o.amount) || amountOf_(text);
   const src = o.gateway ? String(o.gateway).slice(0, 40) : (o.source ? String(o.source).slice(0, 40) : 'Thông báo app');
   const m = text.replace(/[\s.]/g, '').match(/HP(\d{4})(\d{2})-?(\d{2})/i);
-  let result = '', no = '';
+  let result = '', no = '', amountMatch = false;
   try {
-    if (!m) result = 'Không có mã hóa đơn trong nội dung';
-    else {
+    if (!m) {
+      // Thông báo không có nội dung chuyển khoản (vd VIB): khớp theo số tiền với hóa đơn ĐÃ GỬI mà chưa thanh toán
+      const c = amount ? unpaidByAmount_(amount) : [];
+      if (c.length === 1) {
+        const P = PARENTS.find(function (x) { return x.name === c[0].parent; }) || PARENTS[+c[0].no.slice(-2) - 1];
+        no = c[0].no;
+        if (!P) result = 'Không tìm thấy phụ huynh của ' + no;
+        else {
+          const r = markPaid_(P, invoice_(P, ctx_(c[0].month)), amount, src);
+          result = 'ĐÃ THANH TOÁN (khớp theo số tiền) · biên nhận ' + r.receipt;
+          amountMatch = true;
+        }
+      } else if (c.length > 1) { no = c.map(function (x) { return x.no; }).join(', '); result = 'Nhiều hóa đơn cùng số tiền – cần xác nhận tay'; }
+      else result = 'Không có mã hóa đơn, không khớp số tiền hóa đơn nào';
+    } else {
       const month = m[1] + '-' + m[2], P = PARENTS[+m[3] - 1];
       no = 'HP' + m[1] + m[2] + '-' + m[3];
       if (!P || !monthOf_(month)) result = 'Mã hóa đơn không đúng';
@@ -1081,10 +1094,20 @@ function payment_(o, q) {
     }
   } catch (err) { console.error(err); result = 'Lỗi: ' + String(err.message || err).slice(0, 200); }
   namedSheet_(TT_NAME, TT_HEAD).appendRow([new Date(), text_(src, 40), text_(text, 1000), amount || '', no, result]);
-  if (TEACHER_EMAIL && no && !/^ĐÃ THANH TOÁN|đã thanh toán trước/i.test(result)) { // tiền về không có mã hóa đơn: chỉ ghi sổ
-    try { MailApp.sendEmail({ to: TEACHER_EMAIL, subject: '[Thanh toán cần kiểm tra] ' + (no || 'không rõ hóa đơn') + ' – ' + (amount ? vnd_(amount) : '?'), body: result + '\n\nNội dung: ' + text, name: 'Cùng học Tiếng Anh với Kian' }); } catch (err) { console.error(err); }
+  if (TEACHER_EMAIL && no && (amountMatch || !/^ĐÃ THANH TOÁN|đã thanh toán trước/i.test(result))) { // tiền về không có mã hóa đơn: chỉ ghi sổ
+    try { MailApp.sendEmail({ to: TEACHER_EMAIL, subject: (amountMatch ? '[Đã thanh toán – khớp theo số tiền] ' : '[Thanh toán cần kiểm tra] ') + (no || 'không rõ hóa đơn') + ' – ' + (amount ? vnd_(amount) : '?'), body: result + '\n\nNội dung: ' + text, name: 'Cùng học Tiếng Anh với Kian' }); } catch (err) { console.error(err); }
   }
   return { ok: true, invoice: no, amount: amount, result: result };
+}
+
+// Hóa đơn đã gửi cho phụ huynh, chưa thanh toán, có thành tiền đúng bằng amount (trong 4 tháng gần nhất)
+function unpaidByAmount_(amount) {
+  const s = feeSheet_();
+  if (s.getLastRow() < 2) return [];
+  const minMonth = addDays_(day_(new Date()).slice(0, 7) + '-01', -100).slice(0, 7);
+  return s.getRange(2, 1, s.getLastRow() - 1, HP_HEAD.length).getValues().filter(function (r) {
+    return r[0] && r[7] && String(r[6]) !== 'Đã thanh toán' && Number(r[5]) === amount && str_(r[1]) >= minMonth;
+  }).map(function (r) { return { no: String(r[0]), month: str_(r[1]).slice(0, 7), parent: String(r[2]) }; });
 }
 
 // ===== TIỆN ÍCH: tạo mã bí mật cho địa chỉ nhận thông báo thanh toán (chép vào thuộc tính PAYMENT_SECRET) =====
