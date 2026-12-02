@@ -244,17 +244,26 @@ function parentData_(key) {
 // ---------- Danh mục bài học (đọc từ website) ----------
 function fetchJson_(path) {
   try {
-    const t = UrlFetchApp.fetch(SITE_URL + path + '?t=' + Date.now(), { muteHttpExceptions: true }).getContentText();
+    const res = UrlFetchApp.fetch(SITE_URL + path + '?t=' + Date.now(), { muteHttpExceptions: true });
+    if (res.getResponseCode && res.getResponseCode() !== 200) return null;
+    const t = res.getContentText();
     return JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
   } catch (err) { console.error('Không đọc được ' + path + ': ' + err); return null; }
 }
 
+// Lộ trình của các lớp: data/<mã thư mục>-plan.js
+function plans_(cat) {
+  const p = {};
+  (cat.groups || []).forEach(function (g) { p[g.id] = fetchJson_('data/' + g.id + '-plan.js'); });
+  return p;
+}
+
 // Các buổi học của học sinh trong khoảng ngày [from, to]
-function sessions_(cat, plan, sid, from, to) {
+function sessions_(cat, plans, sid, from, to) {
   const st = (cat.students || []).find(function (x) { return x.id === sid; });
   if (!st) return [];
-  const out = [];
-  if (st.g === 'b1' && plan && plan.sessions) {
+  const out = [], plan = plans[st.g];
+  if (plan && plan.sessions) {
     const skip = plan.skip || [];
     let d = plan.start;
     plan.sessions.forEach(function (x) {
@@ -269,7 +278,7 @@ function sessions_(cat, plan, sid, from, to) {
 }
 
 // ---------- Báo cáo hằng tuần cho phụ huynh ----------
-function reportHtml_(P, from, to, cat, plan, rows, cms) {
+function reportHtml_(P, from, to, cat, plans, rows, cms) {
   const pc = function (r) { return r.x ? Math.round(r.t / r.x * 100) : 0; };
   const view = function (r) {
     const data = JSON.stringify({ n: r.n, ts: r.ts, a: (function () { try { return JSON.parse(r.a || '{}'); } catch (e) { return {}; } })(), wr: r.wr || '' });
@@ -285,7 +294,7 @@ function reportHtml_(P, from, to, cat, plan, rows, cms) {
     const g = (cat.groups || []).find(function (x) { return x.id === st.g; }) || {};
     const mine = rows.filter(function (r) { return r.sid === id; });
     const inWeek = mine.filter(function (r) { const d = day_(new Date(r.ts)); return d >= from && d <= to; });
-    const ses = sessions_(cat, plan, id, from, to);
+    const ses = sessions_(cat, plans, id, from, to);
     // Bài về nhà có hạn nộp trong tuần, hoặc được giao trong tuần (hạn sang tuần sau)
     const hws = (cat.list || []).filter(function (x) { return x.g === st.g && x.due && ((x.due >= from && x.due <= to) || (x.from && x.from >= from && x.from <= to)); });
     const today = day_(new Date());
@@ -317,7 +326,7 @@ function reportHtml_(P, from, to, cat, plan, rows, cms) {
 function sendReports_(preview) {
   const to = day_(new Date());
   const from = monday_(to), end = addDays_(from, 6);
-  const cat = fetchJson_('data/catalog.js') || {}, plan = fetchJson_('data/b1-plan.js');
+  const cat = fetchJson_('data/catalog.js') || {}, plans = plans_(cat);
   const rows = rows_(), cms = comments_();
   const out = [];
   PARENTS.forEach(function (P) {
@@ -326,7 +335,7 @@ function sendReports_(preview) {
     const msg = {
       to: preview ? TEACHER_EMAIL : P.email,
       subject: (preview ? '[XEM THỬ] ' : '') + '[Báo cáo tuần ' + dm_(from) + '–' + dm_(end) + '] ' + names,
-      htmlBody: reportHtml_(P, from, end, cat, plan, rows, cms), name: 'Cùng học Tiếng Anh với Kian'
+      htmlBody: reportHtml_(P, from, end, cat, plans, rows, cms), name: 'Cùng học Tiếng Anh với Kian'
     };
     if (!preview && TEACHER_EMAIL) msg.cc = TEACHER_EMAIL;
     if (!msg.to) { out.push('Chưa điền TEACHER_EMAIL để nhận bản xem thử'); return; }

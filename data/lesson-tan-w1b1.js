@@ -1,6 +1,6 @@
 window.LESSON={
  "id": "tan-w1b1",
- "title": "Tuần 1 · Buổi 1: Words & short answers",
+ "title": "Buổi 1: Words & short answers (Part 1, 2)",
  "desc": "Thứ 5, 03/12 · 19:00–19:40. Ôn từ trong đề Flyers, mẫu hỏi–đáp (Part 2), khung viết theo tranh (Part 7).",
  "blocks": [
   {

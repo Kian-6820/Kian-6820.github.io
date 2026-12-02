@@ -3,7 +3,7 @@
 window.SITE = {
   // Số phiên bản: mỗi lần sửa/thêm bài trong thư mục data/, tăng số này lên 1 (ví dụ '2', '3'…)
   // để máy học sinh tải bản mới thay vì dùng bản cũ đã lưu.
-  version: '7',
+  version: '8',
 
   // Link Google Sheet để lưu bảng điểm tự động (xem apps-script/HUONG-DAN.md).
   // Dán URL ứng dụng web dạng 'https://script.google.com/macros/s/.../exec'. Để trống '' = học sinh gửi mã kết quả như cũ.
@@ -20,7 +20,7 @@ window.SITE = {
   // Bảng tin ở cột trái trang chủ. Mỗi tin một dòng { date: 'ngày', text: 'nội dung' } (date có thể bỏ trống).
   // Tin mới nhất nên để trên cùng. Để news: [] nếu không muốn hiện bảng tin.
   news: [
-    { date: '01/12', text: 'Lớp B1 học Thứ 3 và Thứ 5 hằng tuần. Các em nhớ làm bài luyện tập sau mỗi buổi nhé!' },
+    { date: '01/12', text: 'Lớp B1+ Upper-Intermediate và A2 Flyers học Thứ 3 và Thứ 5 hằng tuần. Các em nhớ làm bài luyện tập sau mỗi buổi nhé!' },
     { date: '', text: 'Làm xong bài, bấm Nộp bài là điểm tự gửi cho cô/thầy.' }
   ],
 

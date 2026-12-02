@@ -21,7 +21,7 @@ main{max-width:900px}
 td a{white-space:nowrap}
 .more summary{cursor:pointer;margin-top:10px}
 </style>
-<script src="config.js"></script><script src="theme.js"></script>
+<script src="config.js"></script><script src="theme.js"></script><script src="plan.js"></script>
 <script>document.write('<script src="data/catalog.js?v='+((window.SITE||{}).version||'')+'"><\/script>')</script>
 </head><body><main id="app"><p class="mut">Đang tải…</p></main>
 <script>
@@ -38,14 +38,10 @@ const msg=(t,d)=>`<div class="card"><h2>${esc(t)}</h2><p class="mut">${esc(d)}</
 const viewUrl=r=>{let a={};try{a=typeof r.a==='string'?JSON.parse(r.a||'{}'):(r.a||{})}catch(e){}
  return 'quiz.html?id='+encodeURIComponent(r.i)+'#xem='+btoa(unescape(encodeURIComponent(JSON.stringify({n:r.n,ts:r.ts,a,wr:r.wr||''})))).replace(/\+/g,'-').replace(/\//g,'_')};
 const titleOf=r=>{const x=LIST.find(y=>y.id===r.i||y.qid===r.i);return x?x.title:(r.title||r.i)};
-function classOver(g,t){if(t!==TODAY)return t<TODAY;const m=String(g.time||'').match(/(\d+):(\d+)\s*$/);if(!m)return false;const n=new Date();return n.getHours()*60+n.getMinutes()>=+m[1]*60+ +m[2]}
 
-// Các buổi học của học sinh: lớp B1 theo data/b1-plan.js, lớp khác theo các buổi có ngày trong data/catalog.js
-function sessionsOf(st,g){const out=[],P=window.PLAN;
- if(g.id==='b1'&&P&&P.sessions){(P.done||[]).forEach(x=>out.push({k:x.k,title:x.title,link:x.link||'',done:true}));
-  const skip=new Set(P.skip||[]);let d=new Date(P.start+'T00:00:00');
-  P.sessions.forEach(x=>{while(!P.days.includes(d.getDay())||skip.has(iso(d)))d.setDate(d.getDate()+1);const t=iso(d);out.push({date:t,k:x.k,title:x.title,link:x.id?'lesson.html?id='+encodeURIComponent(x.id):'',done:classOver(g,t)});d.setDate(d.getDate()+1)})}
- else LIST.filter(x=>x.g===g.id&&x.date&&!x.hide).sort((a,b)=>a.date.localeCompare(b.date)).forEach(x=>out.push({date:x.date,title:x.title,link:'lesson.html?id='+encodeURIComponent(x.id),done:classOver(g,x.date)}));
+// Các buổi học của học sinh: theo lộ trình data/<mã thư mục>-plan.js; lớp chưa có lộ trình thì lấy các bài có "date" trong data/catalog.js
+function sessionsOf(st,g){const S=Plan.sessions(g.id,g);if(S)return S;
+ const out=LIST.filter(x=>x.g===g.id&&x.date&&!x.hide).sort((a,b)=>a.date.localeCompare(b.date)).map(x=>({date:x.date,title:x.title,link:'lesson.html?id='+encodeURIComponent(x.id),done:Plan.over(g,x.date)}));
  const nx=out.find(s=>!s.done);if(nx)nx.next=true;return out}
 
 // Bài về nhà đã giao (đến ngày hiện bài) và tình trạng nộp
@@ -57,7 +53,7 @@ function render(data,sel){const s=data.students.find(x=>x.id===sel)||data.studen
  const tabs=data.students.map(x=>{const st=STU.find(y=>y.id===x.id)||{},g=GR.find(y=>y.id===st.g)||{};return `<button data-s="${esc(x.id)}" class="${x.id===s.id?'on':''}" style="--fc1:${esc(g.c1||'#7c3aed')};--fc2:${esc(g.c2||g.c1||'#7c3aed')}">${esc(g.icon||'🎓')} ${esc(x.name)}</button>`}).join('');
  const st=STU.find(y=>y.id===s.id)||{},g=GR.find(y=>y.id===st.g)||{};
  const rows=s.rows.map(r=>Object.assign({},r,{ts:Number(r.ts)||0,t:Number(r.t)||0,x:Number(r.x)||0})).sort((a,b)=>b.ts-a.ts);
- const li=x=>`<li class="${x.next?'next':x.done?'':'later'}"><span class="ic">${x.done?'✅':x.next?'➡️':'○'}</span><span class="d">${x.date?esc(dmy(x.date)):'Đã học'}</span><span class="t">${x.k?`<b>${esc(x.k)}</b> · `:''}${esc(x.title)}${x.link?` · <a href="${esc(x.link)}" target="_blank" rel="noopener">xem bài giảng</a>`:''}</span></li>`;
+ const li=x=>`<li class="${x.next?'next':x.done?'':'later'}"><span class="ic">${x.done?'✅':x.next?'➡️':'○'}</span><span class="d">${x.date?esc(dmy(x.date)):'Đã học'}</span><span class="t">${x.k?`<b>${esc(x.k)}</b> · `:''}${esc(x.title)}${x.link?` · <a href="${esc(x.link)}" target="_blank" rel="noopener">${x.link.startsWith('quiz')?'xem đề':'xem bài giảng'}</a>`:''}</span></li>`;
  const ses=sessionsOf(st,g),hw=homeworkOf(g,rows),nx=ses.find(x=>x.next),nDone=ses.filter(x=>x.done).length;
  const ni=ses.findIndex(x=>x.next),cut=ni<0?ses.length:ni+4;
  const due=hw.filter(h=>h.x.due<=TODAY||h.subs.length),sub=due.filter(h=>h.subs.length),ontime=sub.filter(h=>h.st==='ok').length,miss=hw.filter(h=>h.st==='miss').length;
@@ -67,7 +63,7 @@ function render(data,sel){const s=data.students.find(x=>x.id===sel)||data.studen
  <div class="stu-tabs">${tabs}</div>
  <div class="sw" style="--fc1:${esc(g.c1||'#7c3aed')};--fc2:${esc(g.c2||g.c1||'#7c3aed')}">
  <div class="card"><h2>${esc(g.icon||'')} ${esc(s.name)} · Tổng quan</h2><dl class="kv">
-  <dt>Lớp</dt><dd>${esc(g.name||'')}${g.days?` · ${g.days.map(n=>WD[n]).join(' & ')}${g.time?', '+esc(g.time):''}`:''}</dd>
+  <dt>Trình độ</dt><dd>${esc(g.name||'')}${g.days?` · ${g.days.map(n=>WD[n]).join(' & ')}${g.time?', '+esc(g.time):''}`:''}</dd>
   <dt>Buổi học</dt><dd>Đã học ${nDone} buổi${nx?` · Buổi tới: ${nx.date?esc(dmy(nx.date))+' – ':''}${nx.k?esc(nx.k)+': ':''}${esc(nx.title)}`:''}</dd>
   <dt>Bài về nhà</dt><dd>${hw.length?`Đã nộp ${sub.length}/${due.length} bài đã đến hạn${sub.length?` (${ontime} đúng hạn)`:''}${miss?` · <span style="color:var(--bad)">${miss} bài chưa nộp</span>`:''}`:'Chưa có bài về nhà'}</dd>
   <dt>Điểm TB bài về nhà</dt><dd>${avg==null?'—':avg+'%'}</dd>
@@ -83,7 +79,7 @@ addEventListener('hashchange',()=>location.reload());
 const key=(location.hash.match(/^#k=([A-Za-z0-9_-]{8,64})$/)||[])[1];
 if(!SHEET)A.innerHTML=msg('Chưa kết nối dữ liệu','Website chưa được kết nối với Google Sheet.');
 else if(!key)A.innerHTML=msg('Link chưa đúng','Hãy mở đúng đường link giáo viên đã gửi.');
-else{const plan=new Promise(ok=>{const s=document.createElement('script');s.src='data/b1-plan.js?v='+(SITE.version||'');s.onload=s.onerror=ok;document.head.appendChild(s)});
+else{const plan=new Promise(ok=>Plan.load(GR.map(g=>g.id),ok));
  Promise.all([fetch(SHEET+(SHEET.includes('?')?'&':'?')+'parent='+encodeURIComponent(key)).then(r=>r.json()),plan]).then(([j])=>{
   if(!j||!j.ok){A.innerHTML=msg('Link không đúng','Link này không đúng hoặc đã được thay đổi. Vui lòng liên hệ giáo viên để nhận link mới.');return}
   if(!j.students||!j.students.length){A.innerHTML=msg('Chưa có dữ liệu','Chưa có học sinh nào gắn với link này.');return}

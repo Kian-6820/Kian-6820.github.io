@@ -1,6 +1,6 @@
 window.QUIZ={
  "id": "tan-w1b1-lop",
- "title": "Tuần 1 · Buổi 1 – Exit ticket",
+ "title": "Buổi 1 – Kiểm tra cuối giờ",
  "desc": "Kiểm tra cuối giờ: 6 từ vựng, 4 hỏi–đáp.",
  "sections": [
   {

@@ -1,6 +1,6 @@
 window.QUIZ={
  "id": "tan-w1b2-lop",
- "title": "Tuần 1 · Buổi 2 – Part 6 practice",
+ "title": "Buổi 2 – Luyện Part 6 tại lớp",
  "desc": "Mức 1: chọn từ có sẵn. Mức 2: có chữ cái đầu.",
  "sections": [
   {

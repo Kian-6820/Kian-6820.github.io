@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Lộ trình lớp B1 – Cùng học Tiếng Anh với Kian</title>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Lộ trình học – Cùng học Tiếng Anh với Kian</title>
 <link rel="stylesheet" href="style.css">
 <style>
 /* Ghi đè style.css cho trang này */
@@ -10,21 +10,20 @@ tr.done{color:inherit;font-size:inherit;font-weight:inherit}
 .watch{background:var(--okb);border-left:4px solid var(--ok);border-radius:10px;padding:8px 12px;margin:10px 0}
 .hide td.h{color:transparent;background:var(--soft);cursor:pointer;user-select:none}
 body.pr{font-size:1.3rem}body.pr main{max-width:1000px}body.pr .np{display:none}body.pr table{font-size:1.2rem}
-.badge{display:inline-block;border-radius:999px;padding:1px 10px;font-size:.78rem;font-weight:700;background:var(--soft);color:var(--pri2)}.badge.ok{background:var(--okb);color:var(--ok)}tr.next td{background:var(--soft);font-weight:700}tr.done td{opacity:.65}td.d{white-space:nowrap}
-</style><script src="config.js"></script><script src="theme.js"></script></head><body><main id="app"></main>
+.badge{display:inline-block;border-radius:999px;padding:1px 10px;font-size:.78rem;font-weight:700;background:var(--soft);color:var(--pri2)}.badge.ok{background:var(--okb);color:var(--ok)}tr.next td{background:var(--soft);font-weight:700}tr.done td{opacity:.65}td.d{white-space:nowrap}.gtabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.gtabs a{text-decoration:none;border-radius:999px;padding:6px 16px;border:2px solid color-mix(in srgb,var(--fc1) 40%,var(--bd));color:var(--tx)}.gtabs a.on{background:linear-gradient(135deg,var(--fc1),var(--fc2));color:#fff;border-color:transparent}
+</style><script src="config.js"></script><script src="theme.js"></script><script>document.write('<script src="data/catalog.js?v='+((window.SITE||{}).version||'')+'"><\/script>')</script><script src="plan.js"></script></head><body><main id="app"></main>
 <script>
+// Lộ trình của một lớp: schedule.html?g=<mã thư mục> (đọc data/<mã>-plan.js)
 const A=document.getElementById('app'),home='<a href="index.html">← Trang chủ</a>';
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function load(src,fail){const s=document.createElement('script');s.src=src+'?v='+((window.SITE||{}).version||'');s.onload=draw;s.onerror=fail;document.head.appendChild(s)}
-load('data/b1-plan.js',()=>load('b1-plan.js',()=>A.innerHTML='<p>Không tìm thấy file b1-plan.js trong repository. '+home+'</p>'));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const GR=((window.CATALOG||{}).groups)||[],gid=(new URLSearchParams(location.search).get('g')||'b1').toLowerCase();
 const WD=['CN','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'];
-const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-function draw(){const P=window.PLAN,skip=new Set(P.skip||[]);let d=new Date(P.start+'T00:00:00');const today=iso(new Date());let nextSet=false,rows='';
+const fd=t=>{const d=new Date(t+'T00:00:00');return WD[d.getDay()]+', '+String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()};
+Plan.load(GR.map(g=>g.id),()=>{const g=GR.find(x=>x.id===gid)||{id:gid},P=Plan.get(gid),S=P&&Plan.sessions(gid,g);
+ const tabs=GR.filter(x=>Plan.get(x.id)).map(x=>`<a href="?g=${esc(x.id)}" class="${x.id===gid?'on':''}" style="--fc1:${esc(x.c1||'#7c3aed')};--fc2:${esc(x.c2||x.c1||'#7c3aed')}">${esc(x.icon||'')} ${esc(x.who||x.name)}</a>`).join('');
+ if(!S){A.innerHTML=`<div class="row">${home}</div><div class="gtabs">${tabs}</div><p>Lớp này chưa có lộ trình (cần file data/${esc(gid)}-plan.js).</p>`;return}
  const link=(x,w)=>x?`<a class="btn" style="padding:4px 14px" href="${esc(x)}">${w}</a>`:'';
- P.done.forEach(x=>{rows+=`<tr class="done"><td class="d">Đã học</td><td><b>${esc(x.k)}</b> <span class="badge">${esc(x.type)}</span></td><td>${esc(x.title)}</td><td>${x.link?`<a href="${esc(x.link)}">Xem lại</a>`:''}</td></tr>`});
- P.sessions.forEach(x=>{while(!P.days.includes(d.getDay())||skip.has(iso(d)))d.setDate(d.getDate()+1);const di=iso(d);
-  const past=di<today,nx=!nextSet&&di>=today;if(nx)nextSet=true;
-  rows+=`<tr class="${nx?'next':past?'done':''}"><td class="d">${WD[d.getDay()]}, ${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}${nx?' ⬅ buổi tới':''}</td><td><b>${esc(x.k)}</b> <span class="badge">${esc(x.type)}</span></td><td>${esc(x.title)}</td><td>${x.id?link('lesson.html?id='+x.id,'Vào học'):'<span class="mut">Sắp có</span>'}</td></tr>`;
-  d.setDate(d.getDate()+1)});
- A.innerHTML=`<div class="row">${home}</div><h1>Lộ trình lớp B1</h1><p class="mut">Học vào Thứ 3 và Thứ 5, mỗi buổi một Unit (hoặc một bài Review/Test). Giáo trình: Destination B2 Grammar &amp; Vocabulary.</p><div class="card sc"><table><tr><th>Ngày</th><th>Buổi</th><th>Nội dung</th><th></th></tr>${rows}</table></div>`}
+ const rows=S.map(x=>`<tr class="${x.next?'next':x.done?'done':''}"><td class="d">${x.date?fd(x.date):'Đã học'}${x.next?' ⬅ buổi tới':''}</td><td><b>${esc(x.k)}</b>${x.type?` <span class="badge">${esc(x.type)}</span>`:''}</td><td>${esc(x.title)}</td><td>${x.link?(x.done?`<a href="${esc(x.link)}">Xem lại</a>`:link(x.link,'Vào học')):'<span class="mut">Sắp có</span>'}</td></tr>`).join('');
+ document.title=(P.title||'Lộ trình')+' – Cùng học Tiếng Anh với Kian';
+ A.innerHTML=`<div class="row">${home}</div><div class="gtabs">${tabs}</div><h1>${esc(P.title||'Lộ trình')}</h1><p class="mut">${g.days?`Học ${g.days.map(n=>WD[n]).join(' và ')}${g.time?', '+esc(g.time):''}. `:''}${esc(P.desc||'')}</p><div class="card sc"><table><tr><th>Ngày</th><th>Buổi</th><th>Nội dung</th><th></th></tr>${rows}</table></div>`});
 </script></body></html>
