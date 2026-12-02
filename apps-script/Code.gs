@@ -778,6 +778,10 @@ function lessonsOf_(sid, ctx) {
   const cat = ctx.cat, plan = ctx.plan;
   const st = (cat.students || []).find(function (x) { return x.id === sid; }) || {};
   const item = function (id) { return (cat.list || []).find(function (y) { return y.id === id; }); };
+  const dated = function (x) {
+    const ln = x.link ? SITE_URL + String(x.link).replace(/^\//, '') : x.lesson ? SITE_URL + 'lesson.html?id=' + x.id : '';
+    return { date: x.date, k: x.k || '', title: x.title, desc: x.desc || '', pts: x.pts || [], qids: x.qid ? [x.qid] : [], link: ln };
+  };
   let out = [];
   if (st.g === 'b1' && plan && plan.sessions) {
     const skip = plan.skip || [];
@@ -790,10 +794,10 @@ function lessonsOf_(sid, ctx) {
     });
     out.seq = plan.start; // lớp theo lộ trình: buổi thứ n từ ngày bắt đầu = bài thứ n (đúng cả khi dời lịch)
   } else {
-    out = (cat.list || []).filter(function (x) { return x.g === st.g && x.date; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; }).map(function (x) {
-      return { date: x.date, k: '', title: x.title, desc: x.desc || '', pts: x.pts || [], qids: x.qid ? [x.qid] : [], link: x.lesson ? SITE_URL + 'lesson.html?id=' + x.id : '' };
-    });
+    out = (cat.list || []).filter(function (x) { return x.g === st.g && x.date; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; }).map(dated);
   }
+  // Buổi có ngày cụ thể trong data/catalog.js (sec "Buổi học", date) – ưu tiên hơn lộ trình, dùng cả cho buổi đã học trước lộ trình
+  out.dated = (cat.list || []).filter(function (x) { return x.g === st.g && x.date && x.sec === 'Buổi học'; }).map(dated);
   ctx.lessons[sid] = out;
   return out;
 }
@@ -826,8 +830,9 @@ function studentInvoice_(sid, ctx) {
   let seq = seqBase;
   ses = ses.map(function (x) {
     const n = ctx.notes[x.date + '|' + sid] || {};
-    let L = null;
-    if (lessons.seq) { if (x.date >= lessons.seq && (x.counted || x.status === 'future')) L = lessons[seq++] || null; }
+    let L = lessons.dated.find(function (l) { return l.date === x.date; }) || null;
+    if (L) { }
+    else if (lessons.seq) { if (x.date >= lessons.seq && (x.counted || x.status === 'future')) L = lessons[seq++] || null; }
     else L = lessons.find(function (l) { return l.date === x.date; }) || null;
     // Điểm bài kiểm tra trong buổi: lần nộp đầu tiên từ ngày học trở đi
     let sc = null;
