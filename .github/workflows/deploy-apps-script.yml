@@ -20,8 +20,8 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 20
       - name: Cài clasp
@@ -38,12 +38,21 @@ jobs:
           umask 077
           printf '%s' "$CLASPRC_JSON" > ~/.clasprc.json
           printf '{"scriptId":"%s","rootDir":"apps-script"}' "$SCRIPT_ID" > .clasp.json
+      # clasp đôi khi báo lỗi mà vẫn thoát thành công: đọc kết quả và báo lỗi rõ ở mục Annotations
       - name: Đưa mã lên Apps Script
-        run: clasp push --force
+        run: |
+          clasp push --force 2>&1 | tee push.log
+          if grep -qiE 'error|not enabled|failed|invalid|permission|not found' push.log || ! grep -qiE 'pushed [0-9]+ files' push.log; then
+            echo "::error title=clasp push không thành công::$(tr '\n' ' ' < push.log | cut -c1-600)"; exit 1
+          fi
       - name: Cập nhật bản triển khai web app
         env:
           DEPLOYMENT_ID: ${{ vars.APPS_SCRIPT_DEPLOYMENT_ID }}
-        run: clasp deploy --deploymentId "$DEPLOYMENT_ID" --description "GitHub ${GITHUB_SHA::7}"
+        run: |
+          clasp deploy --deploymentId "$DEPLOYMENT_ID" --description "GitHub ${GITHUB_SHA::7}" 2>&1 | tee deploy.log
+          if grep -qiE 'error|not enabled|failed|invalid|permission|not found|read-only' deploy.log || ! grep -qiE "^- *$DEPLOYMENT_ID|Deployed $DEPLOYMENT_ID|$DEPLOYMENT_ID @[0-9]+" deploy.log; then
+            echo "::error title=clasp deploy không thành công::$(tr '\n' ' ' < deploy.log | cut -c1-600)"; exit 1
+          fi
       - name: Xóa thông tin đăng nhập
         if: always()
         run: rm -f ~/.clasprc.json
