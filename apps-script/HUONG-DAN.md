@@ -156,6 +156,9 @@ rồi tính **học phí = số buổi thực tế × 100.000 ₫** và tạo h�
 - Hiện *Zoom … phút* ở từng buổi → dùng được, giữ nguyên.
 - Báo *Chưa kiểm tra được Zoom (Zoom 400/403 …)* → tài khoản miễn phí không được phép. Xóa 3 thuộc tính `ZOOM_…` để tắt kiểm tra Zoom;
   hóa đơn tính theo Google Calendar (buổi nghỉ thì thêm chữ *nghỉ* vào tiêu đề sự kiện, hoặc chọn *Tính phí: Không* ở teacher.html).
+- Zoom kết nối được nhưng không có lần họp nào trong tháng (tài khoản miễn phí thường không lưu lịch sử) → các buổi vẫn tính theo
+  Calendar, kèm ghi chú *Chưa kiểm tra được Zoom (Zoom không có dữ liệu…)*. Chỉ khi Zoom có dữ liệu tháng đó mà thiếu đúng buổi ấy
+  thì buổi mới bị *Không tính*. Muốn xem tháng trước, chạy hàm **kiemTraThangTruoc**.
 - Lưu ý: cuộc họp Zoom miễn phí tự ngắt sau 40 phút; buổi 45 phút bị ngắt rồi mở lại vẫn được tính (chỉ cần trùng giờ học từ 15 phút).
 
 ### Hằng tháng

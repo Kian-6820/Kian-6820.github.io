@@ -580,6 +580,8 @@ function actualSessions_(sid, from, to, ctx) {
       try {
         if (ctx.zfail) throw new Error(ctx.zfail); // Zoom đã từ chối ở buổi trước: không gọi lại
         const runs = zoomRuns_(z, x.zoomId || '*', ctx.from, ctx.to, ctx.zmemo);
+        // Zoom không có lần họp nào trong cả tháng = không có dữ liệu (tài khoản miễn phí không lưu lịch sử), KHÔNG phải nghỉ học
+        if (!runs.some(function (r) { const d = day_(new Date(r.s)); return d >= ctx.from && d <= ctx.to; })) throw new Error('Zoom không có dữ liệu cuộc họp tháng này');
         let best = 0;
         runs.forEach(function (r) { best = Math.max(best, (Math.min(r.e, x.end) - Math.max(r.s, x.start)) / 60000); });
         x.zoomMin = Math.round(best);
@@ -843,8 +845,9 @@ function testInvoice() {
 }
 
 // ===== KIỂM TRA: liệt kê buổi học tìm thấy trong tháng này (xem ở Nhật ký thực thi, không gửi email) =====
-function kiemTraBuoiHoc() {
-  const ctx = ctx_(day_(new Date()).slice(0, 7));
+function kiemTraBuoiHoc(m) {
+  const ctx = ctx_(typeof m === 'string' ? m : day_(new Date()).slice(0, 7));
+  console.log('Tháng ' + ctx.M.label);
   console.log('Calendar: ' + (CALENDAR_ID || '(không dùng)') + ' · Zoom: ' + (ctx.zoom ? 'đã kết nối' : 'chưa kết nối'));
   Object.keys(STUDENTS).forEach(function (sid) {
     const v = studentInvoice_(sid, ctx);
@@ -860,6 +863,9 @@ function kiemTraBuoiHoc() {
       ev.map(function (e) { return '  ' + day_(new Date(e.start)) + ' ' + hm_(e.start) + ' ' + e.title + (e.guests.length ? ' · khách: ' + e.guests.join(', ') : ''); }).join('\n'));
   }
 }
+
+// ===== KIỂM TRA: như kiemTraBuoiHoc nhưng cho THÁNG TRƯỚC =====
+function kiemTraThangTruoc() { kiemTraBuoiHoc(lastMonth_()); }
 
 // ===== GỬI THẬT: gửi hóa đơn THÁNG TRƯỚC cho tất cả phụ huynh (cc giáo viên) =====
 function guiHoaDonThangTruoc() {
