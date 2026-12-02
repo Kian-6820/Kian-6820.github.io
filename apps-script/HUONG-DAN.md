@@ -13,9 +13,11 @@ Không cần gửi mã qua Zalo nữa. Cài một lần, mất khoảng 5 phút.
 1. Trong Google Sheet vừa tạo: menu **Tiện ích mở rộng → Apps Script**
    (tiếng Anh: *Extensions → Apps Script*).
 2. Xóa hết nội dung có sẵn trong ô soạn thảo, dán toàn bộ nội dung file `apps-script/Code.gs`.
-3. Ở dòng `const TEACHER_KEY = 'doi-mat-khau-nay';` đổi `doi-mat-khau-nay` thành mật khẩu của bạn.
-4. (Nên làm) Ở dòng `const TEACHER_EMAIL = '';` điền email của bạn, ví dụ `'tenban@gmail.com'`,
-   để nhận một email cho mỗi bài học sinh nộp, có nút **Xem bài làm chi tiết**.
+3. Bấm 💾 **Lưu**, rồi ⚙️ **Cài đặt dự án** → *Thuộc tính tập lệnh* → **Thêm thuộc tính**:
+   - `TEACHER_KEY` = mật khẩu giáo viên của bạn.
+   - (Nên làm) `TEACHER_EMAIL` = email của bạn, để nhận một email cho mỗi bài học sinh nộp, có nút **Xem bài làm chi tiết**.
+   - Các thuộc tính khác (`PARENTS`, `BANK`, Zoom) xem các mục bên dưới. Thông tin riêng chỉ để ở đây vì repo GitHub công khai.
+4. Chạy hàm **xemCauHinh** để kiểm tra.
 5. Bấm biểu tượng 💾 **Lưu**.
 
 ## Bước 3. Triển khai thành ứng dụng web
@@ -51,7 +53,7 @@ Bấm Commit. Xong!
 Khi file `apps-script/Code.gs` trên GitHub có bản mới (ví dụ thêm tính năng xem bài làm, gửi email):
 
 1. Mở Google Sheet → **Tiện ích mở rộng → Apps Script**.
-2. **Trước khi xóa**, chép lại mật khẩu ở dòng `TEACHER_KEY` (và email ở `TEACHER_EMAIL` nếu có).
+2. Mật khẩu, email, phụ huynh, ngân hàng nằm trong *Thuộc tính tập lệnh* nên **không mất** khi thay mã.
 3. Xóa hết mã cũ, dán toàn bộ nội dung `Code.gs` mới, điền lại mật khẩu và email. Bấm 💾 **Lưu**.
 4. **Triển khai → Quản lý triển khai** → ✏️ (bút chì) → ô *Phiên bản* chọn **Phiên bản mới** → **Triển khai**.
    Nếu Google hỏi cấp quyền (ví dụ quyền gửi email), làm như Bước 3 ở trên.
@@ -61,7 +63,7 @@ Khi file `apps-script/Code.gs` trên GitHub có bản mới (ví dụ thêm tín
 
 1. Mở Google Sheet, xem cột **Email** (cột cuối) ở dòng bài vừa nộp:
    - **Đã gửi** → email đã đi. Tìm trong Gmail mục *Thư rác*, *Tất cả thư*, hoặc tìm `Bài nộp`.
-   - **Chưa điền TEACHER_EMAIL** → điền email vào dòng `TEACHER_EMAIL`, lưu, rồi tạo **Phiên bản mới** như trên.
+   - **Chưa điền TEACHER_EMAIL** → thêm thuộc tính `TEACHER_EMAIL`, rồi tạo **Phiên bản mới** như trên.
    - **Lỗi: … permission … / quyền …** → Apps Script chưa được cấp quyền gửi email. Làm bước 2 dưới đây.
    - **Ô trống / không có cột Email** → Google vẫn đang chạy mã cũ: chưa tạo **Phiên bản mới** khi triển khai.
 2. **Cấp quyền gửi email:** trong Apps Script, ở thanh trên cùng chọn hàm **testEmail** → bấm **▶ Chạy**.
@@ -76,9 +78,10 @@ và nhận **email báo cáo mỗi Chủ nhật 20:00** (giáo viên nhận bả
 
 ### Cài đặt (một lần, khoảng 10 phút)
 
-1. **Cập nhật mã:** mở Apps Script, chép lại `TEACHER_KEY` và `TEACHER_EMAIL` cũ, dán toàn bộ `Code.gs` mới, điền lại hai dòng đó.
+1. **Cập nhật mã** (tự động nếu đã cài mục *Tự động cập nhật Apps Script*).
 2. **Tạo mã phụ huynh:** ở thanh trên cùng chọn hàm **taoMaPhuHuynh** → ▶ **Chạy**. *Nhật ký thực thi* hiện một mã ngẫu nhiên
-   và link trang phụ huynh. Chép mã vào `PARENTS` (thay `doi-ma-phu-huynh`), điền **email của bố** vào `email`. Bấm 💾 **Lưu**.
+   và link trang phụ huynh. Thêm thuộc tính `PARENTS`, ví dụ
+   `[{"key":"<mã vừa tạo>","name":"Bố","email":"<email của bố>","students":["tan","nha"]}]`.
 3. **Múi giờ:** bấm ⚙️ **Cài đặt dự án** (thanh bên trái) → *Múi giờ* chọn **(GMT+07:00) … Ho Chi Minh** (hoặc Bangkok/Hanoi).
 4. **Cài lịch gửi:** chọn hàm **installWeeklyTrigger** → ▶ **Chạy**. Google hỏi thêm quyền (*chạy theo lịch*, *kết nối dịch vụ bên ngoài*
    để đọc danh sách bài trên website) → **Cho phép**.
@@ -128,10 +131,10 @@ rồi tính **học phí = số buổi thực tế × 100.000 ₫** và tạo h�
 
 ### Cài đặt (một lần)
 
-1. **Cập nhật mã:** dán `Code.gs` mới như mục *Cập nhật Apps Script*, điền lại `TEACHER_KEY`, `TEACHER_EMAIL`, `PARENTS`.
-2. Ở đầu file, điền:
-   - `cal` của từng học sinh trong `STUDENTS` (xem trên). **Không** đưa email học sinh lên GitHub, chỉ điền trong Apps Script.
-   - `BANK`: mã ngân hàng (`bin`), số tài khoản, tên chủ tài khoản (CHỮ IN HOA không dấu), tên ngân hàng – để hiện mã QR chuyển khoản.
+1. **Cập nhật mã** (tự động, hoặc dán `Code.gs` mới như mục *Cập nhật Apps Script*).
+2. Điền:
+   - `cal` của từng học sinh trong `STUDENTS` (trong `Code.gs`, nếu cần). **Không** đưa email học sinh lên GitHub.
+   - Thuộc tính tập lệnh `BANK` (JSON): `{"bin":"970441","account":"<số tài khoản>","holder":"<TÊN IN HOA KHÔNG DẤU>","name":"VIB"}` – để hiện mã QR chuyển khoản.
    - `FEE_PER_SESSION` (mặc định 100000), `PAY_DAYS` (hạn thanh toán sau cuối tháng).
 3. Chọn hàm **kiemTraBuoiHoc** → ▶ **Chạy**. Google hỏi quyền **xem lịch** → Cho phép. *Nhật ký thực thi* liệt kê các buổi tìm thấy
    của từng học sinh và các sự kiện chưa gắn với học sinh nào. Sửa `cal` hoặc tiêu đề sự kiện cho đến khi đúng.
@@ -183,6 +186,38 @@ không có trên ClassIn bị đánh dấu *Không thấy buổi này trên Clas
    Hoặc trong Apps Script chạy **guiHoaDonThangTruoc** để gửi hóa đơn tháng trước cho tất cả phụ huynh.
 3. Khi nhận tiền: bấm **Đánh dấu đã thanh toán** – hóa đơn của phụ huynh hiện *✓ Đã thanh toán*.
    Mọi hóa đơn đã gửi được ghi ở trang tính **Học phí**; đánh giá từng buổi ở trang tính **Buổi học**.
+
+## Tự động cập nhật Apps Script từ GitHub
+
+Mỗi khi `apps-script/Code.gs` trên nhánh **main** thay đổi, GitHub Actions tự đưa mã lên Apps Script và cập nhật bản triển khai
+web app (URL giữ nguyên) – không cần dán mã hay bấm *Phiên bản mới* nữa. File: `.github/workflows/deploy-apps-script.yml`.
+
+### Cài đặt (một lần, khoảng 15 phút)
+
+1. **Chuyển thông tin riêng sang Thuộc tính tập lệnh** (bắt buộc làm TRƯỚC, vì mã từ GitHub không chứa mật khẩu/email):
+   Apps Script → ⚙️ **Cài đặt dự án** → *Thuộc tính tập lệnh* → thêm `TEACHER_KEY`, `TEACHER_EMAIL`, `PARENTS`, `BANK` (xem đầu `Code.gs`).
+2. **Bật Apps Script API:** https://script.google.com/home/usersettings → *Google Apps Script API* → **Bật**.
+3. **Lấy hai mã** (không phải bí mật):
+   - *Script ID*: Apps Script → ⚙️ Cài đặt dự án → *Mã tập lệnh*.
+   - *Deployment ID*: **Triển khai → Quản lý triển khai** → bản *Ứng dụng web* đang dùng → *Mã triển khai* (bắt đầu bằng `AKfy…`,
+     chính là đoạn giữa `/s/` và `/exec` trong URL ở `config.js`).
+4. **Đăng nhập clasp trên máy tính** (cần Node.js – tải ở https://nodejs.org nếu chưa có). Mở Terminal / PowerShell, chạy:
+   `npx @google/clasp@2.4.2 login` → trình duyệt mở ra → chọn tài khoản Google sở hữu Apps Script → **Cho phép**.
+   Lệnh tạo file `.clasprc.json` trong thư mục người dùng (Windows: `C:\Users\<tên>\.clasprc.json`, Mac: `~/.clasprc.json`).
+5. **Lưu vào GitHub:** repo → **Settings → Secrets and variables → Actions**:
+   - Tab *Secrets* → **New repository secret**: tên `CLASPRC_JSON`, giá trị = toàn bộ nội dung file `.clasprc.json`.
+     **Không** dán nội dung file này vào chat, email hay commit.
+   - Tab *Variables* → **New repository variable**: `APPS_SCRIPT_ID` = Script ID, `APPS_SCRIPT_DEPLOYMENT_ID` = Deployment ID.
+6. **Chạy thử:** tab **Actions** → *Deploy Apps Script* → **Run workflow** (nhánh main). Xanh ✓ là xong.
+   Sau đó trong Apps Script chạy **xemCauHinh** để chắc thông tin riêng vẫn đúng.
+
+### Lưu ý
+
+- Khi mã mới cần **quyền Google mới** (ví dụ lần đầu đọc Calendar), web app báo lỗi quyền cho đến khi bạn mở Apps Script,
+  chạy một hàm (ví dụ `kiemTraBuoiHoc`) và bấm **Cho phép**.
+- File `.clasprc.json` cho phép sửa các dự án Apps Script trong tài khoản Google của bạn. Muốn thu hồi:
+  https://myaccount.google.com/permissions → *clasp* → Xóa quyền truy cập, rồi xóa secret `CLASPRC_JSON`.
+- Đừng sửa mã trực tiếp trong trình soạn thảo Apps Script nữa: lần cập nhật sau từ GitHub sẽ ghi đè.
 
 ## Xem bài làm của học sinh
 

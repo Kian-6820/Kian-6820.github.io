@@ -1,0 +1,49 @@
+# Tự động đưa apps-script/Code.gs lên Google Apps Script và cập nhật bản triển khai web app (URL giữ nguyên).
+# Chạy khi apps-script/ trên nhánh main thay đổi, hoặc bấm "Run workflow" ở tab Actions.
+# Cần (Settings → Secrets and variables → Actions):
+#   Secret   CLASPRC_JSON               nội dung file ~/.clasprc.json sau khi chạy: npx @google/clasp@2.4.2 login
+#   Variable APPS_SCRIPT_ID             Script ID (Apps Script → Cài đặt dự án)
+#   Variable APPS_SCRIPT_DEPLOYMENT_ID  ID bản triển khai web app (Triển khai → Quản lý triển khai)
+name: Deploy Apps Script
+
+on:
+  push:
+    branches: [main]
+    paths: ['apps-script/Code.gs', 'apps-script/appsscript.json', '.github/workflows/deploy-apps-script.yml']
+  workflow_dispatch:
+
+concurrency: apps-script-deploy
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Cài clasp
+        run: npm install -g @google/clasp@2.4.2
+      - name: Đăng nhập và chọn dự án
+        env:
+          CLASPRC_JSON: ${{ secrets.CLASPRC_JSON }}
+          SCRIPT_ID: ${{ vars.APPS_SCRIPT_ID }}
+          DEPLOYMENT_ID: ${{ vars.APPS_SCRIPT_DEPLOYMENT_ID }}
+        run: |
+          if [ -z "$CLASPRC_JSON" ] || [ -z "$SCRIPT_ID" ] || [ -z "$DEPLOYMENT_ID" ]; then
+            echo "::error::Thiếu CLASPRC_JSON (secret), APPS_SCRIPT_ID hoặc APPS_SCRIPT_DEPLOYMENT_ID (variable). Xem apps-script/HUONG-DAN.md"; exit 1
+          fi
+          umask 077
+          printf '%s' "$CLASPRC_JSON" > ~/.clasprc.json
+          printf '{"scriptId":"%s","rootDir":"apps-script"}' "$SCRIPT_ID" > .clasp.json
+      - name: Đưa mã lên Apps Script
+        run: clasp push --force
+      - name: Cập nhật bản triển khai web app
+        env:
+          DEPLOYMENT_ID: ${{ vars.APPS_SCRIPT_DEPLOYMENT_ID }}
+        run: clasp deploy --deploymentId "$DEPLOYMENT_ID" --description "GitHub ${GITHUB_SHA::7}"
+      - name: Xóa thông tin đăng nhập
+        if: always()
+        run: rm -f ~/.clasprc.json

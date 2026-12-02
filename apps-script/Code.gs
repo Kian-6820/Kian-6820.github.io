@@ -1,20 +1,30 @@
 // ===== Lưu bài làm vào Google Sheet, gửi email cho giáo viên, trang và email báo cáo cho phụ huynh =====
 // Cách cài và cập nhật: xem apps-script/HUONG-DAN.md
-// Không đưa mật khẩu, mã phụ huynh hay email trong file này lên GitHub.
+// File này được tự động đưa lên Apps Script từ GitHub (xem HUONG-DAN.md, mục "Tự động cập nhật Apps Script").
 
-// ===================== CẤU HÌNH – chỉ cần sửa phần này =====================
+// ===================== THÔNG TIN RIÊNG: điền trong Thuộc tính tập lệnh, KHÔNG điền ở đây =====================
+// Apps Script → ⚙️ Cài đặt dự án → Thuộc tính tập lệnh. Repo GitHub công khai nên mật khẩu, email, mã phụ huynh,
+// tài khoản ngân hàng chỉ nằm trong Thuộc tính tập lệnh:
+//   TEACHER_KEY    mật khẩu giáo viên (trang teacher.html)
+//   TEACHER_EMAIL  email giáo viên: nhận email mỗi bài nộp, bản sao báo cáo tuần và hóa đơn
+//   PARENTS        danh sách phụ huynh dạng JSON, ví dụ
+//                  [{"key":"<mã 20 ký tự – chạy taoMaPhuHuynh>","name":"Bố","email":"bo@gmail.com","students":["tan","nha"]}]
+//                  key = mã bí mật trong link trang phụ huynh; students = mã học sinh (giống data/catalog.js)
+//   BANK           tài khoản nhận học phí dạng JSON (xem mục BANK bên dưới), ví dụ
+//                  {"bin":"970441","account":"0123456789","holder":"NGUYEN VAN A","name":"VIB"}
+//   ZOOM_ACCOUNT_ID, ZOOM_CLIENT_ID, ZOOM_CLIENT_SECRET   (không bắt buộc) kết nối Zoom
+// Chạy hàm xemCauHinh để kiểm tra đã điền đúng chưa.
+const PROPS_ = PropertiesService.getScriptProperties().getProperties();
+function propJson_(name, dflt) {
+  try { return PROPS_[name] ? JSON.parse(PROPS_[name]) : dflt; } catch (e) { console.error('Thuộc tính ' + name + ' không đúng JSON: ' + e); return dflt; }
+}
+const TEACHER_KEY = String(PROPS_.TEACHER_KEY || '').trim();
+const TEACHER_EMAIL = String(PROPS_.TEACHER_EMAIL || '').trim();
+const PARENTS = propJson_('PARENTS', []).filter(function (P) { return P && typeof P.key === 'string' && P.key.length >= 16 && Array.isArray(P.students); });
+// Mật khẩu giáo viên đúng? (chưa đặt TEACHER_KEY thì không ai đăng nhập được)
+function isTeacher_(k) { return TEACHER_KEY.length >= 4 && String(k || '') === TEACHER_KEY; }
 
-// Mật khẩu giáo viên (dùng ở trang teacher.html)
-const TEACHER_KEY = 'doi-mat-khau-nay';
-
-// Email giáo viên: nhận email mỗi bài nộp và bản sao báo cáo hằng tuần. Để '' nếu không muốn nhận.
-const TEACHER_EMAIL = '';
-
-// Phụ huynh. key = mã bí mật trong link trang phụ huynh (chữ thường và số, 16 ký tự trở lên – chạy hàm taoMaPhuHuynh để tạo).
-// email = nơi nhận báo cáo Chủ nhật 20:00. students = mã học sinh (giống data/catalog.js).
-const PARENTS = [
-  { key: 'doi-ma-phu-huynh', name: 'Bố', email: '', students: ['tan', 'nha'] }
-];
+// ===================== CẤU HÌNH CHUNG – sửa trên GitHub =====================
 
 // Học sinh: tên, và các cách học sinh từng tự gõ tên (để nhận cả những bài nộp trước khi có mã học sinh).
 // cal = cách nhận ra buổi học của em trên Google Calendar: từ có trong tiêu đề sự kiện (ví dụ 'Tan'),
@@ -37,11 +47,10 @@ const CALENDAR_ID = 'primary';
 const ZOOM_MIN_MINUTES = 15;
 // Hạn thanh toán: số ngày sau ngày cuối tháng.
 const PAY_DAYS = 5;
-// Tài khoản nhận học phí, hiện trên hóa đơn kèm mã QR chuyển khoản (VietQR).
+// Tài khoản nhận học phí (Thuộc tính tập lệnh BANK), hiện trên hóa đơn kèm mã QR chuyển khoản (VietQR).
 // bin = mã ngân hàng: VIB 970441, Vietcombank 970436, Techcombank 970407, MB 970422, ACB 970416, VietinBank 970415, BIDV 970418, TPBank 970423, VPBank 970432.
-// Để account: '' nếu không muốn hiện.
-const BANK = { bin: '', account: '', holder: '', name: '' };
-// Zoom: điền ZOOM_ACCOUNT_ID, ZOOM_CLIENT_ID, ZOOM_CLIENT_SECRET trong Cài đặt dự án → Thuộc tính tập lệnh (không điền ở đây).
+// holder = tên chủ tài khoản IN HOA không dấu. Không có BANK = không hiện phần chuyển khoản.
+const BANK = Object.assign({ bin: '', account: '', holder: '', name: '' }, propJson_('BANK', {}));
 
 // ============================================================================
 
@@ -227,7 +236,7 @@ function submit_(o) {
 
 // Giáo viên lưu nhận xét tuần (trang teacher.html) – ghi đè nếu tuần đó đã có nhận xét
 function saveComment_(o) {
-  if ((o.key || '') !== TEACHER_KEY) return { ok: false, error: 'key' };
+  if (!isTeacher_(o.key)) return { ok: false, error: 'key' };
   if (!STUDENTS[o.sid] || !/^\d{4}-\d{2}-\d{2}$/.test(o.week || '')) return { ok: false, error: 'data' };
   const week = monday_(o.week), text = text_(o.text, 3000);
   const lock = LockService.getScriptLock();
@@ -252,12 +261,12 @@ function doGet(e) {
   if (p.invoice) {
     try {
       if (p.parent) return json_(parentInvoice_(p.parent, p.invoice));
-      if ((p.key || '') === TEACHER_KEY) return json_(teacherInvoices_(p.invoice));
+      if (isTeacher_(p.key)) return json_(teacherInvoices_(p.invoice));
     } catch (err) { console.error(err); return json_({ ok: false, error: 'server', message: String(err && err.message || err).slice(0, 300) }); }
     return json_({ ok: false, error: 'key' });
   }
   if (p.parent) return json_(parentData_(p.parent));
-  if ((p.key || '') !== TEACHER_KEY) return json_({ ok: false, error: 'key' });
+  if (!isTeacher_(p.key)) return json_({ ok: false, error: 'key' });
   return json_({ ok: true, rows: rows_(), comments: comments_() });
 }
 
@@ -389,17 +398,17 @@ function installWeeklyTrigger() {
 
 // ===== CHẠY THỬ: gửi một email bài nộp mẫu cho giáo viên (cấp quyền gửi email) =====
 function testEmail() {
-  if (!TEACHER_EMAIL) throw new Error('Hãy điền email của bạn vào dòng TEACHER_EMAIL ở đầu file rồi bấm Lưu.');
+  if (!TEACHER_EMAIL) throw new Error('Hãy thêm thuộc tính TEACHER_EMAIL (email của bạn) trong Cài đặt dự án → Thuộc tính tập lệnh.');
   const r = mail_({ n: 'Học sinh thử', i: 'test', title: 'Email thử nghiệm', t: 8, x: 10, ts: Date.now(), wr: '' }, 'A:5 B:3', '2, 7', SITE_URL);
   console.log('Kết quả gửi email tới ' + TEACHER_EMAIL + ': ' + r + '. Còn gửi được khoảng ' + MailApp.getRemainingDailyQuota() + ' email hôm nay.');
 }
 
-// ===== TIỆN ÍCH: tạo mã phụ huynh ngẫu nhiên (xem kết quả ở Nhật ký thực thi, rồi chép vào PARENTS) =====
+// ===== TIỆN ÍCH: tạo mã phụ huynh ngẫu nhiên (xem kết quả ở Nhật ký thực thi, rồi chép vào thuộc tính PARENTS) =====
 function taoMaPhuHuynh() {
   const c = 'abcdefghijkmnpqrstuvwxyz23456789';
   let k = '';
   for (let i = 0; i < 20; i++) k += c[Math.floor(Math.random() * c.length)];
-  console.log('Mã phụ huynh mới: ' + k + '\nLink: ' + SITE_URL + 'phuhuynh.html#k=' + k);
+  console.log('Mã phụ huynh mới: ' + k + '\nLink: ' + SITE_URL + 'phuhuynh.html#k=' + k + '\nChép mã vào "key" trong thuộc tính PARENTS.');
 }
 
 // =====================================================================================
@@ -440,7 +449,7 @@ function sessionNotes_() {
 
 // Giáo viên lưu đánh giá / nội dung / tính phí của một buổi (trang teacher.html)
 function saveSession_(o) {
-  if ((o.key || '') !== TEACHER_KEY) return { ok: false, error: 'key' };
+  if (!isTeacher_(o.key)) return { ok: false, error: 'key' };
   if (!STUDENTS[o.sid] || !/^\d{4}-\d{2}-\d{2}$/.test(o.date || '')) return { ok: false, error: 'data' };
   const bill = ['Có', 'Không'].indexOf(o.bill) >= 0 ? o.bill : '';
   const rating = Math.max(0, Math.min(5, Math.round(Number(o.rating) || 0)));
@@ -569,7 +578,7 @@ function classinRecords_(ctx) {
 }
 // teacher.html: lưu danh sách buổi đã đọc từ ClassIn (ghi đè buổi trùng ngày + giờ)
 function saveClassin_(o) {
-  if ((o.key || '') !== TEACHER_KEY) return { ok: false, error: 'key' };
+  if (!isTeacher_(o.key)) return { ok: false, error: 'key' };
   if (!STUDENTS[o.sid] || !Array.isArray(o.items)) return { ok: false, error: 'data' };
   const items = o.items.slice(0, 300).filter(function (x) { return x && /^\d{4}-\d{2}-\d{2}$/.test(x.date) && /^\d{1,2}:\d{2}$/.test(x.time); });
   const num = function (v, max) { v = Math.round(Number(v)); return isFinite(v) && v >= 0 ? Math.min(v, max) : ''; };
@@ -890,7 +899,7 @@ function parentByKey_(k) { return PARENTS.find(function (x) { return x.key === k
 
 // teacher.html: gửi hóa đơn cho một phụ huynh
 function mailInvoice_(o) {
-  if ((o.key || '') !== TEACHER_KEY) return { ok: false, error: 'key' };
+  if (!isTeacher_(o.key)) return { ok: false, error: 'key' };
   const P = parentByKey_(o.pkey);
   if (!P || !monthOf_(o.month)) return { ok: false, error: 'data' };
   try { return sendInvoice_(P, ctx_(o.month), !!o.preview); } catch (err) { console.error(err); return { ok: false, error: String(err.message || err).slice(0, 300) }; }
@@ -898,7 +907,7 @@ function mailInvoice_(o) {
 
 // teacher.html: đánh dấu đã/chưa thanh toán
 function setPaid_(o) {
-  if ((o.key || '') !== TEACHER_KEY) return { ok: false, error: 'key' };
+  if (!isTeacher_(o.key)) return { ok: false, error: 'key' };
   const P = parentByKey_(o.pkey);
   if (!P || !monthOf_(o.month)) return { ok: false, error: 'data' };
   upsertFee_(invoice_(P, ctx_(o.month)), { 6: o.paid ? 'Đã thanh toán' : 'Chưa thanh toán' });
@@ -953,4 +962,17 @@ function installMonthlyInvoiceTrigger() {
   ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'monthlyInvoicePreview') ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('monthlyInvoicePreview').timeBased().onMonthDay(1).atHour(8).create();
   console.log('Đã cài lịch: 8:00–9:00 ngày 1 hằng tháng gửi bản xem thử hóa đơn tháng trước tới ' + (TEACHER_EMAIL || '(chưa điền TEACHER_EMAIL)'));
+}
+
+// ===== KIỂM TRA: xem cấu hình đã điền trong Thuộc tính tập lệnh (mật khẩu chỉ hiện độ dài) =====
+function xemCauHinh() {
+  const out = [];
+  out.push('TEACHER_KEY: ' + (TEACHER_KEY ? 'đã đặt (' + TEACHER_KEY.length + ' ký tự)' : 'CHƯA ĐẶT – trang giáo viên sẽ không đăng nhập được'));
+  out.push('TEACHER_EMAIL: ' + (TEACHER_EMAIL || 'CHƯA ĐẶT'));
+  if (PROPS_.PARENTS && !PARENTS.length) out.push('PARENTS: có nhưng không đọc được (sai JSON, hoặc key ngắn hơn 16 ký tự)');
+  out.push('PARENTS: ' + (PARENTS.length ? PARENTS.map(function (P) { return P.name + ' <' + (P.email || 'chưa có email') + '> học sinh ' + P.students.join(', ') + ' · link ' + SITE_URL + 'phuhuynh.html#k=' + P.key; }).join('\n  ') : 'CHƯA ĐẶT'));
+  out.push('BANK: ' + (BANK.account ? BANK.name + ' ' + BANK.account + ' ' + BANK.holder + (BANK.bin ? ' (mã ' + BANK.bin + ')' : ' – thiếu bin, không có QR') : 'chưa đặt (hóa đơn không hiện chuyển khoản)'));
+  out.push('Zoom: ' + (zoomConf_() ? 'đã điền khóa' : 'chưa kết nối'));
+  out.push('Múi giờ dự án: ' + Session.getScriptTimeZone());
+  console.log(out.join('\n'));
 }
