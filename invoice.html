@@ -54,7 +54,7 @@ function stars(n){return n?`<span class="star">${'★'.repeat(n)}${'☆'.repeat(
 function student(s,v){
  const sm=s.summary,done=s.sessions.filter(x=>x.status!=='future'),up=s.sessions.filter(x=>x.status==='future');
  const row=(x,i)=>`<tr class="${x.counted?'':'off'}"><td>${x.counted?i:''}</td>
-  <td style="white-space:nowrap"><b>${wd(x.date)}, ${dm(x.date)}</b>${x.time?`<div class="ld">${esc(x.time)}</div>`:''}${x.zoomMin!=null?`<div class="ld">Zoom ${x.zoomMin}′</div>`:''}</td>
+  <td style="white-space:nowrap"><b>${wd(x.date)}, ${dm(x.date)}</b>${x.time?`<div class="ld">${esc(x.time)}</div>`:''}${x.zoomMin!=null?`<div class="ld">${esc(x.via||'Zoom')} ${x.zoomMin}′${x.present?' · có mặt '+esc(x.present):''}</div>`:''}</td>
   <td><div class="lt">${x.lesson.k?esc(x.lesson.k)+' · ':''}${x.lesson.link?`<a href="${esc(x.lesson.link)}" target="_blank" rel="noopener">${esc(x.lesson.title)}</a>`:esc(x.lesson.title)}</div>
    ${x.lesson.desc?`<div class="ld">${esc(x.lesson.desc)}</div>`:''}
    ${x.lesson.pts&&x.lesson.pts.length?`<ul class="pts">${x.lesson.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}
@@ -95,7 +95,7 @@ function render(v,key){
   ${v.paid?'':`<dt>Hạn thanh toán</dt><dd>${dmy(v.due)}</dd>`}
   <dt>Đơn giá</dt><dd>${vnd(v.fee)} / buổi, tính theo số buổi học thực tế</dd></dl>
   ${v.provisional?'<p class="mut">Tháng chưa kết thúc: số buổi và học phí sẽ còn thay đổi.</p>':''}
-  <p class="mut" style="font-size:.8rem">Số buổi lấy từ ${esc(v.calendar)}${v.zoom?', đối chiếu thời lượng phòng học Zoom':''}. Buổi nghỉ hoặc không diễn ra không tính phí.</p></div>
+  <p class="mut" style="font-size:.8rem">Số buổi lấy từ ${esc(v.calendar)}${v.students.some(s=>s.platform==='classin')?', đối chiếu lịch sử lớp học ClassIn':''}${v.zoom?', đối chiếu thời lượng phòng học Zoom':''}. Buổi nghỉ hoặc không diễn ra không tính phí.</p></div>
  ${v.students.map(s=>student(s,v)).join('')}
  <div class="card tot"><h2>🧾 Tổng học phí</h2><table>
   ${v.students.map(s=>`<tr><td>${esc(s.name)} – ${esc(s.group.name)}</td><td class="r">${s.count} buổi × ${vnd(v.fee)}</td><td class="r"><b>${vnd(s.amount)}</b></td></tr>`).join('')}

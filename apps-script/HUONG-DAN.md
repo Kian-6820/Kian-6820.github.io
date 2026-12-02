@@ -161,9 +161,23 @@ rồi tính **học phí = số buổi thực tế × 100.000 ₫** và tạo h�
   thì buổi mới bị *Không tính*. Muốn xem tháng trước, chạy hàm **kiemTraThangTruoc**.
 - Lưu ý: cuộc họp Zoom miễn phí tự ngắt sau 40 phút; buổi 45 phút bị ngắt rồi mở lại vẫn được tính (chỉ cần trùng giờ học từ 15 phút).
 
+### Học sinh học trên ClassIn (Tan)
+
+ClassIn chỉ cấp API cho tài khoản tổ chức (trường), nên dùng cách **dán lịch sử buổi học**. Trong `STUDENTS`, học sinh có
+`platform: 'classin'` (Tan đã đặt sẵn) được kiểm tra bằng ClassIn thay cho Zoom.
+
+1. Trên ClassIn mở danh sách buổi học của lớp (ví dụ *2026-11 (7) · Titan's Place-Lessons-101 · Lesson | Ended 11/3 Tue 19:00 Start (40min) · Present 1/1*).
+2. Bôi đen cả danh sách của tháng (gồm dòng *2026-11* ở đầu), **Ctrl+C**.
+3. `teacher.html` → **🧾 Buổi học & học phí** → chọn tháng → mục **📋 Dán lịch sử buổi học ClassIn** dưới tên học sinh → dán → **Đọc**
+   → kiểm tra bảng → **Lưu vào Google Sheet**. Dán lại nhiều lần không bị trùng (lưu ở trang tính **ClassIn**).
+
+Cách tính: buổi trên Google Calendar được ghép với buổi ClassIn cùng ngày; buổi có trên ClassIn mà không có trên lịch vẫn được thêm vào.
+Buổi **vắng mặt** (Present 0/1) hoặc ngắn hơn `ZOOM_MIN_MINUTES` phút thì không tính. Khi đã dán dữ liệu tháng đó, buổi trên lịch mà
+không có trên ClassIn bị đánh dấu *Không thấy buổi này trên ClassIn*. Chưa dán thì tính theo Calendar.
+
 ### Hằng tháng
 
-1. Sau mỗi buổi (hoặc cuối tháng): `teacher.html` → **🧾 Buổi học & học phí** → chọn tháng → mỗi buổi chọn **Đánh giá**,
+1. Cuối tháng: dán lịch sử ClassIn của Tan (mục trên). Sau mỗi buổi (hoặc cuối tháng): `teacher.html` → **🧾 Buổi học & học phí** → chọn tháng → mỗi buổi chọn **Đánh giá**,
    viết **Nhận xét buổi**, bấm **Lưu**. Kiểm tra các buổi *Không tính* (nghỉ, không thấy Zoom) và sửa ô *Tính phí* nếu cần.
 2. Bấm **Mở hóa đơn** để xem lại, **Gửi thử cho tôi**, rồi **Gửi phụ huynh** (email kèm QR, cc giáo viên).
    Hoặc trong Apps Script chạy **guiHoaDonThangTruoc** để gửi hóa đơn tháng trước cho tất cả phụ huynh.
