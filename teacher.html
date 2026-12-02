@@ -91,7 +91,7 @@ function feeDraw(k){const b=document.getElementById('fb'),m=FEE.month;
   <span><a class="btn vb" target="_blank" rel="noopener" href="invoice.html#k=${encodeURIComponent(v.key)}&m=${m}">Mở hóa đơn</a>
   <button class="vb" data-mail="${pi}" data-pv="1">Gửi thử cho tôi</button> <button class="vb pri" data-mail="${pi}">Gửi phụ huynh${v.email?'':' (chưa có email)'}</button>
   <button class="vb" data-paid="${pi}">${v.paid?'Bỏ đánh dấu':'Đánh dấu đã thanh toán'}</button></span></div>
-  <div class="mut" data-pm="${pi}">${v.sent?'Đã gửi lúc '+fmt(v.sent):''}</div>
+  <div class="mut" data-pm="${pi}">${v.sent?'Đã gửi hóa đơn lúc '+fmt(v.sent):''}${v.receipt?' · biên nhận lúc '+fmt(v.receipt):''}${v.received?' · đã nhận '+FP(v.received):''}</div>
   ${v.students.map(s=>`<div class="fee-s">${esc(s.group.icon)} ${esc(s.name)}: ${s.count} buổi = ${FP(s.amount)}${s.summary.upcoming?` <span class="mut">· còn ${s.summary.upcoming} buổi chưa học</span>`:''}</div>
    ${s.sessions.map(x=>`<div class="ses-r ${x.counted?'':'off'}" data-sid="${esc(s.id)}" data-date="${x.date}">
     <div><b>${dmS(x.date)}</b><div class="mut">${esc(x.time)}${x.zoomMin!=null?' · '+esc(x.via||'Zoom')+' '+x.zoomMin+'′':''}${x.present?' · có mặt '+esc(x.present):''}</div>${x.src==='ClassIn'?'<div class="mut">(từ ClassIn)</div>':''}<div>${x.counted?'<span class="okc">Tính phí</span>':x.status==='future'?'<span class="mut">Chưa học</span>':'<span class="flag">Không tính</span>'}</div></div>
@@ -122,6 +122,6 @@ function feeDraw(k){const b=document.getElementById('fb'),m=FEE.month;
   btn.disabled=true;pm.textContent='Đang gửi…';post({action:'invoiceMail',pkey:v.key,month:FEE.month,preview:pv})
   .then(j=>{if(!j.ok)throw j.error;pm.textContent=`✅ Đã gửi tới ${j.to}: ${j.count} buổi, ${FP(j.total)}`}).catch(e=>pm.textContent='Chưa gửi được: '+e).then(()=>btn.disabled=false)});
  b.querySelectorAll('[data-paid]').forEach(btn=>btn.onclick=()=>{const v=FEE.invoices[+btn.dataset.paid];btn.disabled=true;
-  post({action:'paid',pkey:v.key,month:FEE.month,paid:!v.paid}).then(j=>{if(!j.ok)throw j.error;feeLoad(k)}).catch(()=>{alert('Chưa lưu được.');btn.disabled=false})})}
+  post({action:'paid',pkey:v.key,month:FEE.month,paid:!v.paid}).then(j=>{if(!j.ok)throw j.error;if(j.receipt)alert('Đã đánh dấu đã thanh toán. Biên nhận: '+j.receipt);feeLoad(k)}).catch(()=>{alert('Chưa lưu được.');btn.disabled=false})})}
 gsUI();draw();
 </script></body></html>

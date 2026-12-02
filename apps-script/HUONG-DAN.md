@@ -188,6 +188,30 @@ mà không có trên ClassIn bị đánh dấu *Không thấy buổi này trên 
 3. Khi nhận tiền: bấm **Đánh dấu đã thanh toán** – hóa đơn của phụ huynh hiện *✓ Đã thanh toán*.
    Mọi hóa đơn đã gửi được ghi ở trang tính **Học phí**; đánh giá từng buổi ở trang tính **Buổi học**.
 
+## Xác nhận thanh toán học phí
+
+### Thủ công
+`teacher.html` → **🧾 Buổi học & học phí** → **Đánh dấu đã thanh toán**. Hệ thống ghi *Đã thanh toán* ở trang tính **Học phí**,
+hóa đơn của phụ huynh hiện **✓ ĐÃ THANH TOÁN**, và gửi **email biên nhận** cho phụ huynh (cc giáo viên, chỉ gửi một lần cho mỗi hóa đơn).
+
+### Tự động từ thông báo của app ngân hàng (điện thoại Android)
+Nội dung chuyển khoản trong mã QR có mã hóa đơn (ví dụ `HP202611-01 TAN NHA`). Điện thoại chuyển thông báo tiền về của app VIB
+tới Apps Script; thấy mã hóa đơn và đủ tiền thì tự đánh dấu đã thanh toán và gửi biên nhận. Thiếu tiền → email báo giáo viên kiểm tra.
+Mọi thông báo nhận được ghi ở trang tính **Thanh toán**.
+
+1. Apps Script: chạy hàm **taoMaThanhToan** → Nhật ký thực thi hiện mã và **địa chỉ nhận thông báo**.
+   Thêm thuộc tính tập lệnh `PAYMENT_SECRET` = mã đó. (Chưa có thuộc tính này thì địa chỉ không nhận gì.)
+2. Điện thoại Android: cài **MacroDroid** (Google Play, miễn phí) → *Add Macro*:
+   - **Trigger:** *Device Events → Notification → Notification Received* → chọn app **MyVIB** → *Text content: Any*.
+   - **Action:** *Web Interactions → HTTP Request* → Method **POST** → URL = địa chỉ ở bước 1 →
+     *Content type* `application/json` → Body: `{"text":"[notification_title] [notification]"}` (chèn biến bằng nút *…*).
+   - Cho MacroDroid quyền *Notification access* và tắt tối ưu pin cho MacroDroid.
+3. Thử: chuyển 1.000 ₫ vào tài khoản với nội dung có mã hóa đơn → trang tính **Thanh toán** có một dòng mới
+   (báo *chưa đủ*, bạn nhận email kiểm tra).
+
+Dịch vụ webhook ngân hàng (SePay, Casso…) cũng gửi được vào cùng địa chỉ (đọc trường `content`, `transferAmount`, `transferType`).
+Điện thoại iPhone không cho app đọc thông báo của app khác: dùng cách thủ công hoặc dịch vụ webhook.
+
 ## Tự động cập nhật Apps Script từ GitHub
 
 Mỗi khi `apps-script/Code.gs` trên nhánh **main** thay đổi, GitHub Actions tự đưa mã lên Apps Script và cập nhật bản triển khai
