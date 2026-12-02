@@ -11,6 +11,7 @@ lesson.html     Bài giảng: lesson.html?id=<id>  → đọc data/lesson-<id>.j
 schedule.html   Lộ trình lớp B1                  → đọc data/b1-plan.js
 teacher.html    Bảng điểm, nhận xét tuần cho phụ huynh
 phuhuynh.html   Trang theo dõi cho phụ huynh (link riêng có mã bí mật)
+invoice.html    Hóa đơn học phí tháng: buổi học thực tế, nội dung, điểm, đánh giá, QR chuyển khoản
 
 config.js       Cấu hình giao diện: tiêu đề, ảnh nền, màu, số phiên bản  ← thường chỉ sửa file này
 theme.js        Áp dụng cấu hình (không cần sửa)
@@ -62,6 +63,11 @@ từ các bài học sinh đã nộp trên máy của em đó.
 
 Trang `phuhuynh.html` và email báo cáo Chủ nhật 20:00: xem mục *Trang phụ huynh* trong
 [apps-script/HUONG-DAN.md](apps-script/HUONG-DAN.md).
+
+## Hóa đơn học phí
+
+Học phí = số buổi thực tế trong tháng (Google Calendar, đối chiếu Zoom) × 100.000 ₫. Cài đặt và cách dùng: mục
+*Hóa đơn học phí hằng tháng* trong [apps-script/HUONG-DAN.md](apps-script/HUONG-DAN.md).
 
 ## Bảng điểm qua Google Sheet
 

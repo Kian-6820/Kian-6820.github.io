@@ -1,10 +1,18 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Bảng điểm</title>
 <link rel="stylesheet" href="style.css">
-<style>a.btn.vb{padding:4px 12px;font-size:.85rem;white-space:nowrap;margin:0}main{max-width:1100px}</style><script src="config.js"></script><script src="theme.js"></script><script>document.write('<script src="data/catalog.js?v='+((window.SITE||{}).version||'')+'"><\/script>')</script></head><body><main>
+<style>a.btn.vb{padding:4px 12px;font-size:.85rem;white-space:nowrap;margin:0}main{max-width:1100px}
+.fee-p{border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin:12px 0}
+.fee-p h3{margin:0 0 6px;font-size:1.05rem}.fee-s{margin:10px 0 4px;font-weight:800}
+.ses-r{border-top:1px dashed var(--bd);padding:8px 0;display:grid;grid-template-columns:120px 1fr;gap:6px 12px}
+.ses-r.off{opacity:.65}.ses-r .ed{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start}
+.ses-r .ed textarea{flex:1 1 260px;min-height:2.4em}.ses-r .ed input{flex:1 1 200px}
+.flag{color:#b45309;font-size:.82rem}.okc{color:var(--ok);font-weight:800}
+@media(max-width:600px){.ses-r{grid-template-columns:1fr}.ses-r .ed{grid-column:1}}</style><script src="config.js"></script><script src="theme.js"></script><script>document.write('<script src="data/catalog.js?v='+((window.SITE||{}).version||'')+'"><\/script>')</script></head><body><main>
 <div class="row"><a href="index.html">← Trang chủ</a></div><h1>Bảng điểm</h1>
 <div class="card" id="gs"></div>
 <div class="card" id="cmc" hidden></div>
+<div class="card" id="fee" hidden></div>
 <div class="card"><b>Thêm bằng mã kết quả</b><div class="mut">Mỗi mã một dòng. Dữ liệu chỉ lưu trên trình duyệt của bạn.</div><textarea id="pc" class="t wide" rows="3" style="max-width:100%"></textarea><button class="pri" id="ad">Thêm vào bảng</button> <span class="mut" id="pm"></span></div>
 <div class="card sc"><div class="row"><select id="fl" class="t"></select><span><button id="cv">Tải CSV</button> <button id="cl">Xóa tất cả</button></span></div><div id="bt"></div></div></main>
 <script>
@@ -44,7 +52,7 @@ function gsLoad(){const k=document.getElementById('tk').value.trim(),m=document.
   if(!j.ok){m.textContent=j.error==='key'?'Sai mật khẩu.':'Lỗi khi tải.';return}
   try{localStorage.setItem('tkey',k)}catch(e){}
   let n=0;(j.rows||[]).map(toRow).forEach(r=>{const y=rows.find(y=>y.n===r.n&&y.i===r.i&&y.ts===r.ts);if(y){if(!y.a&&r.a)y.a=r.a}else if(r.i){rows.push(r);n++}});put();
-  m.textContent=`Đã tải ${j.rows.length} bài (${n} bài mới).`;draw();CMS=j.comments||[];cmUI(k)}).catch(()=>m.textContent='Không kết nối được Google Sheet.')}
+  m.textContent=`Đã tải ${j.rows.length} bài (${n} bài mới).`;draw();CMS=j.comments||[];cmUI(k);feeUI(k)}).catch(()=>m.textContent='Không kết nối được Google Sheet.')}
 // ===== Nhận xét tuần (gửi cho phụ huynh trong email Chủ nhật 20:00) =====
 let CMS=[];const STU=((window.CATALOG||{}).students)||[];
 const p2=n=>String(n).padStart(2,'0'),isoD=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
@@ -63,5 +71,68 @@ function cmUI(k){const c=document.getElementById('cmc');if(!STU.length)return;c.
   fetch(SHEET,{method:'POST',body:JSON.stringify({action:'comment',key:k,sid:cs.value,week:cw.value,text:ct.value.trim()})}).then(r=>r.json()).then(j=>{
    if(!j.ok)throw j.error;const x=CMS.find(c=>c.sid===cs.value&&c.week===cw.value);if(x)x.text=ct.value.trim();else CMS.push({sid:cs.value,week:cw.value,text:ct.value.trim()});m.textContent='✅ Đã lưu.'})
   .catch(e=>m.textContent=e==='key'?'Sai mật khẩu.':'Chưa lưu được. Kiểm tra mạng, hoặc Apps Script chưa cập nhật bản mới.').then(()=>b.disabled=false)}}
+// ===== Buổi học, đánh giá từng buổi và hóa đơn học phí =====
+const FP=n=>Math.round(n).toLocaleString('vi-VN')+' ₫',WDs=['CN','T2','T3','T4','T5','T6','T7'];
+const dmS=t=>{const p=t.split('-');return WDs[new Date(t+'T00:00:00').getDay()]+' '+p[2]+'/'+p[1]};
+const mShift=k=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+k);return d.getFullYear()+'-'+p2(d.getMonth()+1)};
+let FEE=null;
+function feeUI(k){const c=document.getElementById('fee');c.hidden=false;
+ c.innerHTML=`<b>🧾 Buổi học & học phí</b><div class="mut">Số buổi lấy từ Google Calendar, đối chiếu Zoom (nếu đã kết nối) hoặc lịch sử ClassIn (dán ở dưới tên học sinh). Đánh giá từng buổi, chỉnh buổi tính phí, rồi gửi hóa đơn cho phụ huynh.</div>
+ <div class="row" style="justify-content:flex-start;margin-top:8px"><select id="fm" class="t">${[0,-1,-2].map(i=>{const m=mShift(i);return `<option value="${m}">${i?i===-1?'Tháng trước':'Tháng '+m.slice(5)+'/'+m.slice(0,4):'Tháng này'} (${m.slice(5)}/${m.slice(0,4)})</option>`}).join('')}</select>
+ <button id="fl2">Tải buổi học</button><span class="mut" id="fmm"></span></div><div id="fb"></div>`;
+ document.getElementById('fl2').onclick=()=>feeLoad(k);document.getElementById('fm').onchange=()=>feeLoad(k);feeLoad(k)}
+function feeLoad(k){const m=document.getElementById('fm').value,st=document.getElementById('fmm');st.textContent='Đang đối chiếu lịch…';
+ fetch(SHEET+(SHEET.includes('?')?'&':'?')+'key='+encodeURIComponent(k)+'&invoice='+m).then(r=>r.json()).then(j=>{
+  if(!j.ok){st.textContent=j.error==='key'?'Sai mật khẩu.':'Lỗi: '+(j.message||j.error||'Apps Script chưa cập nhật bản mới.');return}
+  FEE=j;st.textContent=(j.calendar?'Google Calendar':'Lịch trên website')+(j.zoom?' + Zoom':' · chưa kết nối Zoom');feeDraw(k)})
+ .catch(()=>st.textContent='Không kết nối được Apps Script.')}
+function feeDraw(k){const b=document.getElementById('fb'),m=FEE.month;
+ b.innerHTML=FEE.invoices.map((v,pi)=>`<div class="fee-p"><div class="row"><h3>${esc(v.parent)} · ${esc(v.no)} · ${FP(v.total)} <span class="mut">(${v.count} buổi)</span>${v.paid?' <span class="okc">✓ Đã thanh toán</span>':''}</h3>
+  <span><a class="btn vb" target="_blank" rel="noopener" href="invoice.html#k=${encodeURIComponent(v.key)}&m=${m}">Mở hóa đơn</a>
+  <button class="vb" data-mail="${pi}" data-pv="1">Gửi thử cho tôi</button> <button class="vb pri" data-mail="${pi}">Gửi phụ huynh${v.email?'':' (chưa có email)'}</button>
+  <button class="vb" data-paid="${pi}">${v.paid?'Bỏ đánh dấu':'Đánh dấu đã thanh toán'}</button></span></div>
+  <div class="mut" data-pm="${pi}">${v.sent?'Đã gửi lúc '+fmt(v.sent):''}</div>
+  ${v.students.map(s=>`<div class="fee-s">${esc(s.group.icon)} ${esc(s.name)}: ${s.count} buổi = ${FP(s.amount)}${s.summary.upcoming?` <span class="mut">· còn ${s.summary.upcoming} buổi chưa học</span>`:''}</div>
+   ${s.sessions.map(x=>`<div class="ses-r ${x.counted?'':'off'}" data-sid="${esc(s.id)}" data-date="${x.date}">
+    <div><b>${dmS(x.date)}</b><div class="mut">${esc(x.time)}${x.zoomMin!=null?' · '+esc(x.via||'Zoom')+' '+x.zoomMin+'′':''}${x.present?' · có mặt '+esc(x.present):''}</div>${x.src==='ClassIn'?'<div class="mut">(từ ClassIn)</div>':''}<div>${x.counted?'<span class="okc">Tính phí</span>':x.status==='future'?'<span class="mut">Chưa học</span>':'<span class="flag">Không tính</span>'}</div></div>
+    <div>${x.lesson.k?'<b>'+esc(x.lesson.k)+'</b> · ':''}${esc(x.lesson.title)}${x.score?` · điểm <b>${x.score.t}/${x.score.x}</b>`:''}${x.flag?`<div class="flag">${esc(x.flag)}</div>`:''}</div>
+    <div class="ed"><select class="t" data-f="bill" title="Tính phí"><option value="">Tính phí: tự động</option><option ${x.bill==='Có'?'selected':''}>Có</option><option ${x.bill==='Không'?'selected':''}>Không</option></select>
+     <select class="t" data-f="rating">${['Đánh giá…','1 ★ Cần cố gắng','2 ★★ Trung bình','3 ★★★ Khá','4 ★★★★ Tốt','5 ★★★★★ Xuất sắc'].map((t,i)=>`<option value="${i}" ${x.rating===i?'selected':''}>${t}</option>`).join('')}</select>
+     <textarea class="t" data-f="note" rows="1" placeholder="Nhận xét buổi học (phụ huynh xem trên hóa đơn)">${esc(x.note)}</textarea>
+     <input class="t" data-f="content" placeholder="Nội dung (để trống = theo giáo án)" value="${esc(x.custom)}">
+     <button class="vb" data-save>Lưu</button><span class="mut" data-sm></span></div></div>`).join('')}
+   ${s.platform==='classin'?`<details class="ci" data-ci="${esc(s.id)}" style="margin-top:8px"><summary><b>📋 Dán lịch sử buổi học ClassIn của ${esc(s.name)}</b></summary>
+    <div class="mut">Trên ClassIn mở danh sách buổi học của lớp (dạng <i>2026-11 (7) · Titan's Place-Lessons-101 · Lesson | Ended 11/3 Tue 19:00 Start (40min) · Present 1/1</i>), bôi đen cả danh sách, Ctrl+C rồi dán vào đây. Dán lại nhiều lần không bị trùng.</div>
+    <textarea class="t wide" rows="5" style="max-width:100%" placeholder="Dán danh sách buổi học từ ClassIn…"></textarea>
+    <button class="vb" data-ci-read>Đọc</button> <button class="vb pri" data-ci-save disabled>Lưu vào Google Sheet</button> <span class="mut" data-ci-m></span><div data-ci-p></div></details>`:''}
+   <div class="row" style="justify-content:flex-start;margin-top:6px" data-add="${esc(s.id)}"><span class="mut">Thêm buổi học bù không có trên lịch:</span><input type="date" class="t" min="${m}-01" max="${m}-31"><button class="vb">Thêm</button></div>`).join('')}</div>`).join('')||'<p class="mut">Chưa có phụ huynh nào trong PARENTS.</p>';
+ // Đọc lịch sử ClassIn đã dán: "2026-11 (7)" (năm-tháng), tên buổi, "11/3 Tue 19:00 Start (40min) … Present 1/1"
+const parseCI=(text,defYear)=>{const out=[];let year=defYear,name='';
+ text.split(/\r?\n/).map(l=>l.trim()).filter(Boolean).forEach(l=>{
+  const h=l.match(/^(\d{4})-(\d{2})\b/);if(h&&!/\d{1,2}:\d{2}/.test(l)){year=+h[1];return}
+  const m=l.match(/(\d{1,2})\/(\d{1,2})\b[^\d]*?(\d{1,2}):(\d{2})/),mi=l.match(/(\d+)\s*(?:min|phút|分钟)/i);
+  if(m&&mi){const p=l.match(/(?:Present|Có mặt|出勤|Attend\w*)\s*:?\s*(\d+)\s*\/\s*(\d+)/i);
+   if(!/not started|chưa bắt đầu|cancel|đã hủy|未开始/i.test(l))out.push({date:year+'-'+p2(+m[1])+'-'+p2(+m[2]),time:p2(+m[3])+':'+m[4],min:+mi[1],present:p?+p[1]:null,total:p?+p[2]:null,name});name=''}
+  else{const p=l.match(/^(?:Present|Có mặt|出勤|Attend\w*)\s*:?\s*(\d+)\s*\/\s*(\d+)/i),last=out[out.length-1];
+   if(p){if(last&&last.present==null){last.present=+p[1];last.total=+p[2]}}
+   else if(!/^(lesson|ended|bài học|\|)/i.test(l))name=l.slice(0,120)}});return out};
+const post=o=>fetch(SHEET,{method:'POST',body:JSON.stringify(Object.assign({key:k},o))}).then(r=>r.json());
+ b.querySelectorAll('[data-save]').forEach(btn=>btn.onclick=()=>{const r=btn.closest('.ses-r'),f=n=>r.querySelector(`[data-f="${n}"]`).value,sm=r.querySelector('[data-sm]');
+  btn.disabled=true;sm.textContent='Đang lưu…';post({action:'session',sid:r.dataset.sid,date:r.dataset.date,bill:f('bill'),rating:+f('rating'),note:f('note').trim(),content:f('content').trim()})
+  .then(j=>{if(!j.ok)throw j.error;sm.textContent='✅ Đã lưu'}).catch(e=>sm.textContent=e==='key'?'Sai mật khẩu.':'Chưa lưu được.').then(()=>btn.disabled=false)});
+ b.querySelectorAll('[data-ci]').forEach(d=>{let items=[];const ta=d.querySelector('textarea'),sv=d.querySelector('[data-ci-save]'),msg=d.querySelector('[data-ci-m]'),pv=d.querySelector('[data-ci-p]');
+  d.querySelector('[data-ci-read]').onclick=()=>{items=parseCI(ta.value,+FEE.month.slice(0,4));sv.disabled=!items.length;
+   msg.textContent=items.length?`Đọc được ${items.length} buổi. Kiểm tra rồi bấm Lưu.`:'Không đọc được buổi nào – hãy dán đúng danh sách buổi học của ClassIn.';
+   pv.innerHTML=items.length?`<table><tr><th>Ngày</th><th>Giờ</th><th>Phút</th><th>Có mặt</th><th>Tên buổi</th></tr>${items.map(x=>`<tr><td>${dmS(x.date)}/${x.date.slice(0,4)}</td><td>${x.time}</td><td>${x.min}</td><td>${x.present==null?'?':x.present+'/'+x.total}</td><td>${esc(x.name)}</td></tr>`).join('')}</table>`:''};
+  sv.onclick=()=>{sv.disabled=true;msg.textContent='Đang lưu…';post({action:'classin',sid:d.dataset.ci,items}).then(j=>{if(!j.ok)throw j.error;msg.textContent=`✅ Đã lưu: ${j.added} buổi mới, ${j.updated} buổi cập nhật. Đang tải lại…`;setTimeout(()=>feeLoad(k),600)})
+   .catch(e=>{msg.textContent=e==='key'?'Sai mật khẩu.':'Chưa lưu được (Apps Script đã cập nhật bản mới chưa?).';sv.disabled=false})}});
+ b.querySelectorAll('[data-add]').forEach(d=>d.querySelector('button').onclick=()=>{const v=d.querySelector('input').value;if(!v)return;
+  post({action:'session',sid:d.dataset.add,date:v,bill:'Có'}).then(j=>{if(!j.ok)throw j.error;feeLoad(k)}).catch(()=>alert('Chưa lưu được.'))});
+ b.querySelectorAll('[data-mail]').forEach(btn=>btn.onclick=()=>{const v=FEE.invoices[+btn.dataset.mail],pv=!!btn.dataset.pv,pm=b.querySelector(`[data-pm="${btn.dataset.mail}"]`);
+  if(!pv&&!confirm(`Gửi hóa đơn ${v.no} (${FP(v.total)}) tới ${v.parent}${v.email?' <'+v.email+'>':''}?\nHãy tải lại để có số liệu mới nhất trước khi gửi.`))return;
+  btn.disabled=true;pm.textContent='Đang gửi…';post({action:'invoiceMail',pkey:v.key,month:FEE.month,preview:pv})
+  .then(j=>{if(!j.ok)throw j.error;pm.textContent=`✅ Đã gửi tới ${j.to}: ${j.count} buổi, ${FP(j.total)}`}).catch(e=>pm.textContent='Chưa gửi được: '+e).then(()=>btn.disabled=false)});
+ b.querySelectorAll('[data-paid]').forEach(btn=>btn.onclick=()=>{const v=FEE.invoices[+btn.dataset.paid];btn.disabled=true;
+  post({action:'paid',pkey:v.key,month:FEE.month,paid:!v.paid}).then(j=>{if(!j.ok)throw j.error;feeLoad(k)}).catch(()=>{alert('Chưa lưu được.');btn.disabled=false})})}
 gsUI();draw();
 </script></body></html>
