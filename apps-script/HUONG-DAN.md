@@ -69,6 +69,38 @@ Khi file `apps-script/Code.gs` trên GitHub có bản mới (ví dụ thêm tín
    Kiểm tra hộp thư: có email *[Bài nộp] Học sinh thử*. Nếu lỗi, xem dòng báo lỗi ở *Nhật ký thực thi* bên dưới.
 3. Sau khi cấp quyền, tạo **Phiên bản mới** một lần nữa (Triển khai → Quản lý triển khai → ✏️ → Phiên bản mới).
 
+## Trang phụ huynh và báo cáo hằng tuần
+
+Phụ huynh có **một link riêng** để xem tiến độ dạy, bài về nhà, điểm, bài làm chi tiết và nhận xét của các con,
+và nhận **email báo cáo mỗi Chủ nhật 20:00** (giáo viên nhận bản sao).
+
+### Cài đặt (một lần, khoảng 10 phút)
+
+1. **Cập nhật mã:** mở Apps Script, chép lại `TEACHER_KEY` và `TEACHER_EMAIL` cũ, dán toàn bộ `Code.gs` mới, điền lại hai dòng đó.
+2. **Tạo mã phụ huynh:** ở thanh trên cùng chọn hàm **taoMaPhuHuynh** → ▶ **Chạy**. *Nhật ký thực thi* hiện một mã ngẫu nhiên
+   và link trang phụ huynh. Chép mã vào `PARENTS` (thay `doi-ma-phu-huynh`), điền **email của bố** vào `email`. Bấm 💾 **Lưu**.
+3. **Múi giờ:** bấm ⚙️ **Cài đặt dự án** (thanh bên trái) → *Múi giờ* chọn **(GMT+07:00) … Ho Chi Minh** (hoặc Bangkok/Hanoi).
+4. **Cài lịch gửi:** chọn hàm **installWeeklyTrigger** → ▶ **Chạy**. Google hỏi thêm quyền (*chạy theo lịch*, *kết nối dịch vụ bên ngoài*
+   để đọc danh sách bài trên website) → **Cho phép**.
+5. **Xem thử:** chọn hàm **testWeeklyReport** → ▶ **Chạy**. Bạn nhận email **[XEM THỬ] Báo cáo tuần…** (chỉ gửi cho bạn).
+6. **Triển khai → Quản lý triển khai → ✏️ → Phiên bản mới → Triển khai.**
+7. **Gửi link:**
+   - Phụ huynh: `https://kian-6820.github.io/phuhuynh.html#k=<mã phụ huynh>` (link ở bước 2).
+   - Học sinh (mở một lần trên máy của em): Tan `https://kian-6820.github.io/index.html#hs=tan`,
+     Nhã `https://kian-6820.github.io/index.html#hs=nha`.
+
+### Hằng tuần
+
+- Trước **Chủ nhật 20:00**, vào `teacher.html` → nhập mật khẩu → **Tải từ Google Sheet** → ô **💬 Nhận xét tuần**:
+  chọn học sinh, viết nhận xét, bấm **Lưu**. Nhận xét lưu ở trang tính **Nhận xét** trong Google Sheet.
+- Email tự gửi lúc 20:00–21:00 Chủ nhật (Google chạy trong khung một giờ).
+
+### Lưu ý
+
+- Ai có link phụ huynh đều xem được kết quả của các con. Nếu link bị lộ: tạo mã mới (bước 2), lưu, tạo **Phiên bản mới**,
+  gửi link mới cho phụ huynh – link cũ ngừng hoạt động.
+- Mã học sinh (`tan`, `nha`) phải giống trong `data/catalog.js` (mục `students`).
+
 ## Xem bài làm của học sinh
 
 Mỗi bài nộp có link mở lại đúng bài làm: câu nào đúng (xanh), sai (đỏ), đáp án đúng, bài viết,

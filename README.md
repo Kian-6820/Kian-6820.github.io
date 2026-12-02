@@ -9,13 +9,14 @@ index.html      Trang chủ – danh sách bài (biến LIST)
 quiz.html       Làm bài:   quiz.html?id=<id>    → đọc data/<id>.js
 lesson.html     Bài giảng: lesson.html?id=<id>  → đọc data/lesson-<id>.js
 schedule.html   Lộ trình lớp B1                  → đọc data/b1-plan.js
-teacher.html    Bảng điểm (dán mã kết quả của học sinh)
+teacher.html    Bảng điểm, nhận xét tuần cho phụ huynh
+phuhuynh.html   Trang theo dõi cho phụ huynh (link riêng có mã bí mật)
 
 config.js       Cấu hình giao diện: tiêu đề, ảnh nền, màu, số phiên bản  ← thường chỉ sửa file này
 theme.js        Áp dụng cấu hình (không cần sửa)
 style.css       CSS dùng chung cho mọi trang
 
-data/           Nội dung bài: đề luyện tập, bài giảng, lộ trình
+data/           Nội dung bài: đề luyện tập, bài giảng, lộ trình; data/catalog.js = danh mục học sinh, lớp và bài
 img/            Ảnh (ảnh nền, ảnh minh họa trong đề)
 apps-script/    Mã Google Apps Script để lưu bảng điểm vào Google Sheet
 giao-an/        Giáo án theo tuần cho từng học sinh (đọc trực tiếp trên GitHub)
@@ -26,17 +27,17 @@ giao-an/        Giáo án theo tuần cho từng học sinh (đọc trực tiế
 1. Upload file `<id>.js` vào thư mục **data/**. File có dạng `window.QUIZ={"id":"<id>", ...}`
    (xem mẫu `data/b1-unit1.js`). `<id>` chỉ gồm chữ thường, số và dấu `-`.
 2. Ảnh dùng trong đề (nếu có) upload vào **img/**, trong file đề ghi `"img/ten-anh.jpg"`.
-3. Mở `index.html`, thêm một dòng vào `LIST`: `g` là thư mục (`'b1'`, `'flyers'`…), `sec` là nhóm bài
+3. Mở `data/catalog.js`, thêm một dòng vào `list` (cú pháp JSON, xem chú thích đầu file): `g` là thư mục (`'b1'`, `'flyers'`…), `sec` là nhóm bài
    (`'Bài học'`, `'Review'`, `'Đề luyện'`). Thêm `hide:true` để ẩn bài khỏi trang chủ (vẫn mở được bằng link
-   `quiz.html?id=<id>`, tiện để thử bài trước khi công bố). Muốn thêm thư mục mới (ví dụ lớp A2) thì thêm vào `GROUPS`.
+   `quiz.html?id=<id>`, tiện để thử bài trước khi công bố). Muốn thêm thư mục mới thì thêm vào `groups`, học sinh mới thì thêm vào `students`.
 4. Mở `config.js`, **tăng `version` lên 1** để máy học sinh tải bản mới.
 
 Bài giảng làm tương tự với file `data/lesson-<id>.js` (dạng `window.LESSON={...}`) và thêm
-`lesson:1` vào dòng tương ứng trong `LIST`.
+`"lesson": 1` vào dòng tương ứng trong `data/catalog.js`.
 
 ## Giao bài về nhà và buổi học
 
-Trong `LIST` của `index.html`:
+Trong `list` của `data/catalog.js`:
 - **Buổi học:** `sec:'Buổi học', lesson:1, date:'2026-12-03'`. Hiện ngày giờ học và ở ô *Buổi học tới*.
 - **Bài về nhà:** `sec:'Bài về nhà', due:'2026-12-05', from:'2026-12-03'`. Bài chỉ hiện từ ngày `from`,
   có nhãn hạn nộp (đỏ khi quá hạn, xanh khi đã nộp) và được gợi ý trong ô *Tiến độ của em*.
@@ -50,6 +51,11 @@ Sửa trong `config.js`:
 
 **Buổi học tới** tự tính từ `data/b1-plan.js`. **Tiến độ của em** và **chuỗi tuần luyện tập** tự tính
 từ các bài học sinh đã nộp trên máy của em đó.
+
+## Phụ huynh
+
+Trang `phuhuynh.html` và email báo cáo Chủ nhật 20:00: xem mục *Trang phụ huynh* trong
+[apps-script/HUONG-DAN.md](apps-script/HUONG-DAN.md).
 
 ## Bảng điểm qua Google Sheet
 

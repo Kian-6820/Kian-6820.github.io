@@ -11,10 +11,10 @@
 <link rel="stylesheet" href="style.css">
 <style>
 .bank{background:var(--soft);border-radius:14px;padding:10px 12px;margin:8px 0;line-height:1.9}.bank .chip{margin:2px 3px;font-size:.9rem;background:var(--card)}.imgs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0}.imgs img{flex:1 1 200px;max-width:260px;border-radius:12px;box-shadow:var(--sh)}.imgs img:only-child{flex:0 1 auto;max-width:100%}select.sel{max-width:100%}
-.pc{font-size:1.2rem;color:var(--mut);font-weight:700}.tv{background:var(--soft);border:2px solid var(--pri);border-radius:18px;padding:14px 18px;margin:10px 0}.tv h1{margin:2px 0;color:var(--pri2)}
+.who{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}.pc{font-size:1.2rem;color:var(--mut);font-weight:700}.tv{background:var(--soft);border:2px solid var(--pri);border-radius:18px;padding:14px 18px;margin:10px 0}.tv h1{margin:2px 0;color:var(--pri2)}
 @media print{.np,.tabs,.tm-wrap{display:none!important}body::before{display:none}html,body{background:#fff!important}.card{box-shadow:none;break-inside:avoid-page}}
 .sent{border-radius:12px;padding:10px 14px;margin-bottom:8px;font-weight:700;background:var(--soft)}.sent.ok{background:var(--okb);color:var(--ok)}.sent.fail{background:var(--badb);color:var(--bad)}.sent button{margin-left:6px}#sbox details summary{cursor:pointer}
-</style><script src="config.js"></script><script src="theme.js"></script></head><body><main id="app"></main>
+</style><script src="config.js"></script><script src="theme.js"></script><script>document.write('<script src="data/catalog.js?v='+((window.SITE||{}).version||'')+'"><\/script>')</script></head><body><main id="app"></main>
 <script>
 const id=(new URLSearchParams(location.search).get('id')||'').toLowerCase(),A=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -28,9 +28,13 @@ function load(src,fail){const s=document.createElement('script');s.src=src+'?v='
 function init(){Q=window.QUIZ;document.title=Q.title;
  const m=location.hash.match(/^#xem=([\w\-+/=]+)$/);if(m){try{const o=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')))));
   teach=true;ans=Object.assign({},o.a&&typeof o.a==='object'?o.a:{});if(o.wr)ans.wr=String(o.wr);name=String(o.n||'?');const g=grade();res=Object.assign(g,{ts:Number(o.ts)||0});view='result';document.title='Bài làm: '+name+' – '+Q.title;render();return}catch(e){}}
- const d=get('draft:'+id)||{};ans=d.ans||{};name=d.name||get('name')||'';render()}
+ const d=get('draft:'+id)||{};ans=d.ans||{};name=d.name||get('name')||'';
+ // Học sinh làm bài: ưu tiên học sinh của thư mục chứa bài này (máy dùng chung), rồi đến học sinh đã chọn lần trước
+ const grp=(CL.find(x=>x.id===id||x.qid===id)||{}).g,own=STU.filter(x=>x.g===grp);
+ sid=d.sid!=null?d.sid:own.length===1?own[0].id:(STU.some(x=>x.id===get('sid'))?get('sid'):'');render()}
+const CAT=window.CATALOG||{},STU=CAT.students||[],CL=CAT.list||[];let sid='';
 let teach=false;
-const save=()=>put('draft:'+id,{ans,name});
+const save=()=>put('draft:'+id,{ans,name,sid});
 const rev=()=>view==='result';
 const qsOf=s=>s.type==='write'?[]:s.type==='cloze'?[...s.paras.join(' ').matchAll(/\{(\d+)\}/g)].map(m=>+m[1]).concat((s.mcq||[]).map(i=>i[0])):s.items.map(i=>i[0]);
 const optsOf=q=>{for(const s of Q.sections)for(const i of [...(s.type==='cloze'?[]:s.items||[]),...(s.mcq||[])])if(i[0]===q&&Array.isArray(i[2]))return i[2]};
@@ -64,8 +68,11 @@ function secHTML(i){const s=Q.sections[i];let h=`<div class="card"><h2>${esc(s.k
  if(s.type==='mcq'||s.type==='reading')h+=s.items.map(mcq).join('');
  return h+'</div>'}
 function render(){
- if(view==='start'){const has=Object.keys(ans).length;A.innerHTML=`${home}<h1>${esc(Q.title)}</h1><p class="mut">${esc(Q.desc||'')} · ${Q.sections.reduce((a,s)=>a+qsOf(s).length,0)} câu · ${maxOf()} điểm</p><div class="card"><label for="nm"><b>Họ và tên</b></label><br><input id="nm" class="t wide" value="${esc(name)}" placeholder="Ví dụ: Nguyễn Văn A – Lớp 9A"><p class="mut">Tên này được gửi kèm kết quả để giáo viên biết bài của bạn.</p><button class="pri" id="go">${has?'Tiếp tục bài đang làm':'Bắt đầu làm bài'}</button><div class="fb" id="er"></div></div>`;
-  document.getElementById('go').onclick=()=>{const v=document.getElementById('nm').value.trim();if(!v){document.getElementById('er').textContent='Vui lòng nhập họ tên.';return}name=v;put('name',v);save();view='test';render()};return}
+ if(view==='start'){const has=Object.keys(ans).length;A.innerHTML=`${home}<h1>${esc(Q.title)}</h1><p class="mut">${esc(Q.desc||'')} · ${Q.sections.reduce((a,s)=>a+qsOf(s).length,0)} câu · ${maxOf()} điểm</p><div class="card">${STU.length?`<b>Bạn là ai?</b><div class="opts who">${STU.map(x=>`<label class="opt"><input type="radio" name="who" value="${esc(x.id)}" ${sid===x.id?'checked':''}>${esc(x.name)}</label>`).join('')}<label class="opt"><input type="radio" name="who" value="" ${sid?'':'checked'}>Người khác</label></div>`:''}<div id="nmw" ${STU.length&&sid?'hidden':''} style="margin-top:10px"><label for="nm"><b>Họ và tên</b></label><br><input id="nm" class="t wide" value="${esc(sid?'':name)}" placeholder="Ví dụ: Nguyễn Văn A – Lớp 9A"></div><p class="mut">Tên này được gửi kèm kết quả để giáo viên biết bài của bạn.</p><button class="pri" id="go">${has?'Tiếp tục bài đang làm':'Bắt đầu làm bài'}</button><div class="fb" id="er"></div></div>`;
+  A.querySelectorAll('input[name=who]').forEach(r=>r.onchange=()=>{document.getElementById('nmw').hidden=!!r.value});
+  document.getElementById('go').onclick=()=>{const w=(A.querySelector('input[name=who]:checked')||{}).value||'',x=STU.find(s=>s.id===w);
+   if(x){sid=x.id;name=x.name;put('sid',sid)}else{const v=document.getElementById('nm').value.trim();if(!v){document.getElementById('er').textContent='Vui lòng nhập họ tên.';return}sid='';name=v}
+   put('name',name);save();view='test';render()};return}
  const tabs=Q.sections.length>1?`<div class="tabs">`+Q.sections.map((s,i)=>`<button class="${i===sec?'on':''}" data-t="${i}">${esc(s.k)} ${rev()?'':cnt(i)}</button>`).join('')+`</div>`:'';
  if(view==='test'){const last=sec===Q.sections.length-1;A.innerHTML=`<div class="row">${home}<b>${esc(name)}</b></div><div class="bar"><i id="pb" style="width:${pct()}%"></i></div>${tabs}${secHTML(sec)}<div class="row"><button id="pv" ${sec===0?'disabled':''}>← Phần trước</button>${last?'<button class="pri" id="sb"></button>':'<button class="pri" id="nx">Phần sau →</button>'}</div>`;
   document.getElementById('pv').onclick=()=>{sec--;render();scrollTo(0,0)};
@@ -84,7 +91,7 @@ function upd(){const pb=document.getElementById('pb');if(pb)pb.style.width=pct()
 function grade(){let t=0,s={},w=[];Q.sections.forEach(x=>{s[x.k]=0;qsOf(x).forEach(q=>{if(ok(q))s[x.k]+=x.m;else w.push((x.pre||'')+dn(q))});t+=s[x.k]});return {t,x:maxOf(),s,w}}
 function submit(){const {t,s,w}=grade();
  const a={};Object.keys(ans).forEach(k=>{if(k!=='wr'&&ans[k]!=='')a[k]=String(ans[k]).slice(0,200)});
- const x=maxOf(),ts=Date.now(),p={i:id,n:name,t,x,s,w,ts,wr:(ans.wr||'').slice(0,1500),a};res={t,x,s,w,ts,p:Object.assign({title:Q.title},p),code:btoa(unescape(encodeURIComponent(JSON.stringify(p))))};put('done:'+id,{t,x,ts});{const d=new Date(ts),k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),D=get('days')||[];if(!D.includes(k))put('days',D.concat(k).slice(-400))}view='result';sec=0;st='';render();scrollTo(0,0);send()}
+ const x=maxOf(),ts=Date.now(),p={i:id,n:name,sid,t,x,s,w,ts,wr:(ans.wr||'').slice(0,1500),a};res={t,x,s,w,ts,p:Object.assign({title:Q.title},p),code:btoa(unescape(encodeURIComponent(JSON.stringify(p))))};put('done:'+id,{t,x,ts});{const d=new Date(ts),k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),D=get('days')||[];if(!D.includes(k))put('days',D.concat(k).slice(-400))}view='result';sec=0;st='';render();scrollTo(0,0);send()}
 // Gửi kết quả lên Google Sheet (nếu đã cài sheet trong config.js). Luôn giữ mã kết quả để gửi tay khi lỗi mạng.
 const SHEET=(window.SITE||{}).sheet||'';let st='';
 function send(){if(!SHEET||!res||st==='sending'||st==='ok')return;st='sending';box();

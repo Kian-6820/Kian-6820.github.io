@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Theo dõi học tập</title>
+<link rel="stylesheet" href="style.css">
+<style>
+main{max-width:900px}
+.ph-head{margin:6px 0 10px}.ph-head h1{font-size:1.6rem;margin:0}
+.stu-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.stu-tabs button{display:flex;align-items:center;gap:8px;border-radius:999px;padding:8px 18px;font-size:1.05rem;border:2px solid color-mix(in srgb,var(--fc1) 40%,var(--bd))}
+.stu-tabs button.on{background:linear-gradient(135deg,var(--fc1),var(--fc2));color:#fff;border-color:transparent}
+.sw{--pri:var(--fc1);--pri2:color-mix(in srgb,var(--fc2) 78%,var(--tx));--soft:color-mix(in srgb,var(--fc1) 13%,var(--card))}
+.sw .card{border-top:4px solid var(--fc1)}.sw h2{color:var(--pri2)}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;margin:0}.kv dt{color:var(--mut)}.kv dd{margin:0;font-weight:600}
+@media(max-width:520px){.kv{grid-template-columns:1fr;gap:2px}.kv dd{margin-bottom:8px}}
+.tag{display:inline-block;font-size:.78rem;font-weight:800;border-radius:999px;padding:2px 10px;background:var(--soft);color:var(--pri2);white-space:nowrap}
+.tag.ok{background:var(--okb);color:var(--ok)}.tag.late{background:#fff3cd;color:#8a5a00}.tag.miss{background:var(--badb);color:var(--bad)}
+.cm{border-left:4px solid var(--fc1);padding:6px 0 6px 14px;margin:12px 0}.cm .w{font-size:.82rem;font-weight:800;color:var(--pri2)}.cm p{margin:4px 0 0;white-space:pre-wrap}
+.tl{list-style:none;margin:0;padding:0}.tl li{display:flex;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px dashed var(--bd)}.tl li:last-child{border:0}
+.tl .ic{flex:none;width:1.4em;text-align:center}.tl .d{flex:none;min-width:8.5em;color:var(--mut);font-size:.9rem}.tl .t{flex:1}
+.tl li.next{background:var(--soft);border-radius:10px;padding:8px 10px;margin:4px -10px}.tl li.later{opacity:.6}
+td a{white-space:nowrap}
+.more summary{cursor:pointer;margin-top:10px}
+</style>
+<script src="config.js"></script><script src="theme.js"></script>
+<script>document.write('<script src="data/catalog.js?v='+((window.SITE||{}).version||'')+'"><\/script>')</script>
+</head><body><main id="app"><p class="mut">Đang tải…</p></main>
+<script>
+const A=document.getElementById('app'),SITE=window.SITE||{},SHEET=SITE.sheet||'',CAT=window.CATALOG||{};
+const STU=CAT.students||[],GR=CAT.groups||[],LIST=CAT.list||[];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),TODAY=iso(new Date());
+const WD=['Chủ nhật','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'];
+const dm=t=>{const d=new Date(t+'T00:00:00');return pad(d.getDate())+'/'+pad(d.getMonth()+1)},dmy=t=>WD[new Date(t+'T00:00:00').getDay()]+', '+dm(t);
+const dayOf=ts=>iso(new Date(ts)),pc=r=>r.x?Math.round(r.t/r.x*100):0;
+const wk=w=>{const a=new Date(w+'T00:00:00'),b=new Date(a);b.setDate(b.getDate()+6);return dm(w)+' – '+dm(iso(b))};
+const msg=(t,d)=>`<div class="card"><h2>${esc(t)}</h2><p class="mut">${esc(d)}</p></div>`;
+// Link xem bài làm chi tiết (giống trang giáo viên)
+const viewUrl=r=>{let a={};try{a=typeof r.a==='string'?JSON.parse(r.a||'{}'):(r.a||{})}catch(e){}
+ return 'quiz.html?id='+encodeURIComponent(r.i)+'#xem='+btoa(unescape(encodeURIComponent(JSON.stringify({n:r.n,ts:r.ts,a,wr:r.wr||''})))).replace(/\+/g,'-').replace(/\//g,'_')};
+const titleOf=r=>{const x=LIST.find(y=>y.id===r.i||y.qid===r.i);return x?x.title:(r.title||r.i)};
+function classOver(g,t){if(t!==TODAY)return t<TODAY;const m=String(g.time||'').match(/(\d+):(\d+)\s*$/);if(!m)return false;const n=new Date();return n.getHours()*60+n.getMinutes()>=+m[1]*60+ +m[2]}
+
+// Các buổi học của học sinh: lớp B1 theo data/b1-plan.js, lớp khác theo các buổi có ngày trong data/catalog.js
+function sessionsOf(st,g){const out=[],P=window.PLAN;
+ if(g.id==='b1'&&P&&P.sessions){(P.done||[]).forEach(x=>out.push({k:x.k,title:x.title,link:x.link||'',done:true}));
+  const skip=new Set(P.skip||[]);let d=new Date(P.start+'T00:00:00');
+  P.sessions.forEach(x=>{while(!P.days.includes(d.getDay())||skip.has(iso(d)))d.setDate(d.getDate()+1);const t=iso(d);out.push({date:t,k:x.k,title:x.title,link:x.id?'lesson.html?id='+encodeURIComponent(x.id):'',done:classOver(g,t)});d.setDate(d.getDate()+1)})}
+ else LIST.filter(x=>x.g===g.id&&x.date&&!x.hide).sort((a,b)=>a.date.localeCompare(b.date)).forEach(x=>out.push({date:x.date,title:x.title,link:'lesson.html?id='+encodeURIComponent(x.id),done:classOver(g,x.date)}));
+ const nx=out.find(s=>!s.done);if(nx)nx.next=true;return out}
+
+// Bài về nhà đã giao (đến ngày hiện bài) và tình trạng nộp
+function homeworkOf(g,rows){return LIST.filter(x=>x.g===g.id&&x.due&&!x.hide&&!(x.from&&x.from>TODAY)).sort((a,b)=>a.due.localeCompare(b.due)).map(x=>{
+ const subs=rows.filter(r=>r.i===x.id).sort((a,b)=>a.ts-b.ts),best=subs.slice().sort((a,b)=>pc(b)-pc(a))[0];
+ const st=!subs.length?(x.due<TODAY?'miss':'todo'):dayOf(subs[0].ts)>x.due?'late':'ok';return {x,subs,best,st}})}
+
+function render(data,sel){const s=data.students.find(x=>x.id===sel)||data.students[0];
+ const tabs=data.students.map(x=>{const st=STU.find(y=>y.id===x.id)||{},g=GR.find(y=>y.id===st.g)||{};return `<button data-s="${esc(x.id)}" class="${x.id===s.id?'on':''}" style="--fc1:${esc(g.c1||'#7c3aed')};--fc2:${esc(g.c2||g.c1||'#7c3aed')}">${esc(g.icon||'🎓')} ${esc(x.name)}</button>`}).join('');
+ const st=STU.find(y=>y.id===s.id)||{},g=GR.find(y=>y.id===st.g)||{};
+ const rows=s.rows.map(r=>Object.assign({},r,{ts:Number(r.ts)||0,t:Number(r.t)||0,x:Number(r.x)||0})).sort((a,b)=>b.ts-a.ts);
+ const li=x=>`<li class="${x.next?'next':x.done?'':'later'}"><span class="ic">${x.done?'✅':x.next?'➡️':'○'}</span><span class="d">${x.date?esc(dmy(x.date)):'Đã học'}</span><span class="t">${x.k?`<b>${esc(x.k)}</b> · `:''}${esc(x.title)}${x.link?` · <a href="${esc(x.link)}" target="_blank" rel="noopener">xem bài giảng</a>`:''}</span></li>`;
+ const ses=sessionsOf(st,g),hw=homeworkOf(g,rows),nx=ses.find(x=>x.next),nDone=ses.filter(x=>x.done).length;
+ const ni=ses.findIndex(x=>x.next),cut=ni<0?ses.length:ni+4;
+ const due=hw.filter(h=>h.x.due<=TODAY||h.subs.length),sub=due.filter(h=>h.subs.length),ontime=sub.filter(h=>h.st==='ok').length,miss=hw.filter(h=>h.st==='miss').length;
+ const avg=sub.length?Math.round(sub.reduce((a,h)=>a+pc(h.best),0)/sub.length):null;
+ const tag={ok:'<span class="tag ok">✓ Nộp đúng hạn</span>',late:'<span class="tag late">Nộp trễ</span>',miss:'<span class="tag miss">✗ Chưa nộp</span>',todo:'<span class="tag">Chưa đến hạn</span>'};
+ A.innerHTML=`<div class="ph-head"><h1>📊 Theo dõi học tập</h1><p class="mut">Xin chào ${esc(data.parent||'')}. Trang tự cập nhật mỗi khi con nộp bài. Báo cáo tuần được gửi qua email vào Chủ nhật 20:00.</p></div>
+ <div class="stu-tabs">${tabs}</div>
+ <div class="sw" style="--fc1:${esc(g.c1||'#7c3aed')};--fc2:${esc(g.c2||g.c1||'#7c3aed')}">
+ <div class="card"><h2>${esc(g.icon||'')} ${esc(s.name)} · Tổng quan</h2><dl class="kv">
+  <dt>Lớp</dt><dd>${esc(g.name||'')}${g.days?` · ${g.days.map(n=>WD[n]).join(' & ')}${g.time?', '+esc(g.time):''}`:''}</dd>
+  <dt>Buổi học</dt><dd>Đã học ${nDone} buổi${nx?` · Buổi tới: ${nx.date?esc(dmy(nx.date))+' – ':''}${nx.k?esc(nx.k)+': ':''}${esc(nx.title)}`:''}</dd>
+  <dt>Bài về nhà</dt><dd>${hw.length?`Đã nộp ${sub.length}/${due.length} bài đã đến hạn${sub.length?` (${ontime} đúng hạn)`:''}${miss?` · <span style="color:var(--bad)">${miss} bài chưa nộp</span>`:''}`:'Chưa có bài về nhà'}</dd>
+  <dt>Điểm TB bài về nhà</dt><dd>${avg==null?'—':avg+'%'}</dd>
+  <dt>Tổng số bài đã làm</dt><dd>${rows.length}</dd></dl></div>
+ <div class="card"><h2>💬 Nhận xét của giáo viên</h2>${s.comments.length?s.comments.map(c=>`<div class="cm"><div class="w">Tuần ${esc(wk(c.week))}</div><p>${esc(c.text)}</p></div>`).join(''):'<p class="mut">Chưa có nhận xét. Giáo viên gửi nhận xét mỗi tuần.</p>'}</div>
+ ${hw.length?`<div class="card sc"><h2>🏠 Bài về nhà</h2><table><tr><th>Bài</th><th>Hạn nộp</th><th>Tình trạng</th><th>Điểm</th><th></th></tr>${hw.map(h=>`<tr><td>${esc(h.x.title)}</td><td>${esc(dmy(h.x.due))}</td><td>${tag[h.st]}${h.subs.length?`<div class="mut" style="font-size:.8rem">nộp ${esc(dmy(dayOf(h.subs[0].ts)))}</div>`:''}</td><td>${h.best?`<b>${h.best.t}/${h.best.x}</b> <span class="mut">${pc(h.best)}%</span>`:'—'}</td><td>${h.best?`<a href="${esc(viewUrl(h.best))}" target="_blank" rel="noopener">Xem bài</a>`:''}</td></tr>`).join('')}</table></div>`:''}
+ <div class="card"><h2>📅 Tiến độ dạy</h2>${ses.length?`<ul class="tl">${ses.slice(0,cut).map(li).join('')}</ul>${ses.length>cut?`<details class="more"><summary class="mut">Xem thêm ${ses.length-cut} buổi tiếp theo</summary><ul class="tl">${ses.slice(cut).map(li).join('')}</ul></details>`:''}`:'<p class="mut">Chưa có lịch.</p>'}</div>
+ <div class="card sc"><h2>✏️ Tất cả bài đã làm</h2>${rows.length?`<table><tr><th>Ngày</th><th>Bài</th><th>Điểm</th><th></th></tr>${rows.map(r=>`<tr><td>${esc(dmy(dayOf(r.ts)))}</td><td>${esc(titleOf(r))}</td><td><b>${r.t}/${r.x}</b> <span class="mut">${pc(r)}%</span></td><td><a href="${esc(viewUrl(r))}" target="_blank" rel="noopener">Xem bài</a></td></tr>`).join('')}</table>`:'<p class="mut">Chưa có bài nào.</p>'}</div>
+ </div>`;
+ A.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{try{sessionStorage.setItem('ph-s',b.dataset.s)}catch(e){}render(data,b.dataset.s)})}
+
+addEventListener('hashchange',()=>location.reload());
+const key=(location.hash.match(/^#k=([A-Za-z0-9_-]{8,64})$/)||[])[1];
+if(!SHEET)A.innerHTML=msg('Chưa kết nối dữ liệu','Website chưa được kết nối với Google Sheet.');
+else if(!key)A.innerHTML=msg('Link chưa đúng','Hãy mở đúng đường link giáo viên đã gửi.');
+else{const plan=new Promise(ok=>{const s=document.createElement('script');s.src='data/b1-plan.js?v='+(SITE.version||'');s.onload=s.onerror=ok;document.head.appendChild(s)});
+ Promise.all([fetch(SHEET+(SHEET.includes('?')?'&':'?')+'parent='+encodeURIComponent(key)).then(r=>r.json()),plan]).then(([j])=>{
+  if(!j||!j.ok){A.innerHTML=msg('Link không đúng','Link này không đúng hoặc đã được thay đổi. Vui lòng liên hệ giáo viên để nhận link mới.');return}
+  if(!j.students||!j.students.length){A.innerHTML=msg('Chưa có dữ liệu','Chưa có học sinh nào gắn với link này.');return}
+  let sel='';try{sel=sessionStorage.getItem('ph-s')||''}catch(e){}render(j,sel)})
+ .catch(()=>A.innerHTML=msg('Không tải được dữ liệu','Kiểm tra kết nối mạng rồi tải lại trang.'))}
+</script></body></html>

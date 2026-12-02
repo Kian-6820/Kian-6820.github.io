@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Bảng điểm</title>
 <link rel="stylesheet" href="style.css">
-<style>a.btn.vb{padding:4px 12px;font-size:.85rem;white-space:nowrap;margin:0}main{max-width:1100px}</style><script src="config.js"></script><script src="theme.js"></script></head><body><main>
+<style>a.btn.vb{padding:4px 12px;font-size:.85rem;white-space:nowrap;margin:0}main{max-width:1100px}</style><script src="config.js"></script><script src="theme.js"></script><script>document.write('<script src="data/catalog.js?v='+((window.SITE||{}).version||'')+'"><\/script>')</script></head><body><main>
 <div class="row"><a href="index.html">← Trang chủ</a></div><h1>Bảng điểm</h1>
 <div class="card" id="gs"></div>
+<div class="card" id="cmc" hidden></div>
 <div class="card"><b>Thêm bằng mã kết quả</b><div class="mut">Mỗi mã một dòng. Dữ liệu chỉ lưu trên trình duyệt của bạn.</div><textarea id="pc" class="t wide" rows="3" style="max-width:100%"></textarea><button class="pri" id="ad">Thêm vào bảng</button> <span class="mut" id="pm"></span></div>
 <div class="card sc"><div class="row"><select id="fl" class="t"></select><span><button id="cv">Tải CSV</button> <button id="cl">Xóa tất cả</button></span></div><div id="bt"></div></div></main>
 <script>
@@ -43,6 +44,24 @@ function gsLoad(){const k=document.getElementById('tk').value.trim(),m=document.
   if(!j.ok){m.textContent=j.error==='key'?'Sai mật khẩu.':'Lỗi khi tải.';return}
   try{localStorage.setItem('tkey',k)}catch(e){}
   let n=0;(j.rows||[]).map(toRow).forEach(r=>{const y=rows.find(y=>y.n===r.n&&y.i===r.i&&y.ts===r.ts);if(y){if(!y.a&&r.a)y.a=r.a}else if(r.i){rows.push(r);n++}});put();
-  m.textContent=`Đã tải ${j.rows.length} bài (${n} bài mới).`;draw()}).catch(()=>m.textContent='Không kết nối được Google Sheet.')}
+  m.textContent=`Đã tải ${j.rows.length} bài (${n} bài mới).`;draw();CMS=j.comments||[];cmUI(k)}).catch(()=>m.textContent='Không kết nối được Google Sheet.')}
+// ===== Nhận xét tuần (gửi cho phụ huynh trong email Chủ nhật 20:00) =====
+let CMS=[];const STU=((window.CATALOG||{}).students)||[];
+const p2=n=>String(n).padStart(2,'0'),isoD=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const monday=off=>{const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7+off*7);return isoD(d)};
+const wkLabel=w=>{const a=new Date(w+'T00:00:00'),b=new Date(a);b.setDate(b.getDate()+6);return p2(a.getDate())+'/'+p2(a.getMonth()+1)+' – '+p2(b.getDate())+'/'+p2(b.getMonth()+1)};
+function cmUI(k){const c=document.getElementById('cmc');if(!STU.length)return;c.hidden=false;
+ const weeks=[monday(0),monday(-1)];
+ c.innerHTML=`<b>💬 Nhận xét tuần</b><div class="mut">Gửi cho phụ huynh trong email báo cáo <b>Chủ nhật 20:00</b> và hiện trên trang phụ huynh. Viết trước giờ gửi; lưu lại sẽ ghi đè bản cũ.</div>
+ <div class="row" style="justify-content:flex-start;margin-top:8px"><select id="cs" class="t">${STU.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}</select>
+ <select id="cw" class="t">${weeks.map((w,i)=>`<option value="${w}">${i?'Tuần trước':'Tuần này'} (${wkLabel(w)})</option>`).join('')}</select></div>
+ <textarea id="ct" class="t wide" rows="5" style="max-width:100%" placeholder="Ví dụ: Tuần này Tan đã nhớ được các từ về xe cộ, làm bài về nhà đầy đủ. Cần luyện thêm câu trả lời ngắn (Did you…? → Yes, I did)."></textarea>
+ <button class="pri" id="cb">Lưu nhận xét</button> <span class="mut" id="cmm"></span>`;
+ const fill=()=>{const x=CMS.find(c=>c.sid===cs.value&&c.week===cw.value);ct.value=x?x.text:'';document.getElementById('cmm').textContent=x?'Đã có nhận xét – sửa rồi bấm Lưu.':''};
+ const cs=document.getElementById('cs'),cw=document.getElementById('cw'),ct=document.getElementById('ct');cs.onchange=cw.onchange=fill;fill();
+ document.getElementById('cb').onclick=()=>{const m=document.getElementById('cmm'),b=document.getElementById('cb');m.textContent='Đang lưu…';b.disabled=true;
+  fetch(SHEET,{method:'POST',body:JSON.stringify({action:'comment',key:k,sid:cs.value,week:cw.value,text:ct.value.trim()})}).then(r=>r.json()).then(j=>{
+   if(!j.ok)throw j.error;const x=CMS.find(c=>c.sid===cs.value&&c.week===cw.value);if(x)x.text=ct.value.trim();else CMS.push({sid:cs.value,week:cw.value,text:ct.value.trim()});m.textContent='✅ Đã lưu.'})
+  .catch(e=>m.textContent=e==='key'?'Sai mật khẩu.':'Chưa lưu được. Kiểm tra mạng, hoặc Apps Script chưa cập nhật bản mới.').then(()=>b.disabled=false)}}
 gsUI();draw();
 </script></body></html>
