@@ -37,7 +37,7 @@ const ZOOM_MIN_MINUTES = 15;
 // Hạn thanh toán: số ngày sau ngày cuối tháng.
 const PAY_DAYS = 5;
 // Tài khoản nhận học phí, hiện trên hóa đơn kèm mã QR chuyển khoản (VietQR).
-// bin = mã ngân hàng: Vietcombank 970436, Techcombank 970407, MB 970422, ACB 970416, VietinBank 970415, BIDV 970418, TPBank 970423, VPBank 970432.
+// bin = mã ngân hàng: VIB 970441, Vietcombank 970436, Techcombank 970407, MB 970422, ACB 970416, VietinBank 970415, BIDV 970418, TPBank 970423, VPBank 970432.
 // Để account: '' nếu không muốn hiện.
 const BANK = { bin: '', account: '', holder: '', name: '' };
 // Zoom: điền ZOOM_ACCOUNT_ID, ZOOM_CLIENT_ID, ZOOM_CLIENT_SECRET trong Cài đặt dự án → Thuộc tính tập lệnh (không điền ở đây).
@@ -578,13 +578,15 @@ function actualSessions_(sid, from, to, ctx) {
     if (!over) x.status = 'future';
     else if (z && x.start) {
       try {
+        if (ctx.zfail) throw new Error(ctx.zfail); // Zoom đã từ chối ở buổi trước: không gọi lại
         const runs = zoomRuns_(z, x.zoomId || '*', ctx.from, ctx.to, ctx.zmemo);
         let best = 0;
         runs.forEach(function (r) { best = Math.max(best, (Math.min(r.e, x.end) - Math.max(r.s, x.start)) / 60000); });
         x.zoomMin = Math.round(best);
         if (best < ZOOM_MIN_MINUTES) { x.status = 'nozoom'; x.flag = best > 0 ? 'Zoom chỉ mở ' + Math.round(best) + ' phút' : 'Không thấy cuộc họp Zoom'; }
       } catch (err) {
-        console.error(err);
+        if (!ctx.zfail) console.error(err);
+        ctx.zfail = String(err.message || err);
         x.flag = 'Chưa kiểm tra được Zoom (' + String(err.message || err).slice(0, 120) + ')';
       }
     }
@@ -728,7 +730,8 @@ function parentInvoice_(key, m) {
   if (!P) return { ok: false, error: 'key' };
   if (!monthOf_(m) || m > day_(new Date()).slice(0, 7)) return { ok: false, error: 'month' };
   const inv = invoice_(P, ctx_(m));
-  inv.students.forEach(function (s) { s.sessions.forEach(function (x) { if (x.status === 'nozoom') x.flag = 'Không tính phí'; }); });
+  // Phụ huynh không cần thấy chi tiết kỹ thuật về Zoom
+  inv.students.forEach(function (s) { s.sessions.forEach(function (x) { if (!x.counted && x.status !== 'future') x.flag = 'Không tính phí'; else x.flag = ''; }); });
   return inv;
 }
 

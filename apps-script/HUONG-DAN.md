@@ -117,7 +117,8 @@ rồi tính **học phí = số buổi thực tế × 100.000 ₫** và tạo h�
    - từ trong **tiêu đề** sự kiện, ví dụ `cal: ['Tan']` khớp sự kiện "Tan – Flyers";
    - hoặc **email khách mời**, ví dụ `cal: ['email-cua-hoc-sinh@gmail.com']`;
    - để `cal: []` thì dùng tên học sinh (Tan, Nhã/Nha) trong tiêu đề.
-   Sự kiện có chữ **nghỉ / hủy / cancel** trong tiêu đề không tính. Dời buổi trên Calendar thì hóa đơn tự theo ngày mới.
+   Lịch hiện tại: chuỗi **Nhã – B1 (Zoom)** (T3 & T5 18:15–19:00) và **Tan – Flyers (Zoom)** (T3 & T5 19:00–19:40, từ 03/12),
+   nên để `cal: []` là đủ. Sự kiện có chữ **nghỉ / hủy / cancel** trong tiêu đề không tính. Dời buổi trên Calendar thì hóa đơn tự theo ngày mới.
 2. **Zoom (không bắt buộc):** nếu đã kết nối, buổi chỉ được tính khi phòng Zoom (mã phòng lấy từ link trong sự kiện) mở trùng giờ học
    ít nhất `ZOOM_MIN_MINUTES` phút. Chưa kết nối Zoom thì tính mọi buổi trên lịch đã qua giờ học.
 3. **Giáo viên quyết định cuối cùng:** ở teacher.html, mỗi buổi có ô *Tính phí: tự động / Có / Không*; có thể **thêm buổi học bù**
@@ -149,6 +150,13 @@ rồi tính **học phí = số buổi thực tế × 100.000 ₫** và tạo h�
    `ZOOM_ACCOUNT_ID`, `ZOOM_CLIENT_ID`, `ZOOM_CLIENT_SECRET` (giữ khóa Zoom ở đây, không dán vào mã và không đưa lên GitHub).
 5. Chạy lại **kiemTraBuoiHoc**: mỗi buổi hiện thêm *Zoom … phút*. Nếu báo *Chưa kiểm tra được Zoom (…)*, buổi vẫn được tính theo Calendar
    và dòng lỗi cho biết thiếu quyền nào.
+
+**Tài khoản Zoom miễn phí (Basic):** Zoom không cho tài khoản miễn phí xem báo cáo và danh sách người tham gia. API xem các lần họp đã diễn ra
+*có thể* dùng được nhưng Zoom không công bố rõ. Cứ thử các bước trên rồi chạy **kiemTraBuoiHoc**:
+- Hiện *Zoom … phút* ở từng buổi → dùng được, giữ nguyên.
+- Báo *Chưa kiểm tra được Zoom (Zoom 400/403 …)* → tài khoản miễn phí không được phép. Xóa 3 thuộc tính `ZOOM_…` để tắt kiểm tra Zoom;
+  hóa đơn tính theo Google Calendar (buổi nghỉ thì thêm chữ *nghỉ* vào tiêu đề sự kiện, hoặc chọn *Tính phí: Không* ở teacher.html).
+- Lưu ý: cuộc họp Zoom miễn phí tự ngắt sau 40 phút; buổi 45 phút bị ngắt rồi mở lại vẫn được tính (chỉ cần trùng giờ học từ 15 phút).
 
 ### Hằng tháng
 
