@@ -201,6 +201,7 @@ function doPost(e) {
   if (o && o.action === 'invoiceMail') return json_(mailInvoice_(o));
   if (o && o.action === 'paid') return json_(setPaid_(o));
   if (o && o.action === 'classin') return json_(saveClassin_(o));
+  if (o && o.action === 'classinLink') return json_(classinLink_(o));
   return submit_(o);
 }
 
@@ -592,7 +593,11 @@ function classinRecords_(ctx) {
 function saveClassin_(o) {
   if (!isTeacher_(o.key)) return { ok: false, error: 'key' };
   if (!STUDENTS[o.sid] || !Array.isArray(o.items)) return { ok: false, error: 'data' };
-  const items = o.items.slice(0, 300).filter(function (x) { return x && /^\d{4}-\d{2}-\d{2}$/.test(x.date) && /^\d{1,2}:\d{2}$/.test(x.time); });
+  return saveClassinItems_(o.sid, o.items);
+}
+function saveClassinItems_(sid, list) {
+  const o = { sid: sid };
+  const items = list.slice(0, 300).filter(function (x) { return x && /^\d{4}-\d{2}-\d{2}$/.test(x.date) && /^\d{1,2}:\d{2}$/.test(x.time); });
   const num = function (v, max) { v = Math.round(Number(v)); return isFinite(v) && v >= 0 ? Math.min(v, max) : ''; };
   let added = 0, updated = 0;
   const lock = LockService.getScriptLock();
@@ -613,6 +618,81 @@ function saveClassin_(o) {
     lock.releaseLock();
   }
   return { ok: true, added: added, updated: updated };
+}
+
+// ---------- ClassIn: đọc tự động từ link "learning report" (https://t.classin.com/...) ----------
+// Link chia sẻ báo cáo không cần đăng nhập: lấy mã shareParam rồi gọi API công khai của trang báo cáo.
+const CI_API = 'https://dynamic.classin.com/lms/app/share/report/unit/';
+function classinShareParam_(url) {
+  url = String(url || '').trim();
+  if (!/^https:\/\/([a-z0-9-]+\.)*(classin\.com|eeo\.cn|eeo\.im)\//i.test(url)) throw new Error('Không phải link ClassIn');
+  for (let i = 0; i < 3 && !/shareParam=/.test(url); i++) {
+    const r = UrlFetchApp.fetch(url, { followRedirects: false, muteHttpExceptions: true });
+    const h = r.getHeaders(), loc = h.Location || h.location;
+    if (!loc) throw new Error('Link ClassIn không chuyển tới báo cáo (mã ' + r.getResponseCode() + ')');
+    url = loc;
+  }
+  const m = url.match(/[?&]shareParam=([^&#]+)/);
+  if (!m) throw new Error('Không tìm thấy mã báo cáo trong link ClassIn');
+  return decodeURIComponent(m[1].replace(/\+/g, '%2B'));
+}
+function classinPost_(path, payload) {
+  const r = UrlFetchApp.fetch(CI_API + path, { method: 'post', payload: payload, muteHttpExceptions: true });
+  let j = {};
+  try { j = JSON.parse(r.getContentText()); } catch (e) { }
+  if (!j.error_info || j.error_info.errno !== 1) throw new Error('ClassIn ' + r.getResponseCode() + ': ' + ((j.error_info && j.error_info.error) || 'không đọc được báo cáo'));
+  return j.data || {};
+}
+// Đọc các buổi học trực tiếp (class) trong báo cáo: [{date, time, min, present, total, name}]
+function classinFetch_(url) {
+  const sp = classinShareParam_(url);
+  let info = {};
+  try { info = classinPost_('summaryInfo', { shareParam: sp }); } catch (e) { }
+  const items = [];
+  let page = 1, total = 0;
+  do {
+    const d = classinPost_('stuActivityList', { shareParam: sp, activityType: JSON.stringify(['class']), page: String(page), pageSize: '50' });
+    (d.list || []).forEach(function (a) {
+      if (!a.startTime) return;
+      const st = Number(a.startTime) * 1000, en = Number(a.endTime) * 1000 || st;
+      if (Number(a.processFlag) !== 2 && en > Date.now()) return; // chưa học xong
+      items.push({ date: day_(new Date(st)), time: hm_(st), min: Math.floor((en - st) / 60000), present: a.status && a.status.onClass ? 1 : 0, total: 1, name: String(a.name || '') });
+    });
+    total = Number(d.total) || 0;
+    page++;
+  } while ((page - 1) * 50 < total && page <= 10);
+  return { nickname: info.nickname || '', course: info.courseName || '', items: items };
+}
+function classinLinks_() {
+  try { return JSON.parse(PropertiesService.getScriptProperties().getProperty('CLASSIN_LINKS') || '{}'); } catch (e) { return {}; }
+}
+// teacher.html: nhập buổi học từ link báo cáo ClassIn và lưu link để tự cập nhật lại
+function classinLink_(o) {
+  if (!isTeacher_(o.key)) return { ok: false, error: 'key' };
+  if (!STUDENTS[o.sid] || STUDENTS[o.sid].platform !== 'classin') return { ok: false, error: 'data' };
+  try {
+    const r = classinFetch_(o.url);
+    const saved = saveClassinItems_(o.sid, r.items);
+    const links = classinLinks_(), list = (links[o.sid] || []).filter(function (u) { return u !== o.url; });
+    list.unshift(String(o.url).trim());
+    links[o.sid] = list.slice(0, 12);
+    PropertiesService.getScriptProperties().setProperty('CLASSIN_LINKS', JSON.stringify(links));
+    CacheService.getScriptCache().put('ci_' + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, String(o.url).trim())), '1', 1800);
+    return { ok: true, nickname: r.nickname, course: r.course, count: r.items.length, absent: r.items.filter(function (x) { return !x.present; }).length, added: saved.added, updated: saved.updated };
+  } catch (err) { console.error(err); return { ok: false, error: String(err.message || err).slice(0, 300) }; }
+}
+// Trước khi tính hóa đơn: đọc lại các link đã lưu (mỗi link tối đa 30 phút/lần)
+function refreshClassin_() {
+  const links = classinLinks_(), cache = CacheService.getScriptCache();
+  Object.keys(links).forEach(function (sid) {
+    if (!STUDENTS[sid]) return;
+    (links[sid] || []).slice(0, 3).forEach(function (u) {
+      const k = 'ci_' + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, u));
+      if (cache.get(k)) return;
+      try { saveClassinItems_(sid, classinFetch_(u).items); } catch (err) { console.error('ClassIn ' + u + ': ' + err); }
+      cache.put(k, '1', 1800);
+    });
+  });
 }
 
 // ---------- Buổi học thực tế của một học sinh trong khoảng [from, to] ----------
@@ -723,6 +803,7 @@ function ctx_(m) {
   const M = monthOf_(m);
   if (!M) throw new Error('Tháng không đúng dạng yyyy-mm');
   const cat = fetchJson_('data/catalog.js') || {}, plan = fetchJson_('data/b1-plan.js');
+  try { refreshClassin_(); } catch (err) { console.error(err); }
   return { M: M, from: M.from, to: M.to, cat: cat, plan: plan, rows: rows_(), cms: comments_(), notes: sessionNotes_(), zoom: zoomConf_(), zmemo: {} };
 }
 
@@ -831,7 +912,7 @@ function parentInvoice_(key, m) {
 function teacherInvoices_(m) {
   const ctx = ctx_(m);
   return {
-    ok: true, month: m, fee: FEE_PER_SESSION, zoom: !!ctx.zoom, calendar: CALENDAR_ID || '',
+    ok: true, month: m, fee: FEE_PER_SESSION, zoom: !!ctx.zoom, calendar: CALENDAR_ID || '', classinLinks: classinLinks_(),
     invoices: PARENTS.map(function (P) { const v = invoice_(P, ctx); v.key = P.key; v.email = P.email; return v; })
   };
 }
