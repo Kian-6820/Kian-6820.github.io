@@ -3,7 +3,7 @@
 window.SITE = {
   // Số phiên bản: mỗi lần sửa/thêm bài trong thư mục data/, tăng số này lên 1 (ví dụ '2', '3'…)
   // để máy học sinh tải bản mới thay vì dùng bản cũ đã lưu.
-  version: '8',
+  version: '9',
 
   // Link Google Sheet để lưu bảng điểm tự động (xem apps-script/HUONG-DAN.md).
   // Dán URL ứng dụng web dạng 'https://script.google.com/macros/s/.../exec'. Để trống '' = học sinh gửi mã kết quả như cũ.
@@ -23,6 +23,10 @@ window.SITE = {
     { date: '01/12', text: 'Lớp B1+ Upper-Intermediate và A2 Flyers học Thứ 3 và Thứ 5 hằng tuần. Các em nhớ làm bài luyện tập sau mỗi buổi nhé!' },
     { date: '', text: 'Làm xong bài, bấm Nộp bài là điểm tự gửi cho cô/thầy.' }
   ],
+
+  // Dải từ vựng chạy dưới banner trang chủ. Từ của từng lớp sửa trong data/catalog.js (mục words của mỗi thư mục).
+  // show: true/false = bật/tắt. rows: số hàng (1–6, các lớp xen kẽ nhau). speed: tốc độ chạy (số càng lớn chạy càng nhanh, gợi ý 30–60).
+  marquee: { show: true, rows: 4, speed: 45 },
 
   // Câu cổ vũ của linh vật (bấm vào linh vật để đổi câu). Để cheers: [] = dùng các câu mặc định.
   cheers: [],

@@ -43,6 +43,12 @@ Trong `list` của `data/catalog.js`:
   có nhãn hạn nộp (đỏ khi quá hạn, xanh khi đã nộp) và được gợi ý trong ô *Tiến độ của em*.
 - Câu điền từ có gợi ý chữ cái đầu: thêm `"hint": {"9": "t _ _ _"}` vào phần (section) của đề.
 
+## Dải từ vựng chạy (trang chủ)
+
+- Từ của từng lớp: `data/catalog.js` → mỗi thư mục trong `groups` có mục `"words": [...]`. Mỗi lớp một hàng, các lớp xen kẽ nhau.
+- Bật/tắt, số hàng, tốc độ: `config.js` → `marquee: { show: true, rows: 4, speed: 45 }`.
+- Học sinh bấm vào từ để nghe phát âm (giọng đọc của trình duyệt), rê chuột vào hàng để dừng.
+
 ## Bảng tin và linh vật (cột hai bên trang chủ)
 
 Sửa trong `config.js`:
