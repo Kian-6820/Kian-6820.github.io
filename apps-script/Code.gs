@@ -12,6 +12,7 @@
 //                  key = mã bí mật trong link trang phụ huynh; students = mã học sinh (giống data/catalog.js)
 //   BANK           tài khoản nhận học phí dạng JSON (xem mục BANK bên dưới), ví dụ
 //                  {"bin":"970441","account":"0123456789","holder":"NGUYEN VAN A","name":"VIB"}
+//   CALENDAR_ID    (không bắt buộc) email của Google Calendar chứa buổi học, khi lịch thuộc tài khoản khác
 //   ZOOM_ACCOUNT_ID, ZOOM_CLIENT_ID, ZOOM_CLIENT_SECRET   (không bắt buộc) kết nối Zoom
 // Chạy hàm xemCauHinh để kiểm tra đã điền đúng chưa.
 const PROPS_ = PropertiesService.getScriptProperties().getProperties();
@@ -41,8 +42,10 @@ const SITE_URL = 'https://kian-6820.github.io/';
 // ----- Học phí (xem mục "Hóa đơn học phí" trong HUONG-DAN.md) -----
 // Học phí mỗi buổi (VND). Số buổi = số buổi thực tế trong tháng trên Google Calendar (đã kiểm tra với Zoom nếu có).
 const FEE_PER_SESSION = 100000;
-// Lịch chứa các buổi dạy: 'primary' = lịch chính của tài khoản Google này. Để '' = đếm theo lịch học trên website.
-const CALENDAR_ID = 'primary';
+// Lịch chứa các buổi dạy: 'primary' = lịch chính của tài khoản Google sở hữu Apps Script. Để '' = đếm theo lịch học trên website.
+// Lịch nằm ở tài khoản khác: chia sẻ lịch đó cho tài khoản sở hữu Apps Script (quyền "Xem tất cả chi tiết sự kiện")
+// rồi đặt thuộc tính tập lệnh CALENDAR_ID = email của lịch đó.
+const CALENDAR_ID = PROPS_.CALENDAR_ID != null ? String(PROPS_.CALENDAR_ID).trim() : 'primary';
 // Buổi học chỉ được tính khi phòng Zoom mở trùng giờ buổi học ít nhất chừng này phút (chỉ áp dụng khi đã kết nối Zoom).
 const ZOOM_MIN_MINUTES = 15;
 // Hạn thanh toán: số ngày sau ngày cuối tháng.
@@ -982,6 +985,11 @@ function xemCauHinh() {
   out.push('PARENTS: ' + (PARENTS.length ? PARENTS.map(function (P) { return P.name + ' <' + (P.email || 'chưa có email') + '> học sinh ' + P.students.join(', ') + ' · link ' + SITE_URL + 'phuhuynh.html#k=' + P.key; }).join('\n  ') : 'CHƯA ĐẶT'));
   out.push('BANK: ' + (BANK.account ? BANK.name + ' ' + BANK.account + ' ' + BANK.holder + (BANK.bin ? ' (mã ' + BANK.bin + ')' : ' – thiếu bin, không có QR') : 'chưa đặt (hóa đơn không hiện chuyển khoản)'));
   out.push('Zoom: ' + (zoomConf_() ? 'đã điền khóa' : 'chưa kết nối'));
+  out.push('Tài khoản chạy Apps Script: ' + Session.getEffectiveUser().getEmail());
+  try {
+    const cal = CALENDAR_ID === 'primary' ? CalendarApp.getDefaultCalendar() : CalendarApp.getCalendarById(CALENDAR_ID);
+    out.push('Lịch buổi học: ' + (CALENDAR_ID || '(không dùng)') + (CALENDAR_ID ? (cal ? ' – đọc được (' + cal.getName() + ')' : ' – KHÔNG đọc được: chia sẻ lịch cho tài khoản trên') : ''));
+  } catch (err) { out.push('Lịch buổi học: ' + CALENDAR_ID + ' – lỗi: ' + err); }
   out.push('Múi giờ dự án: ' + Session.getScriptTimeZone());
   console.log(out.join('\n'));
 }
