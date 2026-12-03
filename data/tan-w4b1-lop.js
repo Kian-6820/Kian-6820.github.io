@@ -118,13 +118,13 @@ window.QUIZ = {
  ],
  "key": {
   "1": [
-   "the Earth"
+   "the earth"
   ],
   "2": [
    "a rocket"
   ],
   "3": [
-   "the Moon"
+   "the moon"
   ],
   "4": [
    "an astronaut"

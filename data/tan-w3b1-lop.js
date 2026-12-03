@@ -128,7 +128,7 @@ window.QUIZ = {
    "a headache"
   ],
   "2": [
-   "a chemist’s"
+   "a chemist's"
   ],
   "3": [
    "a dentist"

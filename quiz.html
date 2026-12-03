@@ -55,6 +55,7 @@ function mcq([q,x,o]){const opts=o.map((t,i)=>{const L='ABCD'[i];let c='opt';if(
  return `<label class="${c}"><input type="radio" name="q${q}" value="${L}" data-q="${q}" ${ans[q]===L?'checked':''} ${rev()?'disabled':''}>${L}. ${esc(t)}</label>`}).join('');
  return `<div class="q"><span class="n">${dn(q)}</span>${esc(x)}<div class="opts">${opts}</div>${rev()&&!ok(q)?`<div class="fb">${ans[q]?'':'Chưa trả lời. '}Đáp án: ${esc(shown(q))}</div>`:''}</div>`}
 function secHTML(i){const s=Q.sections[i];let h=`<div class="card"><h2>${esc(s.k)}. ${esc(s.title)} <span class="mut">(${s.m} mark${s.m>1?'s':''} per answer)</span></h2>`;
+ if(s.passage)h+=`<div class="q">${s.passage.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`;
  if(s.img)h+=`<div class="imgs">${s.img.map(u=>`<img src="${esc(u)}" alt="" loading="lazy">`).join('')}</div>`;
  if(s.opts&&s.list)h+=s.list==='lines'?`<div class="bank">${s.opts.map(o=>`<div><b>${esc(o[0])}</b>&nbsp; ${esc(o[1])}</div>`).join('')}</div>`:`<div class="bank">${s.opts.map(o=>`<span class="chip">${esc(o[1])}</span>`).join(' ')}</div>`;
  if(s.ex)h+=`<p><b>Example:</b> ${esc(s.ex)}</p>`;
@@ -64,7 +65,6 @@ function secHTML(i){const s=Q.sections[i];let h=`<div class="card"><h2>${esc(s.k
  if(s.type==='cloze'&&s.mcq)h+=s.mcq.map(mcq).join('');
  if(s.type==='fill')h+=s.items.map(([q,x,w,z])=>`<div class="q"><span class="n">${q}</span>${esc(x)} ${inp(q)} <span class="key">${esc(w)}</span> ${esc(z)}</div>`).join('');
  if(s.type==='rewrite')h+=s.items.map(([q,t,w,a,b])=>`<div class="q"><span class="n">${q}</span>${esc(t)} <span class="key">${esc(w)}</span><div style="margin-top:6px">${esc(a)} ${inp(q)} ${esc(b)}</div></div>`).join('');
- if(s.passage)h+=`<div class="q">${s.passage.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`;
  if(s.type==='mcq'||s.type==='reading')h+=s.items.map(mcq).join('');
  return h+'</div>'}
 function render(){
