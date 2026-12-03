@@ -2,7 +2,7 @@
 
 **Lịch:** Thứ 3 & Thứ 5, 19:00–19:40 · **Trình độ:** Movers, tiệm cận Flyers
 
-**Kết quả đề Flyers Reading & Writing (đầu vào):**
+**Buổi 1 – Thứ 3, 01/12: kiểm tra đầu vào.** Kết quả đề Flyers Reading & Writing:
 
 | Phần | Kết quả | Hướng xử lý |
 |---|---|---|
@@ -16,7 +16,7 @@
 
 ---
 
-## Buổi 1 – Thứ 5, 03/12: Words & short answers
+## Buổi 2 – Thứ 5, 03/12: Words & short answers
 
 Mở trên web: `lesson.html?id=tan-w1b1` (có nút **Chế độ trình chiếu**).
 
@@ -29,26 +29,26 @@ Mở trên web: `lesson.html?id=tan-w1b1` (có nút **Chế độ trình chiếu
 | 27–35 | Viết theo tranh: nói miệng 3 câu theo khung, rồi viết 3 câu | 4. Viết theo tranh | Chưa cần đủ 20 từ, ưu tiên tự tin |
 | 35–40 | **Exit ticket** 10 câu, rồi giao bài về nhà 1 và 2 | 5. Kiểm tra cuối giờ | Điểm tự gửi vào Google Sheet / email |
 
-**Bài về nhà sau buổi 1:**
+**Bài về nhà sau buổi 2:**
 - **Bài 1 – Từ vựng** (hạn Thứ 7, 05/12): 8 câu định nghĩa + 6 câu viết từ có chữ cái đầu.
 - **Bài 2 – Hỏi và đáp** (hạn Thứ 2, 07/12): 6 câu chọn câu đáp kiểu Part 2 + 4 câu chọn câu trả lời đúng.
 
 ---
 
-## Buổi 2 – Thứ 3, 08/12: Small words (Part 6)
+## Buổi 3 – Thứ 3, 08/12: Small words (Part 6)
 
 Mở trên web: `lesson.html?id=tan-w1b2`.
 
 | Phút | Hoạt động | Tab trên web | Ghi chú |
 |---|---|---|---|
-| 0–5 | Ôn nhanh 6 từ buổi 1 (ẩn nghĩa, đố) + chữa 1–2 câu sai trong bài về nhà | 1. Ôn nhanh | Xem bài làm qua email / nút **Xem bài** |
+| 0–5 | Ôn nhanh 6 từ buổi 2 (ẩn nghĩa, đố) + chữa 1–2 câu sai trong bài về nhà | 1. Ôn nhanh | Xem bài làm qua email / nút **Xem bài** |
 | 5–11 | 6 từ mới: desert, ocean, cave, woods, bridge, island | 2. Từ mới | Hỏi: "Ở đâu có…?" |
 | 11–17 | **Cách làm Part 6** – 4 bước. Nhấn mạnh: **không bao giờ bỏ trống** | 3. Cách làm Part 6 | Giải thích "Write ONE word" |
 | 17–27 | Từ nhỏ hay gặp: at/in/on, like + V-ing, has been, next/last, which/who, was/were | 4. Từ nhỏ hay gặp | Lấy lại đúng các câu Tan bỏ trống trong đề |
 | 27–37 | Luyện tại lớp: **Mức 1** (có danh sách từ) → **Mức 2** (chữ cái đầu) | 5. Luyện tại lớp | Làm cùng nhau, Tan nói lý do chọn từ |
 | 37–40 | Giao bài về nhà 3, nhắc khung viết | | |
 
-**Bài về nhà sau buổi 2:**
+**Bài về nhà sau buổi 3:**
 - **Bài 3 – Điền từ & viết** (hạn Thứ 5, 10/12): Part 6 mức 1 + mức 2, viết 20+ từ về 3 tranh rạp xiếc
   (đúng bộ tranh Part 7 Tan đã bỏ trống trong đề). Giáo viên chấm phần viết qua link **Xem bài làm**.
 

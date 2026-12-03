@@ -18,20 +18,20 @@ window.MISSIONS = {
  "name": "Tan",
  "goal": {"month": "2026-12", "base": 30, "growth": 0.1, "small": 0.75, "targets": {}},
  "sessions": [
-  {"id": "tan-20261201", "date": "2026-12-01", "title": "Đầu vào: Flyers Reading & Writing", "missions": [
+  {"id": "tan-20261201", "date": "2026-12-01", "title": "Buổi 1: Đầu vào – Flyers Reading & Writing", "missions": [
    {"id": "d1-start", "icon": "🚀", "title": "Brave Start", "desc": "Làm và nộp bài kiểm tra đầu vào Flyers Reading & Writing.", "where": "class"},
    {"id": "d1-words", "icon": "📚", "title": "Word Power", "desc": "Part 1 – từ vựng: đúng 7/10 trở lên.", "where": "class"},
    {"id": "d1-part3", "icon": "🎯", "title": "Perfect Part 3", "desc": "Part 3 – điền từ có sẵn: đúng cả 6/6.", "where": "class"}
   ]},
-  {"id": "tan-w1b1", "date": "2026-12-03", "title": "Buổi 1: Words & short answers", "missions": [
+  {"id": "tan-w1b1", "date": "2026-12-03", "title": "Buổi 2: Words & short answers", "missions": [
    {"id": "w1b1-warmup", "icon": "🧠", "title": "Word Detective", "desc": "Khởi động: nói đúng ít nhất 5/6 từ trên thẻ trước khi lật.", "where": "class"},
    {"id": "w1b1-quiz", "icon": "👀", "title": "Sharp Eyes", "desc": "Which one?: chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
    {"id": "w1b1-story", "icon": "✍️", "title": "Story Maker", "desc": "Kể về 3 bức tranh dã ngoại, đủ 20 từ trở lên.", "where": "class", "deck": {"words": 20}},
    {"id": "w1b1-exit", "icon": "🎟️", "title": "Exit Ticket", "desc": "Kiểm tra cuối giờ đạt 8/10 trở lên.", "where": "class", "auto": [{"quiz": "tan-w1b1-lop", "pct": 0.8, "by": "2026-12-03"}]},
    {"id": "w1b1-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 1 và Bài 2 đều đạt 80% trở lên, nộp đúng hạn (05/12 và 07/12).", "where": "hw", "auto": [{"quiz": "tan-hw1", "pct": 0.8, "by": "2026-12-05"}, {"quiz": "tan-hw2", "pct": 0.8, "by": "2026-12-07"}]}
   ]},
-  {"id": "tan-w1b2", "date": "2026-12-08", "title": "Buổi 2: Small words (Part 6)", "missions": [
-   {"id": "w1b2-memory", "icon": "🧠", "title": "Memory Master", "desc": "Ôn nhanh: nói đúng nghĩa cả 6 từ của Buổi 1.", "where": "class"},
+  {"id": "tan-w1b2", "date": "2026-12-08", "title": "Buổi 3: Small words (Part 6)", "missions": [
+   {"id": "w1b2-memory", "icon": "🧠", "title": "Memory Master", "desc": "Ôn nhanh: nói đúng nghĩa cả 6 từ của Buổi 2.", "where": "class"},
    {"id": "w1b2-why", "icon": "💡", "title": "Tell Me Why", "desc": "Part 6: tự giải thích vì sao chọn từ đó, ít nhất 3 câu.", "where": "class"},
    {"id": "w1b2-practice", "icon": "🧩", "title": "Never Blank", "desc": "Luyện Part 6 tại lớp: không bỏ trống, đúng 7/10 trở lên.", "where": "class", "auto": [{"quiz": "tan-w1b2-lop", "pct": 0.7, "by": "2026-12-08"}]},
    {"id": "w1b2-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 3 đạt 70% trở lên, nộp đúng hạn (10/12).", "where": "hw", "auto": [{"quiz": "tan-hw3", "pct": 0.7, "by": "2026-12-10"}]}

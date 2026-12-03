@@ -1,6 +1,6 @@
 window.QUIZ={
  "id": "tan-w1b1-lop",
- "title": "Buổi 1 – Kiểm tra cuối giờ",
+ "title": "Buổi 2 – Kiểm tra cuối giờ",
  "desc": "Kiểm tra cuối giờ: 6 từ vựng, 4 hỏi–đáp.",
  "sections": [
   {

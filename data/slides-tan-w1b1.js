@@ -1,4 +1,4 @@
-// Slide trình chiếu Buổi 1 của Tan. Mở: slides.html?id=tan-w1b1
+// Slide trình chiếu Buổi 2 của Tan. Mở: slides.html?id=tan-w1b1
 // Mỗi slide có "type" (title, missions, section, flip, word, pick, cols, hot, rule, chat, reply, story, write, link, hw, end) – xem slides.html.
 // Mission: "student" = mã học sinh (đọc data/missions-<mã>.js, lấy các mission của buổi có id trùng "id" của deck).
 //   Slide "missions" = giới thiệu mission của buổi ("report": true = tổng kết cuối giờ). "mission": "<mã>" trên một slide = hiện thẻ mission ở góc dưới.
@@ -6,7 +6,7 @@
 // Định dạng chữ: **đậm** · ==dấu hiệu== · [[từ phát sáng]] · ~~từ nối~~ (chỉ trong story).
 window.DECK = {
  "id": "tan-w1b1",
- "title": "Buổi 1: Words & short answers",
+ "title": "Buổi 2: Words & short answers",
  "student": "tan",
  "slides": [
   {"type": "title", "kicker": "A2 Flyers · Mission 1", "title": "Word Explorer", "sub": "Words & short answers · Thứ 5, 03/12", "bubble": "Hi Tan! Ready? 🚀", "art": "dino",
