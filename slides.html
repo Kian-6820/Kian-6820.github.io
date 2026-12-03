@@ -105,6 +105,12 @@ textarea.tw{width:100%;height:150px;border-radius:18px;border:4px solid #e2e8f0;
 /* ===== Hiệu ứng cho hình SVG ===== */
 .art [class]{transform-box:fill-box;transform-origin:center}
 .spin{animation:spin 2.4s linear infinite}.spin.slow{animation-duration:6s}@keyframes spin{to{transform:rotate(360deg)}}
+.emo text{font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}.emob{animation:emob 2.6s ease-in-out infinite}@keyframes emob{50%{transform:translateY(-5px) rotate(-5deg)}}
+.gapq{background:#fff;border-radius:30px;padding:34px 40px;box-shadow:0 10px 26px rgba(0,0,0,.08);margin-top:30px}.gap{display:inline-block;min-width:200px;border-bottom:6px dashed #f97316;color:#f97316;text-align:center}.gap.on{border-bottom-style:solid;color:#15803d;border-color:#22c55e;animation:boing .5s}
+.why{opacity:0;transition:opacity .4s;margin:30px auto 0;font-size:34px;font-weight:700;color:#334155;background:#fef9c3;border-radius:22px;padding:14px 28px;max-width:1300px;text-align:center}.solved .why{opacity:1}
+.read{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;margin-top:22px;flex:1;min-height:0}.read .txt{background:#fff;border-radius:26px;padding:24px 34px;font-size:30px;line-height:1.5;font-weight:600;color:#1e293b;box-shadow:0 10px 26px rgba(0,0,0,.08);overflow:auto}.read .txt p{margin:0 0 12px}
+.read .rpic{float:right;width:210px;height:170px;margin:0 0 8px 18px}.rq{display:flex;flex-direction:column;gap:12px;font-size:27px;font-weight:800;color:#0f172a}.rq>div{background:#fff;border-radius:20px;padding:10px 20px;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.rq .n{font-style:normal;display:inline-block;background:#0ea5e9;color:#fff;border-radius:50%;width:40px;line-height:40px;text-align:center;margin-right:8px}.ra{color:#15803d;margin-top:4px}
 .bob{animation:bob 2.2s ease-in-out infinite}.bob.fast{animation-duration:.5s}@keyframes bob{50%{transform:translateY(-6px)}}
 .hop{animation:hop 1.8s ease-in-out infinite;transform-origin:bottom}@keyframes hop{0%,100%{transform:none}40%{transform:translateY(-14px) scaleY(1.03)}55%{transform:translateY(0) scaleY(.96)}}
 .blink{animation:blink 4s infinite}@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
@@ -154,7 +160,10 @@ const Q=new URLSearchParams(location.search),id=(Q.get('id')||'').toLowerCase(),
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // **đậm** · ==dấu hiệu== · [[từ phát sáng]]
 const fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b class="hl">$1</b>').replace(/==(.+?)==/g,'<span class="kw">$1</span>').replace(/\[\[(.+?)\]\]/g,'<span class="glow">$1</span>');
-const art=(n,o)=>n&&window.ART[n]?window.ART[n](o):'';
+// Hình: tên trong slides/art.js, hoặc emoji (một hay nhiều emoji, ví dụ "⛈️" hay "👩‍🚀🚀") → vẽ emoji có chuyển động nhẹ.
+const emo=n=>{const g=window.Intl&&Intl.Segmenter?[...new Intl.Segmenter().segment(n)].map(x=>x.segment):[...n];return `<svg viewBox="0 0 ${100*g.length} 100" xmlns="http://www.w3.org/2000/svg" class="art emo">${g.map((c,k)=>`<g transform="translate(${100*k+50},54)"><text class="emob" style="animation-delay:${(k*.4).toFixed(1)}s" text-anchor="middle" dominant-baseline="central" font-size="76">${esc(c)}</text></g>`).join('')}</svg>`};
+const art=(n,o)=>!n?'':window.ART[n]?window.ART[n](o):/[^\x00-\x7f]/.test(n)?emo(n):'';
+const QZ={pick:1,reply:1,gap:1};
 let D,i=0,st=0,max=0,sound=true,t0=Date.now();
 // ----- âm thanh tự tạo (không cần file) -----
 let AC;function tone(f,d,type,when,vol){if(!sound)return;AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+(when||0);o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(vol||.18,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}
@@ -170,6 +179,8 @@ const R={
  word:s=>`${s.group?`<div class="group">${esc(s.group)}</div>`:''}<div class="word"><div class="pic">${art(s.art)}<div class="hint">What's this? 🤔</div></div><div class="rt"><div class="w big" data-step="1" data-fx="pop" style="font-size:${s.w.length>9?100:130}px">${esc(s.w)} <button class="say" data-say="${esc(s.w)}">🔊</button></div><div class="pos" data-step="1">${esc(s.pos||'')}</div><div class="vi" data-step="2">${esc(s.vi||'')}</div><div class="ex" data-step="2">${fmt(s.ex||'')} <button class="say" style="width:54px;height:54px;font-size:24px" data-say="${esc(String(s.ex||'').replace(/\*\*|==/g,''))}">🔊</button></div></div></div>`,
  pick:s=>`${s.group?`<div class="group">${esc(s.group)}</div>`:''}<h2 style="text-align:center;font-size:50px">${fmt(s.title||'Which one? 👀')}</h2><div class="q">${fmt(s.q)}</div><div class="opts" style="grid-template-columns:repeat(${s.opts.length},1fr)">${s.opts.map((o,k)=>`<button class="opt" data-k="${k}"><div class="pic">${art(o.art)}</div><div class="lab">${esc(o.w)}</div></button>`).join('')}</div>`,
  reply:s=>`<h2 style="text-align:center;font-size:50px">${fmt(s.title||'What do you say? 💬')}</h2><div class="who"><div class="av">${art(s.av||'anna')}</div><div class="bubble" style="font-size:52px">${fmt(s.q)}</div></div><div class="opts" style="grid-template-columns:repeat(${s.opts.length},1fr);flex:none;margin-top:60px">${s.opts.map((o,k)=>`<button class="opt txt" data-k="${k}">${fmt(o)}</button>`).join('')}</div>`,
+ gap:s=>`${s.group?`<div class="group">${esc(s.group)}</div>`:''}<h2 style="text-align:center;font-size:50px">${fmt(s.title||'Fill the gap ✏️')}</h2>${s.sub?`<p class="sub" style="text-align:center">${fmt(s.sub)}</p>`:''}<div class="q gapq">${fmt(s.q).replace('___',`<span class="gap" data-a="${esc(s.opts[s.a])}">?</span>`)}</div><div class="opts" style="grid-template-columns:repeat(${s.opts.length},1fr);flex:none;margin-top:44px">${s.opts.map((o,k)=>`<button class="opt txt" data-k="${k}">${esc(o)}</button>`).join('')}</div>${s.why?`<div class="why">💡 ${fmt(s.why)}</div>`:''}`,
+ read:s=>`<h2 style="font-size:54px">${fmt(s.title)}</h2>${s.sub?`<p class="sub">${fmt(s.sub)}</p>`:''}<div class="read"><div class="txt">${s.art?`<div class="rpic">${art(s.art)}</div>`:''}${s.text.map(p=>`<p>${fmt(p)}</p>`).join('')}</div><div class="rq">${s.qs.map((q,k)=>`<div data-step="${2*k+1}"><i class="n">${k+1}</i>${fmt(q[0])}<div class="ra" data-step="${2*k+2}">➜ ${fmt(q[1])}</div></div>`).join('')}</div></div>`,
  cols:s=>`<h2>${fmt(s.title)}</h2><p class="sub">${fmt(s.sub||'')}</p><div class="cols" style="grid-template-columns:repeat(${s.items.length},1fr)">${s.items.map((c,k)=>`<div class="col" style="--c:${c.c||'#0ea5e9'}" data-step="${k+1}"><div class="pic">${art(c.art)}</div><div class="w">${esc(c.w)}</div><div class="clue">${fmt(c.clue)}</div><div class="vi">${fmt(c.vi||'')}</div></div>`).join('')}</div>`,
  hot:s=>`<h2>${fmt(s.title)}</h2><p class="sub">${fmt(s.sub||'')}</p><div class="hot"><div class="pic">${art(s.art)}</div>${s.spots.map((p,k)=>`<div class="spot ${p.up?'up':'down'}" style="left:${p.x}%;top:${p.y}%" data-step="${k+1}" data-fx="pop"><div class="dot"></div><div class="lbl">${esc(p.w)}<small>${fmt(p.t||'')}</small></div></div>`).join('')}</div>`,
  rule:s=>`<h2>${fmt(s.title)}</h2><p class="sub">${fmt(s.sub||'')}</p><div class="rules">${s.rows.map((r,k)=>`<div class="rule" data-step="${k+1}"><div class="a">${fmt(r[0])}</div><div class="arr">➜</div><div class="b">${fmt(r[1])}</div></div>`).join('')}</div>`,
@@ -181,7 +192,7 @@ const R={
  missions:s=>mRender(s),
  end:s=>`<div class="deco">${art('space')}</div><div class="title-wrap"><div class="t"><h1 style="font-size:120px">${fmt(s.title)}</h1><p class="sub" style="font-size:40px">${fmt(s.sub||'')}</p></div><div class="art-box">${art(s.art||'trophy')}</div></div>`
 };
-const BG={title:'space',end:'space',section:'mint',word:'sky',flip:'sky',pick:'sand',reply:'pink',cols:'mint',hot:'sky',rule:'sand',chat:'pink',story:'sand',write:'pink',link:'mint',hw:'mint',missions:'sky'};
+const BG={title:'space',end:'space',section:'mint',word:'sky',flip:'sky',pick:'sand',reply:'pink',cols:'mint',hot:'sky',rule:'sand',chat:'pink',story:'sand',gap:'sand',read:'mint',write:'pink',link:'mint',hw:'mint',missions:'sky'};
 // ===== Mission: định nghĩa ở data/missions-<HS>.js, tiến độ ghi vào repo qua Apps Script =====
 const SHEET=(window.SITE||{}).sheet||'';let MS=null,MP={},FIRST={},tkey='';try{tkey=localStorage.getItem('tkey')||''}catch(e){}
 const sessM=()=>MS&&MS.sessions.find(x=>x.id===D.id),mDef=mid=>{const S=sessM();return S&&S.missions.find(m=>m.id===mid)};
@@ -243,14 +254,15 @@ function count(n){const wc=document.getElementById('wc');if(!wc)return;const was
 function wire(el,s){
  el.querySelectorAll('[data-say]').forEach(b=>b.onclick=e=>{e.stopPropagation();say(b.dataset.say)});
  el.querySelectorAll('.flip').forEach(f=>f.onclick=()=>{f.classList.toggle('on');SFX.flip();if(f.classList.contains('on'))say(s.cards[+f.dataset.k].w)});
- el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(el.querySelector('.opt.ok'))return;const ok=+b.dataset.k===s.a;if(!(i in FIRST)){FIRST[i]=ok;mDeck()}b.classList.add(ok?'ok':'no');if(ok){SFX.ok();confetti(70);if(s.type==='pick')say(s.opts[s.a].w)}else{SFX.no();setTimeout(()=>b.classList.remove('no'),900)}});
+ el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(el.querySelector('.opt.ok'))return;const ok=+b.dataset.k===s.a;if(!(i in FIRST)){FIRST[i]=ok;mDeck()}b.classList.add(ok?'ok':'no');if(ok){solve(el);SFX.ok();confetti(70);if(s.type==='pick')say(s.opts[s.a].w)}else{SFX.no();setTimeout(()=>b.classList.remove('no'),900)}});
  const tw=el.querySelectorAll('textarea.tw');tw.forEach(t=>{t.oninput=()=>count([...tw].reduce((n,x)=>n+words(x.value),0));t.onkeydown=e=>e.stopPropagation()});
 }
+function solve(el){el.classList.add('solved');const g=el.querySelector('.gap');if(g){g.textContent=g.dataset.a;g.classList.add('on')}}
 function next(){const s=D.slides[i];
- if((s.type==='pick'||s.type==='reply')&&!ST.querySelector('.opt.ok')&&st===0){const b=ST.querySelector('.opt[data-k="'+s.a+'"]');if(!(i in FIRST)){FIRST[i]=false;mDeck()}st=1;b.classList.add('ok');SFX.ok();return}
+ if(QZ[s.type]&&!ST.querySelector('.opt.ok')&&st===0){const b=ST.querySelector('.opt[data-k="'+s.a+'"]');if(!(i in FIRST)){FIRST[i]=false;mDeck()}st=1;b.classList.add('ok');solve(ST.firstChild);SFX.ok();return}
  if(st<max){st++;apply();SFX.pop();return}
  if(i<D.slides.length-1){i++;render(1)}}
-function prev(){if(st>0&&D.slides[i].type!=='pick'&&D.slides[i].type!=='reply'){st--;apply();return}if(i>0){i--;render(-1)}}
+function prev(){if(st>0&&!QZ[D.slides[i].type]){st--;apply();return}if(i>0){i--;render(-1)}}
 function go(n){i=Math.max(0,Math.min(D.slides.length-1,n));render(1)}
 function fit(){ST.style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/1600,innerHeight/900)})`;ST.style.transformOrigin='center'}
 function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}

@@ -1,0 +1,34 @@
+// Slide trình chiếu Buổi 8 của Tan. Mở: slides.html?id=tan-w4b2
+// Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. "art" = tên hình trong slides/art.js hoặc emoji.
+// Thêm: "gap" (điền từ, ___ là chỗ trống, "why" = giải thích) · "read" (bài đọc + câu hỏi "qs").
+window.DECK = {
+ "id": "tan-w4b2",
+ "title": "Buổi 8: Food & materials (Part 5)",
+ "student": "tan",
+ "slides": [
+  {"type": "title", "kicker": "A2 Flyers · Buổi 8", "title": "Kitchen Detective", "sub": "Food & materials · Thứ 3, 29/12", "bubble": "Let’s bake a cake! 🎂", "art": "🧁", "note": "Hôm nay: đồ trong bếp, chất liệu → Part 5 đọc truyện trả lời ngắn."},
+  {"type": "missions"},
+  {"type": "flip", "mission": "w4b2-warmup", "title": "Warm-up: Space recall 🧠", "sub": "Từ của Buổi 7", "cards": [{"art": "🪐", "w": "planet", "vi": "hành tinh"}, {"art": "🌍", "w": "Earth", "vi": "Trái Đất"}, {"art": "🌙", "w": "moon", "vi": "mặt trăng"}, {"art": "⭐", "w": "star", "vi": "ngôi sao"}, {"art": "🚀", "w": "rocket", "vi": "tên lửa"}, {"art": "🌌", "w": "space", "vi": "vũ trụ, không gian"}], "note": "Đúng 5/6 → ✓ Done."},
+  {"type": "section", "n": "1", "title": "In the kitchen 🧁", "sub": "Đồ ăn để làm bánh", "arts": ["🌾", "🧈", "🧂", "🍓"]},
+  {"type": "word", "group": "In the kitchen", "art": "🌾", "w": "flour", "pos": "noun", "vi": "bột mì", "ex": "You need **flour** to make bread."},
+  {"type": "word", "group": "In the kitchen", "art": "🧈", "w": "butter", "pos": "noun", "vi": "bơ", "ex": "I put **butter** on my toast."},
+  {"type": "word", "group": "In the kitchen", "art": "🧂", "w": "salt", "pos": "noun", "vi": "muối", "ex": "Can you pass the **salt**, please?"},
+  {"type": "word", "group": "In the kitchen", "art": "🍓", "w": "jam", "pos": "noun", "vi": "mứt", "ex": "I love strawberry **jam** on bread."},
+  {"type": "section", "n": "2", "title": "Made of… 🧶", "sub": "Đồ vật làm bằng gì?", "arts": ["🥤", "🔩", "🪟", "🧶"]},
+  {"type": "word", "group": "Made of…", "art": "🥤", "w": "plastic", "pos": "noun/adj", "vi": "nhựa", "ex": "This bottle is made of **plastic**."},
+  {"type": "word", "group": "Made of…", "art": "🔩", "w": "metal", "pos": "noun/adj", "vi": "kim loại", "ex": "Keys are made of **metal**."},
+  {"type": "word", "group": "Made of…", "art": "🪟", "w": "glass", "pos": "noun", "vi": "thuỷ tinh, kính", "ex": "The window is made of **glass**."},
+  {"type": "word", "group": "Made of…", "art": "🧶", "w": "wool", "pos": "noun", "vi": "len", "ex": "Grandma made me a **wool** scarf."},
+  {"type": "word", "group": "Made of…", "art": "🥇", "w": "gold", "pos": "noun/adj", "vi": "vàng (kim loại)", "ex": "The winner got a **gold** medal."},
+  {"type": "cols", "title": "What is it made of? 🤔", "sub": "It’s made of **…**", "items": [{"art": "🥤", "w": "plastic", "c": "#0ea5e9", "clue": "==light==: bottles, toys", "vi": "nhựa"}, {"art": "🔩", "w": "metal", "c": "#64748b", "clue": "==hard==: keys, cars", "vi": "kim loại"}, {"art": "🪟", "w": "glass", "c": "#06b6d4", "clue": "==you can see through it==", "vi": "thuỷ tinh"}, {"art": "🧶", "w": "wool", "c": "#a855f7", "clue": "==from sheep==: warm scarves", "vi": "len"}]},
+  {"type": "pick", "q": "A warm **scarf** for winter is made of…", "a": 0, "opts": [{"art": "🧶", "w": "wool"}, {"art": "🪟", "w": "glass"}, {"art": "🔩", "w": "metal"}], "mission": "w4b2-made", "note": "Đúng ngay lần đầu 3/4 → mission tự hoàn thành."},
+  {"type": "pick", "q": "You need this to **make bread** and cakes. It’s white.", "a": 0, "opts": [{"art": "🌾", "w": "flour"}, {"art": "🧈", "w": "butter"}, {"art": "🍓", "w": "jam"}], "mission": "w4b2-made"},
+  {"type": "pick", "q": "A **window** is made of…", "a": 1, "opts": [{"art": "🥤", "w": "plastic"}, {"art": "🪟", "w": "glass"}, {"art": "🥇", "w": "gold"}], "mission": "w4b2-made"},
+  {"type": "pick", "q": "You put this **on bread**. It’s yellow and made from **milk**.", "a": 1, "opts": [{"art": "🍓", "w": "jam"}, {"art": "🧈", "w": "butter"}, {"art": "🧂", "w": "salt"}], "mission": "w4b2-made"},
+  {"type": "rule", "title": "Part 5: Story questions 📖", "sub": "Đọc truyện, viết 1–4 từ", "rows": [["[[1]] Read the questions first", "Gạch chân **từ khoá** trong câu hỏi."], ["[[2]] Find the same idea", "Tìm câu trong truyện có **cùng ý**."], ["[[3]] Copy 1–4 words", "Chép **đúng chính tả**, không viết cả câu."]]},
+  {"type": "read", "mission": "w4b2-story", "title": "Grandma’s birthday cake 🎂", "art": "🎂", "text": ["Last Sunday was Grandma’s birthday. Tan and his sister Mai wanted to make a cake for [[Grandma]].", "First, they went to [[the shop]] and bought flour, butter and sugar. Mai carried everything home in a [[plastic bag]].", "Tan put it all in a big glass bowl. Then Mai put the cake in the oven for [[forty minutes]].", "Grandma loved the cake! It was cold, so she gave them [[a wool hat]] each."], "qs": [["Tan and Mai made a cake for…", "**Grandma**"], ["They bought flour at…", "**the shop**"], ["Mai carried everything in a…", "**plastic bag**"], ["The cake was in the oven for…", "**forty minutes**"], ["Grandma gave them…", "**a wool hat** each"]], "note": "Hiện câu hỏi → Tan tìm trong truyện và trả lời → bấm hiện đáp án. Đúng 4/5 → ✓ Done."},
+  {"type": "link", "mission": "w4b2-exit", "title": "Exit ticket 🎟️", "sub": "10 câu · khoảng 5 phút. Làm xong bấm **Nộp bài** nhé!", "href": "quiz.html?id=tan-w4b2-lop", "btn": "Start ▶", "art": "dino"},
+  {"type": "missions", "report": true},
+  {"type": "end", "title": "Yummy work, Tan! 🎂", "sub": "See you on Thursday! 👋", "art": "trophy"}
+ ]
+};
