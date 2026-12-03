@@ -1222,13 +1222,24 @@ function unpaidByAmount_(amount) {
   }).map(function (r) { return { no: String(r[0]), month: str_(r[1]).slice(0, 7), parent: String(r[2]) }; });
 }
 
+// Địa chỉ web app chính thức (…/exec) – lấy từ config.js của website. ScriptApp.getService().getUrl() trả về
+// địa chỉ chạy thử …/dev khi chạy hàm từ trình soạn thảo, chỉ chủ dự án dùng được.
+function webAppUrl_() {
+  try {
+    const t = UrlFetchApp.fetch(SITE_URL + 'config.js?t=' + Date.now(), { muteHttpExceptions: true }).getContentText();
+    const m = t.match(/sheet:\s*'(https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec)'/);
+    if (m) return m[1];
+  } catch (err) { console.error(err); }
+  return ScriptApp.getService().getUrl().replace(/\/dev$/, '/exec');
+}
+
 // ===== TIỆN ÍCH: tạo mã bí mật cho địa chỉ nhận thông báo thanh toán (chép vào thuộc tính PAYMENT_SECRET) =====
 function taoMaThanhToan() {
   const c = 'abcdefghijkmnpqrstuvwxyz23456789';
   let k = '';
   for (let i = 0; i < 24; i++) k += c[Math.floor(Math.random() * c.length)];
   console.log('Mã mới: ' + k + '\n1) Thêm thuộc tính tập lệnh PAYMENT_SECRET = ' + k +
-    '\n2) Địa chỉ nhận thông báo (dán vào MacroDroid / SePay): ' + ScriptApp.getService().getUrl() + '?pay=' + k);
+    '\n2) Địa chỉ nhận thông báo (dán vào FinTrack / MacroDroid / SePay): ' + webAppUrl_() + '?pay=' + k);
 }
 
 function lastMonth_() { const t = day_(new Date()); return addDays_(t.slice(0, 7) + '-01', -1).slice(0, 7); }
