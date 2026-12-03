@@ -5,14 +5,15 @@ Trang luyện tập tiếng Anh tĩnh, chạy trên GitHub Pages: https://kian-6
 ## Cấu trúc thư mục
 
 ```
-index.html      Trang chủ – danh sách bài (đọc từ data/catalog.js)
+index.html      Trang chủ: chọn Phụ huynh hoặc Học sinh
+hocsinh.html    Trang học sinh – danh sách bài (đọc từ data/catalog.js)
 quiz.html       Làm bài:   quiz.html?id=<id>    → đọc data/<id>.js
 lesson.html     Bài giảng: lesson.html?id=<id>  → đọc data/lesson-<id>.js
 missions.html   Mission & phần thưởng: missions.html?hs=<id> → data/missions-<id>.js + data/missions-progress.json
 slides.html     Slide trình chiếu: slides.html?id=<id> → đọc data/slides-<id>.js (hình vẽ trong slides/art.js)
 schedule.html   Lộ trình lớp B1                  → đọc data/b1-plan.js
 teacher.html    Bảng điểm, nhận xét tuần cho phụ huynh
-phuhuynh.html   Trang theo dõi cho phụ huynh (link riêng có mã bí mật)
+phuhuynh.html   Trang phụ huynh: điểm số, nội dung bài học, lộ trình, học phí (đăng nhập bằng mã phụ huynh hoặc link riêng)
 invoice.html    Hóa đơn học phí tháng: buổi học thực tế, nội dung, điểm, đánh giá, QR chuyển khoản
 
 config.js       Cấu hình giao diện: tiêu đề, ảnh nền, màu, số phiên bản  ← thường chỉ sửa file này
@@ -81,6 +82,14 @@ Sửa trong `config.js`:
 từ các bài học sinh đã nộp trên máy của em đó.
 
 ## Phụ huynh
+
+Trang chủ `index.html` có hai lựa chọn: **Phụ huynh** → `phuhuynh.html`, **Học sinh** → `hocsinh.html`.
+Link cũ `index.html#hs=<mã>` và `index.html#k=<mã>` vẫn dùng được (tự chuyển sang đúng trang).
+
+`phuhuynh.html` có giao diện riêng, đơn giản (không dùng ảnh nền, màu của trang học sinh), gồm 4 mục: **Điểm số**
+(bài về nhà, tất cả bài đã làm, nhận xét), **Nội dung bài học** (các buổi đã học/sắp học), **Lộ trình**, **Học phí**
+(tóm tắt theo tháng, nút mở hóa đơn đầy đủ). Phụ huynh nhập mã phụ huynh một lần (hoặc mở link `phuhuynh.html#k=<mã>`),
+máy đó nhớ mã cho lần sau; nút *Đăng xuất* để xoá mã khỏi máy.
 
 Trang `phuhuynh.html` và email báo cáo Chủ nhật 20:00: xem mục *Trang phụ huynh* trong
 [apps-script/HUONG-DAN.md](apps-script/HUONG-DAN.md).

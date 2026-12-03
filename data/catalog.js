@@ -2,7 +2,7 @@
 // File này dùng chung cho trang chủ, trang làm bài, trang phụ huynh và Apps Script (email hằng tuần).
 // Viết đúng cú pháp JSON: tên trường và chữ đều đặt trong dấu nháy kép "...", giữa các dòng có dấu phẩy, dòng cuối của danh sách KHÔNG có dấu phẩy.
 //
-// students: học sinh. id = mã (dùng trong link riêng index.html#hs=<id>), g = thư mục của học sinh.
+// students: học sinh. id = mã (dùng trong link riêng hocsinh.html#hs=<id>), g = thư mục của học sinh.
 // groups: thư mục. who = tiêu đề lớn, name = trình độ, days = thứ có buổi học (0 = Chủ nhật, 2 = Thứ 3, 4 = Thứ 5…), time = giờ học,
 //   c1/c2 = hai màu chủ đạo (#rrggbb), stickers = emoji trang trí, links = link ở đầu thư mục, open = mở sẵn lần đầu.
 //   Từ chạy trên dải chữ ở trang chủ: xem data/words.js.
@@ -34,6 +34,13 @@ window.CATALOG = {
   {"id": "tan-hw2", "g": "flyers", "sec": "Bài về nhà", "due": "2026-12-07", "from": "2026-12-03", "title": "Bài 2 – Hỏi và đáp", "desc": "Chọn câu đáp đúng như Part 2. Khoảng 10 phút.", "n": 10, "max": 10},
   {"id": "tan-w1b2", "g": "flyers", "sec": "Bài học", "lesson": 1, "date": "2026-12-08", "title": "Buổi 3: Small words (Part 6)", "desc": "Cách làm Part 6, các từ nhỏ hay gặp (at, been, next, which, watching…), từ vựng nơi chốn.", "n": 10, "max": 10, "qid": "tan-w1b2-lop"},
   {"id": "tan-hw3", "g": "flyers", "sec": "Bài về nhà", "due": "2026-12-10", "from": "2026-12-08", "title": "Bài 3 – Điền từ & viết", "desc": "Điền từ (có gợi ý), viết 20+ từ về 3 bức tranh rạp xiếc. Khoảng 15 phút.", "n": 10, "max": 10},
+  {"id": "tan-w2b1", "g": "flyers", "sec": "Bài học", "lesson": 1, "date": "2026-12-10", "title": "Buổi 4: Jobs & places of work (Part 2)", "desc": "6 nghề (pilot, mechanic, journalist…), 4 nơi làm việc, hỏi–đáp về nghề nghiệp (Part 2).", "n": 10, "max": 10, "qid": "tan-w2b1-lop"},
+  {"id": "tan-w2b2", "g": "flyers", "sec": "Bài học", "lesson": 1, "date": "2026-12-15", "title": "Buổi 5: Weather & seasons (Part 6, 7)", "desc": "Từ vựng thời tiết, 4 mùa, điền từ Part 6 và kể chuyện theo tranh Part 7.", "n": 10, "max": 10, "qid": "tan-w2b2-lop"},
+  {"id": "tan-w3b1", "g": "flyers", "sec": "Bài học", "lesson": 1, "date": "2026-12-17", "title": "Buổi 6: Health & the body (Part 1, 2)", "desc": "Các bệnh thường gặp (headache, cough, temperature…), thuốc, hỏi–đáp khi bị ốm (Part 1, 2).", "n": 10, "max": 10, "qid": "tan-w3b1-lop"},
+  {"id": "tan-w3b2", "g": "flyers", "sec": "Bài học", "lesson": 1, "date": "2026-12-22", "title": "Review 1: Mini test (Parts 1, 2, 6)", "desc": "Ôn mẹo làm Part 1, 2, 6 và làm bài mini test 15 câu, sau đó chữa lỗi.", "n": 15, "max": 15, "qid": "tan-w3b2-lop"},
+  {"id": "tan-w4b1", "g": "flyers", "sec": "Bài học", "lesson": 1, "date": "2026-12-24", "title": "Buổi 7: The world around us (Part 3, 4)", "desc": "Từ vựng vũ trụ (planet, Earth, rocket…), đọc điền từ Part 4, hội thoại Part 3. Bonus: thiệp Giáng sinh.", "n": 10, "max": 10, "qid": "tan-w4b1-lop"},
+  {"id": "tan-w4b2", "g": "flyers", "sec": "Bài học", "lesson": 1, "date": "2026-12-29", "title": "Buổi 8: Food & materials (Part 5)", "desc": "Từ vựng đồ ăn và chất liệu (flour, butter, plastic, wool…), đọc truyện và trả lời ngắn (Part 5).", "n": 10, "max": 10, "qid": "tan-w4b2-lop"},
+  {"id": "tan-w5b1", "g": "flyers", "sec": "Bài học", "lesson": 1, "date": "2026-12-31", "title": "Buổi 9: Future plans: going to, will (Part 6)", "desc": "Going to (kế hoạch) và will (đoán, hứa), điền từ Part 6, viết kế hoạch năm 2027.", "n": 10, "max": 10, "qid": "tan-w5b1-lop"},
   {"id": "nha-20261107", "g": "b1", "sec": "Buổi học", "hide": true, "date": "2026-11-07", "title": "B1 Listening", "desc": "Luyện nghe trình độ B1 (học bù buổi Thứ 5, 05/11).", "pts": ["Nghe hiểu ý chính và chi tiết", "Chiến lược làm bài nghe B1"]},
   {"id": "nha-20261112", "g": "b1", "sec": "Buổi học", "hide": true, "date": "2026-11-12", "title": "Regular & irregular verbs", "desc": "Động từ có quy tắc và bất quy tắc ở quá khứ.", "pts": ["Cách thêm -ed và cách phát âm /t/, /d/, /ɪd/", "Bảng động từ bất quy tắc thường gặp (V2, V3)"]},
   {"id": "nha-20261114", "g": "b1", "sec": "Buổi học", "hide": true, "date": "2026-11-14", "k": "Unit 1", "title": "Grammar – Present time", "desc": "Destination B1, Unit 1 – bài ngữ pháp (học bù buổi Thứ 3, 10/11). Sách: trang 8–11.", "link": "lesson.html?id=b1-unit1", "pts": ["Present simple & present continuous", "Present perfect simple & continuous", "Stative verbs, động từ có hai nghĩa (have, think, see...)"]},
