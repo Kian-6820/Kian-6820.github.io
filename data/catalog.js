@@ -19,7 +19,7 @@ window.CATALOG = {
  ],
  "groups": [
   {"id": "b1", "who": "Dành cho Nhã", "icon": "🌷", "name": "B1+ Upper-Intermediate", "days": [2, 4], "time": "18:15–19:00", "c1": "#d45d8c", "c2": "#8b5cf6", "stickers": ["🌸", "☕", "📖", "✨", "🌙"], "desc": "Ngữ pháp và từ vựng theo từng Unit, kèm bài Review sau mỗi 2 Unit. Mỗi ngày một chút nhé ☕", "open": true, "links": [["schedule.html?g=b1", "📅 Lộ trình học"]]},
-  {"id": "flyers", "who": "Dành cho Tan", "icon": "🦖", "name": "A2 Flyers", "days": [2, 4], "time": "19:00–19:40", "c1": "#0ea5e9", "c2": "#16a34a", "stickers": ["🚀", "⚽", "⭐", "🦕", "🎈"], "desc": "Từ vựng và kỹ năng làm đề Flyers theo từng buổi, kèm bài về nhà sau mỗi buổi. Sẵn sàng chưa nào? 🚀", "links": [["schedule.html?g=flyers", "📅 Lộ trình học"]]}
+  {"id": "flyers", "who": "Dành cho Tan", "icon": "🦖", "name": "A2 Flyers", "days": [2, 4], "time": "19:00–19:40", "c1": "#0ea5e9", "c2": "#16a34a", "stickers": ["🚀", "⚽", "⭐", "🦕", "🎈"], "desc": "Từ vựng và kỹ năng làm đề Flyers theo từng buổi, kèm bài về nhà sau mỗi buổi. Sẵn sàng chưa nào? 🚀", "links": [["schedule.html?g=flyers", "📅 Lộ trình học"], ["missions.html?hs=tan", "🚀 Mission"]]}
  ],
  "secs": {"Bài về nhà": "🏠", "Bài học": "📘", "Review": "📝", "Đề luyện": "🧩"},
  "list": [

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>🚀 Mission – Cùng học Tiếng Anh với Kian</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:linear-gradient(180deg,#e0f2fe,#f0fdf4) fixed;color:#1e293b;font:17px/1.5 Nunito,system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:16px 14px 90px}a{color:#0369a1;font-weight:700}
+h1,h2,.big{font-family:"Baloo 2",Nunito,sans-serif;margin:0;line-height:1.15}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.top h1{font-size:2rem;color:#0c4a6e}.mon{display:flex;align-items:center;gap:6px;font-weight:800;color:#0c4a6e}
+button{font:inherit;font-weight:700;cursor:pointer;border-radius:12px;border:1.5px solid #bae6fd;background:#fff;color:#0c4a6e;padding:6px 14px}button:disabled{opacity:.4;cursor:default}
+/* thẻ tiến độ */
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:22px 24px 26px;margin:14px 0;color:#fff;background:radial-gradient(circle at 20% 10%,#1e40af,#0b1730 75%);box-shadow:0 12px 30px rgba(12,74,110,.25)}
+.hero .row{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;position:relative;z-index:1}
+.count{font:800 4.2rem/1 "Baloo 2"}.count small{font-size:1.6rem;color:#bae6fd}.msg{font-size:1.15rem;font-weight:800;color:#fde68a}
+.gift{background:rgba(255,255,255,.12);border:1.5px dashed rgba(255,255,255,.4);border-radius:18px;padding:10px 16px;max-width:340px;font-weight:700}.gift b{color:#fde68a;display:block;font-size:.85rem;letter-spacing:.04em}
+.track{position:relative;height:84px;margin-top:20px;z-index:1}.track .line{position:absolute;left:30px;right:56px;top:40px;border-top:5px dotted rgba(255,255,255,.35)}
+.track .fill{position:absolute;left:30px;top:37px;height:11px;border-radius:99px;background:linear-gradient(90deg,#38bdf8,#22c55e,#facc15);transition:width 1s cubic-bezier(.3,1.2,.4,1)}
+.track .rocket{position:absolute;top:12px;font-size:46px;transform:translateX(-50%) rotate(45deg);transition:left 1s cubic-bezier(.3,1.2,.4,1);filter:drop-shadow(0 0 10px rgba(253,224,71,.6))}
+.track .goal{position:absolute;right:0;top:8px;font-size:56px;animation:bob 2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}
+.track .tick{position:absolute;top:56px;transform:translateX(-50%);font-size:.8rem;color:#bae6fd;font-weight:800}
+.stars{position:absolute;inset:0;pointer-events:none;opacity:.6;background-image:radial-gradient(2px 2px at 10% 20%,#fff,transparent),radial-gradient(2px 2px at 70% 15%,#fde68a,transparent),radial-gradient(1.5px 1.5px at 40% 70%,#fff,transparent),radial-gradient(2px 2px at 85% 60%,#7dd3fc,transparent),radial-gradient(1.5px 1.5px at 25% 85%,#f9a8d4,transparent)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 6px}.chip{background:#fff;border-radius:999px;padding:4px 14px;font-weight:800;font-size:.9rem;box-shadow:0 3px 10px rgba(0,0,0,.05)}
+/* buổi học */
+.ses{background:#fff;border-radius:22px;padding:16px 18px;margin:14px 0;box-shadow:0 6px 20px rgba(14,116,144,.1);border-top:5px solid #38bdf8}
+.ses.soon{opacity:.7;border-top-color:#cbd5e1}.ses h2{font-size:1.3rem;color:#0c4a6e}.ses .d{color:#64748b;font-weight:700;font-size:.9rem}
+.ses .hd{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.ses .sc{font:800 1.4rem "Baloo 2";color:#16a34a;white-space:nowrap}
+.ms{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}
+.m{position:relative;border:2px solid #e2e8f0;border-radius:18px;padding:12px 14px 12px 60px;min-height:96px;background:#f8fafc;transition:transform .2s}
+.m .ic{position:absolute;left:10px;top:12px;width:40px;height:40px;border-radius:50%;background:#e2e8f0;display:flex;align-items:center;justify-content:center;font-size:22px;filter:grayscale(.6)}
+.m b{display:block;font-family:"Baloo 2";font-size:1.1rem;color:#334155;padding-right:26px}.m p{margin:2px 0 6px;font-size:.9rem;color:#475569}
+.m .tg{display:inline-block;font-size:.75rem;font-weight:800;border-radius:999px;padding:1px 10px;background:#e0f2fe;color:#0369a1;margin-right:4px}.m .tg.hw{background:#fef3c7;color:#92400e}.m .tg.bonus{background:#f3e8ff;color:#7e22ce}.m .tg.auto{background:#dcfce7;color:#166534}
+.m.on{border-color:#22c55e;background:linear-gradient(135deg,#f0fdf4,#fefce8)}.m.on .ic{background:#facc15;filter:none;box-shadow:0 0 0 4px #fef08a}.m.on b{color:#166534}
+.m.on::after{content:"⭐";position:absolute;right:10px;top:8px;font-size:24px}.m .when{font-size:.78rem;color:#16a34a;font-weight:800}
+.m.new{animation:pop .8s}@keyframes pop{30%{transform:scale(1.08)}60%{transform:scale(.97)}}
+.m .tb{margin-top:6px;font-size:.8rem;padding:3px 10px}
+.live{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(15,23,42,.8);color:#fff;border-radius:999px;padding:6px 16px;font-size:.85rem;font-weight:700;display:flex;gap:10px;align-items:center;z-index:5;white-space:nowrap}
+.live i{width:9px;height:9px;border-radius:50%;background:#22c55e;display:inline-block;animation:bl 1.4s infinite}.live.off i{background:#f59e0b;animation:none}@keyframes bl{50%{opacity:.3}}
+.live button{background:transparent;color:#fff;border-color:rgba(255,255,255,.3);padding:2px 10px;font-size:.8rem}
+.confetti{position:fixed;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall linear forwards;z-index:20;pointer-events:none}@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+.mut{color:#64748b;font-size:.9rem}.err{background:#fff;border-radius:18px;padding:18px}
+</style></head><body><main id="app"><p class="mut">Đang tải…</p></main><div class="live off" id="live" hidden></div>
+<script src="config.js"></script>
+<script>
+const Q=new URLSearchParams(location.search),SHEET=(window.SITE||{}).sheet||'',A=document.getElementById('app'),LV=document.getElementById('live');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+let sid=(Q.get('hs')||'').toLowerCase()||ls('sid')||'tan';if(!/^[a-z0-9-]+$/.test(sid))sid='tan';
+let M,P={},src='',month='',seen=null,tkey='';try{tkey=localStorage.getItem('tkey')||''}catch(e){}
+const pad=n=>String(n).padStart(2,'0'),today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const DOW=['CN','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'];
+const dlabel=t=>{const d=new Date(t+'T00:00:00');return DOW[d.getDay()]+', '+pad(d.getDate())+'/'+pad(d.getMonth()+1)};
+const mlabel=m=>'Tháng '+(+m.slice(5))+'/'+m.slice(0,4);
+const addM=(m,k)=>{let y=+m.slice(0,4),n=+m.slice(5)-1+k;y+=Math.floor(n/12);n=((n%12)+12)%12;return y+'-'+pad(n+1)};
+const diffM=(a,b)=>(+b.slice(0,4)-+a.slice(0,4))*12+(+b.slice(5)-+a.slice(5));
+// Mốc của tháng: base × (1+growth)^(số tháng kể từ tháng đầu), làm tròn lên; "targets" đặt tay thì ưu tiên
+function target(m){const G=M.goal||{};if(G.targets&&G.targets[m])return +G.targets[m];const k=diffM(G.month,m);if(k<0)return 0;return Math.ceil(+((G.base||30)*Math.pow(1+(G.growth||0),k)).toFixed(6))}
+function months(){const a=M.goal.month,last=M.sessions.reduce((x,s)=>s.date>x?s.date:x,a).slice(0,7),out=[];for(let m=a;m<=last;m=addM(m,1))out.push(m);return out}
+// ----- Tải định nghĩa mission -----
+const sc=document.createElement('script');sc.src='data/missions-'+sid+'.js?v='+((window.SITE||{}).version||'');
+sc.onload=()=>{M=window.MISSIONS;const ms=months(),t=today().slice(0,7);month=Q.get('m')||(ms.includes(t)?t:(t<ms[0]?ms[0]:ms[ms.length-1]));load();setInterval(()=>{if(!document.hidden)load()},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()})};
+sc.onerror=()=>A.innerHTML=`<div class="err">Chưa có mission cho học sinh “${esc(sid)}” (cần file data/missions-${esc(sid)}.js). <a href="index.html">← Trang chủ</a></div>`;
+document.head.appendChild(sc);
+// ----- Tải tiến độ: ưu tiên Apps Script (đọc thẳng repo, cập nhật ngay), dự phòng file trên website (trễ 1–2 phút) -----
+function load(){
+ const web=()=>fetch('data/missions-progress.json?t='+Date.now()).then(r=>r.json()).then(d=>{P=(d||{})[sid]||{};src='web';draw()}).catch(()=>{src='none';draw()});
+ if(!SHEET)return web();
+ fetch(SHEET+(SHEET.includes('?')?'&':'?')+'missions=1&t='+Date.now()).then(r=>r.json()).then(j=>{if(!j||!j.ok)throw 0;P=(j.data||{})[sid]||{};src='live';draw()}).catch(web);
+}
+function draw(){
+ const all=M.sessions.filter(s=>s.date.slice(0,7)===month).sort((a,b)=>a.date<b.date?-1:1);
+ const ids=[].concat(...all.map(s=>s.missions.map(m=>m.id))),done=ids.filter(id=>P[id]).length,goal=target(month),pct=goal?Math.min(1,done/goal):0;
+ // mission mới xong kể từ lần tải trước → pháo giấy
+ const nowDone=Object.keys(P),fresh=seen?nowDone.filter(id=>!seen.includes(id)):[];seen=nowDone;
+ const by=w=>all.reduce((n,s)=>n+s.missions.filter(m=>m.where===w&&P[m.id]).length,0);
+ const ms=months(),mi=ms.indexOf(month),left=Math.max(0,goal-done);
+ const msg=done>=goal&&goal?'🎉 Đạt mốc rồi! Nhận quà thôi!':done===0?'Bắt đầu nào! Mỗi mission là một ngôi sao ⭐':left<=5?'Sắp tới rồi! Chỉ còn '+left+' mission nữa! 🔥':'Còn '+left+' mission nữa là nhận quà 🎁';
+ const ticks=[.25,.5,.75].map(f=>`<span class="tick" style="left:calc(30px + (100% - 86px)*${f})">${Math.ceil(goal*f)}</span>`).join('');
+ A.innerHTML=`<div class="top"><h1>🚀 Mission của ${esc(M.name||sid)}</h1><div class="mon"><button id="pm" ${mi<=0?'disabled':''}>◀</button>${mlabel(month)}<button id="nm" ${mi>=ms.length-1?'disabled':''}>▶</button></div></div>
+ <div class="hero"><div class="stars"></div><div class="row"><div><div class="count">${done}<small> / ${goal} ⭐</small></div><div class="msg">${msg}</div></div>
+ ${(M.rewards||{})[month]?`<div class="gift"><b>PHẦN QUÀ ${mlabel(month).toUpperCase()}</b>${esc(M.rewards[month])}</div>`:''}</div>
+ <div class="track"><div class="line"></div><div class="fill" style="width:calc((100% - 86px)*${pct})"></div>${ticks}<div class="rocket" style="left:calc(30px + (100% - 86px)*${pct})">🚀</div><div class="goal">${done>=goal&&goal?'🏆':'🎁'}</div></div></div>
+ <div class="chips"><span class="chip">📘 Trên lớp: ${by('class')}</span><span class="chip">🏠 Bài về nhà: ${by('hw')}</span>${by('bonus')?`<span class="chip">✨ Khác: ${by('bonus')}</span>`:''}<span class="chip">🎯 Đã mở ${ids.length} mission / ${all.length} buổi</span></div>
+ ${all.length?'':'<div class="ses soon"><h2>Chưa có mission cho tháng này</h2><p class="mut">Mission được thêm theo từng buổi học.</p></div>'}
+ ${all.map(s=>{const n=s.missions.filter(m=>P[m.id]).length,soon=s.date>today();return `<div class="ses ${soon?'soon':''}"><div class="hd"><div><div class="d">${dlabel(s.date)}${soon?' · Sắp tới':''}</div><h2>${esc(s.title)}</h2></div><div class="sc">${n}/${s.missions.length} ⭐</div></div>
+  <div class="ms">${s.missions.map(m=>{const p=P[m.id];return `<div class="m ${p?'on':''} ${fresh.includes(m.id)?'new':''}"><div class="ic">${esc(m.icon||'🎯')}</div><b>${esc(m.title)}</b><p>${esc(m.desc)}</p>
+   <span class="tg ${esc(m.where)}">${m.where==='hw'?'Bài về nhà':m.where==='bonus'?'Khác':'Trên lớp'}</span>${m.auto||m.deck?'<span class="tg auto">tự chấm</span>':''}
+   ${p?`<div class="when">✓ ${esc(String(p.at||'').slice(8,10)+'/'+String(p.at||'').slice(5,7))}${p.by?' · '+esc(p.by):''}</div>`:''}
+   ${tkey&&SHEET?`<div><button class="tb" data-id="${esc(m.id)}" data-done="${p?0:1}">${p?'↩ Bỏ đánh dấu':'✓ Đánh dấu xong'}</button></div>`:''}</div>`}).join('')}</div></div>`}).join('')}
+ <p class="mut">Mỗi buổi có 3–5 mission. Mission “tự chấm” tự hoàn thành khi bài nộp đạt yêu cầu hoặc khi đạt trên slide. <a href="index.html">← Trang chủ</a></p>`;
+ document.getElementById('pm').onclick=()=>{month=ms[mi-1];seen=null;draw()};document.getElementById('nm').onclick=()=>{month=ms[mi+1];seen=null;draw()};
+ A.querySelectorAll('.tb').forEach(b=>b.onclick=()=>mark(b.dataset.id,b.dataset.done==='1',b));
+ LV.hidden=false;LV.className='live'+(src==='live'?'':' off');
+ const t=new Date();LV.innerHTML=`<i></i>${src==='live'?'Trực tiếp':src==='web'?'Bản trên web (có thể trễ 1–2 phút)':'Chưa tải được tiến độ'} · ${pad(t.getHours())}:${pad(t.getMinutes())}:${pad(t.getSeconds())}${SHEET?`<button id="tk">${tkey?'🔓 GV':'🔑 GV'}</button>`:''}`;
+ const tk=document.getElementById('tk');if(tk)tk.onclick=()=>{if(tkey){if(confirm('Thoát chế độ giáo viên trên máy này?')){tkey='';try{localStorage.removeItem('tkey')}catch(e){}draw()}return}const k=prompt('Mật khẩu giáo viên (giống trang teacher.html):');if(k){tkey=k.trim();try{localStorage.setItem('tkey',tkey)}catch(e){}draw()}};
+ if(fresh.length&&src)confetti();
+}
+// Giáo viên đánh dấu tay (ghi thẳng vào repo qua Apps Script)
+function mark(id,done,b){b.disabled=true;b.textContent='Đang lưu…';
+ fetch(SHEET,{method:'POST',body:JSON.stringify({action:'mission',key:tkey,sid,id,done})}).then(r=>r.json()).then(j=>{
+  if(!j.ok){alert(j.error==='key'?'Sai mật khẩu giáo viên.':j.error==='token'?'Apps Script chưa có GITHUB_TOKEN (xem apps-script/HUONG-DAN.md, mục Mission).':'Lỗi: '+(j.message||j.error));if(j.error==='key'){tkey='';try{localStorage.removeItem('tkey')}catch(e){}}draw();return}
+  P=(j.data||{})[sid]||{};src='live';draw()}).catch(()=>{alert('Không kết nối được Apps Script.');draw()})}
+function confetti(){const c=['#f97316','#22c55e','#38bdf8','#facc15','#ec4899','#a855f7'];for(let k=0;k<80;k++){const e=document.createElement('i');e.className='confetti';e.style.left=Math.random()*100+'vw';e.style.background=c[k%6];e.style.setProperty('--dx',(Math.random()*200-100)+'px');e.style.setProperty('--r',Math.random()*720+'deg');e.style.animationDuration=(1.5+Math.random()*1.5)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),3200)}}
+</script></body></html>

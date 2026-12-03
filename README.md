@@ -8,6 +8,7 @@ Trang luyện tập tiếng Anh tĩnh, chạy trên GitHub Pages: https://kian-6
 index.html      Trang chủ – danh sách bài (đọc từ data/catalog.js)
 quiz.html       Làm bài:   quiz.html?id=<id>    → đọc data/<id>.js
 lesson.html     Bài giảng: lesson.html?id=<id>  → đọc data/lesson-<id>.js
+missions.html   Mission & phần thưởng: missions.html?hs=<id> → data/missions-<id>.js + data/missions-progress.json
 slides.html     Slide trình chiếu: slides.html?id=<id> → đọc data/slides-<id>.js (hình vẽ trong slides/art.js)
 schedule.html   Lộ trình lớp B1                  → đọc data/b1-plan.js
 teacher.html    Bảng điểm, nhận xét tuần cho phụ huynh
@@ -46,6 +47,15 @@ Bài giảng làm tương tự với file `data/lesson-<id>.js` (dạng `window.
 - Hình minh hoạ là SVG tự vẽ trong `slides/art.js` (không cần tải ảnh ngoài). Thêm hình mới: viết thêm một hàm `A.ten_hinh`.
 - Âm thanh (ding, pháo giấy) tạo bằng trình duyệt; phát âm từ dùng giọng đọc của máy. Khi chia sẻ màn hình Zoom,
   tick **Share sound** để học sinh nghe được.
+
+## Mission (phần thưởng theo mốc)
+
+- Mission của từng buổi: `data/missions-<id học sinh>.js` (mỗi buổi 3–5 mission; mốc tháng `goal`: tháng đầu `base`,
+  mỗi tháng sau +`growth`, làm tròn lên; phần quà trong `rewards`).
+- Tiến độ nằm trong repo: `data/missions-progress.json`, do Apps Script ghi (cần `GITHUB_TOKEN`, xem
+  [apps-script/HUONG-DAN.md](apps-script/HUONG-DAN.md), mục *Mission*). Không sửa tay.
+- Theo dõi: `missions.html?hs=tan` (tự cập nhật mỗi 15 giây). Trong slide: slide `missions`, và `"mission": "<mã>"` trên slide
+  để hiện thẻ mission có nút ✓ Done.
 
 ## Giao bài về nhà và buổi học
 

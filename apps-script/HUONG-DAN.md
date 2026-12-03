@@ -217,6 +217,30 @@ email giáo viên xác nhận tay. App **FinTrack** (Android, đọc thông báo
 Dịch vụ webhook ngân hàng (SePay, Casso…) cũng gửi được vào cùng địa chỉ (đọc trường `content`, `transferAmount`, `transferType`).
 Điện thoại iPhone không cho app đọc thông báo của app khác: dùng cách thủ công hoặc dịch vụ webhook.
 
+## Mission (phần thưởng theo mốc)
+
+Định nghĩa mission: `data/missions-<mã HS>.js` (mỗi buổi 3–5 mission, mốc tháng, phần quà). Tiến độ lưu **trong repo**,
+file `data/missions-progress.json`, do Apps Script ghi qua GitHub API. Không sửa tay file tiến độ.
+
+Mission được hoàn thành theo 3 cách:
+- **Giáo viên bấm** ✓ Done trên slide, hoặc ✓ Đánh dấu xong ở trang `missions.html` (bấm 🔑 GV, nhập mật khẩu giáo viên).
+- **Slide tự chấm**: chọn đúng ngay lần đầu đủ số câu, hoặc ô viết đủ số từ (`deck` trong file mission).
+- **Bài nộp tự chấm**: khi học sinh nộp bài đạt yêu cầu (`auto`), Apps Script tự ghi ngay lúc nhận bài.
+
+Trang `missions.html?hs=tan` đọc tiến độ qua Apps Script mỗi 15 giây, nên thấy ngay khi mission vừa xong.
+
+### Cài đặt (một lần, khoảng 5 phút)
+
+1. GitHub → ảnh đại diện → **Settings** → **Developer settings** → **Personal access tokens** → **Fine-grained tokens** → **Generate new token**.
+   - Repository access: **Only select repositories** → chọn repo website.
+   - Permissions → Repository permissions → **Contents: Read and write**. Không cần quyền nào khác.
+   - Expiration: chọn tối đa cho phép (hết hạn thì tạo token mới và thay ở bước 2).
+2. Apps Script → ⚙️ Cài đặt dự án → Thuộc tính tập lệnh → thêm `GITHUB_TOKEN` = token vừa tạo.
+3. Chạy hàm `xemCauHinh`: dòng GITHUB_TOKEN phải báo *đọc được data/missions-progress.json*.
+4. (Không bắt buộc) Chạy `capNhatMission` để chấm lại các bài đã nộp trước khi cài.
+
+Mỗi mission hoàn thành là một commit nhỏ vào `main` (tên tác giả là tài khoản sở hữu token).
+
 ## Tự động cập nhật Apps Script từ GitHub
 
 Mỗi khi `apps-script/Code.gs` trên nhánh **main** thay đổi, GitHub Actions tự đưa mã lên Apps Script và cập nhật bản triển khai
