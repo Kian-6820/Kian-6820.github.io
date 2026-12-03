@@ -1,32 +1,84 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
 <title>Cùng học Tiếng Anh với Kian</title>
 <script>
 // Link cũ vẫn dùng được: index.html#hs=<mã học sinh> → trang học sinh, index.html#k=<mã phụ huynh> → trang phụ huynh
 (function(){var h=location.hash;if(/^#hs=/.test(h))location.replace('hocsinh.html'+h);else if(/^#k=/.test(h))location.replace('phuhuynh.html'+h)})();
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:#f7f7f8;color:#1f2328;
- display:flex;align-items:center;justify-content:center;padding:24px}
-.box{width:100%;max-width:560px;text-align:center}
-h1{font-size:1.35rem;font-weight:600;margin:0 0 6px}
-p{color:#6b7280;margin:0 0 28px}
-.ch{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.ch a{display:block;background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:28px 16px;text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s}
-.ch a:hover,.ch a:focus-visible{border-color:#9ca3af;box-shadow:0 2px 10px rgba(0,0,0,.06);outline:none}
-.ch b{display:block;font-size:1.15rem;font-weight:600;margin-bottom:6px}
-.ch span{font-size:.88rem;color:#6b7280}
-@media(max-width:480px){.ch{grid-template-columns:1fr}}
-@media(prefers-color-scheme:dark){body{background:#16181c;color:#e6e7e9}.ch a{background:#1f2227;border-color:#2e3238}.ch a:hover{border-color:#4b5058}p,.ch span{color:#9aa0a8}}
+body{font-family:"Quicksand","Nunito",system-ui,sans-serif;background:#fbf8f6;color:#2d2a3a;overflow:hidden}
+/* Lớp chuyển động phía sau: các dải lụa vẽ bằng canvas */
+#silk{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.wrap{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;padding:clamp(16px,3vh,32px) clamp(16px,3vw,40px)}
+header{text-align:center;margin-bottom:clamp(14px,2.5vh,26px)}
+header h1{font-weight:700;font-size:clamp(1.6rem,3vw,2.4rem);margin:0;letter-spacing:.01em}
+header p{margin:4px 0 0;color:#6e6880;font-size:clamp(1rem,1.6vw,1.2rem);font-weight:500}
+.ch{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2.5vw,32px);min-height:0}
+.ch a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+ text-decoration:none;color:inherit;border-radius:28px;padding:24px;overflow:hidden;
+ background:rgba(255,255,255,.26);border:1px solid rgba(255,255,255,.8);
+ -webkit-backdrop-filter:blur(5px) saturate(1.1);backdrop-filter:blur(5px) saturate(1.1);
+ box-shadow:0 10px 40px rgba(90,70,120,.08),inset 0 1px 0 rgba(255,255,255,.9);
+ transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s,background .6s}
+.ch a::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .6s;background:var(--glow)}
+.ch a.p{--glow:radial-gradient(120% 80% at 50% 110%,rgba(190,170,240,.35),transparent 60%)}
+.ch a.s{--glow:radial-gradient(120% 80% at 50% 110%,rgba(250,180,160,.35),transparent 60%)}
+.ch .in{position:relative;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.ch b{display:block;font-weight:700;font-size:clamp(2.4rem,5.2vw,4.6rem);line-height:1.1;transition:letter-spacing .7s cubic-bezier(.2,.8,.2,1)}
+.ch span{display:block;margin-top:12px;color:#6e6880;font-weight:500;font-size:clamp(1rem,1.5vw,1.25rem)}
+.ch i{display:inline-block;margin-top:22px;font-style:normal;font-weight:600;font-size:1rem;color:#5b4f8a;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.ch a.s i{color:#a4553f}
+.ch a:hover,.ch a:focus-visible{transform:translateY(-6px);background:rgba(255,255,255,.38);box-shadow:0 22px 60px rgba(90,70,120,.14),inset 0 1px 0 #fff;outline:none}
+.ch a:hover::before,.ch a:focus-visible::before{opacity:1}
+.ch a:hover .in,.ch a:focus-visible .in{transform:scale(1.14)}
+.ch a:hover b,.ch a:focus-visible b{letter-spacing:.02em}
+.ch a:hover i,.ch a:focus-visible i{opacity:1;transform:none}
+.ch a:active .in{transform:scale(1.08)}
+@media(max-width:640px){.ch{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.ch a{border-radius:22px}.ch i{opacity:1;transform:none;margin-top:14px}}
+@media(prefers-reduced-motion:reduce){.ch a,.ch .in,.ch b,.ch i{transition:none}}
 </style></head><body>
-<div class="box">
- <h1>Cùng học Tiếng Anh với Kian</h1>
- <p>Bạn là ai?</p>
- <div class="ch">
-  <a href="phuhuynh.html"><b>Phụ huynh</b><span>Điểm số, nội dung bài học, lộ trình, học phí</span></a>
-  <a href="hocsinh.html"><b>Học sinh</b><span>Bài học, bài tập, mission</span></a>
- </div>
+<canvas id="silk" aria-hidden="true"></canvas>
+<div class="wrap">
+ <header><h1>Cùng học Tiếng Anh với Kian</h1><p>Bạn là ai?</p></header>
+ <nav class="ch">
+  <a class="p" href="phuhuynh.html"><div class="in"><b>Phụ huynh</b><span>Điểm số · Nội dung bài học · Lộ trình · Học phí</span><i>Vào trang phụ huynh →</i></div></a>
+  <a class="s" href="hocsinh.html"><div class="in"><b>Học sinh</b><span>Bài học · Bài tập · Mission</span><i>Vào học thôi →</i></div></a>
+ </nav>
 </div>
+<script>
+// Dải lụa: mỗi dải là một băng lượn sóng tô màu pastel trong suốt, kèm các sợi sáng chạy dọc để tạo nếp lụa
+(function(){
+ const cv=document.getElementById('silk'),c=cv.getContext('2d');
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const R=[ // y = vị trí dọc (0–1), a = biên độ, w = độ dày, f = tần số, s = tốc độ, p = pha, màu: 3 điểm chuyển sắc
+  {y:.22,a:.10,w:.16,f:1.3,s:.11,p:0,  col:['#cdbdf5','#f6c9d8','#bfe0f7']},
+  {y:.45,a:.13,w:.20,f:1.0,s:.08,p:2.1,col:['#fbd3c0','#e6cdf7','#c4ecdf']},
+  {y:.64,a:.09,w:.14,f:1.6,s:.13,p:4.0,col:['#bcdcf8','#d9c8f6','#fbd0dc']},
+  {y:.82,a:.11,w:.18,f:1.15,s:.09,p:1.2,col:['#f7d7ef','#fde1c4','#c9d8fb']}
+ ];
+ let W=0,H=0,dpr=1;
+ function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;c.setTransform(dpr,0,0,dpr,0,0)}
+ function edge(r,x,t,side){const u=x/W*Math.PI*2;
+  const mid=H*(r.y+r.a*Math.sin(u*r.f+t*r.s*6+r.p)+r.a*.45*Math.sin(u*r.f*2.3-t*r.s*4+r.p*1.7));
+  const th=H*r.w*(.55+.45*Math.sin(u*r.f*.8+t*r.s*5+r.p*2.3));
+  return mid+side*th/2}
+ function draw(ts){const t=ts/1000;c.clearRect(0,0,W,H);const step=Math.max(8,W/120);
+  R.forEach(r=>{const g=c.createLinearGradient(0,0,W,0);g.addColorStop(0,r.col[0]);g.addColorStop(.5,r.col[1]);g.addColorStop(1,r.col[2]);
+   c.beginPath();for(let x=-step;x<=W+step;x+=step){const y=edge(r,x,t,-1);x<0?c.moveTo(x,y):c.lineTo(x,y)}
+   for(let x=W+step;x>=-step;x-=step)c.lineTo(x,edge(r,x,t,1));c.closePath();
+   c.globalAlpha=.72;c.fillStyle=g;c.fill();
+   // Sợi sáng: nội suy giữa hai mép, mờ dần về phía mép dưới
+   c.lineWidth=1.2;for(let k=1;k<7;k++){const q=k/7;c.beginPath();
+    for(let x=-step;x<=W+step;x+=step){const y=edge(r,x,t,-1)*(1-q)+edge(r,x,t,1)*q;x<0?c.moveTo(x,y):c.lineTo(x,y)}
+    c.globalAlpha=.32*(1-q*.8);c.strokeStyle='#fff';c.stroke()}
+  });c.globalAlpha=1;
+  if(!still)requestAnimationFrame(draw)}
+ addEventListener('resize',()=>{size();if(still)draw(0)});size();still?draw(0):requestAnimationFrame(draw);
+})();
+</script>
 </body></html>
