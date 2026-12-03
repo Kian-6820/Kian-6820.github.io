@@ -1,12 +1,12 @@
 window.LESSON={
  "id": "tan-w1b2",
- "title": "Buổi 2: Small words (Part 6)",
+ "title": "Buổi 3: Small words (Part 6)",
  "desc": "Thứ 3, 08/12 · 19:00–19:40. Cách làm Part 6, các từ nhỏ hay gặp, từ vựng nơi chốn.",
  "blocks": [
   {
    "k": "1. Ôn nhanh",
    "type": "vocab",
-   "title": "Buổi 1 – bấm “Ẩn nghĩa” rồi đố nhau",
+   "title": "Buổi 2 – bấm “Ẩn nghĩa” rồi đố nhau",
    "items": [
     [
      "motorway",

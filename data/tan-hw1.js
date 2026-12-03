@@ -1,7 +1,7 @@
 window.QUIZ={
  "id": "tan-hw1",
  "title": "Bài về nhà 1 – Từ vựng",
- "desc": "Ôn các từ của Buổi 1. Khoảng 10 phút.",
+ "desc": "Ôn các từ của Buổi 2. Khoảng 10 phút.",
  "sections": [
   {
    "k": "A",
