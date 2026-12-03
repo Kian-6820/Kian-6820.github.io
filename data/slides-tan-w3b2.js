@@ -17,6 +17,7 @@ window.DECK = {
   {"type": "link", "mission": "w3b2-test", "title": "Mini test 📝", "sub": "15 câu · khoảng 15 phút · Part 1, 2, 6. Đọc kỹ, **không bỏ trống**, rồi bấm **Nộp bài**!", "href": "quiz.html?id=tan-w3b2-lop", "btn": "Start ▶", "art": "✏️📒", "note": "Đạt 11/15 → mission tự hoàn thành (sau khi nộp khoảng 15 giây)."},
   {"type": "section", "n": "2", "title": "Error hunter 🔍", "sub": "Cùng chữa bài", "arts": ["🔍", "✅"]},
   {"type": "rule", "mission": "w3b2-fix", "title": "Spot the mistake! 🔍", "sub": "Câu bên trái sai ở đâu?", "rows": [["I like [[swim]].", "I like **swimming**."], ["Did you go? – Yes, I [[have]].", "Yes, I **did**."], ["He has [[be]] a pilot for ten years.", "He has **been** a pilot."], ["It is very [[fog]] today.", "It is very **foggy**."]], "note": "Sau đó mở bài test đã nộp, Tan tự tìm và sửa câu sai. Đủ 3 câu → ✓ Done."},
+  {"type": "hw", "mission": "w3b2-hw", "title": "Homework 🏠", "sub": "Vào trang chủ → mục Bài về nhà", "items": [{"t": "Bài 7 – Sửa lỗi sai", "d": "Chọn câu đúng, điền từ Part 6 – các lỗi hay gặp trong mini test. ~10 phút.", "due": "Thứ 5, 24/12"}], "note": "Đạt 7/10 và nộp trước hết ngày 24/12 → mission tự hoàn thành."},
   {"type": "missions", "report": true},
   {"type": "end", "title": "Merry Christmas, Tan! 🎄", "sub": "See you on Thursday! 👋", "art": "🎄"}
  ]

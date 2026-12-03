@@ -26,6 +26,7 @@ window.DECK = {
   {"type": "story", "title": "Tell the story: A stormy day ⛈️", "panels": ["☀️👦⚽", "⛈️🏃", "🌈😄"], "tools": ["then", "so", "and"], "lines": ["In picture 1, **it is sunny** and a boy is **playing** football in the park.", "~~Then~~ a **storm** comes, ~~so~~ the boy **runs** home.", "In the end, there is a **rainbow** ~~and~~ the boy is happy."], "note": "Part 7: mỗi tranh 1 câu, có thời tiết + hành động (V-ing)."},
   {"type": "write", "mission": "w2b2-story", "title": "Your turn: A snowy day ❄️", "panels": ["❄️👧", "⛄👦👧", "☕🔥"], "tools": ["then", "so", "and", "because"], "starters": ["In picture 1, it is snowing and a girl…", "Then, she and her brother are…", "In the end, they…"], "note": "Đủ 20 từ → mission tự hoàn thành."},
   {"type": "link", "mission": "w2b2-exit", "title": "Exit ticket 🎟️", "sub": "10 câu · khoảng 5 phút. Làm xong bấm **Nộp bài** nhé!", "href": "quiz.html?id=tan-w2b2-lop", "btn": "Start ▶", "art": "dino"},
+  {"type": "hw", "mission": "w2b2-hw", "title": "Homework 🏠", "sub": "Vào trang chủ → mục Bài về nhà", "items": [{"t": "Bài 5 – Thời tiết", "d": "Điền từ Part 6, từ vựng thời tiết, viết về thời tiết hôm nay. ~15 phút.", "due": "Thứ 5, 17/12"}], "note": "Đạt 7/10 và nộp trước hết ngày 17/12 → mission tự hoàn thành."},
   {"type": "missions", "report": true},
   {"type": "end", "title": "Brilliant, Tan! 🌈", "sub": "See you on Thursday! 👋", "art": "trophy"}
  ]
