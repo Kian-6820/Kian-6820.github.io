@@ -11,6 +11,7 @@
 //   Bài giảng theo buổi: "sec": "Bài học", "lesson": 1, "qid" = mã bài kiểm tra cuối giờ. Ngày học lấy từ lộ trình data/<mã thư mục>-plan.js
 //   (buổi có "id" trùng với mã bài giảng). Bài không có trong lộ trình có thể ghi "date": "YYYY-MM-DD".
 //   Bài về nhà: "sec": "Bài về nhà", "due": "YYYY-MM-DD" (hạn nộp), "from": "YYYY-MM-DD" (ngày bắt đầu hiện bài).
+//   Bài về nhà có thể dùng lại mã bài giảng khi bài làm nằm trong bài giảng (ví dụ b1-unit3 = bài luyện tập Unit 3 của Nhã).
 // Sau khi sửa: tăng version trong config.js.
 window.CATALOG = {
  "students": [
@@ -27,6 +28,8 @@ window.CATALOG = {
   {"id": "b1-unit2", "g": "b1", "sec": "Bài học", "lesson": 1, "title": "Unit 2: Travel and transport", "desc": "Bài từ vựng. Sách: trang 12–15.", "pts": ["15 nhóm từ dễ nhầm (journey/trip/travel, fare/ticket/fee, arrive/reach...)", "15 phrasal verbs (check in, set off, see off, take off...)", "Collocations, word patterns, word formation"], "n": 56, "max": 62},
   {"id": "b1-unit3", "g": "b1", "sec": "Bài học", "lesson": 1, "title": "Unit 3: Past time", "desc": "Bài ngữ pháp. Sách: trang 18–23.", "pts": ["Past simple & past continuous", "Past perfect simple & continuous", "would, used to, be/get used to", "Lỗi thường gặp"], "n": 60, "max": 65},
   {"id": "b1-unit4", "g": "b1", "sec": "Bài học", "lesson": 1, "title": "Unit 4: Hobbies, sport and games", "desc": "Bài từ vựng. Sách: trang 24–27.", "pts": ["18 nhóm từ dễ nhầm (pitch/court/course, win/beat/score...)", "14 phrasal verbs (put off, take up, go in for...)", "Collocations, word patterns, word formation"], "n": 56, "max": 62},
+  {"id": "b1-unit3", "g": "b1", "sec": "Bài về nhà", "due": "2026-12-10", "from": "2026-12-01", "title": "Unit 3 – Bài luyện tập", "desc": "Past time: các thì quá khứ, would, used to, be/get used to. Cần đạt 60% trở lên. Khoảng 30 phút.", "n": 60, "max": 65},
+  {"id": "b1-unit4", "g": "b1", "sec": "Bài về nhà", "due": "2026-12-19", "from": "2026-12-10", "title": "Unit 4 – Bài luyện tập", "desc": "Từ vựng Hobbies, sport and games, phrasal verbs. Cần đạt 60% trở lên. Khoảng 30 phút.", "n": 56, "max": 62},
   {"id": "review1", "g": "b1", "sec": "Review", "title": "Review 1 – Units 1 & 2", "desc": "Điền từ, đổi dạng từ, viết lại câu, trắc nghiệm.", "n": 42, "max": 50},
   {"id": "flyers-rw", "g": "flyers", "sec": "Đề luyện", "title": "Reading & Writing", "desc": "Chọn từ, ghép hội thoại, điền từ vào truyện, viết theo tranh.", "n": 26, "max": 26},
   {"id": "tan-w1b1", "g": "flyers", "sec": "Bài học", "lesson": 1, "date": "2026-12-03", "title": "Buổi 2: Words & short answers (Part 1, 2)", "desc": "Ôn 11 từ trong đề (calendar, dictionary, tyre, waiter, engine, motorway…), mẫu hỏi–đáp Part 2, khung viết Part 7.", "n": 10, "max": 10, "qid": "tan-w1b1-lop"},
