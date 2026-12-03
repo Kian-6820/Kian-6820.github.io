@@ -3,7 +3,7 @@
 window.SITE = {
   // Số phiên bản: mỗi lần sửa/thêm bài trong thư mục data/, tăng số này lên 1 (ví dụ '2', '3'…)
   // để máy học sinh tải bản mới thay vì dùng bản cũ đã lưu.
-  version: '18',
+  version: '19',
 
   // Link Google Sheet để lưu bảng điểm tự động (xem apps-script/HUONG-DAN.md).
   // Dán URL ứng dụng web dạng 'https://script.google.com/macros/s/.../exec'. Để trống '' = học sinh gửi mã kết quả như cũ.
@@ -26,7 +26,7 @@ window.SITE = {
 
   // Dải từ vựng chạy dưới banner trang chủ. Từ của từng lớp sửa trong data/catalog.js (mục words của mỗi thư mục).
   // show: true/false = bật/tắt. rows: số hàng (1–6, các lớp xen kẽ nhau). speed: tốc độ chạy (số càng lớn chạy càng nhanh, gợi ý 30–60).
-  marquee: { show: true, rows: 4, speed: 45 },
+  marquee: { show: true, rows: 2, speed: 40 },
 
   // Câu cổ vũ của linh vật (bấm vào linh vật để đổi câu). Để cheers: [] = dùng các câu mặc định.
   cheers: [],
@@ -47,7 +47,8 @@ window.SITE = {
   hero: {
     image: 'img/hero-momonga.jpg',    // tên file hoặc link ảnh. Để trống '' = dùng màu xanh chuyển sắc
     layout: 'split', // 'split' = tiêu đề bên trái, mô tả bên phải, chừa giữa cho ảnh. 'left' = cả hai dòng xếp bên trái như cũ
-    height: 170,     // chiều cao banner (px), từ 100 đến 400
-    position: 'center' // phần ảnh nào hiện ở giữa banner, ví dụ 'center', 'top', 'center 30%'
+    height: 120,     // chiều cao banner (px), từ 100 đến 400
+    position: 'center', // phần ảnh nào hiện ở giữa banner, ví dụ 'center', 'top', 'center 30%'
+    fill: '#b285d9'  // màu nền của ảnh banner – trên điện thoại ảnh thu nhỏ sang phải, phần trống bên trái tô màu này. Đổi ảnh thì đổi màu cho khớp
   }
 };
