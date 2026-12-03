@@ -2,7 +2,7 @@
 // File này dùng chung cho trang chủ, trang làm bài, trang phụ huynh và Apps Script (email hằng tuần).
 // Viết đúng cú pháp JSON: tên trường và chữ đều đặt trong dấu nháy kép "...", giữa các dòng có dấu phẩy, dòng cuối của danh sách KHÔNG có dấu phẩy.
 //
-// students: học sinh. id = mã (dùng trong link riêng index.html#hs=<id>), g = thư mục của học sinh.
+// students: học sinh. id = mã (dùng trong link riêng hocsinh.html#hs=<id>), g = thư mục của học sinh.
 // groups: thư mục. who = tiêu đề lớn, name = trình độ, days = thứ có buổi học (0 = Chủ nhật, 2 = Thứ 3, 4 = Thứ 5…), time = giờ học,
 //   c1/c2 = hai màu chủ đạo (#rrggbb), stickers = emoji trang trí, links = link ở đầu thư mục, open = mở sẵn lần đầu.
 //   Từ chạy trên dải chữ ở trang chủ: xem data/words.js.

@@ -1,5 +1,5 @@
 // Không cần sửa file này. Đọc lộ trình data/<mã lớp>-plan.js và tính ngày cho từng buổi học.
-// Dùng chung cho trang chủ (index.html), trang lộ trình (schedule.html) và trang phụ huynh (phuhuynh.html).
+// Dùng chung cho trang học sinh (hocsinh.html), trang lộ trình (schedule.html) và trang phụ huynh (phuhuynh.html).
 (function () {
   var pad = function (n) { return String(n).padStart(2, '0'); };
   var iso = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };

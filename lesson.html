@@ -19,7 +19,7 @@ body.pr{font-size:1.3rem}body.pr main{max-width:1500px}body.pr .np{display:none}
 .ln+.ln{margin-top:5px}.ln{margin:0}
 </style><script src="config.js"></script><script src="theme.js"></script></head><body><main id="app"></main>
 <script>
-const id=(new URLSearchParams(location.search).get('id')||'').toLowerCase(),A=document.getElementById('app'),home='<a href="index.html">← Trang chủ</a>';
+const id=(new URLSearchParams(location.search).get('id')||'').toLowerCase(),A=document.getElementById('app'),home='<a href="hocsinh.html">← Trang chủ</a>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b class="hl">$1</b>').replace(/==(.+?)==/g,'<span class="kw">$1</span>').replace(/~~(.+?)~~/g,'<span class="err">$1</span>');
 const cell=s=>String(s).split(/\s\/\s|\s*;\s*/).filter(x=>x.trim()).map(p=>'<div class="ln">'+fmt(p)+'</div>').join('');
