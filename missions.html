@@ -5,6 +5,7 @@
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:linear-gradient(180deg,#e0f2fe,#f0fdf4) fixed;color:#1e293b;font:17px/1.5 Nunito,system-ui,sans-serif}
 main{max-width:1000px;margin:0 auto;padding:16px 14px 90px}a{color:#0369a1;font-weight:700}
 h1,h2,.big{font-family:"Baloo 2",Nunito,sans-serif;margin:0;line-height:1.15}
+.home{display:inline-flex;align-items:center;gap:4px;text-decoration:none;background:#fff;border:1.5px solid #bae6fd;border-radius:999px;padding:5px 16px;margin-bottom:8px;font-weight:800;color:#0369a1;box-shadow:0 3px 10px rgba(0,0,0,.05)}.home:hover{background:#e0f2fe}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .top h1{font-size:2rem;color:#0c4a6e}.mon{display:flex;align-items:center;gap:6px;font-weight:800;color:#0c4a6e}
 button{font:inherit;font-weight:700;cursor:pointer;border-radius:12px;border:1.5px solid #bae6fd;background:#fff;color:#0c4a6e;padding:6px 14px}button:disabled{opacity:.4;cursor:default}
@@ -79,7 +80,7 @@ function draw(){
  const small=smallOf(goal),gotS=goal&&done>=small,gotB=goal&&done>=goal;
  const msg=gotB?'🏆 Big Gift! Em đã hoàn thành mốc của tháng!':gotS?'🎉 Small Gift đã mở! Còn '+left+' mission nữa là Big Gift':done===0?'Bắt đầu nào! Mỗi mission là một ngôi sao ⭐':'Còn '+(small-done)+' mission nữa là có Small Gift 🎁';
  const ticks=[.25,.5].map(f=>`<span class="tick" style="left:calc(30px + (100% - 86px)*${f})">${Math.ceil(goal*f)}</span>`).join('')+(goal?`<div class="gf ${gotS?'got':''}" style="left:calc(30px + (100% - 86px)*${small/goal})">${gotS?'🎉':'🎁'}<small>Small Gift · ${small}</small></div>`:'');
- A.innerHTML=`<div class="top"><h1>🚀 Mission của ${esc(M.name||sid)}</h1><div class="mon"><button id="pm" ${mi<=0?'disabled':''}>◀</button>${mlabel(month)}<button id="nm" ${mi>=ms.length-1?'disabled':''}>▶</button></div></div>
+ A.innerHTML=`<a class="home" href="index.html">← Trang chủ</a><div class="top"><h1>🚀 Mission của ${esc(M.name||sid)}</h1><div class="mon"><button id="pm" ${mi<=0?'disabled':''}>◀</button>${mlabel(month)}<button id="nm" ${mi>=ms.length-1?'disabled':''}>▶</button></div></div>
  <div class="hero"><div class="stars"></div><div class="row"><div><div class="count">${done}<small> / ${goal} ⭐</small></div><div class="msg">${msg}</div></div></div>
  <div class="track"><div class="line"></div><div class="fill" style="width:calc((100% - 86px)*${pct})"></div>${ticks}<div class="rocket" style="left:calc(30px + (100% - 86px)*${pct})">🚀</div><div class="gf big ${gotB?'got':''}">${gotB?'🏆':'🎁'}<small>Big Gift · ${goal}</small></div></div></div>
  <div class="chips"><span class="chip">📘 Trên lớp: ${by('class')}</span><span class="chip">🏠 Bài về nhà: ${by('hw')}</span>${by('bonus')?`<span class="chip">✨ Khác: ${by('bonus')}</span>`:''}<span class="chip">🎯 Đã mở ${ids.length} mission / ${all.length} buổi</span></div>
