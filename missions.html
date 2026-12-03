@@ -62,7 +62,7 @@ function months(){const a=M.goal.month,last=M.sessions.reduce((x,s)=>s.date>x?s.
 // ----- Tải định nghĩa mission -----
 const sc=document.createElement('script');sc.src='data/missions-'+sid+'.js?v='+((window.SITE||{}).version||'');
 sc.onload=()=>{M=window.MISSIONS;const ms=months(),t=today().slice(0,7);month=Q.get('m')||(ms.includes(t)?t:(t<ms[0]?ms[0]:ms[ms.length-1]));load();setInterval(()=>{if(!document.hidden)load()},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()})};
-sc.onerror=()=>A.innerHTML=`<div class="err">Chưa có mission cho học sinh “${esc(sid)}” (cần file data/missions-${esc(sid)}.js). <a href="index.html">← Trang chủ</a></div>`;
+sc.onerror=()=>A.innerHTML=`<div class="err">Chưa có mission cho học sinh “${esc(sid)}” (cần file data/missions-${esc(sid)}.js). <a href="hocsinh.html">← Trang chủ</a></div>`;
 document.head.appendChild(sc);
 // ----- Tải tiến độ: ưu tiên Apps Script (đọc thẳng repo, cập nhật ngay), dự phòng file trên website (trễ 1–2 phút) -----
 function load(){
@@ -80,7 +80,7 @@ function draw(){
  const small=smallOf(goal),gotS=goal&&done>=small,gotB=goal&&done>=goal;
  const msg=gotB?'🏆 Big Gift! Em đã hoàn thành mốc của tháng!':gotS?'🎉 Small Gift đã mở! Còn '+left+' mission nữa là Big Gift':done===0?'Bắt đầu nào! Mỗi mission là một ngôi sao ⭐':'Còn '+(small-done)+' mission nữa là có Small Gift 🎁';
  const ticks=[.25,.5].map(f=>`<span class="tick" style="left:calc(30px + (100% - 86px)*${f})">${Math.ceil(goal*f)}</span>`).join('')+(goal?`<div class="gf ${gotS?'got':''}" style="left:calc(30px + (100% - 86px)*${small/goal})">${gotS?'🎉':'🎁'}<small>Small Gift · ${small}</small></div>`:'');
- A.innerHTML=`<a class="home" href="index.html">← Trang chủ</a><div class="top"><h1>🚀 Mission của ${esc(M.name||sid)}</h1><div class="mon"><button id="pm" ${mi<=0?'disabled':''}>◀</button>${mlabel(month)}<button id="nm" ${mi>=ms.length-1?'disabled':''}>▶</button></div></div>
+ A.innerHTML=`<a class="home" href="hocsinh.html">← Trang chủ</a><div class="top"><h1>🚀 Mission của ${esc(M.name||sid)}</h1><div class="mon"><button id="pm" ${mi<=0?'disabled':''}>◀</button>${mlabel(month)}<button id="nm" ${mi>=ms.length-1?'disabled':''}>▶</button></div></div>
  <div class="hero"><div class="stars"></div><div class="row"><div><div class="count">${done}<small> / ${goal} ⭐</small></div><div class="msg">${msg}</div></div></div>
  <div class="track"><div class="line"></div><div class="fill" style="width:calc((100% - 86px)*${pct})"></div>${ticks}<div class="rocket" style="left:calc(30px + (100% - 86px)*${pct})">🚀</div><div class="gf big ${gotB?'got':''}">${gotB?'🏆':'🎁'}<small>Big Gift · ${goal}</small></div></div></div>
  <div class="chips"><span class="chip">📘 Trên lớp: ${by('class')}</span><span class="chip">🏠 Bài về nhà: ${by('hw')}</span>${by('bonus')?`<span class="chip">✨ Khác: ${by('bonus')}</span>`:''}<span class="chip">🎯 Đã mở ${ids.length} mission / ${all.length} buổi</span></div>
@@ -90,7 +90,7 @@ function draw(){
    <span class="tg ${esc(m.where)}">${m.where==='hw'?'Bài về nhà':m.where==='bonus'?'Khác':'Trên lớp'}</span>${m.auto||m.deck?'<span class="tg auto">tự chấm</span>':''}
    ${p?`<div class="when">✓ ${esc(String(p.at||'').slice(8,10)+'/'+String(p.at||'').slice(5,7))}${p.by?' · '+esc(p.by):''}</div>`:''}
    ${tkey&&SHEET?`<div><button class="tb" data-id="${esc(m.id)}" data-done="${p?0:1}">${p?'↩ Bỏ đánh dấu':'✓ Đánh dấu xong'}</button></div>`:''}</div>`}).join('')}</div></div>`}).join('')}
- <p class="mut">Mỗi mission hoàn thành là một ngôi sao. Mission “tự chấm” tự hoàn thành khi bài nộp đạt yêu cầu hoặc khi đạt trên slide. <a href="index.html">← Trang chủ</a></p>`;
+ <p class="mut">Mỗi mission hoàn thành là một ngôi sao. Mission “tự chấm” tự hoàn thành khi bài nộp đạt yêu cầu hoặc khi đạt trên slide. <a href="hocsinh.html">← Trang chủ</a></p>`;
  document.getElementById('pm').onclick=()=>{month=ms[mi-1];seen=null;draw()};document.getElementById('nm').onclick=()=>{month=ms[mi+1];seen=null;draw()};
  A.querySelectorAll('.tb').forEach(b=>b.onclick=()=>mark(b.dataset.id,b.dataset.done==='1',b));
  LV.hidden=false;LV.className='live'+(src==='live'?'':' off');

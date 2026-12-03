@@ -89,8 +89,8 @@ và nhận **email báo cáo mỗi Chủ nhật 20:00** (giáo viên nhận bả
 6. **Triển khai → Quản lý triển khai → ✏️ → Phiên bản mới → Triển khai.**
 7. **Gửi link:**
    - Phụ huynh: `https://kian-6820.github.io/phuhuynh.html#k=<mã phụ huynh>` (link ở bước 2).
-   - Học sinh (mở một lần trên máy của em): Tan `https://kian-6820.github.io/index.html#hs=tan`,
-     Nhã `https://kian-6820.github.io/index.html#hs=nha`.
+   - Học sinh (mở một lần trên máy của em): Tan `https://kian-6820.github.io/hocsinh.html#hs=tan`,
+     Nhã `https://kian-6820.github.io/hocsinh.html#hs=nha`.
 
 ### Hằng tuần
 
