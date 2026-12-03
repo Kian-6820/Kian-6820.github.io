@@ -93,11 +93,11 @@ function submit(){const {t,s,w}=grade();
  const a={};Object.keys(ans).forEach(k=>{if(k!=='wr'&&ans[k]!=='')a[k]=String(ans[k]).slice(0,200)});
  const x=maxOf(),ts=Date.now(),p={i:id,n:name,sid,t,x,s,w,ts,wr:(ans.wr||'').slice(0,1500),a};res={t,x,s,w,ts,p:Object.assign({title:Q.title},p),code:btoa(unescape(encodeURIComponent(JSON.stringify(p))))};put('done:'+id,{t,x,ts});{const d=new Date(ts),k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),D=get('days')||[];if(!D.includes(k))put('days',D.concat(k).slice(-400))}view='result';sec=0;st='';render();scrollTo(0,0);send()}
 // Gửi kết quả lên Google Sheet (nếu đã cài sheet trong config.js). Luôn giữ mã kết quả để gửi tay khi lỗi mạng.
-const SHEET=(window.SITE||{}).sheet||'';let st='';
+const SHEET=(window.SITE||{}).sheet||'';let st='',mdone=[];
 function send(){if(!SHEET||!res||st==='sending'||st==='ok')return;st='sending';box();
  // Lưu vào hộp thư đi trước khi gửi: nếu gửi không được (hoặc em đóng trang giữa chừng) thì lần mở website sau tự gửi lại.
  if(window.OUTBOX)OUTBOX.add(res.p);
- fetch(SHEET,{method:'POST',body:JSON.stringify(res.p)}).then(r=>r.json()).then(j=>{if(!j||!j.ok)throw 0;st='ok';if(window.OUTBOX)OUTBOX.remove(res.p)}).catch(()=>{st='fail'}).then(box)}
+ fetch(SHEET,{method:'POST',body:JSON.stringify(res.p)}).then(r=>r.json()).then(j=>{if(!j||!j.ok)throw 0;st='ok';mdone=Array.isArray(j.missions)?j.missions:[];if(window.OUTBOX)OUTBOX.remove(res.p)}).catch(()=>{st='fail'}).then(box)}
 function wrongList(){if(!res.w.length)return '<p class="done" style="margin:10px 0 0">Không có câu sai. 🎉</p>';
  const by={};res.w.forEach(q=>{const s=Q.sections.find(x=>qsOf(x).some(n=>(x.pre||'')+dn(n)===q));const k=s?s.k:'';(by[k]=by[k]||[]).push(q)});
  return `<div style="margin-top:12px"><b>Câu sai / chưa làm (${res.w.length})</b>${Object.entries(by).map(([k,v])=>`<div class="mut" style="margin-top:2px">Phần ${esc(k)}: ${v.map(esc).join(', ')}</div>`).join('')}</div>`}
@@ -105,7 +105,7 @@ function box(){const b=document.getElementById('sbox');if(!b||!res)return;
  const code=`<b>Mã kết quả</b><div class="mut">Gửi mã này cho giáo viên (Zalo/email).</div><textarea id="cd" class="t wide" rows="3" readonly style="font-size:.8rem;max-width:100%">${esc(res.code)}</textarea><button id="cp">Sao chép mã</button> <span class="mut" id="cm"></span>`;
  if(!SHEET)b.innerHTML=code;
  else{const m={sending:'⏳ Đang gửi kết quả cho giáo viên…',ok:'✅ Đã gửi kết quả cho giáo viên.',fail:'⚠️ Chưa gửi được kết quả. Bài làm đã được lưu trên máy này và sẽ <b>tự gửi lại</b> khi em mở website lần sau. Em có thể bấm Gửi lại ngay khi có mạng.'}[st]||'';
-  b.innerHTML=`<div class="sent ${st}">${m}${st==='fail'?' <button id="rs" class="pri">Gửi lại</button>':''}</div><details${st==='fail'?' open':''}><summary class="mut">Mã kết quả dự phòng</summary>${code}</details>`;
+  b.innerHTML=`<div class="sent ${st}">${m}${st==='fail'?' <button id="rs" class="pri">Gửi lại</button>':''}</div><details${st==='fail'?' open':''}><summary class="mut">Mã kết quả dự phòng</summary>${code}</details>${mdone.length?`<div class="sent ok" style="font-size:1.1rem">🚀 Mission hoàn thành: <b>${mdone.length}</b> ⭐ <a href="missions.html">Xem mission của em →</a></div>`:''}`;
   const r=document.getElementById('rs');if(r)r.onclick=send}
  document.getElementById('cd').onclick=e=>e.target.select();
  document.getElementById('cp').onclick=()=>{const c=document.getElementById('cd');c.select();let o=false;try{o=document.execCommand('copy')}catch(e){}try{if(navigator.clipboard){navigator.clipboard.writeText(c.value);o=true}}catch(e){}document.getElementById('cm').textContent=o?'Đã sao chép.':'Hãy chép mã trong ô.'}}

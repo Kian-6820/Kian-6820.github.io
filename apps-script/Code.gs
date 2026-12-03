@@ -14,6 +14,8 @@
 //                  {"bin":"970441","account":"0123456789","holder":"NGUYEN VAN A","name":"VIB"}
 //   CALENDAR_ID    (không bắt buộc) email của Google Calendar chứa buổi học, khi lịch thuộc tài khoản khác
 //   ZOOM_ACCOUNT_ID, ZOOM_CLIENT_ID, ZOOM_CLIENT_SECRET   (không bắt buộc) kết nối Zoom
+//   GITHUB_TOKEN   (cho Mission) fine-grained token của GitHub, chỉ repo website, quyền Contents: Read and write.
+//                  Dùng để ghi tiến độ mission vào data/missions-progress.json trong repo.
 // Chạy hàm xemCauHinh để kiểm tra đã điền đúng chưa.
 const PROPS_ = PropertiesService.getScriptProperties().getProperties();
 function propJson_(name, dflt) {
@@ -208,6 +210,7 @@ function doPost(e) {
   if (o && o.action === 'paid') return json_(setPaid_(o));
   if (o && o.action === 'classin') return json_(saveClassin_(o));
   if (o && o.action === 'classinLink') return json_(classinLink_(o));
+  if (o && o.action === 'mission') return json_(saveMission_(o));
   return submit_(o);
 }
 
@@ -241,7 +244,10 @@ function submit_(o) {
   }
   const mail = mail_(o, parts, wrong, link);
   try { sheet_().getRange(row, C.mail).setValue(mail); } catch (err) { console.error(err); }
-  return json_({ ok: true, mail: mail });
+  // Bài nộp đạt yêu cầu → tự hoàn thành mission (xem data/missions-<mã HS>.js)
+  let done = [];
+  if (sid && GITHUB_TOKEN) { try { done = missionAuto_(sid); } catch (err) { console.error('Mission: ' + err); } }
+  return json_({ ok: true, mail: mail, missions: done });
 }
 
 // Giáo viên lưu nhận xét tuần (trang teacher.html) – ghi đè nếu tuần đó đã có nhận xét
@@ -276,6 +282,7 @@ function doGet(e) {
     return json_({ ok: false, error: 'key' });
   }
   if (p.parent) return json_(parentData_(p.parent));
+  if (p.missions) return json_(missionsGet_());
   if (!isTeacher_(p.key)) return json_({ ok: false, error: 'key' });
   return json_({ ok: true, rows: rows_(), comments: comments_() });
 }
@@ -295,6 +302,111 @@ function parentData_(key) {
       };
     })
   };
+}
+
+// ===================== MISSION: tiến độ lưu trong repo (data/missions-progress.json) =====================
+// Định nghĩa mission: data/missions-<mã HS>.js trên website. Tiến độ: {"tan": {"<mã mission>": {"at": "...", "by": "giáo viên|slide|tự chấm"}}}
+const GH_REPO = 'Kian-6820/Kian-6820.github.io', GH_BRANCH = 'main', GH_PROGRESS = 'data/missions-progress.json';
+const GITHUB_TOKEN = String(PROPS_.GITHUB_TOKEN || '').trim();
+
+function gh_(method, payload) {
+  const o = { method: method, muteHttpExceptions: true, headers: { Authorization: 'Bearer ' + GITHUB_TOKEN, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' } };
+  if (payload) { o.contentType = 'application/json'; o.payload = JSON.stringify(payload); }
+  return UrlFetchApp.fetch('https://api.github.com/repos/' + GH_REPO + '/contents/' + GH_PROGRESS + (method === 'get' ? '?ref=' + GH_BRANCH : ''), o);
+}
+
+// Đọc file tiến độ mới nhất trên GitHub (không qua bộ nhớ đệm của GitHub Pages) → { data, sha }
+function progressRead_() {
+  if (!GITHUB_TOKEN) throw new Error('Chưa đặt thuộc tính GITHUB_TOKEN');
+  const r = gh_('get'), code = r.getResponseCode();
+  if (code === 404) return { data: {}, sha: null };
+  if (code !== 200) throw new Error('GitHub ' + code + ': ' + r.getContentText().slice(0, 200));
+  const j = JSON.parse(r.getContentText());
+  let data = {};
+  try { data = JSON.parse(Utilities.newBlob(Utilities.base64Decode(String(j.content).replace(/\s/g, ''))).getDataAsString('UTF-8')) || {}; } catch (err) { console.error(err); }
+  return { data: data, sha: j.sha };
+}
+
+// Sửa file tiến độ: change(data) sửa trực tiếp data, trả về lời nhắn commit, hoặc '' nếu không có gì thay đổi
+function progressEdit_(change) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    for (let k = 0; k < 3; k++) {
+      const cur = progressRead_(), msg = change(cur.data);
+      if (!msg) return { changed: false, data: cur.data };
+      const body = { message: msg, branch: GH_BRANCH, content: Utilities.base64Encode(JSON.stringify(cur.data, null, 1) + '\n', Utilities.Charset.UTF_8) };
+      if (cur.sha) body.sha = cur.sha;
+      const r = gh_('put', body), code = r.getResponseCode();
+      if (code === 200 || code === 201) { CacheService.getScriptCache().remove('missions'); return { changed: true, data: cur.data }; }
+      if (code !== 409 && code !== 422) throw new Error('GitHub ' + code + ': ' + r.getContentText().slice(0, 200));
+      Utilities.sleep(800); // file vừa bị sửa ở chỗ khác → đọc lại rồi thử lại
+    }
+    throw new Error('GitHub: không ghi được sau 3 lần thử');
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function nowIso_() { return Utilities.formatDate(new Date(), Session.getScriptTimeZone(), "yyyy-MM-dd'T'HH:mm:ssXXX"); }
+
+// Trang missions.html và slide đọc tiến độ (công khai, giống file trong repo; giữ trong bộ nhớ đệm 10 giây)
+function missionsGet_() {
+  if (!GITHUB_TOKEN) return { ok: false, error: 'token' };
+  const cache = CacheService.getScriptCache(), hit = cache.get('missions');
+  if (hit) return { ok: true, data: JSON.parse(hit) };
+  try {
+    const data = progressRead_().data;
+    cache.put('missions', JSON.stringify(data), 10);
+    return { ok: true, data: data };
+  } catch (err) { console.error(err); return { ok: false, error: 'github', message: String(err.message || err).slice(0, 200) }; }
+}
+
+// Giáo viên đánh dấu / bỏ đánh dấu mission (từ slide hoặc missions.html)
+function saveMission_(o) {
+  if (!isTeacher_(o.key)) return { ok: false, error: 'key' };
+  if (!GITHUB_TOKEN) return { ok: false, error: 'token' };
+  if (!STUDENTS[o.sid] || !/^[a-z0-9-]{1,60}$/.test(String(o.id || ''))) return { ok: false, error: 'data' };
+  const done = o.done !== false, by = o.by === 'slide' ? 'slide' : 'giáo viên', name = STUDENTS[o.sid].name;
+  try {
+    const r = progressEdit_(function (data) {
+      const m = data[o.sid] = data[o.sid] || {};
+      if (done && !m[o.id]) { m[o.id] = { at: nowIso_(), by: by }; return 'Mission ✓ ' + name + ': ' + o.id; }
+      if (!done && m[o.id]) { delete m[o.id]; return 'Mission ✗ ' + name + ': bỏ ' + o.id; }
+      return '';
+    });
+    return { ok: true, data: r.data };
+  } catch (err) { console.error(err); return { ok: false, error: 'github', message: String(err.message || err).slice(0, 200) }; }
+}
+
+// Kiểm tra các mission tự chấm của một học sinh theo bài đã nộp; trả về mã các mission vừa hoàn thành
+function missionAuto_(sid) {
+  const def = fetchJson_('data/missions-' + sid + '.js');
+  if (!def || !def.sessions) return [];
+  const mine = rows_().filter(function (r) { return r.sid === sid && Number(r.x) > 0; });
+  const pass = function (c) {
+    return mine.some(function (r) { return r.i === c.quiz && Number(r.t) / Number(r.x) >= Number(c.pct || 0) - 1e-9 && (!c.by || day_(new Date(r.ts)) <= c.by); });
+  };
+  const ok = [];
+  def.sessions.forEach(function (s) {
+    (s.missions || []).forEach(function (m) { if (Array.isArray(m.auto) && m.auto.length && m.auto.every(pass)) ok.push(m.id); });
+  });
+  if (!ok.length) return [];
+  let added = [];
+  progressEdit_(function (data) {
+    const m = data[sid] = data[sid] || {};
+    added = ok.filter(function (id) { return !m[id]; });
+    added.forEach(function (id) { m[id] = { at: nowIso_(), by: 'tự chấm' }; });
+    return added.length ? 'Mission ✓ ' + (STUDENTS[sid] || {}).name + ' (tự chấm): ' + added.join(', ') : '';
+  });
+  return added;
+}
+
+// Chạy tay: kiểm tra lại mission tự chấm của mọi học sinh (ví dụ sau khi thêm mission mới cho bài đã nộp)
+function capNhatMission() {
+  Object.keys(STUDENTS).forEach(function (sid) {
+    try { console.log(sid + ': ' + (missionAuto_(sid).join(', ') || 'không có mission mới')); } catch (err) { console.error(sid + ': ' + err); }
+  });
 }
 
 // ---------- Danh mục bài học (đọc từ website) ----------
@@ -1178,6 +1290,8 @@ function xemCauHinh() {
   out.push('PARENTS: ' + (PARENTS.length ? PARENTS.map(function (P) { return P.name + ' <' + (P.email || 'chưa có email') + '> học sinh ' + P.students.join(', ') + ' · link ' + SITE_URL + 'phuhuynh.html#k=' + P.key; }).join('\n  ') : 'CHƯA ĐẶT'));
   out.push('BANK: ' + (BANK.account ? BANK.name + ' ' + BANK.account + ' ' + BANK.holder + (BANK.bin ? ' (mã ' + BANK.bin + ')' : ' – thiếu bin, không có QR') : 'chưa đặt (hóa đơn không hiện chuyển khoản)'));
   out.push('Zoom: ' + (zoomConf_() ? 'đã điền khóa' : 'chưa kết nối'));
+  if (!GITHUB_TOKEN) out.push('GITHUB_TOKEN: chưa đặt – mission không ghi được vào repo');
+  else { try { progressRead_(); out.push('GITHUB_TOKEN: đọc được ' + GH_PROGRESS); } catch (err) { out.push('GITHUB_TOKEN: LỖI – ' + err.message); } }
   out.push('Tài khoản chạy Apps Script: ' + Session.getEffectiveUser().getEmail());
   try {
     const cal = CALENDAR_ID === 'primary' ? CalendarApp.getDefaultCalendar() : CalendarApp.getCalendarById(CALENDAR_ID);
