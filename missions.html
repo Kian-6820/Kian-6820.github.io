@@ -12,12 +12,13 @@ button{font:inherit;font-weight:700;cursor:pointer;border-radius:12px;border:1.5
 .hero{position:relative;overflow:hidden;border-radius:28px;padding:22px 24px 26px;margin:14px 0;color:#fff;background:radial-gradient(circle at 20% 10%,#1e40af,#0b1730 75%);box-shadow:0 12px 30px rgba(12,74,110,.25)}
 .hero .row{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;position:relative;z-index:1}
 .count{font:800 4.2rem/1 "Baloo 2"}.count small{font-size:1.6rem;color:#bae6fd}.msg{font-size:1.15rem;font-weight:800;color:#fde68a}
-.gift{background:rgba(255,255,255,.12);border:1.5px dashed rgba(255,255,255,.4);border-radius:18px;padding:10px 16px;max-width:340px;font-weight:700}.gift b{color:#fde68a;display:block;font-size:.85rem;letter-spacing:.04em}
 .track{position:relative;height:84px;margin-top:20px;z-index:1}.track .line{position:absolute;left:30px;right:56px;top:40px;border-top:5px dotted rgba(255,255,255,.35)}
 .track .fill{position:absolute;left:30px;top:37px;height:11px;border-radius:99px;background:linear-gradient(90deg,#38bdf8,#22c55e,#facc15);transition:width 1s cubic-bezier(.3,1.2,.4,1)}
 .track .rocket{position:absolute;top:12px;font-size:46px;transform:translateX(-50%) rotate(45deg);transition:left 1s cubic-bezier(.3,1.2,.4,1);filter:drop-shadow(0 0 10px rgba(253,224,71,.6))}
-.track .goal{position:absolute;right:0;top:8px;font-size:56px;animation:bob 2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes bob{50%{transform:translateY(-6px)}}
 .track .tick{position:absolute;top:56px;transform:translateX(-50%);font-size:.8rem;color:#bae6fd;font-weight:800}
+.track .gf{position:absolute;top:-14px;transform:translateX(-50%);text-align:center;font-size:34px;line-height:1;z-index:1;display:flex;flex-direction:column-reverse;align-items:center}.track .gf.big{left:auto;right:28px;transform:translateX(50%);font-size:52px;top:-22px;animation:bob 2s ease-in-out infinite}
+.track .gf small{display:block;font:800 .78rem Nunito;color:#fde68a;white-space:nowrap;margin-bottom:3px}.track .gf.got small{color:#86efac}.track .gf.got{filter:drop-shadow(0 0 10px rgba(134,239,172,.8))}
 .stars{position:absolute;inset:0;pointer-events:none;opacity:.6;background-image:radial-gradient(2px 2px at 10% 20%,#fff,transparent),radial-gradient(2px 2px at 70% 15%,#fde68a,transparent),radial-gradient(1.5px 1.5px at 40% 70%,#fff,transparent),radial-gradient(2px 2px at 85% 60%,#7dd3fc,transparent),radial-gradient(1.5px 1.5px at 25% 85%,#f9a8d4,transparent)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 6px}.chip{background:#fff;border-radius:999px;padding:4px 14px;font-weight:800;font-size:.9rem;box-shadow:0 3px 10px rgba(0,0,0,.05)}
 /* buổi học */
@@ -54,6 +55,8 @@ const addM=(m,k)=>{let y=+m.slice(0,4),n=+m.slice(5)-1+k;y+=Math.floor(n/12);n=(
 const diffM=(a,b)=>(+b.slice(0,4)-+a.slice(0,4))*12+(+b.slice(5)-+a.slice(5));
 // Mốc của tháng: base × (1+growth)^(số tháng kể từ tháng đầu), làm tròn lên; "targets" đặt tay thì ưu tiên
 function target(m){const G=M.goal||{};if(G.targets&&G.targets[m])return +G.targets[m];const k=diffM(G.month,m);if(k<0)return 0;return Math.ceil(+((G.base||30)*Math.pow(1+(G.growth||0),k)).toFixed(6))}
+// Mốc Small Gift = small × mốc tháng (mặc định 75%), làm tròn lên
+const smallOf=goal=>Math.ceil(+(goal*((M.goal||{}).small||0.75)).toFixed(6));
 function months(){const a=M.goal.month,last=M.sessions.reduce((x,s)=>s.date>x?s.date:x,a).slice(0,7),out=[];for(let m=a;m<=last;m=addM(m,1))out.push(m);return out}
 // ----- Tải định nghĩa mission -----
 const sc=document.createElement('script');sc.src='data/missions-'+sid+'.js?v='+((window.SITE||{}).version||'');
@@ -73,12 +76,12 @@ function draw(){
  const nowDone=Object.keys(P),fresh=seen?nowDone.filter(id=>!seen.includes(id)):[];seen=nowDone;
  const by=w=>all.reduce((n,s)=>n+s.missions.filter(m=>m.where===w&&P[m.id]).length,0);
  const ms=months(),mi=ms.indexOf(month),left=Math.max(0,goal-done);
- const msg=done>=goal&&goal?'🎉 Đạt mốc rồi! Nhận quà thôi!':done===0?'Bắt đầu nào! Mỗi mission là một ngôi sao ⭐':left<=5?'Sắp tới rồi! Chỉ còn '+left+' mission nữa! 🔥':'Còn '+left+' mission nữa là nhận quà 🎁';
- const ticks=[.25,.5,.75].map(f=>`<span class="tick" style="left:calc(30px + (100% - 86px)*${f})">${Math.ceil(goal*f)}</span>`).join('');
+ const small=smallOf(goal),gotS=goal&&done>=small,gotB=goal&&done>=goal;
+ const msg=gotB?'🏆 Big Gift! Em đã hoàn thành mốc của tháng!':gotS?'🎉 Small Gift đã mở! Còn '+left+' mission nữa là Big Gift':done===0?'Bắt đầu nào! Mỗi mission là một ngôi sao ⭐':'Còn '+(small-done)+' mission nữa là có Small Gift 🎁';
+ const ticks=[.25,.5].map(f=>`<span class="tick" style="left:calc(30px + (100% - 86px)*${f})">${Math.ceil(goal*f)}</span>`).join('')+(goal?`<div class="gf ${gotS?'got':''}" style="left:calc(30px + (100% - 86px)*${small/goal})">${gotS?'🎉':'🎁'}<small>Small Gift · ${small}</small></div>`:'');
  A.innerHTML=`<div class="top"><h1>🚀 Mission của ${esc(M.name||sid)}</h1><div class="mon"><button id="pm" ${mi<=0?'disabled':''}>◀</button>${mlabel(month)}<button id="nm" ${mi>=ms.length-1?'disabled':''}>▶</button></div></div>
- <div class="hero"><div class="stars"></div><div class="row"><div><div class="count">${done}<small> / ${goal} ⭐</small></div><div class="msg">${msg}</div></div>
- ${(M.rewards||{})[month]?`<div class="gift"><b>PHẦN QUÀ ${mlabel(month).toUpperCase()}</b>${esc(M.rewards[month])}</div>`:''}</div>
- <div class="track"><div class="line"></div><div class="fill" style="width:calc((100% - 86px)*${pct})"></div>${ticks}<div class="rocket" style="left:calc(30px + (100% - 86px)*${pct})">🚀</div><div class="goal">${done>=goal&&goal?'🏆':'🎁'}</div></div></div>
+ <div class="hero"><div class="stars"></div><div class="row"><div><div class="count">${done}<small> / ${goal} ⭐</small></div><div class="msg">${msg}</div></div></div>
+ <div class="track"><div class="line"></div><div class="fill" style="width:calc((100% - 86px)*${pct})"></div>${ticks}<div class="rocket" style="left:calc(30px + (100% - 86px)*${pct})">🚀</div><div class="gf big ${gotB?'got':''}">${gotB?'🏆':'🎁'}<small>Big Gift · ${goal}</small></div></div></div>
  <div class="chips"><span class="chip">📘 Trên lớp: ${by('class')}</span><span class="chip">🏠 Bài về nhà: ${by('hw')}</span>${by('bonus')?`<span class="chip">✨ Khác: ${by('bonus')}</span>`:''}<span class="chip">🎯 Đã mở ${ids.length} mission / ${all.length} buổi</span></div>
  ${all.length?'':'<div class="ses soon"><h2>Chưa có mission cho tháng này</h2><p class="mut">Mission được thêm theo từng buổi học.</p></div>'}
  ${all.map(s=>{const n=s.missions.filter(m=>P[m.id]).length,soon=s.date>today();return `<div class="ses ${soon?'soon':''}"><div class="hd"><div><div class="d">${dlabel(s.date)}${soon?' · Sắp tới':''}</div><h2>${esc(s.title)}</h2></div><div class="sc">${n}/${s.missions.length} ⭐</div></div>

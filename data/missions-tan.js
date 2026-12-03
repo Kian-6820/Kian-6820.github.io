@@ -2,9 +2,9 @@
 // Định nghĩa mission theo buổi học. Tiến độ (mission nào đã xong) KHÔNG sửa ở đây: nó nằm trong data/missions-progress.json,
 // do Apps Script tự ghi khi giáo viên bấm hoàn thành (trong slide hoặc trang missions.html) hoặc khi bài nộp đạt yêu cầu.
 //
-// goal: mốc nhận quà. base = số mission cần trong tháng đầu (month), mỗi tháng sau tăng growth (0.1 = +10%), làm tròn lên.
-//   Muốn đặt tay cho một tháng: thêm vào "targets", ví dụ "2027-02": 36.
-// rewards: phần quà của từng tháng (hiện trên trang mission), ví dụ "2026-12": "Bộ LEGO nhỏ".
+// goal: hai mốc quà mỗi tháng. Big Gift = mốc tháng: base = số mission cần trong tháng đầu (month), mỗi tháng sau tăng
+//   growth (0.1 = +10%), làm tròn lên; muốn đặt tay cho một tháng: thêm vào "targets", ví dụ "2027-02": 36.
+//   Small Gift = small × mốc tháng, làm tròn lên (0.75 → tháng 12: 23 / 30).
 // sessions: mỗi buổi 3–5 mission. Mission có:
 //   id (duy nhất, chữ thường-số-gạch), icon, title (tên tiếng Anh ngắn), desc (yêu cầu, tiếng Việt),
 //   where: "class" (trên lớp) | "hw" (bài về nhà) | "bonus" (khác),
@@ -16,8 +16,7 @@
 window.MISSIONS = {
  "sid": "tan",
  "name": "Tan",
- "goal": {"month": "2026-12", "base": 30, "growth": 0.1, "targets": {}},
- "rewards": {"2026-12": "🎁 Quà tháng 12 (phụ huynh và giáo viên điền)"},
+ "goal": {"month": "2026-12", "base": 30, "growth": 0.1, "small": 0.75, "targets": {}},
  "sessions": [
   {"id": "tan-w1b1", "date": "2026-12-03", "title": "Buổi 1: Words & short answers", "missions": [
    {"id": "w1b1-warmup", "icon": "🧠", "title": "Word Detective", "desc": "Khởi động: nói đúng ít nhất 5/6 từ trên thẻ trước khi lật.", "where": "class"},
