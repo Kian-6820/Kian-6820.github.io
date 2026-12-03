@@ -6,7 +6,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Giao diện phụ huynh: cùng phong cách với trang chủ (nền kem, Bricolage Grotesque + Lexend, thẻ trắng bo tròn), ít màu, dễ đọc */
-:root{--bg:#fbf6ef;--card:#fff;--tx:#2b2a33;--mut:#6b6577;--bd:#f0e8dd;--bd2:#e4d9ca;--soft:#f5efe6;
+:root{--bg:#ece3d5;--card:#f8f3eb;--tx:#2b2a33;--mut:#6b6577;--bd:#e6dccd;--bd2:#d9ccb9;--soft:#ede4d7;
  --acc:#2f6b5e;--accb:#dcece6;--org:#e06a1b;--orgb:#fde3cf;
  --ok:#2f7d4f;--okb:#e2f1e6;--warn:#9a5b07;--warnb:#fdefd3;--bad:#c0392b;--badb:#fbe3de;
  --sh:0 1px 2px rgba(60,40,20,.05),0 10px 26px -14px rgba(60,40,20,.22);
@@ -17,7 +17,7 @@ body{font-family:var(--body);font-weight:350;font-size:15px;line-height:1.55;-we
 b,strong,th,.st{font-weight:500}
 a{color:var(--acc);text-decoration-thickness:1px;text-underline-offset:3px}
 /* Dải lụa mờ phía sau (giống trang chủ, nhạt hơn) */
-#silk{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.55}
+#silk{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.45}
 main{position:relative;z-index:1;max-width:940px;margin:0 auto;padding:22px 18px 56px}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .brand{display:flex;align-items:center;gap:12px}
@@ -31,7 +31,7 @@ header .sub{color:var(--mut);font-size:.9rem;margin-top:2px}
 .seg button{background:none;color:var(--tx);border:0;border-radius:999px;padding:7px 20px;font:inherit;font-weight:500;cursor:pointer;transition:background .3s,color .3s}
 .seg button.on{background:var(--acc);color:#fbf6ef}
 /* Hàng tab dạng viên thuốc; cuộn ngang được trên điện thoại nhưng không hiện thanh cuộn */
-nav.tabs{display:flex;gap:4px;background:rgba(255,255,255,.7);border-radius:999px;padding:4px;margin-bottom:20px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;box-shadow:var(--sh)}
+nav.tabs{display:flex;gap:4px;background:rgba(248,243,235,.85);border-radius:999px;padding:4px;margin-bottom:20px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;box-shadow:var(--sh)}
 nav.tabs::-webkit-scrollbar{display:none}
 nav.tabs button{flex:1 0 auto;background:none;border:0;border-radius:999px;padding:9px 16px;font:inherit;color:var(--mut);cursor:pointer;white-space:nowrap;transition:background .3s,color .3s}
 nav.tabs button:hover{color:var(--tx)}
@@ -59,7 +59,7 @@ td.n,th.n{text-align:right;white-space:nowrap}td.nw{white-space:nowrap}
 .ls .t{font-weight:500;font-size:1rem}.ls .d{color:var(--mut);font-size:.86rem;white-space:nowrap}
 .ls ul{margin:4px 0 0;padding-left:20px;font-size:.9rem;color:var(--mut)}
 .ls .ex{font-size:.88rem;margin-top:6px}
-tr.next td{background:#fff4ea}tr.next td:first-child{border-radius:12px 0 0 12px}tr.next td:last-child{border-radius:0 12px 12px 0}tr.later td{color:var(--mut)}
+tr.next td{background:#f6e6d6}tr.next td:first-child{border-radius:12px 0 0 12px}tr.next td:last-child{border-radius:0 12px 12px 0}tr.later td{color:var(--mut)}
 .bar{height:10px;background:var(--soft);border-radius:999px;overflow:hidden;margin:10px 0 4px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),#4f9483);border-radius:999px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 select,input,.btn{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd2);border-radius:999px;padding:9px 16px}
@@ -262,7 +262,7 @@ addEventListener('hashchange',init);init();
  function draw(ts){const t=ts/1000,st=Math.max(10,W/100);c.clearRect(0,0,W,H);
   R.forEach(r=>{const g=c.createLinearGradient(0,0,W,0);g.addColorStop(0,r.col[0]);g.addColorStop(.5,r.col[1]);g.addColorStop(1,r.col[2]);
    c.beginPath();for(let x=-st;x<=W+st;x+=st){const y=edge(r,x,t,-1);x<0?c.moveTo(x,y):c.lineTo(x,y)}for(let x=W+st;x>=-st;x-=st)c.lineTo(x,edge(r,x,t,1));c.closePath();c.globalAlpha=.8;c.fillStyle=g;c.fill();
-   c.lineWidth=1.2;c.strokeStyle='#fff';for(let k=1;k<6;k++){const q=k/6;c.beginPath();for(let x=-st;x<=W+st;x+=st){const y=edge(r,x,t,-1)*(1-q)+edge(r,x,t,1)*q;x<0?c.moveTo(x,y):c.lineTo(x,y)}c.globalAlpha=.45*(1-q*.8);c.stroke()}});
+   c.lineWidth=1.2;c.strokeStyle='#f6efe4';for(let k=1;k<6;k++){const q=k/6;c.beginPath();for(let x=-st;x<=W+st;x+=st){const y=edge(r,x,t,-1)*(1-q)+edge(r,x,t,1)*q;x<0?c.moveTo(x,y):c.lineTo(x,y)}c.globalAlpha=.45*(1-q*.8);c.stroke()}});
   c.globalAlpha=1;if(!still)requestAnimationFrame(draw)}
  addEventListener('resize',()=>{size();if(still)draw(0)});size();still?draw(0):requestAnimationFrame(draw)})();
 </script></body></html>
