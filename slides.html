@@ -97,7 +97,8 @@ textarea.tw{width:100%;height:150px;border-radius:18px;border:4px solid #e2e8f0;
 .mcard.on{border-color:#facc15;background:linear-gradient(160deg,#fffbeb,#f0fdf4)}.mcard.on .ic{background:#facc15;filter:none;box-shadow:0 0 0 10px #fef08a}
 .mcard::after{content:"☆";position:absolute;top:-30px;right:-14px;font-size:64px;color:#cbd5e1}.mcard.on::after{content:"⭐";animation:boing .6s}
 .mmonth{margin-top:30px;background:#0c4a6e;color:#fff;border-radius:26px;padding:18px 30px;display:flex;align-items:center;gap:26px;font:800 40px "Baloo 2"}
-.mmonth .bar{flex:1;height:30px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}.mmonth .bar i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#22c55e,#facc15);transition:width 1s}
+.mmonth .bar{flex:1;height:30px;position:relative;overflow:visible!important;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}.mmonth .bar i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#22c55e,#facc15);transition:width 1s}
+.mmonth .bar i{border-radius:99px}.gfm{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:44px;line-height:1}.gfm small{position:absolute;left:50%;top:46px;transform:translateX(-50%);font:800 18px Nunito;color:#fde68a;white-space:nowrap}
 .mdone{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(11,23,48,.72);color:#fff;animation:fadeo 2.8s forwards}
 .mdone .bs{font-size:260px;line-height:1;animation:spinin 1s cubic-bezier(.2,1.4,.4,1)}.mdone .t{font:800 110px "Baloo 2";color:#fde68a;text-shadow:0 6px 0 #b45309}.mdone .n{font:800 50px "Baloo 2"}
 @keyframes spinin{from{transform:scale(0) rotate(-200deg)}}@keyframes fadeo{0%,80%{opacity:1}100%{opacity:0}}
@@ -190,11 +191,11 @@ function mRender(s){const S=sessM();if(!S)return `<h2>Missions 🎯</h2><p class
  const mm=mMonth();
  return `<h2>${s.report?'Mission report 🏅':'Today’s missions 🎯'}</h2><p class="sub">${s.report?'Hôm nay em đã hoàn thành bao nhiêu ngôi sao?':'Hoàn thành mission để nhận ⭐. Đủ mốc của tháng là có quà! 🎁'}</p>
  <div class="mgrid" style="grid-template-columns:repeat(${S.missions.length},1fr)">${S.missions.map((m,k)=>`<div class="mcard" data-mid="${esc(m.id)}" ${s.report?'':`data-step="${k+1}" data-fx="pop"`}><div class="ic">${esc(m.icon||'🎯')}</div><b>${esc(m.title)}</b><p>${esc(m.desc)}</p><span class="tg">${m.where==='hw'?'🏠 Bài về nhà':m.where==='bonus'?'✨ Khác':'📘 Trên lớp'}</span></div>`).join('')}</div>
- ${s.report&&mm?`<div class="mmonth">🚀 ${'Tháng '+(+mm.mo.slice(5))} <div class="bar"><i id="mbar"></i></div><span id="mcount"></span></div>`:''}`}
+ ${s.report&&mm?`<div class="mmonth">🚀 ${'Tháng '+(+mm.mo.slice(5))} <div class="bar"><i id="mbar"></i><span id="msg" class="gfm"></span></div><span id="mcount"></span></div>`:''}`}
 function mChip(s){if(!s.mission)return '';const m=mDef(s.mission);if(!m)return '';return `<div class="mchip" data-mid="${esc(m.id)}"><span class="st">☆</span>Mission: <b>${esc(m.title)}</b><span class="q"></span><button title="Giáo viên: đánh dấu hoàn thành">✓ Done</button></div>`}
 function mPaint(){ST.querySelectorAll('[data-mid]').forEach(e=>{const on=!!MP[e.dataset.mid];e.classList.toggle('on',on);const st=e.querySelector('.st');if(st)st.textContent=on?'⭐':'☆';const q=e.querySelector('.q');if(q)q.textContent=mQ().includes(e.dataset.mid)?' · chưa lưu':''});
  const b=ST.querySelector('.mchip button');if(b)b.onclick=e=>{e.stopPropagation();mDone(b.parentNode.dataset.mid,true)};
- const mm=MS&&mMonth();if(mm){const c=document.getElementById('mcount');if(c){c.textContent=mm.done+' / '+mm.goal+' ⭐';document.getElementById('mbar').style.width=Math.min(100,mm.goal?mm.done/mm.goal*100:0)+'%'}}
+ const mm=MS&&mMonth();if(mm){const c=document.getElementById('mcount');if(c){c.textContent=mm.done+' / '+mm.goal+' ⭐';const sm=Math.ceil(+(mm.goal*((MS.goal||{}).small||0.75)).toFixed(6)),g=document.getElementById('msg');if(g&&mm.goal){g.style.left=(sm/mm.goal*100)+'%';g.innerHTML=(mm.done>=sm?'🎉':'🎁')+'<small>Small Gift · '+sm+'</small>'}document.getElementById('mbar').style.width=Math.min(100,mm.goal?mm.done/mm.goal*100:0)+'%'}}
  const S=sessM(),ms=document.getElementById('mstar');if(S&&ms)ms.textContent=' ⭐ '+S.missions.filter(m=>MP[m.id]).length+'/'+S.missions.length}
 // Tự hoàn thành theo slide: deck.firstTry (chọn đúng ngay lần đầu) hoặc deck.words (số từ trong ô viết)
 function mDeck(words){const s=D.slides[i];if(!s.mission)return;const m=mDef(s.mission);if(!m||!m.deck||MP[m.id])return;

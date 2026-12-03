@@ -51,7 +51,7 @@ Bài giảng làm tương tự với file `data/lesson-<id>.js` (dạng `window.
 ## Mission (phần thưởng theo mốc)
 
 - Mission của từng buổi: `data/missions-<id học sinh>.js` (mỗi buổi 3–5 mission; mốc tháng `goal`: tháng đầu `base`,
-  mỗi tháng sau +`growth`, làm tròn lên; phần quà trong `rewards`).
+  mỗi tháng sau +`growth`, làm tròn lên = **Big Gift**; mốc **Small Gift** = `small` × mốc tháng, mặc định 75%).
 - Tiến độ nằm trong repo: `data/missions-progress.json`, do Apps Script ghi (cần `GITHUB_TOKEN`, xem
   [apps-script/HUONG-DAN.md](apps-script/HUONG-DAN.md), mục *Mission*). Không sửa tay.
 - Theo dõi: `missions.html?hs=tan` (tự cập nhật mỗi 15 giây). Trong slide: slide `missions`, và `"mission": "<mã>"` trên slide
