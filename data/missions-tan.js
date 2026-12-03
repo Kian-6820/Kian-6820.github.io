@@ -18,6 +18,11 @@ window.MISSIONS = {
  "name": "Tan",
  "goal": {"month": "2026-12", "base": 30, "growth": 0.1, "small": 0.75, "targets": {}},
  "sessions": [
+  {"id": "tan-20261201", "date": "2026-12-01", "title": "Đầu vào: Flyers Reading & Writing", "missions": [
+   {"id": "d1-start", "icon": "🚀", "title": "Brave Start", "desc": "Làm và nộp bài kiểm tra đầu vào Flyers Reading & Writing.", "where": "class"},
+   {"id": "d1-words", "icon": "📚", "title": "Word Power", "desc": "Part 1 – từ vựng: đúng 7/10 trở lên.", "where": "class"},
+   {"id": "d1-part3", "icon": "🎯", "title": "Perfect Part 3", "desc": "Part 3 – điền từ có sẵn: đúng cả 6/6.", "where": "class"}
+  ]},
   {"id": "tan-w1b1", "date": "2026-12-03", "title": "Buổi 1: Words & short answers", "missions": [
    {"id": "w1b1-warmup", "icon": "🧠", "title": "Word Detective", "desc": "Khởi động: nói đúng ít nhất 5/6 từ trên thẻ trước khi lật.", "where": "class"},
    {"id": "w1b1-quiz", "icon": "👀", "title": "Sharp Eyes", "desc": "Which one?: chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
