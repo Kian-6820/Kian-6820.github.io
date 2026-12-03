@@ -31,6 +31,7 @@ Cấu trúc thư mục và cách thêm bài: xem README.md.
   **Small Gift** = 75% mốc tháng (`goal.small`).
   - Tan: mỗi buổi 3–5 mission, tháng 12/2026 Big Gift 30, Small Gift 23.
   - Nhã: lớn hơn nhưng tiếp thu chậm hơn → mỗi buổi 2–3 mission, bài luyện tập chỉ cần 60%; tháng 12/2026 Big Gift 20, Small Gift 15.
+    Mỗi Unit của Nhã học 3 buổi (lộ trình `data/b1-plan.js`), Review và Progress Test mỗi bài 1 buổi.
 - Khi làm slide cho một buổi mới, thêm luôn mission của buổi đó và gắn `"mission": "<mã>"` vào các slide liên quan.
 - Kiểm tra trang bằng Playwright với server tĩnh (`python3 -m http.server`). Apps Script không gọi được từ môi trường cloud,
   nên giả lập bằng `page.route('**/macros/**', …)`.
