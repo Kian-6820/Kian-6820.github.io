@@ -235,6 +235,7 @@ function submit_(o) {
       return json_({ ok: true, dup: true });
     s.appendRow([new Date(o.ts), text_(o.n, 80), text_(o.i, 60), text_(o.title, 120), o.t, o.x, text_(parts, 300), text_(wrong, 1000), text_(o.wr, 1500), o.ts, JSON.stringify(a), link, '', sid]);
     row = s.getLastRow();
+    CacheService.getScriptCache().remove('done');
     // Hiện chữ "Xem bài" bấm được thay cho đường link dài
     try {
       s.getRange(row, C.link).setRichTextValue(SpreadsheetApp.newRichTextValue().setText('Xem bài').setLinkUrl(link).build());
@@ -285,6 +286,7 @@ function doGet(e) {
   }
   if (p.parent) return json_(parentData_(p.parent));
   if (p.missions) return json_(missionsGet_());
+  if (p.done) return json_(doneGet_());
   if (!isTeacher_(p.key)) return json_({ ok: false, error: 'key' });
   return json_({ ok: true, rows: rows_(), comments: comments_() });
 }
@@ -304,6 +306,20 @@ function parentData_(key) {
       };
     })
   };
+}
+
+// Trang học sinh: danh sách mã bài mỗi học sinh đã nộp (chỉ mã bài, không có điểm), để máy nào cũng thấy bài đã làm
+function doneGet_() {
+  const cache = CacheService.getScriptCache(), hit = cache.get('done');
+  if (hit) return { ok: true, data: JSON.parse(hit) };
+  const out = {};
+  rows_().forEach(function (r) {
+    if (!r.sid || !r.i) return;
+    const m = out[r.sid] = out[r.sid] || [];
+    if (m.indexOf(r.i) < 0) m.push(String(r.i));
+  });
+  cache.put('done', JSON.stringify(out), 60);
+  return { ok: true, data: out };
 }
 
 // ===================== MISSION: tiến độ lưu trong repo (data/missions-progress.json) =====================
