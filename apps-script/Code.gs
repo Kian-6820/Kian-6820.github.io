@@ -888,27 +888,83 @@ function actualSessions_(sid, from, to, ctx) {
   return out;
 }
 
+// ---------- Slide deck của buổi học (data/slides-<id>.js, mở bằng slides.html) ----------
+// Nội dung buổi trên hóa đơn lấy từ deck: tên buổi, các chương và hoạt động chính, link trình chiếu.
+const DECK_ACTIVITIES = ['section', 'cols', 'hot', 'rule', 'chat', 'story', 'write', 'link'];
+function deck_(id, ctx) {
+  if (!id) return null;
+  ctx.decks = ctx.decks || {};
+  if (id in ctx.decks) return ctx.decks[id];
+  const cache = CacheService.getScriptCache(), ck = 'deck_' + id;
+  let d = null;
+  const hit = cache.get(ck);
+  if (hit) d = hit === '-' ? null : JSON.parse(hit);
+  else {
+    try {
+      const r = UrlFetchApp.fetch(SITE_URL + 'data/slides-' + encodeURIComponent(id) + '.js?t=' + Date.now(), { muteHttpExceptions: true });
+      if (r.getResponseCode() === 200) {
+        const t = r.getContentText(), j = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
+        if (j && Array.isArray(j.slides)) d = { title: String(j.title || ''), slides: j.slides.map(function (x) { return { type: x.type, title: x.title || '', sub: x.sub || '', kicker: x.kicker || '' }; }) };
+      }
+    } catch (err) { console.error('Deck ' + id + ': ' + err); }
+    try { cache.put(ck, d ? JSON.stringify(d) : '-', 600); } catch (err) { }
+  }
+  ctx.decks[id] = d;
+  return d;
+}
+function plain_(t) {
+  return String(t || '').replace(/\*\*|==|\[\[|\]\]|~~/g, '').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').trim();
+}
+// Các ý chính của buổi: chương (section) kèm mô tả, rồi các hoạt động có tiêu đề (không trùng), tối đa 7 ý
+function deckPoints_(d) {
+  const out = [], seen = {};
+  d.slides.forEach(function (x) {
+    if (DECK_ACTIVITIES.indexOf(x.type) < 0 || !x.title) return;
+    const t = plain_(x.title), sub = plain_(x.sub);
+    const line = x.type === 'section' && sub ? t + ' – ' + sub : t;
+    if (!t || seen[t]) return;
+    seen[t] = 1;
+    out.push(line);
+  });
+  return out.slice(0, 7);
+}
+// Gắn nội dung deck vào một bài (nếu repo có deck cho mã bài đó)
+function withDeck_(L, id, ctx) {
+  const d = deck_(id, ctx);
+  if (!d) return L;
+  const first = d.slides.find(function (x) { return x.type === 'title'; }) || {};
+  const pts = deckPoints_(d);
+  return Object.assign({}, L, {
+    title: (L.k ? plain_(d.title).replace(/^(Buổi|Lesson|Unit)\s*\d+\s*[:·–-]\s*/i, '') : plain_(d.title)) || L.title,
+    desc: [plain_(first.title), plain_(first.sub).replace(/\s*·\s*(Thứ|Chủ nhật).*$/, '')].filter(String).join(' – ') || L.desc,
+    pts: pts.length ? pts : L.pts,
+    link: SITE_URL + 'slides.html?id=' + encodeURIComponent(id)
+  });
+}
+
 // ---------- Nội dung bài học trên website ----------
 // Danh sách bài theo thứ tự: [{date, k, title, desc, pts, qids, link}]
 function lessonsOf_(sid, ctx) {
   ctx.lessons = ctx.lessons || {};
   if (ctx.lessons[sid]) return ctx.lessons[sid];
-  const cat = ctx.cat, plan = ctx.plan;
+  const cat = ctx.cat;
   const st = (cat.students || []).find(function (x) { return x.id === sid; }) || {};
+  const plan = (ctx.plans || {})[st.g] || (st.g === 'b1' ? ctx.plan : null);
   const item = function (id) { return (cat.list || []).find(function (y) { return y.id === id; }); };
   const dated = function (x) {
     const ln = x.link ? SITE_URL + String(x.link).replace(/^\//, '') : x.lesson ? SITE_URL + 'lesson.html?id=' + x.id : '';
-    return { date: x.date, k: x.k || '', title: x.title, desc: x.desc || '', pts: x.pts || [], qids: x.qid ? [x.qid] : [], link: ln };
+    return withDeck_({ date: x.date, k: x.k || '', title: x.title, desc: x.desc || '', pts: x.pts || [], qids: x.qid ? [x.qid] : [], link: ln }, x.hide ? '' : x.id, ctx); // buổi ẩn (ghi tay) không có deck
   };
   let out = [];
-  if (st.g === 'b1' && plan && plan.sessions) {
+  if (plan && plan.sessions && plan.start) {
     const skip = plan.skip || [];
     let d = plan.start;
     out = plan.sessions.map(function (x) {
       while (plan.days.indexOf(dow_(d)) < 0 || skip.indexOf(d) >= 0) d = addDays_(d, 1);
       const it = x.id ? item(x.id) : null, date = d;
       d = addDays_(d, 1);
-      return { date: date, k: x.k, title: x.title, desc: it ? it.desc : x.type || '', pts: it && it.pts || [], qids: it ? [it.id] : [], link: x.id ? SITE_URL + 'lesson.html?id=' + x.id : '' };
+      const qids = it ? [it.qid || it.id] : [];
+      return withDeck_({ date: date, k: x.k, title: x.title, desc: it ? it.desc : x.type || '', pts: it && it.pts || [], qids: qids, link: x.id ? SITE_URL + 'lesson.html?id=' + x.id : '' }, x.id, ctx);
     });
     out.seq = plan.start; // lớp theo lộ trình: buổi thứ n từ ngày bắt đầu = bài thứ n (đúng cả khi dời lịch)
   } else {
@@ -925,8 +981,20 @@ function ctx_(m) {
   const M = monthOf_(m);
   if (!M) throw new Error('Tháng không đúng dạng yyyy-mm');
   const cat = fetchJson_('data/catalog.js') || {}, plan = fetchJson_('data/b1-plan.js');
+  // Lộ trình từng lớp: data/<mã lớp>-plan.js (b1-plan.js, flyers-plan.js…)
+  const plans = {};
+  (cat.groups || []).forEach(function (g) { plans[g.id] = g.id === 'b1' ? plan : fetchPlan_(g.id); });
   try { refreshClassin_(); } catch (err) { console.error(err); }
-  return { M: M, from: M.from, to: M.to, cat: cat, plan: plan, rows: rows_(), cms: comments_(), notes: sessionNotes_(), zoom: zoomConf_(), zmemo: {} };
+  return { M: M, from: M.from, to: M.to, cat: cat, plan: plan, plans: plans, rows: rows_(), cms: comments_(), notes: sessionNotes_(), zoom: zoomConf_(), zmemo: {} };
+}
+
+function fetchPlan_(g) {
+  try {
+    const r = UrlFetchApp.fetch(SITE_URL + 'data/' + encodeURIComponent(g) + '-plan.js?t=' + Date.now(), { muteHttpExceptions: true });
+    if (r.getResponseCode() !== 200) return null;
+    const t = r.getContentText();
+    return JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
+  } catch (err) { console.error('Lộ trình ' + g + ': ' + err); return null; }
 }
 
 function studentInvoice_(sid, ctx) {
@@ -942,7 +1010,7 @@ function studentInvoice_(sid, ctx) {
   // Lớp theo lộ trình: đếm các buổi đã học từ ngày bắt đầu lộ trình để biết buổi trong tháng ứng với bài nào
   let seqBase = 0;
   if (lessons.seq && M.from > lessons.seq) {
-    seqBase = actualSessions_(sid, lessons.seq, addDays_(M.from, -1), { notes: ctx.notes, zoom: null, cat: ctx.cat, plan: ctx.plan, lessons: ctx.lessons, events: ctx.events })
+    seqBase = actualSessions_(sid, lessons.seq, addDays_(M.from, -1), { notes: ctx.notes, zoom: null, cat: ctx.cat, plan: ctx.plan, plans: ctx.plans, lessons: ctx.lessons, events: ctx.events, ci: ctx.ci, decks: ctx.decks })
       .filter(function (x) { return x.counted; }).length;
   }
   let seq = seqBase;

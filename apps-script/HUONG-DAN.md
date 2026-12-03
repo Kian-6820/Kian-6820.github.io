@@ -126,8 +126,12 @@ rồi tính **học phí = số buổi thực tế × 100.000 ₫** và tạo h�
    ít nhất `ZOOM_MIN_MINUTES` phút. Chưa kết nối Zoom thì tính mọi buổi trên lịch đã qua giờ học.
 3. **Giáo viên quyết định cuối cùng:** ở teacher.html, mỗi buổi có ô *Tính phí: tự động / Có / Không*; có thể **thêm buổi học bù**
    không có trên lịch. Buổi chưa đến giờ học không tính (hóa đơn tháng đang diễn ra ghi *Tạm tính*).
-4. **Nội dung buổi:** lớp B1 theo thứ tự `data/b1-plan.js` (buổi thực tế thứ n kể từ ngày bắt đầu = bài thứ n, nên dời lịch vẫn đúng bài);
-   lớp khác theo ngày của *Buổi học* trong `data/catalog.js`. Muốn ghi khác thì điền ô *Nội dung* của buổi đó.
+4. **Nội dung buổi** (không đọc file trên Drive nữa):
+   - Thứ tự bài theo lộ trình của lớp: `data/b1-plan.js`, `data/flyers-plan.js` (buổi thực tế thứ n kể từ ngày bắt đầu = bài thứ n,
+     nên dời lịch vẫn đúng bài). Lớp không có lộ trình: theo ngày của buổi trong `data/catalog.js`.
+   - Bài có **slide deck** trên repo (`data/slides-<mã bài>.js`, mở bằng `slides.html?id=<mã bài>`) → hóa đơn lấy tên buổi, các chương
+     và hoạt động chính từ deck, link *xem bài* mở thẳng slide. Chưa có deck thì dùng thông tin trong lộ trình / bài giảng.
+   - Buổi trước ngày bắt đầu lộ trình, hoặc cần ghi khác: mục *Buổi học* có ngày trong `data/catalog.js`, hoặc ô *Nội dung* của buổi ở teacher.html.
 
 ### Cài đặt (một lần)
 
