@@ -246,7 +246,9 @@ function submit_(o) {
   try { sheet_().getRange(row, C.mail).setValue(mail); } catch (err) { console.error(err); }
   // Bài nộp đạt yêu cầu → tự hoàn thành mission (xem data/missions-<mã HS>.js)
   let done = [];
-  if (sid && GITHUB_TOKEN) { try { done = missionAuto_(sid); } catch (err) { console.error('Mission: ' + err); } }
+  // Bài nộp chưa có mã HS (em mở web không qua link riêng) → nhận ra học sinh theo tên đã gõ
+  const msid = sid || sidOf_('', o.n);
+  if (msid && GITHUB_TOKEN) { try { done = missionAuto_(msid); } catch (err) { console.error('Mission: ' + err); } }
   return json_({ ok: true, mail: mail, missions: done });
 }
 
@@ -415,7 +417,9 @@ function fetchJson_(path) {
     const res = UrlFetchApp.fetch(SITE_URL + path + '?t=' + Date.now(), { muteHttpExceptions: true });
     if (res.getResponseCode && res.getResponseCode() !== 200) return null;
     const t = res.getContentText();
-    return JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
+    // Bỏ qua phần chú thích đầu file (có thể chứa dấu {): đọc từ dấu { ngay sau "window.X ="
+    const k = t.search(/window\.[A-Za-z_$][\w$]*\s*=/);
+    return JSON.parse(t.slice(t.indexOf('{', k < 0 ? 0 : k), t.lastIndexOf('}') + 1));
   } catch (err) { console.error('Không đọc được ' + path + ': ' + err); return null; }
 }
 
