@@ -57,9 +57,9 @@ Trong `list` của `data/catalog.js`:
 
 ## Dải từ vựng chạy (trang chủ)
 
-- Từ của từng lớp: `data/catalog.js` → mỗi thư mục trong `groups` có mục `"words": [...]`. Mỗi lớp một hàng, các lớp xen kẽ nhau.
+- Từ của từng lớp: `data/words.js` – mỗi từ có nghĩa, ví dụ và hình minh họa (emoji hoặc đường dẫn ảnh). Mỗi lớp một hàng, các lớp xen kẽ nhau.
 - Bật/tắt, số hàng, tốc độ: `config.js` → `marquee: { show: true, rows: 4, speed: 45 }`.
-- Học sinh bấm vào từ để nghe phát âm (giọng đọc của trình duyệt), rê chuột vào hàng để dừng.
+- Trỏ chuột (hoặc chạm trên điện thoại) vào từ: cửa sổ nhỏ hiện hình, nghĩa, ví dụ và nút nghe phát âm. Bấm vào từ để ghim cửa sổ và nghe từ.
 
 ## Bảng tin và linh vật (cột hai bên trang chủ)
 
