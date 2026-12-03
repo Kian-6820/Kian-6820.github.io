@@ -1,0 +1,34 @@
+# CLAUDE.md
+
+Website học tiếng Anh tĩnh trên GitHub Pages (https://kian-6820.github.io) cho hai học sinh: Nhã (lớp B1) và Tan (A2 Flyers).
+Cấu trúc thư mục và cách thêm bài: xem README.md.
+
+## Quy trình làm việc
+
+- Làm xong một thay đổi thì **tự mở PR và merge vào `main`**, không cần hỏi lại.
+  Báo trước cho chủ repo khi thay đổi:
+  - sửa `apps-script/`: merge sẽ tự cập nhật Apps Script đang chạy qua workflow Deploy Apps Script;
+  - sửa tay `data/missions-progress.json`: file này do Apps Script ghi.
+- Sau khi merge, chờ workflow "pages build and deployment" (và "Deploy Apps Script" nếu có) báo thành công rồi mới báo xong.
+- Commit, PR, ghi chú trong code và trả lời đều viết bằng tiếng Việt.
+
+## Quy ước
+
+- Sửa hay thêm file trong `data/` thì **tăng `version` trong `config.js`**.
+- File `data/*.js` viết đúng cú pháp JSON bên trong `window.X = {...}`.
+- Giữ nguyên mã bài (`tan-w1b1`, `tan-hw1`…) và mã mission: bài đã nộp trong Google Sheet và tiến độ mission gắn với các mã này.
+  Muốn đổi tên hiển thị thì chỉ sửa `title`.
+- Các buổi của Tan được đánh số theo ngày học: Buổi 1 là buổi kiểm tra đầu vào ngày 01/12/2026.
+- Không ghi mật khẩu, email, mã phụ huynh, tài khoản ngân hàng hay token vào repo (repo công khai).
+  Những thông tin này chỉ nằm trong Thuộc tính tập lệnh của Apps Script.
+
+## Slide và mission
+
+- Slide trình chiếu: `slides.html?id=<id>` đọc `data/slides-<id>.js`. Hình minh hoạ là SVG tự vẽ trong `slides/art.js`.
+  Trang bài giảng có nút mở slide khi file bài giảng có `"slides": 1`.
+- Mission: định nghĩa trong `data/missions-<mã HS>.js`, mỗi buổi 3–5 mission. Mỗi tháng có hai mốc quà:
+  **Big Gift** = mốc tháng (tháng 12/2026 là 30, mỗi tháng sau +10%, làm tròn lên);
+  **Small Gift** = 75% mốc tháng (`goal.small`).
+- Khi làm slide cho một buổi mới, thêm luôn mission của buổi đó và gắn `"mission": "<mã>"` vào các slide liên quan.
+- Kiểm tra trang bằng Playwright với server tĩnh (`python3 -m http.server`). Apps Script không gọi được từ môi trường cloud,
+  nên giả lập bằng `page.route('**/macros/**', …)`.
