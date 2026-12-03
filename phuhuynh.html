@@ -54,11 +54,26 @@ select,input,.btn{font:inherit;color:var(--tx);background:var(--card);border:1px
 .login{max-width:420px;margin:12vh auto 0}.login input{width:100%;margin:8px 0 12px}
 .err{color:var(--bad);font-size:.9rem;margin:0 0 10px}
 .big{font-size:1.6rem;font-weight:600}
+/* Hiệu ứng chờ tải: thanh chạy trên đầu trang, câu trạng thái đổi dần, khung xương lấp lánh theo bố cục trang */
+.topbar{position:fixed;top:0;left:0;right:0;height:3px;overflow:hidden;z-index:9;background:var(--accb)}
+.topbar i{position:absolute;top:0;bottom:0;width:40%;background:var(--acc);border-radius:3px;animation:tb 1.4s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes tb{0%{left:-40%}100%{left:100%}}
+.ld{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:.92rem;margin:4px 0 18px;min-height:1.5em}
+.dots{display:inline-flex;gap:5px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--acc);animation:dot 1.2s ease-in-out infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,80%,100%{transform:translateY(0);opacity:.35}40%{transform:translateY(-5px);opacity:1}}
+.ld-msg{transition:opacity .35s}.ld-msg.fade{opacity:0}
+.sk{display:block;border-radius:6px;background:linear-gradient(90deg,var(--bd) 25%,var(--bg) 50%,var(--bd) 75%);background-size:300% 100%;animation:sk 1.6s ease-in-out infinite}
+@keyframes sk{0%{background-position:100% 0}100%{background-position:0 0}}
+.sk.h{height:22px;width:220px}.sk.l{height:12px;margin:10px 0}.sk.n{height:26px;width:60%;margin-bottom:8px}.sk.pill{height:34px;width:150px;border-radius:8px}
+.skel .card,.skel .stat{animation:rise .5s ease both}.skel .stat:nth-child(2){animation-delay:.06s}.skel .stat:nth-child(3){animation-delay:.12s}.skel .stat:nth-child(4){animation-delay:.18s}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.topbar i,.dots i,.sk,.skel .card,.skel .stat{animation:none}}
 @media(max-width:560px){.hs{display:none}main{padding:14px 10px 40px}.card{padding:14px}}
 </style>
 <script src="config.js"></script><script src="plan.js"></script>
 <script>document.write('<script src="data/catalog.js?v='+((window.SITE||{}).version||'')+'"><\/script>')</script>
-</head><body><main id="app"><p class="mut">Đang tải…</p></main>
+</head><body><main id="app"><div class="ld"><span class="dots"><i></i><i></i><i></i></span>Đang mở trang…</div></main>
 <script>
 const A=document.getElementById('app'),SITE=window.SITE||{},SHEET=SITE.sheet||'',CAT=window.CATALOG||{};
 const STU=CAT.students||[],GR=CAT.groups||[],LIST=CAT.list||[];
@@ -160,7 +175,7 @@ function tabPlan(s,g){const P=Plan.get(g.id)||{},ses=sessionsOf(g),dated=ses.fil
 // ----- Học phí (tải từ Apps Script theo tháng) -----
 function tabFee(){const m=ss('ph-m')||THIS,months=[0,-1,-2,-3,-4,-5].map(k=>shift(THIS,k));
  return `<div class="row" style="margin-bottom:14px"><select id="mo">${months.map(x=>`<option value="${x}" ${x===m?'selected':''}>Tháng ${x.slice(5)}/${x.slice(0,4)}</option>`).join('')}</select>
-  <a class="btn" id="inv" href="invoice.html#k=${esc(KEY)}&m=${m}" target="_blank" rel="noopener">Hóa đơn đầy đủ / In / Chuyển khoản</a></div><div id="fee"><p class="mut">Đang tải học phí tháng ${m.slice(5)}/${m.slice(0,4)}… (đối chiếu lịch học, có thể mất vài giây)</p></div>`}
+  <a class="btn" id="inv" href="invoice.html#k=${esc(KEY)}&m=${m}" target="_blank" rel="noopener">Hóa đơn đầy đủ / In / Chuyển khoản</a></div><div id="fee">${skelFee()}</div>`}
 function loadFee(){const m=ss('ph-m')||THIS,box=document.getElementById('fee');
  document.getElementById('mo').onchange=e=>{ss('ph-m',e.target.value);render()};
  const show=v=>{if(document.getElementById('fee')===box)box.innerHTML=feeHtml(v)};
@@ -179,6 +194,22 @@ function feeHtml(v){
   ${up.length?`<p class="mut sm" style="margin:10px 0 0">Buổi còn lại trong tháng (chưa tính phí): ${up.map(x=>esc(dmy(x.date))).join(' · ')}</p>`:''}</div>`}).join('')}
  <p class="mut sm">Học phí tính theo số buổi học thực tế; buổi nghỉ hoặc vắng không tính phí. Nếu có sai sót, quý phụ huynh vui lòng liên hệ giáo viên.</p>`}
 
+// ----- Hiệu ứng chờ tải -----
+const MSG_MAIN=['Đang kết nối với sổ điểm…','Đang lấy điểm và bài làm của con…','Đang xếp nội dung bài học và lộ trình…','Sắp xong rồi, chờ chút nhé…'];
+const MSG_FEE=['Đang đối chiếu lịch học…','Đang đếm số buổi trong tháng…','Đang lập bảng học phí…','Sắp xong rồi, chờ chút nhé…'];
+const ldLine=m=>`<div class="ld" role="status" aria-live="polite"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ld-msg" data-m="${esc(JSON.stringify(m))}" data-i="0">${esc(m[0])}</span></div>`;
+const skStats=n=>`<div class="stats">${Array.from({length:n},()=>'<div class="stat"><span class="sk n"></span><span class="sk l" style="width:80%"></span></div>').join('')}</div>`;
+const skCard=(rows,w)=>`<div class="card"><span class="sk h" style="width:${w||200}px"></span>${Array.from({length:rows},(_,i)=>`<span class="sk l" style="width:${[92,78,85,64,88][i%5]}%"></span>`).join('')}</div>`;
+// Khung xương trang chính (đầu trang, nút chọn học sinh, các tab, ô số liệu, thẻ)
+function skelMain(){return `<div class="topbar"><i></i></div><div class="skel"><header><div><span class="sk h" style="width:200px"></span><span class="sk l" style="width:280px"></span></div></header>
+ <div class="row" style="margin-bottom:14px"><span class="sk pill" style="width:140px"></span></div>
+ <div class="row" style="gap:18px;margin-bottom:18px">${[70,130,70,70].map(w=>`<span class="sk l" style="width:${w}px;height:14px"></span>`).join('')}</div>
+ ${ldLine(MSG_MAIN)}${skStats(4)}${skCard(2,240)}${skCard(3,200)}${skCard(5,180)}</div>`}
+function skelFee(){return `${ldLine(MSG_FEE)}<div class="skel">${skStats(3)}${skCard(4,160)}${skCard(3,160)}</div>`}
+// Đổi câu trạng thái mỗi 1,8 giây, câu cuối giữ nguyên
+setInterval(()=>document.querySelectorAll('.ld-msg[data-m]').forEach(el=>{let m;try{m=JSON.parse(el.dataset.m)}catch(e){return}
+ const i=+el.dataset.i;if(i>=m.length-1)return;el.classList.add('fade');setTimeout(()=>{el.dataset.i=i+1;el.textContent=m[i+1];el.classList.remove('fade')},350)}),1800);
+
 // ----- Đăng nhập bằng mã phụ huynh -----
 function login(err){
  A.innerHTML=`<div class="login card"><h2 style="font-size:1.15rem">Phụ huynh đăng nhập</h2>
@@ -190,7 +221,7 @@ function login(err){
 
 function start(key,typed){
  if(!SHEET){A.innerHTML=msg('Chưa kết nối dữ liệu','Website chưa được kết nối với Google Sheet.');return}
- A.innerHTML='<p class="mut">Đang tải…</p>';
+ A.innerHTML=skelMain();
  const plan=new Promise(ok=>Plan.load(GR.map(g=>g.id),ok));
  Promise.all([api('parent='+encodeURIComponent(key)),plan]).then(([j])=>{
   if(!j||!j.ok){if(storedKey()===key)saveKey('');return login(typed?'Mã không đúng hoặc đã được thay đổi. Vui lòng liên hệ giáo viên.':'Link không đúng hoặc đã được thay đổi. Vui lòng nhập mã mới giáo viên gửi.')}
