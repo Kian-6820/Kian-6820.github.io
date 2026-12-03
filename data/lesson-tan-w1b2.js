@@ -1,5 +1,6 @@
 window.LESSON={
  "id": "tan-w1b2",
+ "slides": 1,
  "title": "Buổi 3: Small words (Part 6)",
  "desc": "Thứ 3, 08/12 · 19:00–19:40. Cách làm Part 6, các từ nhỏ hay gặp, từ vựng nơi chốn.",
  "blocks": [

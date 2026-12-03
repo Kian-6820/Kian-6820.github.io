@@ -1,5 +1,6 @@
 // Slide trình chiếu Buổi 2 của Tan. Mở: slides.html?id=tan-w1b1
-// Mỗi slide có "type" (title, missions, section, flip, word, pick, cols, hot, rule, chat, reply, story, write, link, hw, end) – xem slides.html.
+// Mỗi slide có "type" (title, missions, section, flip, word, pick, cols, hot, rule, chat, reply, story, write, link, hw, end, gap, read) – xem slides.html.
+// "art" có thể là emoji (ví dụ "🌈" hay "👩‍🚀🚀") nếu slides/art.js chưa có hình.
 // Mission: "student" = mã học sinh (đọc data/missions-<mã>.js, lấy các mission của buổi có id trùng "id" của deck).
 //   Slide "missions" = giới thiệu mission của buổi ("report": true = tổng kết cuối giờ). "mission": "<mã>" trên một slide = hiện thẻ mission ở góc dưới.
 // "art" = tên hình trong slides/art.js. "note" = ghi chú giáo viên (bấm N khi trình chiếu).
