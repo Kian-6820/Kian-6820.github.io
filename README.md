@@ -54,7 +54,7 @@ Bài giảng làm tương tự với file `data/lesson-<id>.js` (dạng `window.
   mỗi tháng sau +`growth`, làm tròn lên = **Big Gift**; mốc **Small Gift** = `small` × mốc tháng, mặc định 75%).
 - Tiến độ nằm trong repo: `data/missions-progress.json`, do Apps Script ghi (cần `GITHUB_TOKEN`, xem
   [apps-script/HUONG-DAN.md](apps-script/HUONG-DAN.md), mục *Mission*). Không sửa tay.
-- Theo dõi: `missions.html?hs=tan` (tự cập nhật mỗi 15 giây). Trong slide: slide `missions`, và `"mission": "<mã>"` trên slide
+- Theo dõi: `missions.html?hs=tan` hoặc `missions.html?hs=nha` (tự cập nhật mỗi 15 giây). Trong slide: slide `missions`, và `"mission": "<mã>"` trên slide
   để hiện thẻ mission có nút ✓ Done.
 
 ## Giao bài về nhà và buổi học

@@ -89,7 +89,7 @@ function draw(){
    <span class="tg ${esc(m.where)}">${m.where==='hw'?'Bài về nhà':m.where==='bonus'?'Khác':'Trên lớp'}</span>${m.auto||m.deck?'<span class="tg auto">tự chấm</span>':''}
    ${p?`<div class="when">✓ ${esc(String(p.at||'').slice(8,10)+'/'+String(p.at||'').slice(5,7))}${p.by?' · '+esc(p.by):''}</div>`:''}
    ${tkey&&SHEET?`<div><button class="tb" data-id="${esc(m.id)}" data-done="${p?0:1}">${p?'↩ Bỏ đánh dấu':'✓ Đánh dấu xong'}</button></div>`:''}</div>`}).join('')}</div></div>`}).join('')}
- <p class="mut">Mỗi buổi có 3–5 mission. Mission “tự chấm” tự hoàn thành khi bài nộp đạt yêu cầu hoặc khi đạt trên slide. <a href="index.html">← Trang chủ</a></p>`;
+ <p class="mut">Mỗi mission hoàn thành là một ngôi sao. Mission “tự chấm” tự hoàn thành khi bài nộp đạt yêu cầu hoặc khi đạt trên slide. <a href="index.html">← Trang chủ</a></p>`;
  document.getElementById('pm').onclick=()=>{month=ms[mi-1];seen=null;draw()};document.getElementById('nm').onclick=()=>{month=ms[mi+1];seen=null;draw()};
  A.querySelectorAll('.tb').forEach(b=>b.onclick=()=>mark(b.dataset.id,b.dataset.done==='1',b));
  LV.hidden=false;LV.className='live'+(src==='live'?'':' off');
