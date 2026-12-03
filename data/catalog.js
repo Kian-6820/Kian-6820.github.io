@@ -4,8 +4,8 @@
 //
 // students: học sinh. id = mã (dùng trong link riêng index.html#hs=<id>), g = thư mục của học sinh.
 // groups: thư mục. who = tiêu đề lớn, name = trình độ, days = thứ có buổi học (0 = Chủ nhật, 2 = Thứ 3, 4 = Thứ 5…), time = giờ học,
-//   c1/c2 = hai màu chủ đạo (#rrggbb), stickers = emoji trang trí, links = link ở đầu thư mục, open = mở sẵn lần đầu,
-//   words = các từ chạy trong dải chữ ở trang chủ (mỗi lớp một hàng, xen kẽ nhau).
+//   c1/c2 = hai màu chủ đạo (#rrggbb), stickers = emoji trang trí, links = link ở đầu thư mục, open = mở sẵn lần đầu.
+//   Từ chạy trên dải chữ ở trang chủ: xem data/words.js.
 // secs: thứ tự và biểu tượng các nhóm bài.
 // list: các bài. g = thư mục, sec = nhóm bài, lesson: 1 = trang bài giảng, hide: true = ẩn khỏi trang chủ.
 //   Bài giảng theo buổi: "sec": "Bài học", "lesson": 1, "qid" = mã bài kiểm tra cuối giờ. Ngày học lấy từ lộ trình data/<mã thư mục>-plan.js
@@ -18,8 +18,8 @@ window.CATALOG = {
   {"id": "tan", "name": "Tan", "g": "flyers"}
  ],
  "groups": [
-  {"id": "b1", "who": "Dành cho Nhã", "icon": "🌷", "name": "B1+ Upper-Intermediate", "days": [2, 4], "time": "18:15–19:00", "c1": "#d45d8c", "c2": "#8b5cf6", "stickers": ["🌸", "☕", "📖", "✨", "🌙"], "desc": "Ngữ pháp và từ vựng theo từng Unit, kèm bài Review sau mỗi 2 Unit. Mỗi ngày một chút nhé ☕", "open": true, "links": [["schedule.html?g=b1", "📅 Lộ trình học"]], "words": ["journey", "destination", "fare", "abroad", "sightseeing", "set off", "check in", "see off", "take off", "catch up with", "excursion", "delay", "take up", "give up", "go in for", "join in", "referee", "opponent", "spectator", "championship", "amateur", "score a goal"]},
-  {"id": "flyers", "who": "Dành cho Tan", "icon": "🦖", "name": "A2 Flyers", "days": [2, 4], "time": "19:00–19:40", "c1": "#0ea5e9", "c2": "#16a34a", "stickers": ["🚀", "⚽", "⭐", "🦕", "🎈"], "desc": "Từ vựng và kỹ năng làm đề Flyers theo từng buổi, kèm bài về nhà sau mỗi buổi. Sẵn sàng chưa nào? 🚀", "links": [["schedule.html?g=flyers", "📅 Lộ trình học"], ["missions.html?hs=tan", "🚀 Mission"]], "words": ["motorway", "tyre", "engine", "ambulance", "waiter", "dentist", "businessman", "calendar", "diary", "dictionary", "postcard", "desert", "ocean", "cave", "woods", "bridge", "island", "circus", "clown", "balloon"]}
+  {"id": "b1", "who": "Dành cho Nhã", "icon": "🌷", "name": "B1+ Upper-Intermediate", "days": [2, 4], "time": "18:15–19:00", "c1": "#d45d8c", "c2": "#8b5cf6", "stickers": ["🌸", "☕", "📖", "✨", "🌙"], "desc": "Ngữ pháp và từ vựng theo từng Unit, kèm bài Review sau mỗi 2 Unit. Mỗi ngày một chút nhé ☕", "open": true, "links": [["schedule.html?g=b1", "📅 Lộ trình học"]]},
+  {"id": "flyers", "who": "Dành cho Tan", "icon": "🦖", "name": "A2 Flyers", "days": [2, 4], "time": "19:00–19:40", "c1": "#0ea5e9", "c2": "#16a34a", "stickers": ["🚀", "⚽", "⭐", "🦕", "🎈"], "desc": "Từ vựng và kỹ năng làm đề Flyers theo từng buổi, kèm bài về nhà sau mỗi buổi. Sẵn sàng chưa nào? 🚀", "links": [["schedule.html?g=flyers", "📅 Lộ trình học"], ["missions.html?hs=tan", "🚀 Mission"]]}
  ],
  "secs": {"Bài về nhà": "🏠", "Bài học": "📘", "Review": "📝", "Đề luyện": "🧩"},
  "list": [
