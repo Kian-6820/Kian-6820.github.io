@@ -28,6 +28,16 @@ table.ses tr.off td{opacity:.5}table.ses td.r,table.ses th.r{text-align:right;wh
 .pay dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0}.pay dt{color:var(--mut)}.pay dd{margin:0;font-weight:700}
 .copy{padding:2px 8px;font-size:.75rem;margin-left:6px}
 @media(max-width:640px){table.ses .hide-s{display:none}}
+/* Hiệu ứng chờ tải hóa đơn */
+.ld{display:flex;align-items:center;gap:10px;color:var(--mut);margin:6px 0 16px}
+.dots{display:inline-flex;gap:5px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--pri);animation:dot 1.2s ease-in-out infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,80%,100%{transform:translateY(0);opacity:.35}40%{transform:translateY(-6px);opacity:1}}
+.ld-msg{transition:opacity .35s}.ld-msg.fade{opacity:0}
+.sk{display:block;border-radius:8px;height:13px;margin:10px 0;background:linear-gradient(90deg,var(--bd) 25%,var(--card) 50%,var(--bd) 75%);background-size:300% 100%;animation:sk 1.6s ease-in-out infinite}
+.sk.h{height:26px;width:46%}
+@keyframes sk{0%{background-position:100% 0}100%{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){.dots i,.sk{animation:none}}
 @media print{
  html,body{background:#fff!important}body{font-size:12px}main{padding:0;max-width:none}
  .np{display:none!important}.card{box-shadow:none;border:1px solid #ccc;break-inside:avoid-page;margin:8px 0}
@@ -35,7 +45,7 @@ table.ses tr.off td{opacity:.5}table.ses td.r,table.ses th.r{text-align:right;wh
 }
 </style>
 <script src="config.js"></script><script src="theme.js"></script>
-</head><body><main id="app"><p class="mut">Đang tải hóa đơn…</p></main>
+</head><body><main id="app"><div class="ld"><span class="dots"><i></i><i></i><i></i></span>Đang mở hóa đơn…</div></main>
 <script>
 const A=document.getElementById('app'),SITE=window.SITE||{},SHEET=SITE.sheet||'';
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -110,12 +120,20 @@ function render(v,key){
  document.getElementById('mo').onchange=e=>{location.hash='k='+key+'&m='+e.target.value};
  A.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(b.dataset.c).then(()=>{b.textContent='✓ Đã chép'})})}
 
+// Hiệu ứng chờ: câu trạng thái đổi dần + khung xương hóa đơn
+const LD=['Đang đối chiếu lịch học tháng {m}…','Đang đếm số buổi học thực tế…','Đang tổng hợp điểm và nhận xét…','Đang lập hóa đơn, sắp xong rồi…'];
+function loading(m){const t=m.slice(5)+'/'+m.slice(0,4),bar=w=>`<span class="sk" style="width:${w}%"></span>`;
+ return `<div class="ld" role="status" aria-live="polite"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ld-msg" data-i="0" data-t="${t}">${LD[0].replace('{m}',t)}</span></div>
+ <div class="card"><span class="sk h"></span>${[60,40,52,35].map(bar).join('')}</div><div class="card"><span class="sk h" style="width:30%"></span>${[95,88,92,80,90].map(bar).join('')}</div>`}
+setInterval(()=>document.querySelectorAll('.ld-msg[data-t]').forEach(el=>{const i=+el.dataset.i;if(i>=LD.length-1)return;el.classList.add('fade');
+ setTimeout(()=>{el.dataset.i=i+1;el.textContent=LD[i+1].replace('{m}',el.dataset.t);el.classList.remove('fade')},350)}),1800);
+
 function load(){
  const h=new URLSearchParams(location.hash.slice(1)),key=h.get('k')||'';let m=h.get('m')||'';
  if(!/^\d{4}-\d{2}$/.test(m)||m>THIS)m=THIS;
  if(!SHEET){A.innerHTML=msg('Chưa kết nối dữ liệu','Website chưa được kết nối với Google Sheet.');return}
  if(!/^[A-Za-z0-9_-]{8,64}$/.test(key)){A.innerHTML=msg('Link chưa đúng','Hãy mở đúng đường link giáo viên đã gửi.');return}
- A.innerHTML='<p class="mut">Đang tải hóa đơn tháng '+m.slice(5)+'/'+m.slice(0,4)+'… (đối chiếu lịch học, có thể mất vài giây)</p>';
+ A.innerHTML=loading(m);
  fetch(SHEET+(SHEET.includes('?')?'&':'?')+'parent='+encodeURIComponent(key)+'&invoice='+m).then(r=>r.json()).then(j=>{
   if(!j||!j.ok){A.innerHTML=j&&j.error==='key'?msg('Link không đúng','Link này không đúng hoặc đã được thay đổi. Vui lòng liên hệ giáo viên.'):msg('Chưa tạo được hóa đơn',(j&&j.message)||'Vui lòng thử lại sau.');return}
   document.title='Hóa đơn '+j.no+' – '+j.students.map(s=>s.name).join(', ');render(j,key)})
