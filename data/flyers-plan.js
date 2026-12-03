@@ -1,6 +1,6 @@
 // ===== LỘ TRÌNH LỚP (cú pháp JSON) =====
 // title, desc: tiêu đề và mô tả ở trang lộ trình. start: ngày buổi đầu tiên trong "sessions". days: thứ có buổi học (2 = Thứ 3, 4 = Thứ 5…).
-// skip: các ngày nghỉ, dạng "2026-12-24" – các buổi sau đó tự lùi lại. done: các buổi đã học trước "start" (không có ngày).
+// skip: các ngày nghỉ, dạng "2026-12-24" – các buổi sau đó tự lùi lại. done: các buổi đã học trước "start" ("date" không bắt buộc).
 // sessions: các buổi theo thứ tự. k = tên buổi, type = loại buổi, id = mã bài giảng (lesson.html?id=…), để "" nếu chưa có bài.
 // Sau khi sửa: tăng version trong config.js.
 window.PLAN_flyers = {
@@ -10,7 +10,7 @@ window.PLAN_flyers = {
  "days": [2, 4],
  "skip": [],
  "done": [
-  {"k": "Buổi 1", "type": "Test", "title": "Đầu vào: Flyers Reading & Writing (14–18/26)", "link": "quiz.html?id=flyers-rw"}
+  {"k": "Buổi 1", "date": "2026-12-01", "type": "Test", "title": "Đầu vào: Flyers Reading & Writing (14–18/26)", "link": "quiz.html?id=flyers-rw"}
  ],
  "sessions": [
   {"k": "Buổi 2", "type": "Vocabulary", "title": "Words & short answers (Part 1, 2)", "id": "tan-w1b1"},
