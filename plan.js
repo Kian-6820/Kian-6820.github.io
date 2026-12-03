@@ -27,11 +27,11 @@
     return n.getHours() * 60 + n.getMinutes() >= +m[1] * 60 + +m[2];
   }
 
-  // Danh sách buổi học: các buổi đã học trước khi có lộ trình (done) + các buổi có ngày tính từ start, days, skip
+  // Danh sách buổi học: các buổi đã học trước khi có lộ trình (done, có thể ghi "date") + các buổi có ngày tính từ start, days, skip
   function sessions(id, g) {
     var P = get(id);
     if (!P || !P.sessions) return null;
-    var out = (P.done || []).map(function (x) { return { k: x.k, type: x.type, title: x.title, link: x.link || '', done: true }; });
+    var out = (P.done || []).map(function (x) { return { date: x.date || '', k: x.k, type: x.type, title: x.title, link: x.link || '', done: true }; });
     var skip = P.skip || [], d = new Date(P.start + 'T00:00:00');
     P.sessions.forEach(function (x) {
       while (P.days.indexOf(d.getDay()) < 0 || skip.indexOf(iso(d)) >= 0) d.setDate(d.getDate() + 1);
