@@ -8,6 +8,7 @@ Trang luyện tập tiếng Anh tĩnh, chạy trên GitHub Pages: https://kian-6
 index.html      Trang chủ – danh sách bài (đọc từ data/catalog.js)
 quiz.html       Làm bài:   quiz.html?id=<id>    → đọc data/<id>.js
 lesson.html     Bài giảng: lesson.html?id=<id>  → đọc data/lesson-<id>.js
+slides.html     Slide trình chiếu: slides.html?id=<id> → đọc data/slides-<id>.js (hình vẽ trong slides/art.js)
 schedule.html   Lộ trình lớp B1                  → đọc data/b1-plan.js
 teacher.html    Bảng điểm, nhận xét tuần cho phụ huynh
 phuhuynh.html   Trang theo dõi cho phụ huynh (link riêng có mã bí mật)
@@ -35,6 +36,16 @@ giao-an/        Giáo án theo tuần cho từng học sinh (đọc trực tiế
 
 Bài giảng làm tương tự với file `data/lesson-<id>.js` (dạng `window.LESSON={...}`) và thêm
 `"lesson": 1` vào dòng tương ứng trong `data/catalog.js`.
+
+## Slide trình chiếu (cho buổi học online)
+
+- Mở: `slides.html?id=<id>` → đọc `data/slides-<id>.js` (dạng `window.DECK={...}`, xem mẫu `data/slides-tan-w1b1.js`).
+  Trang bài giảng tự hiện nút **🎬 Slide trình chiếu** khi file bài giảng có `"slides": 1`.
+- Phím: → / Space / PageDown = tiếp (hiện từng bước rồi sang slide), ← = lùi, **F** toàn màn hình, **O** mục lục,
+  **N** ghi chú giáo viên, **T** đồng hồ, **M** tắt/bật âm thanh. Thêm `#5` vào cuối link để mở thẳng slide 5.
+- Hình minh hoạ là SVG tự vẽ trong `slides/art.js` (không cần tải ảnh ngoài). Thêm hình mới: viết thêm một hàm `A.ten_hinh`.
+- Âm thanh (ding, pháo giấy) tạo bằng trình duyệt; phát âm từ dùng giọng đọc của máy. Khi chia sẻ màn hình Zoom,
+  tick **Share sound** để học sinh nghe được.
 
 ## Giao bài về nhà và buổi học
 
