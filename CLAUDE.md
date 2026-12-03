@@ -26,9 +26,11 @@ Cấu trúc thư mục và cách thêm bài: xem README.md.
 
 - Slide trình chiếu: `slides.html?id=<id>` đọc `data/slides-<id>.js`. Hình minh hoạ là SVG tự vẽ trong `slides/art.js`.
   Trang bài giảng có nút mở slide khi file bài giảng có `"slides": 1`.
-- Mission: định nghĩa trong `data/missions-<mã HS>.js`, mỗi buổi 3–5 mission. Mỗi tháng có hai mốc quà:
-  **Big Gift** = mốc tháng (tháng 12/2026 là 30, mỗi tháng sau +10%, làm tròn lên);
+- Mission: định nghĩa trong `data/missions-<mã HS>.js`. Mỗi tháng có hai mốc quà:
+  **Big Gift** = mốc tháng = số mission tối thiểu mỗi buổi × số buổi tháng đầu, mỗi tháng sau +10%, làm tròn lên;
   **Small Gift** = 75% mốc tháng (`goal.small`).
+  - Tan: mỗi buổi 3–5 mission, tháng 12/2026 Big Gift 30, Small Gift 23.
+  - Nhã: lớn hơn nhưng tiếp thu chậm hơn → mỗi buổi 2–3 mission, bài luyện tập chỉ cần 60%; tháng 12/2026 Big Gift 20, Small Gift 15.
 - Khi làm slide cho một buổi mới, thêm luôn mission của buổi đó và gắn `"mission": "<mã>"` vào các slide liên quan.
 - Kiểm tra trang bằng Playwright với server tĩnh (`python3 -m http.server`). Apps Script không gọi được từ môi trường cloud,
   nên giả lập bằng `page.route('**/macros/**', …)`.
