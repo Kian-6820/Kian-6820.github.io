@@ -6,15 +6,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Giao diện phụ huynh: cùng phong cách với trang chủ (nền kem, Bricolage Grotesque + Lexend, thẻ trắng bo tròn), ít màu, dễ đọc */
-:root{--bg:#ece3d5;--card:#f8f3eb;--tx:#2b2a33;--mut:#6b6577;--bd:#e6dccd;--bd2:#d9ccb9;--soft:#ede4d7;
+:root{--bg:#ece3d5;--card:#f8f3eb;--tx:#2b2a33;--mut:#5c5767;--bd:#e6dccd;--bd2:#d9ccb9;--soft:#ede4d7;
  --acc:#2f6b5e;--accb:#dcece6;--org:#e06a1b;--orgb:#fde3cf;
  --ok:#2f7d4f;--okb:#e2f1e6;--warn:#9a5b07;--warnb:#fdefd3;--bad:#c0392b;--badb:#fbe3de;
  --sh:0 1px 2px rgba(60,40,20,.05),0 10px 26px -14px rgba(60,40,20,.22);
  --head:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;--body:Lexend,"Avenir Next",system-ui,sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--tx)}
-body{font-family:var(--body);font-weight:350;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
-b,strong,th,.st{font-weight:500}
+body{font-family:var(--body);font-weight:400;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+b,strong,th,.st{font-weight:600}
 a{color:var(--acc);text-decoration-thickness:1px;text-underline-offset:3px}
 /* Dải lụa mờ phía sau (giống trang chủ, nhạt hơn) */
 #silk{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.45}
@@ -26,7 +26,7 @@ header h1{font-family:var(--head);font-weight:800;font-size:clamp(1.5rem,3.4vw,2
 header h1 em{font-style:normal;color:var(--org)}
 header .sub{color:var(--mut);font-size:.9rem;margin-top:2px}
 .lk{background:none;border:0;padding:0;color:var(--acc);font:inherit;font-size:.9rem;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.mut{color:var(--mut)}.sm{font-size:.86rem}
+.mut{color:var(--mut)}.sm{font-size:.9rem}
 .seg{display:inline-flex;gap:4px;background:var(--card);border-radius:999px;padding:4px;box-shadow:var(--sh);margin:0 0 14px}
 .seg button{background:none;color:var(--tx);border:0;border-radius:999px;padding:7px 20px;font:inherit;font-weight:500;cursor:pointer;transition:background .3s,color .3s}
 .seg button.on{background:var(--acc);color:#fbf6ef}
@@ -38,11 +38,11 @@ nav.tabs button:hover{color:var(--tx)}
 nav.tabs button.on{background:var(--accb);color:var(--acc);font-weight:500}
 .card{background:var(--card);border-radius:22px;padding:20px 22px;margin:0 0 16px;box-shadow:var(--sh)}
 .card h2{font-family:var(--head);font-weight:700;font-size:1.2rem;letter-spacing:-.01em;margin:0 0 12px}
-.card h2 .mut{font-family:var(--body);font-weight:350;font-size:.88rem;letter-spacing:0}
+.card h2 .mut{font-family:var(--body);font-weight:400;font-size:.88rem;letter-spacing:0}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:0 0 16px}
 .stat{background:var(--card);border-radius:20px;padding:16px 18px;box-shadow:var(--sh)}
 .stat b{display:block;font-family:var(--head);font-size:1.9rem;font-weight:800;letter-spacing:-.02em;line-height:1.15}
-.stat span{font-size:.84rem;color:var(--mut)}
+.stat span{font-size:.9rem;color:var(--mut)}
 .sc{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:.93rem}
 th{text-align:left;color:var(--mut);font-size:.8rem;border-bottom:1px solid var(--bd2);padding:6px 10px}
