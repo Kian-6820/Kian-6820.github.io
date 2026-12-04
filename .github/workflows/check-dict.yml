@@ -1,0 +1,22 @@
+# Kiểm tra mỗi từ vựng trong bài giảng và slide đã có phiên âm IPA trong data/dict.js.
+# Báo lỗi (dấu ✗ đỏ ở commit/PR, kèm danh sách từ còn thiếu) khi thêm bài mới mà quên bổ sung từ điển.
+# Chạy tay trên máy: python3 tools/check-dict.py --mau
+name: Kiểm tra từ điển IPA
+
+on:
+  push:
+    branches: [main]
+    paths: ['data/**', 'tools/check-dict.py', '.github/workflows/check-dict.yml']
+  pull_request:
+    paths: ['data/**', 'tools/check-dict.py', '.github/workflows/check-dict.yml']
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+      - name: Từ nào còn thiếu phiên âm?
+        run: python3 tools/check-dict.py --mau
