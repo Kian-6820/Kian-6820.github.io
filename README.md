@@ -39,6 +39,15 @@ giao-an/        Giáo án theo tuần cho từng học sinh (đọc trực tiế
 Bài giảng làm tương tự với file `data/lesson-<id>.js` (dạng `window.LESSON={...}`) và thêm
 `"lesson": 1` vào dòng tương ứng trong `data/catalog.js`.
 
+## Phiên âm IPA và cấu tạo từ
+
+- Mọi phiên âm nằm trong **một file**: `data/dict.js`. Mỗi từ chỉ viết một lần, mọi bài giảng và slide có từ đó tự hiện
+  phiên âm (dưới từ) và cấu tạo từ (cột **Cấu tạo** trong bài giảng, thẻ 🧩 trên slide).
+- Bài giảng của Nhã: nhóm từ trong khối `vocabset` có `"ipa": 1` sẽ hiện phiên âm cho từng từ (các từ tách bằng ` / `).
+- Thêm bài mới: chạy `python3 tools/check-dict.py --mau` để xem từ nào chưa có phiên âm (kèm dòng mẫu để dán vào).
+  Trên GitHub, workflow **Kiểm tra từ điển IPA** tự chạy khi `data/` thay đổi và báo ✗ đỏ kèm danh sách từ còn thiếu.
+  Từ chưa có trong từ điển vẫn hiện bình thường, chỉ thiếu phiên âm.
+
 ## Slide trình chiếu (cho buổi học online)
 
 - Mở: `slides.html?id=<id>` → đọc `data/slides-<id>.js` (dạng `window.DECK={...}`, xem mẫu `data/slides-tan-w1b1.js`).

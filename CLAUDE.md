@@ -22,6 +22,15 @@ Cấu trúc thư mục và cách thêm bài: xem README.md.
 - Không ghi mật khẩu, email, mã phụ huynh, tài khoản ngân hàng hay token vào repo (repo công khai).
   Những thông tin này chỉ nằm trong Thuộc tính tập lệnh của Apps Script.
 
+## Phiên âm IPA và cấu tạo từ
+
+- Từ điển chung `data/dict.js` (`window.DICT`): mỗi từ một dòng `"từ": {"ipa": "/…/", "form": "…"}`, IPA Anh–Anh.
+  Bài giảng (khối `vocab`, nhóm `vocabset` có `"ipa": 1`) và slide `word` tự tra từ đây, không ghi IPA trong file bài.
+- `form` (cấu tạo từ): Tan (A2) tách từ ghép/hậu tố kèm nghĩa tiếng Việt từng phần (`tooth (răng) + ache (đau)`);
+  Nhã (B1) ghi họ từ (`distant (adj) → distance (n)`). Từ đơn không tách được thì bỏ `form`.
+- Thêm bài mới: chạy `python3 tools/check-dict.py --mau`, bổ sung mọi từ còn thiếu vào `data/dict.js` trong cùng PR.
+  Workflow "Kiểm tra từ điển IPA" báo lỗi nếu còn thiếu.
+
 ## Slide và mission
 
 - Slide trình chiếu: `slides.html?id=<id>` đọc `data/slides-<id>.js`. Hình minh hoạ là SVG tự vẽ trong `slides/art.js`.
