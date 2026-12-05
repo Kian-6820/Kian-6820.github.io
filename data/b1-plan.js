@@ -1,6 +1,7 @@
 // ===== LỘ TRÌNH LỚP (cú pháp JSON) =====
 // title, desc: tiêu đề và mô tả ở trang lộ trình. start: ngày buổi đầu tiên trong "sessions". days: thứ có buổi học (2 = Thứ 3, 4 = Thứ 5…).
-// skip: các ngày nghỉ, dạng "2026-12-24" – các buổi sau đó tự lùi lại. done: các buổi đã học trước "start" (không có ngày).
+// skip: các ngày nghỉ, dạng "2026-12-24" – các buổi sau đó tự lùi lại.
+// extra: các buổi học thêm ngoài lịch thường (học bù), dạng "2026-12-05" – buổi đó học bài tiếp theo, các buổi sau tự lên sớm. done: các buổi đã học trước "start" (không có ngày).
 // sessions: các buổi theo thứ tự. k = tên buổi, type = loại buổi, id = mã bài giảng (lesson.html?id=…), để "" nếu chưa có bài.
 // Một Unit nhiều buổi: buổi đầu ghi "id", các buổi sau ghi "link": "lesson.html?id=…" (ngày của bài học lấy theo buổi đầu).
 // Sau khi sửa: tăng version trong config.js.
@@ -10,6 +11,7 @@ window.PLAN_b1 = {
  "start": "2026-12-01",
  "days": [2, 4],
  "skip": [],
+ "extra": ["2026-12-05"],
  "done": [
   {"k": "Unit 1", "type": "Grammar", "title": "Present time", "link": "lesson.html?id=b1-unit1"},
   {"k": "Unit 2", "type": "Vocabulary", "title": "Travel and transport", "link": "lesson.html?id=b1-unit2"},
