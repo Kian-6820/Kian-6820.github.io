@@ -18,9 +18,7 @@ window.PLAN_b1 = {
   {"k": "Review 1", "type": "Review", "title": "Units 1 and 2", "link": "quiz.html?id=review1"}
  ],
  "sessions": [
-  {"k": "Unit 3 (1/3)", "type": "Grammar", "title": "Past time: past simple, past continuous, past perfect, would, used to, be/get used to · Lý thuyết", "id": "b1-unit3"},
-  {"k": "Unit 3 (2/3)", "type": "Grammar", "title": "Past time: past simple, past continuous, past perfect, would, used to, be/get used to · Luyện tập", "link": "lesson.html?id=b1-unit3"},
-  {"k": "Unit 3 (3/3)", "type": "Grammar", "title": "Past time: past simple, past continuous, past perfect, would, used to, be/get used to · Ôn tập & bài luyện tập", "link": "lesson.html?id=b1-unit3"},
+  {"k": "Unit 3", "type": "Grammar", "title": "Past time: past simple, past continuous, past perfect, would, used to, be/get used to (học xong trong 1 buổi)", "id": "b1-unit3"},
   {"k": "Unit 4 (1/3)", "type": "Vocabulary", "title": "Hobbies, sport and games · Học từ mới", "id": "b1-unit4"},
   {"k": "Unit 4 (2/3)", "type": "Vocabulary", "title": "Hobbies, sport and games · Luyện tập", "link": "lesson.html?id=b1-unit4"},
   {"k": "Unit 4 (3/3)", "type": "Vocabulary", "title": "Hobbies, sport and games · Ôn tập & bài luyện tập", "link": "lesson.html?id=b1-unit4"},
