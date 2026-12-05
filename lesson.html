@@ -17,6 +17,7 @@ body.pr{font-size:1.3rem}body.pr main{max-width:1500px}body.pr .np{display:none}
 .leg{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:6px 12px;display:inline-block}
 .gg>.card{border-top:4px solid var(--pri)}.gg>.card>h2,.card>h2{font-size:1.2rem;color:var(--pri2);border-left:5px solid var(--pri);padding:2px 0 2px 12px;margin-bottom:12px}
 .ln+.ln{margin-top:5px}.ln{margin:0}
+tr.sub td{border-bottom:1px dashed var(--bd);padding-bottom:4px}tr.sub+tr td{padding-top:4px}
 .ipa{font-family:"Segoe UI","Lucida Sans Unicode","Arial Unicode MS",sans-serif;font-weight:400;color:var(--mut,#64748b);font-size:.9em;white-space:nowrap}td .ipa,td .ln .fm{display:block}.fm{font-size:.92em}
 </style><script src="config.js"></script><script src="theme.js"></script></head><body><main id="app"></main>
 <script>
@@ -29,13 +30,19 @@ const dict=w=>(window.DICT||{})[String(w).trim().toLowerCase().replace(/[’‘]
 const ipa=w=>dict(w).ipa?` <span class="ipa">${esc(dict(w).ipa)}</span>`:'';
 // Ô đầu của nhóm có "ipa":1: mỗi từ (tách bằng ' / ') kèm phiên âm
 const wipa=c=>String(c).split(/\s+\/\s+/).map(w=>`<div class="ln"><b>${esc(w)}</b>${ipa(w)}${dict(w).form?`<span class="fm mut">🧩 ${esc(dict(w).form)}</span>`:''}</div>`).join('');
+// Hàng vocabset: nếu ô đầu có n từ (' / ') và mỗi ô còn lại cũng tách được đúng n phần thì chia thành n hàng con cho thẳng hàng
+const parts=s=>String(s).split(/\s\/\s|\s*;\s*/).filter(x=>x.trim());
+const vcell=(c,i,ip)=>i?`<td class="h">${cell(c)}</td>`:ip?`<td>${wipa(c)}</td>`:`<td><b>${esc(c)}</b></td>`;
+const vrow=(r,ip)=>{const w=String(r[0]).split(/\s+\/\s+/),n=w.length,ps=r.slice(1).map(parts);
+ if(n>1&&ps.every(p=>p.length===n))return w.map((x,k)=>`<tr class="${k<n-1?'sub':''}">${[x,...ps.map(p=>p[k])].map((c,i)=>vcell(c,i,ip)).join('')}</tr>`).join('');
+ return `<tr>${r.map((c,i)=>vcell(c,i,ip)).join('')}</tr>`};
 let L,t=0,hid=false;
 if(!/^[a-z0-9-]+$/.test(id))A.innerHTML=`<p>Không tìm thấy bài. ${home}</p>`;
 else{const d=document.createElement('script');d.src='data/dict.js?v='+((window.SITE||{}).version||'');d.onload=d.onerror=()=>load('data/lesson-'+id+'.js',()=>load('lesson-'+id+'.js',()=>A.innerHTML=`<p>Không tìm thấy bài “${esc(id)}”. Cần có file data/lesson-${esc(id)}.js trong repository. ${home}</p>`));document.head.appendChild(d)}
 function load(src,fail){const s=document.createElement('script');s.src=src+'?v='+((window.SITE||{}).version||'');s.onload=()=>{L=window.LESSON;document.title=L.title;draw()};s.onerror=fail;document.head.appendChild(s)}
 function blk(b){
  if(b.type==='grammar')return '<div class="leg mut np">Chú thích: <b class="hl">cấu trúc cần học</b> · <span class="kw">dấu hiệu nhận biết</span> · <span class="err">lỗi sai</span></div>'+'<div class="gg">'+b.sections.map(s=>`<div class="card"><h2>${esc(s.h)}</h2><div class="sc"><table><tr><th>${esc((s.cols||['Cách dùng','Ví dụ'])[0])}</th><th>${esc((s.cols||['Cách dùng','Ví dụ'])[1])}</th></tr>${s.rows.map(r=>`<tr><td>${cell(r[0])}</td><td>${cell(r[1])}</td></tr>`).join('')}</table></div>${s.form?`<p class="mut">${fmt(s.form)}</p>`:''}${s.watch?`<div class="watch"><b>Watch out!</b> ${fmt(s.watch)}</div>`:''}</div>`).join('')+'</div>';
- if(b.type==='vocabset')return `<div class="card row np"><span class="mut">Từ/cụm cần học được <b class=\"hl\">tô đậm</b> trong câu ví dụ. Bấm vào ô để hiện nghĩa, hoặc ẩn tất cả để tự kiểm tra.</span><button id="hv">${hid?'Hiện nghĩa':'Ẩn nghĩa (tự kiểm tra)'}</button></div>`+'<div class="gg">'+b.groups.map((g,gi)=>`<div class="card${gi<3?' wide':''}"><h2>${esc(g.h)}</h2><div class="sc"><table class="${hid?'hide':''}"><tr>${g.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>${g.rows.map(r=>`<tr>${r.map((c,i)=>i?`<td class="h">${cell(c)}</td>`:g.ipa?`<td>${wipa(c)}</td>`:`<td><b>${esc(c)}</b></td>`).join('')}</tr>`).join('')}</table></div></div>`).join('')+'</div>';
+ if(b.type==='vocabset')return `<div class="card row np"><span class="mut">Từ/cụm cần học được <b class=\"hl\">tô đậm</b> trong câu ví dụ. Bấm vào ô để hiện nghĩa, hoặc ẩn tất cả để tự kiểm tra.</span><button id="hv">${hid?'Hiện nghĩa':'Ẩn nghĩa (tự kiểm tra)'}</button></div>`+'<div class="gg">'+b.groups.map((g,gi)=>`<div class="card${gi<3?' wide':''}"><h2>${esc(g.h)}</h2><div class="sc"><table class="${hid?'hide':''}"><tr>${g.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>${g.rows.map(r=>vrow(r,g.ipa)).join('')}</table></div></div>`).join('')+'</div>';
  if(b.type==='vocab'){const hf=b.items.some(i=>dict(i[0]).form);return `<div class="card"><div class="row"><h2>${esc(b.title||'Vocabulary')}</h2><button id="hv">${hid?'Hiện nghĩa':'Ẩn nghĩa (tự kiểm tra)'}</button></div><div class="sc"><table class="${hid?'hide':''}"><tr><th>Word</th><th>Loại</th><th>Nghĩa</th>${hf?'<th>Cấu tạo</th>':''}<th>Example</th></tr>${b.items.map(i=>`<tr><td><b>${esc(i[0])}</b>${ipa(i[0])}</td><td>${esc(i[1])}</td><td class="h">${esc(i[2])}</td>${hf?`<td class="h fm">${esc(dict(i[0]).form||'')}</td>`:''}<td class="h">${esc(i[3])}</td></tr>`).join('')}</table></div></div>`}
  return `<div class="card"><h2>${esc(b.title||'Practice')}</h2><p>${esc(b.desc||'')}</p><a class="btn" href="quiz.html?id=${encodeURIComponent(b.quiz)}&v=${(window.SITE||{}).version||''}">Làm bài luyện tập</a></div>`}
 function draw(){
