@@ -31,6 +31,22 @@ Cấu trúc thư mục và cách thêm bài: xem README.md.
 - Thêm bài mới: chạy `python3 tools/check-dict.py --mau`, bổ sung mọi từ còn thiếu vào `data/dict.js` trong cùng PR.
   Workflow "Kiểm tra từ điển IPA" báo lỗi nếu còn thiếu.
 
+## Bảng từ vựng bài giảng của Nhã (khối `vocabset`)
+
+Áp dụng cho mọi Unit từ vựng (đã làm: Unit 2, 4) và các Unit sau.
+- Mọi nhóm đều có **cột Nghĩa tiếng Việt riêng**, không ghi nghĩa sau dấu gạch nối trong cột cấu trúc.
+  - Phần 1 (Topic vocabulary), 2 (Phrasal verbs): `["Từ", "Nghĩa", "Ví dụ"]`.
+  - Phần 3 (Phrases and collocations), 4 (Word patterns): `["Từ", "Cụm thường gặp"/"Cấu trúc", "Nghĩa", "Ví dụ"]`.
+  - Phần 5 (Word formation): `["Từ gốc", "Từ phái sinh", "Nghĩa", "Ví dụ"]`.
+- Các cột phải **thẳng hàng theo từng phần** (`lesson.html` chia thành hàng con):
+  - Cột cấu trúc tách bằng `; ` (Word formation tách bằng ` / `), cột Nghĩa tách bằng `; ` với **đúng số phần**.
+    Trong một nghĩa không dùng `;` hay ` / ` (dùng dấu phẩy).
+  - Cột Ví dụ chia nhóm bằng ` || `, mỗi nhóm ứng với một cấu trúc; nhiều câu trong một nhóm tách bằng ` / `.
+  - Hàng gộp nhiều từ ở phần 1 (`bat / stick / rod / racket`): nghĩa tách `; `, ví dụ tách ` / `, đúng bằng số từ.
+- Word formation ghi **từ loại** `(n)`, `(v)`, `(adj)`, `(adv)` (nhiều dạng: `(adj/adv)`) sau từ gốc và sau từng từ phái sinh.
+  Nếu có câu ví dụ dùng chính từ gốc thì thêm từ gốc làm dòng đầu của cột Từ phái sinh.
+- **Không dịch** câu ví dụ tiếng Anh.
+
 ## Slide và mission
 
 - Slide trình chiếu: `slides.html?id=<id>` đọc `data/slides-<id>.js`. Hình minh hoạ là SVG tự vẽ trong `slides/art.js`.
