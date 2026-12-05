@@ -27,14 +27,14 @@
     return n.getHours() * 60 + n.getMinutes() >= +m[1] * 60 + +m[2];
   }
 
-  // Danh sách buổi học: các buổi đã học trước khi có lộ trình (done, có thể ghi "date") + các buổi có ngày tính từ start, days, skip
+  // Danh sách buổi học: các buổi đã học trước khi có lộ trình (done, có thể ghi "date") + các buổi có ngày tính từ start, days, skip, extra
   function sessions(id, g) {
     var P = get(id);
     if (!P || !P.sessions) return null;
     var out = (P.done || []).map(function (x) { return { date: x.date || '', k: x.k, type: x.type, title: x.title, link: x.link || '', done: true }; });
-    var skip = P.skip || [], d = new Date(P.start + 'T00:00:00');
+    var skip = P.skip || [], extra = P.extra || [], d = new Date(P.start + 'T00:00:00');
     P.sessions.forEach(function (x) {
-      while (P.days.indexOf(d.getDay()) < 0 || skip.indexOf(iso(d)) >= 0) d.setDate(d.getDate() + 1);
+      while ((P.days.indexOf(d.getDay()) < 0 && extra.indexOf(iso(d)) < 0) || skip.indexOf(iso(d)) >= 0) d.setDate(d.getDate() + 1);
       var t = iso(d);
       out.push({ date: t, k: x.k, type: x.type, title: x.title, id: x.id || '', link: x.id ? 'lesson.html?id=' + encodeURIComponent(x.id) : (x.link || ''), done: over(g, t) });
       d.setDate(d.getDate() + 1);

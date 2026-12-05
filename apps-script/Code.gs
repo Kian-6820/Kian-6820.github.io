@@ -452,10 +452,10 @@ function sessions_(cat, plans, sid, from, to) {
   if (!st) return [];
   const out = [], plan = plans[st.g];
   if (plan && plan.sessions) {
-    const skip = plan.skip || [];
+    const skip = plan.skip || [], extra = plan.extra || []; // extra: buổi học bù ngoài lịch thường
     let d = plan.start;
     plan.sessions.forEach(function (x) {
-      while (plan.days.indexOf(dow_(d)) < 0 || skip.indexOf(d) >= 0) d = addDays_(d, 1);
+      while ((plan.days.indexOf(dow_(d)) < 0 && extra.indexOf(d) < 0) || skip.indexOf(d) >= 0) d = addDays_(d, 1);
       if (d >= from && d <= to) out.push({ date: d, title: x.k + ' – ' + x.title });
       d = addDays_(d, 1);
     });
@@ -977,10 +977,10 @@ function lessonsOf_(sid, ctx) {
   };
   let out = [];
   if (plan && plan.sessions && plan.start) {
-    const skip = plan.skip || [];
+    const skip = plan.skip || [], extra = plan.extra || []; // extra: buổi học bù ngoài lịch thường
     let d = plan.start;
     out = plan.sessions.map(function (x) {
-      while (plan.days.indexOf(dow_(d)) < 0 || skip.indexOf(d) >= 0) d = addDays_(d, 1);
+      while ((plan.days.indexOf(dow_(d)) < 0 && extra.indexOf(d) < 0) || skip.indexOf(d) >= 0) d = addDays_(d, 1);
       const it = x.id ? item(x.id) : null, date = d;
       d = addDays_(d, 1);
       const qids = it ? [it.qid || it.id] : [];
