@@ -17,24 +17,29 @@ body.pr{font-size:1.3rem}body.pr main{max-width:1500px}body.pr .np{display:none}
 .leg{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:6px 12px;display:inline-block}
 .gg>.card{border-top:4px solid var(--pri)}.gg>.card>h2,.card>h2{font-size:1.2rem;color:var(--pri2);border-left:5px solid var(--pri);padding:2px 0 2px 12px;margin-bottom:12px}
 .ln+.ln{margin-top:5px}.ln{margin:0}
-tr.sub td{border-bottom:1px dashed var(--bd);padding-bottom:4px}tr.sub+tr td{padding-top:4px}
+tr.sub td{border-bottom:1px dashed var(--bd);padding-bottom:4px}tr.sub+tr td{padding-top:4px}tr.sub td[rowspan]{border-bottom-style:solid}
 .ipa{font-family:"Segoe UI","Lucida Sans Unicode","Arial Unicode MS",sans-serif;font-weight:400;color:var(--mut,#64748b);font-size:.9em;white-space:nowrap}td .ipa,td .ln .fm{display:block}.fm{font-size:.92em}
 </style><script src="config.js"></script><script src="theme.js"></script></head><body><main id="app"></main>
 <script>
 const id=(new URLSearchParams(location.search).get('id')||'').toLowerCase(),A=document.getElementById('app'),home='<a href="hocsinh.html">← Trang chủ</a>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b class="hl">$1</b>').replace(/==(.+?)==/g,'<span class="kw">$1</span>').replace(/~~(.+?)~~/g,'<span class="err">$1</span>');
-const cell=s=>String(s).split(/\s\/\s|\s*;\s*/).filter(x=>x.trim()).map(p=>'<div class="ln">'+fmt(p)+'</div>').join('');
+const cell=s=>String(s).split(/\s\/\s|\s*;\s*|\s*\|\|\s*/).filter(x=>x.trim()).map(p=>'<div class="ln">'+fmt(p)+'</div>').join('');
 // Tra phiên âm, cấu tạo từ trong data/dict.js (khoá viết thường, nháy thẳng)
 const dict=w=>(window.DICT||{})[String(w).trim().toLowerCase().replace(/[’‘]/g,"'")]||{};
 const ipa=w=>dict(w).ipa?` <span class="ipa">${esc(dict(w).ipa)}</span>`:'';
 // Ô đầu của nhóm có "ipa":1: mỗi từ (tách bằng ' / ') kèm phiên âm
 const wipa=c=>String(c).split(/\s+\/\s+/).map(w=>`<div class="ln"><b>${esc(w)}</b>${ipa(w)}${dict(w).form?`<span class="fm mut">🧩 ${esc(dict(w).form)}</span>`:''}</div>`).join('');
-// Hàng vocabset: nếu ô đầu có n từ (' / ') và mỗi ô còn lại cũng tách được đúng n phần thì chia thành n hàng con cho thẳng hàng
-const parts=s=>String(s).split(/\s\/\s|\s*;\s*/).filter(x=>x.trim());
-const vcell=(c,i,ip)=>i?`<td class="h">${cell(c)}</td>`:ip?`<td>${wipa(c)}</td>`:`<td><b>${esc(c)}</b></td>`;
-const vrow=(r,ip)=>{const w=String(r[0]).split(/\s+\/\s+/),n=w.length,ps=r.slice(1).map(parts);
- if(n>1&&ps.every(p=>p.length===n))return w.map((x,k)=>`<tr class="${k<n-1?'sub':''}">${[x,...ps.map(p=>p[k])].map((c,i)=>vcell(c,i,ip)).join('')}</tr>`).join('');
+// Hàng vocabset, chia thành hàng con cho các cột thẳng hàng:
+// - ô đầu có n từ (' / ') và mỗi ô còn lại tách được đúng n phần → mỗi từ một hàng;
+// - ô đầu một từ, ô ví dụ chia nhóm bằng ' || ' (mỗi nhóm ứng với một cấu trúc ở cột giữa) → ô đầu gộp dọc.
+const parts=s=>String(s).split(/\s\/\s|\s*;\s*|\s*\|\|\s*/).filter(x=>x.trim());
+const grp=s=>String(s).includes('||')?String(s).split(/\s*\|\|\s*/):parts(s);
+const vcell=(c,i,ip,rs)=>i?`<td class="h">${cell(c)}</td>`:`<td${rs>1?` rowspan="${rs}"`:''}>${ip?wipa(c):`<b>${esc(c)}</b>`}</td>`;
+const vrow=(r,ip)=>{const w=String(r[0]).split(/\s+\/\s+/),ps=r.slice(1).map(grp),sub=(k,n)=>k<n-1?'sub':'';
+ if(w.length>1&&ps.every(p=>p.length===w.length))return w.map((x,k)=>`<tr class="${sub(k,w.length)}">${[x,...ps.map(p=>p[k])].map((c,i)=>vcell(c,i,ip)).join('')}</tr>`).join('');
+ const n=ps[0].length;
+ if(w.length===1&&n>1&&r.some(c=>String(c).includes('||'))&&ps.every(p=>p.length===n))return ps[0].map((_,k)=>`<tr class="${sub(k,n)}">${k?'':vcell(r[0],0,ip,n)}${ps.map(p=>vcell(p[k],1)).join('')}</tr>`).join('');
  return `<tr>${r.map((c,i)=>vcell(c,i,ip)).join('')}</tr>`};
 let L,t=0,hid=false;
 if(!/^[a-z0-9-]+$/.test(id))A.innerHTML=`<p>Không tìm thấy bài. ${home}</p>`;
