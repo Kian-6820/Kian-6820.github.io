@@ -3,7 +3,7 @@
 window.SITE = {
   // Số phiên bản: mỗi lần sửa/thêm bài trong thư mục data/, tăng số này lên 1 (ví dụ '2', '3'…)
   // để máy học sinh tải bản mới thay vì dùng bản cũ đã lưu.
-  version: '30',
+  version: '31',
 
   // Link Google Sheet để lưu bảng điểm tự động (xem apps-script/HUONG-DAN.md).
   // Dán URL ứng dụng web dạng 'https://script.google.com/macros/s/.../exec'. Để trống '' = học sinh gửi mã kết quả như cũ.

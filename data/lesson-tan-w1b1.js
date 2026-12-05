@@ -135,40 +135,40 @@ window.LESSON={
      ],
      "rows": [
       [
-       "**Did** you go to the park?",
-       "**Yes, I did.** / **No, I didn’t.** I stayed at home."
+       "**Did** you go to the park? (Bạn có đi công viên không?)",
+       "**Yes, I did.** (Có.) / **No, I didn’t.** I stayed at home. (Không. Mình ở nhà.)"
       ],
       [
-       "**Have you got** a bike?",
-       "**Yes, I have.** / **No, I haven’t.**"
+       "**Have you got** a bike? (Bạn có xe đạp không?)",
+       "**Yes, I have.** (Có.) / **No, I haven’t.** (Không.)"
       ],
       [
-       "**Can** you swim?",
-       "**Yes, I can.** / **No, I can’t.**"
+       "**Can** you swim? (Bạn biết bơi không?)",
+       "**Yes, I can.** (Có, mình biết.) / **No, I can’t.** (Không, mình không biết.)"
       ],
       [
-       "**Would you like** some cake?",
-       "**Yes, please!** / I’d love to! / No, thank you."
+       "**Would you like** some cake? (Bạn có muốn ăn bánh không?)",
+       "**Yes, please!** (Có ạ!) / I’d love to! (Mình rất thích!) / No, thank you. (Không, cảm ơn.)"
       ],
       [
-       "**What’s the matter?**",
-       "I’ve got a **headache**. / I’ve got a **cold**."
+       "**What’s the matter?** (Bạn bị sao thế?)",
+       "I’ve got a **headache**. (Mình bị đau đầu.) / I’ve got a **cold**. (Mình bị cảm.)"
       ],
       [
-       "**Where** did you go?",
-       "**To** the zoo. / **At** my grandma’s house."
+       "**Where** did you go? (Bạn đã đi đâu?)",
+       "**To** the zoo. (Đi sở thú.) / **At** my grandma’s house. (Ở nhà bà.)"
       ],
       [
-       "**When** is your party?",
-       "**On** Saturday. / **Next** week."
+       "**When** is your party? (Bữa tiệc của bạn là khi nào?)",
+       "**On** Saturday. (Vào thứ Bảy.) / **Next** week. (Tuần sau.)"
       ],
       [
-       "I **love** ice cream.",
-       "**So do I!** / **Me too!**"
+       "I **love** ice cream. (Mình rất thích kem.)",
+       "**So do I!** (Mình cũng vậy!) / **Me too!** (Mình cũng thế!)"
       ],
       [
-       "I **don’t like** spiders.",
-       "**Neither do I.** / Me neither."
+       "I **don’t like** spiders. (Mình không thích nhện.)",
+       "**Neither do I.** (Mình cũng không.) / Me neither. (Mình cũng không.)"
       ]
      ],
      "watch": "Câu hỏi dùng ==Did== thì câu đáp dùng **did/didn’t**, ==Have you got== → **have/haven’t**, ==Can== → **can/can’t**. Câu hỏi ==Where== → nơi chốn, ==When== → thời gian."
@@ -187,16 +187,16 @@ window.LESSON={
      ],
      "rows": [
       [
-       "Picture 1",
-       "In picture 1, **a boy and his dad** are **walking to** the beach. The sun is hot."
+       "Picture 1 (Tranh 1)",
+       "In picture 1, **a boy and his dad** are **walking to** the beach. The sun is hot. (Trong tranh 1, một cậu bé và bố đang đi bộ ra biển. Trời nắng nóng.)"
       ],
       [
-       "Picture 2",
-       "**Then**, the boy is **building** a sandcastle **and** his dad is **reading** a book."
+       "Picture 2 (Tranh 2)",
+       "**Then**, the boy is **building** a sandcastle **and** his dad is **reading** a book. (Sau đó, cậu bé xây lâu đài cát còn bố cậu đọc sách.)"
       ],
       [
-       "Picture 3",
-       "**In the end**, a big wave breaks the sandcastle, **but** the boy is laughing."
+       "Picture 3 (Tranh 3)",
+       "**In the end**, a big wave breaks the sandcastle, **but** the boy is laughing. (Cuối cùng, một con sóng lớn làm vỡ lâu đài cát, nhưng cậu bé vẫn cười.)"
       ]
      ],
      "watch": "Mỗi tranh viết **1–2 câu** là đủ 20 từ. Nối câu bằng ==and, then, because, but==. Dùng thì hiện tại tiếp diễn: **is/are + V-ing**."

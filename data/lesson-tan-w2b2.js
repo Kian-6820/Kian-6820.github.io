@@ -102,8 +102,8 @@ window.LESSON = {
      ],
      "rows": [
       [
-       "What’s the weather **like**?",
-       "It’s **sunny** / **cloudy** / **windy** / **foggy**."
+       "What’s the weather **like**? (Thời tiết thế nào?)",
+       "It’s **sunny** (Trời nắng) / **cloudy** (nhiều mây) / **windy** (có gió) / **foggy**. (có sương mù.)"
       ],
       [
        "Quá khứ: **was**",
@@ -131,15 +131,15 @@ window.LESSON = {
      "rows": [
       [
        "1",
-       "In picture 1, **it is sunny** and a boy is **playing** football."
+       "In picture 1, **it is sunny** and a boy is **playing** football. (Trong tranh 1, trời nắng và một cậu bé đang chơi bóng đá.)"
       ],
       [
        "2",
-       "**Then** a storm comes, **so** the boy runs home."
+       "**Then** a storm comes, **so** the boy runs home. (Sau đó một cơn bão đến, nên cậu bé chạy về nhà.)"
       ],
       [
        "3",
-       "**In the end**, there is a rainbow **and** the boy is happy."
+       "**In the end**, there is a rainbow **and** the boy is happy. (Cuối cùng, có cầu vồng và cậu bé rất vui.)"
       ]
      ],
      "watch": "Mỗi tranh: **thời tiết** + **ai đang làm gì** (is/are + V-ing). Tổng 20 từ trở lên."

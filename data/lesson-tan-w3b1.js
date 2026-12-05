@@ -153,24 +153,24 @@ window.LESSON = {
      ],
      "rows": [
       [
-       "**What’s the matter?**",
-       "I’ve got a headache."
+       "**What’s the matter?** (Bạn bị sao thế?)",
+       "I’ve got a headache. (Mình bị đau đầu.)"
       ],
       [
-       "**How do you feel?**",
-       "I feel ill. / Better, thanks."
+       "**How do you feel?** (Bạn thấy trong người thế nào?)",
+       "I feel ill. (Mình thấy mệt.) / Better, thanks. (Đỡ hơn rồi, cảm ơn.)"
       ],
       [
-       "You **should** go to bed.",
-       "OK, I will."
+       "You **should** go to bed. (Bạn nên đi ngủ.)",
+       "OK, I will. (Ừ, mình sẽ đi.)"
       ],
       [
-       "**Shall I** call the doctor?",
-       "Yes, please."
+       "**Shall I** call the doctor? (Mình gọi bác sĩ nhé?)",
+       "Yes, please. (Vâng, nhờ bạn.)"
       ],
       [
-       "**Have you got** a temperature?",
-       "Yes, I have. / No, I haven’t."
+       "**Have you got** a temperature? (Bạn có bị sốt không?)",
+       "Yes, I have. (Có.) / No, I haven’t. (Không.)"
       ]
      ],
      "watch": "**Have you got…?** → Yes, I **have** (không nói Yes, I am)."

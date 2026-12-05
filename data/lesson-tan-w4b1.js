@@ -134,20 +134,20 @@ window.LESSON = {
      ],
      "rows": [
       [
-       "**How** did you get there?",
-       "**By** bus."
+       "**How** did you get there? (Bạn đến đó bằng gì?)",
+       "**By** bus. (Bằng xe buýt.)"
       ],
       [
-       "**Who** did you go with?",
-       "**With** my mum."
+       "**Who** did you go with? (Bạn đi với ai?)",
+       "**With** my mum. (Với mẹ mình.)"
       ],
       [
-       "**When** did you go?",
-       "**On** Saturday."
+       "**When** did you go? (Bạn đi khi nào?)",
+       "**On** Saturday. (Vào thứ Bảy.)"
       ],
       [
-       "**Would you like to** come?",
-       "Yes, **I’d love to**!"
+       "**Would you like to** come? (Bạn có muốn đến không?)",
+       "Yes, **I’d love to**! (Có, mình rất muốn!)"
       ]
      ],
      "watch": "Câu đáp phải khớp **từ hỏi** và **thì** của câu hỏi."
