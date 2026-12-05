@@ -138,24 +138,24 @@ window.LESSON={
        "He came to talk to us **at** our school. / We played **in** the park. / The cat is **on** the bed."
       ],
       [
-       "**like/love + V-ing**",
-       "Mum and I like **watching** him on TV."
+       "**like/love + V-ing** (thích/yêu + V-ing)",
+       "Mum and I like **watching** him on TV. (Mẹ và mình thích xem anh ấy trên TV.)"
       ],
       [
-       "**has/have been**",
-       "He has **been** an actor since he was 17."
+       "**has/have been** (đã (là / ở) … (hiện tại hoàn thành))",
+       "He has **been** an actor since he was 17. (Anh ấy là diễn viên từ năm 17 tuổi.)"
       ],
       [
        "**next/last** + thời gian",
        "It will be in cinemas **next** month. / We went there **last** week."
       ],
       [
-       "**which/who**",
-       "He gave us three DVDs **which** we can watch. / The man **who** came was an actor."
+       "**which/who** (mà (which: chỉ vật, who: chỉ người))",
+       "He gave us three DVDs **which** we can watch. (Anh ấy cho chúng mình ba đĩa DVD để xem.) / The man **who** came was an actor. (Người đàn ông đã đến là một diễn viên.)"
       ],
       [
-       "**was/were**",
-       "Today **was** very interesting. / They **were** at home."
+       "**was/were** (đã là, đã ở (quá khứ của be))",
+       "Today **was** very interesting. (Hôm nay rất thú vị.) / They **were** at home. (Họ đã ở nhà.)"
       ]
      ],
      "watch": "Sau ==like== là **V-ing**. Sau ==has/have== thường là **been** hoặc V3. Nói về **đồ vật** dùng **which**, về **người** dùng **who**."

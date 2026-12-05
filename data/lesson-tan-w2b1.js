@@ -133,24 +133,24 @@ window.LESSON = {
      ],
      "rows": [
       [
-       "**What** does your dad do?",
-       "He’s **a pilot**."
+       "**What** does your dad do? (Bố bạn làm nghề gì?)",
+       "He’s **a pilot**. (Bố mình là phi công.)"
       ],
       [
-       "**Where** does he work?",
-       "**At** an airport. / **In** an office."
+       "**Where** does he work? (Bố bạn làm việc ở đâu?)",
+       "**At** an airport. (Ở sân bay.) / **In** an office. (Ở văn phòng.)"
       ],
       [
-       "**What** do you want to be?",
-       "I want to be **an astronaut**."
+       "**What** do you want to be? (Bạn muốn làm nghề gì?)",
+       "I want to be **an astronaut**. (Mình muốn làm phi hành gia.)"
       ],
       [
-       "**Why** do you like it?",
-       "**Because** it’s exciting."
+       "**Why** do you like it? (Sao bạn thích nghề đó?)",
+       "**Because** it’s exciting. (Vì nó thú vị.)"
       ],
       [
-       "**Does** your mum work in a factory?",
-       "Yes, she **does**. / No, she **doesn’t**."
+       "**Does** your mum work in a factory? (Mẹ bạn có làm ở nhà máy không?)",
+       "Yes, she **does**. (Có.) / No, she **doesn’t**. (Không.)"
       ]
      ],
      "watch": "**a** + phụ âm: a pilot, a mechanic · **an** + nguyên âm: an engineer, an astronaut, an office."
