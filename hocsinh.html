@@ -43,6 +43,7 @@
 .wp-img{font-family:system-ui,'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;font-size:4rem;line-height:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}img.wp-img{width:100%;height:100%;object-fit:cover;filter:none}
 .wp-body{padding:12px 16px 14px}.wp-w{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:700;font-size:1.5rem;line-height:1.2;color:color-mix(in srgb,var(--fc2) 80%,var(--tx))}
 .wp-t{font-family:Nunito,sans-serif;font-style:normal;font-size:.72rem;font-weight:800;vertical-align:middle;border-radius:999px;padding:2px 8px;background:color-mix(in srgb,var(--fc1) 15%,transparent);color:color-mix(in srgb,var(--fc1) 80%,var(--tx))}
+.wp-ipa{font:400 1rem 'Segoe UI','Lucida Sans Unicode','Arial Unicode MS',sans-serif;color:var(--mut);margin-top:2px}.wp-fm{margin:6px 0 0;font-size:.85rem;color:var(--mut)}
 .wp-vi{margin:6px 0 0;font-weight:700}.wp-ex{margin:8px 0 0;font-size:.92rem;color:var(--mut);font-style:italic}.wp-ex b{color:var(--tx);font-style:normal}
 .wp-b{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.wp-b button{padding:5px 12px;font-size:.85rem;border-radius:999px}
 .wp-g{margin-top:10px;font-size:.75rem;color:var(--mut)}
@@ -93,14 +94,14 @@ main.home>.hero{grid-area:hero}main.home>.center{grid-area:c;min-width:0}.sl{gri
 @keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}70%{transform:translateY(2px)}}
 @media(prefers-reduced-motion:reduce){.pet,.pet.hop{animation:none;transition:none}}
 .streak{margin-top:10px;font-size:.88rem;color:var(--mut)}.streak b{color:var(--tx)}
-</style><script src="config.js"></script><script src="theme.js"></script><script src="plan.js"></script></head><body><main class="home">
+</style><script src="config.js"></script><script src="theme.js"></script><script src="plan.js"></script><script src="speak.js"></script></head><body><main class="home">
 <div class="hero"><h1 data-site="title">Luyện thi tiếng Anh</h1><p data-site="subtitle">Chọn một bài, làm trực tiếp và nhận kết quả ngay.</p></div>
 <section class="mq" id="mq" aria-label="Từ vựng của các lớp – bấm vào từ để nghe phát âm" hidden></section>
 <aside class="side sl"><div class="card w" id="wNext" hidden></div><div class="card w" id="wNews" hidden></div></aside>
 <div class="center"><input id="sr" class="t wide" placeholder="Tìm bài…" style="max-width:100%"><div id="ls"></div>
 <p class="mut" style="margin-top:28px"><a href="teacher.html">Dành cho giáo viên</a></p></div>
 <aside class="side sr"><div class="card w" id="wProg"></div><div class="card w mascot" id="wPet"></div></aside></main>
-<script>document.write('<script src="data/catalog.js?v='+((window.SITE||{}).version||'')+'"><\/script><script src="data/words.js?v='+((window.SITE||{}).version||'')+'"><\/script>')</script>
+<script>document.write('<script src="data/catalog.js?v='+((window.SITE||{}).version||'')+'"><\/script><script src="data/words.js?v='+((window.SITE||{}).version||'')+'"><\/script><script src="data/dict.js?v='+((window.SITE||{}).version||'')+'"><\/script>')</script>
 <script>
 // Danh mục lớp, học sinh và bài học nằm trong data/catalog.js
 const CAT=window.CATALOG||{},GROUPS=CAT.groups||[],SECS=CAT.secs||{},LIST=CAT.list||[],STUDENTS=CAT.students||[];
@@ -165,7 +166,9 @@ Plan.load(GROUPS.map(g=>g.id),()=>{GROUPS.forEach(g=>(Plan.sessions(g.id,g)||[])
 const WORDS=window.WORDS||{},TT={n:'danh từ',v:'động từ',adj:'tính từ',adv:'trạng từ',phr:'cụm động từ',col:'cụm từ'};
 const isImg=v=>/^(https?:|img\/|data\/)|\.(png|jpe?g|webp|svg|gif)$/i.test(v||'');
 const ill=(v,cls)=>!v?'':isImg(v)?`<img class="${cls}" src="${esc(v)}" alt="" loading="lazy">`:`<span class="${cls}" aria-hidden="true">${esc(v)}</span>`;
-const say=t=>{try{if('speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u)}}catch(e){}};
+// Phiên âm, cấu tạo từ, file ghi âm: tra trong data/dict.js. Phát âm: speak.js (file ghi âm nếu có, không thì giọng đọc của máy).
+const dict=w=>(window.DICT||{})[String(w||'').trim().toLowerCase().replace(/[’‘]/g,"'")]||{};
+const say=t=>{if(window.speak)speak(t,dict(t).audio)};
 function drawMarquee(){const M=SITE.marquee||{},gs=GROUPS.filter(g=>(WORDS[g.id]||g.words||[]).length),el=document.getElementById('mq');
  if(M.show===false||!gs.length)return;const rows=Math.max(1,Math.min(6,+M.rows||4)),speed=Math.max(10,+M.speed||45);
  const list=g=>(WORDS[g.id]||g.words||[]).map(x=>typeof x==='string'?{w:x}:x).filter(x=>x&&x.w);
@@ -185,8 +188,8 @@ function drawMarquee(){const M=SITE.marquee||{},gs=GROUPS.filter(g=>(WORDS[g.id]
   if(cur&&cur!==b)close(true);cur=b;pinned=pin||pinned;b.closest('.mq-row').classList.add('hold');b.classList.add('on');
   pop.style.setProperty('--fc1',g.c1||'#7c3aed');pop.style.setProperty('--fc2',g.c2||g.c1||'#7c3aed');pop.setAttribute('aria-label',x.w);
   pop.innerHTML=`<button type="button" class="wp-x" aria-label="Đóng">×</button><div class="wp-art">${ill(x.img||'✨','wp-img')}</div><div class="wp-body">
-   <div class="wp-w">${esc(x.w)}${x.t?` <span class="wp-t">${esc(TT[x.t]||x.t)}</span>`:''}</div>${x.vi?`<div class="wp-vi">${esc(x.vi)}</div>`:''}
-   ${x.ex?`<div class="wp-ex">“${hl(x.ex,x)}”</div>`:''}<div class="wp-b"><button type="button" class="wp-say" data-say="w">🔊 Nghe từ</button>${x.ex?'<button type="button" class="wp-say" data-say="ex">🔊 Nghe câu</button>':''}</div>
+   <div class="wp-w">${esc(x.w)}${x.t?` <span class="wp-t">${esc(TT[x.t]||x.t)}</span>`:''}</div>${dict(x.w).ipa?`<div class="wp-ipa">${esc(dict(x.w).ipa)}</div>`:''}${x.vi?`<div class="wp-vi">${esc(x.vi)}</div>`:''}
+   ${dict(x.w).form?`<div class="wp-fm">🧩 ${esc(dict(x.w).form)}</div>`:''}${x.ex?`<div class="wp-ex">“${hl(x.ex,x)}”</div>`:''}<div class="wp-b"><button type="button" class="wp-say" data-say="w">🔊 Nghe từ</button>${x.ex?'<button type="button" class="wp-say" data-say="ex">🔊 Nghe câu</button>':''}</div>
    <div class="wp-g">${esc(g.icon||'')} ${esc(g.who||g.name||'')}</div></div>`;
   pop.querySelector('.wp-x').onclick=()=>close(true);pop.querySelectorAll('[data-say]').forEach(k=>k.onclick=()=>say(k.dataset.say==='ex'?x.ex:x.w));
   pop.hidden=false;const r=b.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;

@@ -47,6 +47,15 @@ Bài giảng làm tương tự với file `data/lesson-<id>.js` (dạng `window.
 - Thêm bài mới: chạy `python3 tools/check-dict.py --mau` để xem từ nào chưa có phiên âm (kèm dòng mẫu để dán vào).
   Trên GitHub, workflow **Kiểm tra từ điển IPA** tự chạy khi `data/` thay đổi và báo ✗ đỏ kèm danh sách từ còn thiếu.
   Từ chưa có trong từ điển vẫn hiện bình thường, chỉ thiếu phiên âm.
+- Dải từ vựng ở trang chủ (`data/words.js`) cũng tra từ điển này: cửa sổ nghĩa của từ hiện phiên âm và cấu tạo từ.
+
+## Phát âm (nút 🔊)
+
+- Nút 🔊 có ở trang chủ (dải từ vựng), trang bài giảng (cạnh mỗi từ) và slide. Cách phát dùng chung trong `speak.js`.
+- Mặc định dùng **giọng đọc của máy**, ưu tiên giọng Anh–Anh. Giọng nghe khác nhau tùy thiết bị: iPhone, iPad, Android và Chrome thường đọc tốt.
+- Muốn dùng **file ghi âm thật** (ví dụ giọng cô/thầy) cho một từ: upload file vào thư mục `audio/` (ví dụ `audio/motorway.mp3`),
+  rồi thêm `"audio": "audio/motorway.mp3"` vào dòng của từ đó trong `data/dict.js`. Từ có file thì nút 🔊 phát file, file lỗi thì tự quay về giọng đọc của máy.
+  `tools/check-dict.py` báo lỗi nếu khai báo file mà trong repo không có file đó.
 
 ## Slide trình chiếu (cho buổi học online)
 
