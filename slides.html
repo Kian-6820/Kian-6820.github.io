@@ -154,7 +154,7 @@ textarea.tw{width:100%;height:150px;border-radius:18px;border:4px solid #e2e8f0;
 <div id="prog"></div><div id="stage"></div><div id="notes"></div><div id="clock"></div>
 <div id="bar"><button id="b-home" title="Về trang bài học">🏠</button><button id="b-prev" title="Lùi (←)">◀</button><span id="cnt"></span><span id="mstar" title="Mission buổi này"></span><button id="b-next" title="Tiếp (→ / Space)">▶</button><button id="b-ov" title="Mục lục (O)">🗂</button><button id="b-notes" title="Ghi chú giáo viên (N)">📝</button><button id="b-clock" title="Đồng hồ (T)">⏱</button><button id="b-snd" title="Âm thanh (M)">🔔</button><button id="b-fs" title="Toàn màn hình (F)">⛶</button></div>
 <div id="ov"><div class="g"></div><div id="help">→ / Space / PageDown: tiếp · ← / PageUp: lùi · F: toàn màn hình · O: mục lục · N: ghi chú · T: đồng hồ · M: tắt/bật âm thanh · bấm vào thẻ, đáp án để tương tác</div></div>
-<script src="config.js"></script><script src="slides/art.js"></script>
+<script src="config.js"></script><script src="speak.js"></script><script src="slides/art.js"></script>
 <script>
 const Q=new URLSearchParams(location.search),id=(Q.get('id')||'').toLowerCase(),ST=document.getElementById('stage');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -170,7 +170,7 @@ let D,i=0,st=0,max=0,sound=true,t0=Date.now();
 // ----- âm thanh tự tạo (không cần file) -----
 let AC;function tone(f,d,type,when,vol){if(!sound)return;AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+(when||0);o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(vol||.18,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}
 const SFX={ok:()=>{tone(660,.15,'triangle');tone(880,.15,'triangle',.12);tone(1320,.3,'triangle',.24)},no:()=>{tone(180,.25,'square',0,.08);tone(140,.3,'square',.18,.08)},pop:()=>tone(520,.08,'sine',0,.15),flip:()=>{tone(400,.07);tone(700,.1,'sine',.06)},win:()=>[523,659,784,1047].forEach((f,k)=>tone(f,.25,'triangle',k*.12))};
-function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.85;const v=speechSynthesis.getVoices().find(v=>/en-GB/i.test(v.lang))||speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function say(t){if(window.speak)speak(t,dict(t).audio)} // speak.js: file ghi âm trong data/dict.js hoặc giọng đọc của máy
 function confetti(n){const c=['#f97316','#22c55e','#38bdf8','#facc15','#ec4899','#a855f7'];for(let k=0;k<(n||90);k++){const e=document.createElement('i');e.className='confetti';e.style.left=Math.random()*1600+'px';e.style.background=c[k%c.length];e.style.setProperty('--dx',(Math.random()*300-150)+'px');e.style.setProperty('--r',(Math.random()*900)+'deg');e.style.animationDuration=(1.6+Math.random()*1.6)+'s';e.style.animationDelay=Math.random()*.3+'s';ST.appendChild(e);setTimeout(()=>e.remove(),3600)}}
 const words=s=>String(s).replace(/\*\*|==|\[\[|\]\]/g,'').split(/\s+/).filter(w=>/[a-z0-9]/i.test(w)).length;
 // ----- Vẽ từng loại slide -----

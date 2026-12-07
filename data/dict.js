@@ -1,8 +1,9 @@
 // ===== TỪ ĐIỂN CHUNG: PHIÊN ÂM IPA VÀ CẤU TẠO TỪ (cú pháp JSON) =====
-// Bài giảng (lesson.html) và slide (slides.html) tự tra từ ở đây, nên mỗi từ chỉ cần viết MỘT lần, dùng lại cho mọi bài.
+// Trang chủ (dải từ vựng), bài giảng (lesson.html) và slide (slides.html) tự tra từ ở đây, nên mỗi từ chỉ cần viết MỘT lần, dùng lại cho mọi bài.
 // Khoá: từ viết thường, dấu nháy thẳng ' (chemist's). Mỗi từ:
 //   "ipa"   phiên âm Anh–Anh (giọng của đề Cambridge), viết trong hai dấu / /
 //   "form"  (không bắt buộc) cấu tạo từ: tách từ ghép, tiền tố/hậu tố, hoặc họ từ (→ ...). Từ đơn không tách được thì bỏ trống.
+//   "audio" (không bắt buộc) file ghi âm, ví dụ "audio/motorway.mp3". Có thì nút 🔊 phát file này, không có thì dùng giọng đọc của máy.
 // Thêm bài mới có từ chưa có ở đây: chạy  python3 tools/check-dict.py  để xem danh sách từ còn thiếu.
 // Sau khi sửa: tăng version trong config.js.
 window.DICT = {
@@ -136,5 +137,24 @@ window.DICT = {
  "amateur": {"ipa": "/ˈæmətə/"},
  "professional": {"ipa": "/prəˈfeʃənl/", "form": "profession (nghề) + -al → professionally (adv)"},
  "competitor": {"ipa": "/kəmˈpetɪtə/", "form": "compete (v) → competitor (n)"},
- "opponent": {"ipa": "/əˈpəʊnənt/", "form": "oppose (v) → opponent (n)"}
+ "opponent": {"ipa": "/əˈpəʊnənt/", "form": "oppose (v) → opponent (n)"},
+
+ "destination": {"ipa": "/ˌdestɪˈneɪʃn/", "form": "destine (v) → destination (n)"},
+ "abroad": {"ipa": "/əˈbrɔːd/"},
+ "sightseeing": {"ipa": "/ˈsaɪtsiːɪŋ/", "form": "sight (cảnh) + see (xem) + -ing"},
+ "set off": {"ipa": "/ˌset ˈɒf/"},
+ "check in": {"ipa": "/ˌtʃek ˈɪn/", "form": "→ check-in (n): thủ tục, quầy làm thủ tục"},
+ "see off": {"ipa": "/ˌsiː ˈɒf/"},
+ "take off": {"ipa": "/ˌteɪk ˈɒf/", "form": "→ take-off (n): sự cất cánh"},
+ "catch up with": {"ipa": "/ˌkætʃ ˈʌp wɪð/"},
+ "delay": {"ipa": "/dɪˈleɪ/", "form": "→ delayed (adj)"},
+ "take up": {"ipa": "/ˌteɪk ˈʌp/"},
+ "give up": {"ipa": "/ˌɡɪv ˈʌp/"},
+ "go in for": {"ipa": "/ˌɡəʊ ˈɪn fə/"},
+ "join in": {"ipa": "/ˌdʒɔɪn ˈɪn/"},
+ "championship": {"ipa": "/ˈtʃæmpiənʃɪp/", "form": "champion (nhà vô địch) + -ship"},
+ "score a goal": {"ipa": "/ˌskɔːr ə ˈɡəʊl/"},
+ "circus": {"ipa": "/ˈsɜːkəs/"},
+ "clown": {"ipa": "/klaʊn/"},
+ "balloon": {"ipa": "/bəˈluːn/"}
 };

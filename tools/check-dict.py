@@ -5,6 +5,7 @@ Liệt kê các từ trong bài giảng và slide chưa có phiên âm IPA trong
   - khối "vocab" trong data/lesson-*.js (cột đầu của mỗi dòng)
   - nhóm có "ipa": 1 trong khối "vocabset" (cột đầu, các từ tách bằng " / ")
   - slide "word" trong data/slides-*.js (trường "w", trừ slide đã có "ipa" riêng)
+  - dải từ vựng ở trang chủ: data/words.js (trường "w")
 Kiểm tra thêm: data/dict.js đúng cú pháp JSON, khoá viết thường, IPA nằm trong / /.
 
 Chạy:  python3 tools/check-dict.py          → in danh sách, thoát mã 1 nếu còn thiếu
@@ -39,6 +40,9 @@ def main():
         ipa = v.get('ipa', '')
         if not re.fullmatch(r'/[^/]+/', ipa):
             errors.append(f'data/dict.js: "{k}" thiếu "ipa" hoặc IPA không nằm trong / /')
+        au = v.get('audio')
+        if au and not os.path.isfile(os.path.join(ROOT, au)):
+            errors.append(f'data/dict.js: "{k}" có "audio": "{au}" nhưng không thấy file này trong repo')
 
     need = {}  # từ → [nơi dùng]
     def add(w, where):
@@ -58,6 +62,10 @@ def main():
                         for r in g.get('rows', []):
                             for w in re.split(r'\s+/\s+', r[0]):
                                 add(w, name)
+    w = load(os.path.join(ROOT, 'data/words.js'))
+    for g, items in w.items():
+        for x in items:
+            add(x if isinstance(x, str) else x.get('w', ''), f'data/words.js ({g})')
     for f in sorted(glob.glob(os.path.join(ROOT, 'data/slides-*.js'))):
         name = os.path.relpath(f, ROOT)
         for s in load(f).get('slides', []):
@@ -78,7 +86,7 @@ def main():
             for w in need:
                 print(f' "{key(w)}": {{"ipa": "/…/", "form": ""}},')
     else:
-        print(f'OK: mọi từ trong bài giảng và slide đều có phiên âm ({len(d)} từ trong data/dict.js).')
+        print(f'OK: mọi từ trong bài giảng, slide và trang chủ đều có phiên âm ({len(d)} từ trong data/dict.js).')
     return 1 if (need or errors) else 0
 
 

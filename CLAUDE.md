@@ -30,6 +30,8 @@ Cấu trúc thư mục và cách thêm bài: xem README.md.
   Nhã (B1) ghi họ từ (`distant (adj) → distance (n)`). Từ đơn không tách được thì bỏ `form`.
 - Thêm bài mới: chạy `python3 tools/check-dict.py --mau`, bổ sung mọi từ còn thiếu vào `data/dict.js` trong cùng PR.
   Workflow "Kiểm tra từ điển IPA" báo lỗi nếu còn thiếu.
+- Từ điển dùng cho cả bài giảng, slide và `data/words.js` (trang chủ).
+- Phát âm: `speak.js` (`speak(câu, file)`). Dùng file ghi âm khi từ có `"audio": "audio/<từ>.mp3"` trong `data/dict.js`, không có thì dùng giọng đọc của máy (en-GB).
 
 ## Bảng từ vựng bài giảng của Nhã (khối `vocabset`)
 
