@@ -2,10 +2,11 @@
 // Cách viết giống data/missions-tan.js (xem chú thích ở đó). Tiến độ nằm trong data/missions-progress.json, không sửa tay.
 //
 // Nhã: mỗi buổi 2–3 mission (ít hơn Tan), bài luyện tập chỉ cần 60% trở lên. Mỗi Unit thường học 3 buổi (xem data/b1-plan.js; Unit 3 học xong trong 1 buổi),
-// bài luyện tập của Unit làm sau buổi 3/3. Mã bài luyện tập Unit N là "b1-unitN" (Unit 5, 6 chưa có bài: tạo với đúng mã này).
+// bài luyện tập của Unit làm sau buổi 3/3. Mã bài luyện tập Unit N là "b1-unitN" (đã có bài Unit 3–28).
 // Mốc tháng tính như Tan: số mission tối thiểu mỗi buổi × số buổi trong tháng.
 //   Tháng 12/2026 có 11 buổi (10 buổi thường + học bù 05/12 cho buổi nghỉ 26/11) × 2 = 22 (Big Gift), Small Gift = 75% → 17.
 //   Mỗi tháng sau +10%, làm tròn lên.
+// Slide các buổi: data/slides-<id buổi>.js (ví dụ slides-b1-unit5-2.js), mission có "deck" thì slide tự chấm.
 // Sau khi sửa: tăng version trong config.js.
 window.MISSIONS = {
  "sid": "nha",
@@ -31,7 +32,7 @@ window.MISSIONS = {
    {"id": "u4-fix", "icon": "🔁", "title": "Fix It", "desc": "Xem lại bài luyện tập Unit 4, tự sửa và giải thích được ít nhất 3 câu sai.", "where": "bonus"}
   ]},
   {"id": "b1-review2", "date": "2026-12-10", "title": "Review 2: Units 3 & 4", "missions": [
-   {"id": "r2-score", "icon": "📝", "title": "Review 60", "desc": "Bài Review 2 đạt 60% trở lên.", "where": "class"},
+   {"id": "r2-score", "icon": "📝", "title": "Review 60", "desc": "Bài Review 2 đạt 60% trở lên.", "where": "class", "auto": [{"quiz": "review2", "pct": 0.6, "by": "2026-12-10"}]},
    {"id": "r2-errors", "icon": "🔍", "title": "Error Hunter", "desc": "Tự tìm và sửa ít nhất 3 lỗi sai trong bài Review 2.", "where": "class"}
   ]},
   {"id": "b1-unit5", "date": "2026-12-15", "title": "Unit 5 (1/3): Future time", "missions": [
@@ -40,7 +41,7 @@ window.MISSIONS = {
   ]},
   {"id": "b1-unit5-2", "date": "2026-12-17", "title": "Unit 5 (2/3): Time clauses, prepositions of time & place", "missions": [
    {"id": "u5-when", "icon": "⏰", "title": "Time Clauses", "desc": "Đặt 3 câu đúng với when / as soon as / until + hiện tại để nói về tương lai.", "where": "class"},
-   {"id": "u5-place", "icon": "📍", "title": "In, On, At", "desc": "Chọn đúng giới từ chỉ thời gian, nơi chốn ít nhất 6/10 câu.", "where": "class"}
+   {"id": "u5-place", "icon": "📍", "title": "In, On, At", "desc": "Chọn đúng giới từ chỉ thời gian, nơi chốn ít nhất 6/10 câu.", "where": "class", "deck": {"firstTry": 6}}
   ]},
   {"id": "b1-unit5-3", "date": "2026-12-22", "title": "Unit 5 (3/3): Ôn tập & bài luyện tập", "missions": [
    {"id": "u5-wish", "icon": "🎆", "title": "New Year Goals", "desc": "Viết 3 mục tiêu cho năm 2027, mỗi câu dùng một cách nói tương lai khác nhau.", "where": "class"},
@@ -52,7 +53,7 @@ window.MISSIONS = {
   ]},
   {"id": "b1-unit6-2", "date": "2026-12-29", "title": "Unit 6 (2/3): Phrasal verbs & collocations", "missions": [
    {"id": "u6-phrasal", "icon": "🔧", "title": "Phrasal Power", "desc": "Dùng đúng ít nhất 3 phrasal verb của Unit 6 trong câu của mình.", "where": "class"},
-   {"id": "u6-partners", "icon": "🧩", "title": "Word Partners", "desc": "Ghép đúng ít nhất 4/6 cụm từ đi kèm (collocation, giới từ) của Unit 6.", "where": "class"}
+   {"id": "u6-partners", "icon": "🧩", "title": "Word Partners", "desc": "Ghép đúng ít nhất 4/6 cụm từ đi kèm (collocation, giới từ) của Unit 6.", "where": "class", "deck": {"firstTry": 4}}
   ]},
   {"id": "b1-unit6-3", "date": "2026-12-31", "title": "Unit 6 (3/3): Ôn tập & bài luyện tập", "missions": [
    {"id": "u6-recall", "icon": "🧠", "title": "Tech Recall", "desc": "Nói lại nghĩa ít nhất 6/8 từ, cụm từ của Unit 6 không nhìn sách.", "where": "class"},

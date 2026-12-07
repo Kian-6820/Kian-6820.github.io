@@ -56,7 +56,8 @@ Cấu trúc thư mục và cách thêm bài: xem README.md.
 ## Slide và mission
 
 - Slide trình chiếu: `slides.html?id=<id>` đọc `data/slides-<id>.js`. Hình minh hoạ là SVG tự vẽ trong `slides/art.js`.
-  Trang bài giảng có nút mở slide khi file bài giảng có `"slides": 1`.
+  Trang bài giảng có nút mở slide khi file bài giảng có `"slides": 1` (hoặc danh sách `[["<id slide>", "nhãn"], …]` khi một bài giảng dùng cho nhiều buổi).
+  Buổi chưa có bài giảng: gắn slide vào lộ trình bằng `"link": "slides.html?id=<id>"`.
 - Mission: định nghĩa trong `data/missions-<mã HS>.js`. Mỗi tháng có hai mốc quà:
   **Big Gift** = mốc tháng = số mission tối thiểu mỗi buổi × số buổi tháng đầu, mỗi tháng sau +10%, làm tròn lên;
   **Small Gift** = 75% mốc tháng (`goal.small`).

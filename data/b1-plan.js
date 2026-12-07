@@ -4,6 +4,7 @@
 // extra: các buổi học thêm ngoài lịch thường (học bù), dạng "2026-12-05" – buổi đó học bài tiếp theo, các buổi sau tự lên sớm. done: các buổi đã học trước "start" (không có ngày).
 // sessions: các buổi theo thứ tự. k = tên buổi, type = loại buổi, id = mã bài giảng (lesson.html?id=…), để "" nếu chưa có bài.
 // Một Unit nhiều buổi: buổi đầu ghi "id", các buổi sau ghi "link": "lesson.html?id=…" (ngày của bài học lấy theo buổi đầu).
+// Buổi chưa có bài giảng nhưng đã có slide: "id": "", "link": "slides.html?id=<id slide>".
 // Sau khi sửa: tăng version trong config.js.
 window.PLAN_b1 = {
  "title": "Lộ trình B1+ Upper-Intermediate",
@@ -22,13 +23,13 @@ window.PLAN_b1 = {
   {"k": "Unit 4 (1/3)", "type": "Vocabulary", "title": "Hobbies, sport and games · Học từ mới", "id": "b1-unit4"},
   {"k": "Unit 4 (2/3)", "type": "Vocabulary", "title": "Hobbies, sport and games · Luyện tập", "link": "lesson.html?id=b1-unit4"},
   {"k": "Unit 4 (3/3)", "type": "Vocabulary", "title": "Hobbies, sport and games · Ôn tập & bài luyện tập", "link": "lesson.html?id=b1-unit4"},
-  {"k": "Review 2", "type": "Review", "title": "Units 3 and 4", "id": ""},
-  {"k": "Unit 5 (1/3)", "type": "Grammar", "title": "Future time / present tenses in time clauses / prepositions of time and place · Lý thuyết", "id": ""},
-  {"k": "Unit 5 (2/3)", "type": "Grammar", "title": "Future time / present tenses in time clauses / prepositions of time and place · Luyện tập", "id": ""},
-  {"k": "Unit 5 (3/3)", "type": "Grammar", "title": "Future time / present tenses in time clauses / prepositions of time and place · Ôn tập & bài luyện tập", "id": ""},
-  {"k": "Unit 6 (1/3)", "type": "Vocabulary", "title": "Science and technology · Học từ mới", "id": ""},
-  {"k": "Unit 6 (2/3)", "type": "Vocabulary", "title": "Science and technology · Luyện tập", "id": ""},
-  {"k": "Unit 6 (3/3)", "type": "Vocabulary", "title": "Science and technology · Ôn tập & bài luyện tập", "id": ""},
+  {"k": "Review 2", "type": "Review", "title": "Units 3 and 4", "id": "", "link": "slides.html?id=b1-review2"},
+  {"k": "Unit 5 (1/3)", "type": "Grammar", "title": "Future time / present tenses in time clauses / prepositions of time and place · Lý thuyết", "id": "", "link": "slides.html?id=b1-unit5"},
+  {"k": "Unit 5 (2/3)", "type": "Grammar", "title": "Future time / present tenses in time clauses / prepositions of time and place · Luyện tập", "id": "", "link": "slides.html?id=b1-unit5-2"},
+  {"k": "Unit 5 (3/3)", "type": "Grammar", "title": "Future time / present tenses in time clauses / prepositions of time and place · Ôn tập & bài luyện tập", "id": "", "link": "slides.html?id=b1-unit5-3"},
+  {"k": "Unit 6 (1/3)", "type": "Vocabulary", "title": "Science and technology · Học từ mới", "id": "", "link": "slides.html?id=b1-unit6"},
+  {"k": "Unit 6 (2/3)", "type": "Vocabulary", "title": "Science and technology · Luyện tập", "id": "", "link": "slides.html?id=b1-unit6-2"},
+  {"k": "Unit 6 (3/3)", "type": "Vocabulary", "title": "Science and technology · Ôn tập & bài luyện tập", "id": "", "link": "slides.html?id=b1-unit6-3"},
   {"k": "Review 3", "type": "Review", "title": "Units 5 and 6", "id": ""},
   {"k": "Unit 7 (1/3)", "type": "Grammar", "title": "Articles / countable and uncountable nouns / quantifiers · Lý thuyết", "id": ""},
   {"k": "Unit 7 (2/3)", "type": "Grammar", "title": "Articles / countable and uncountable nouns / quantifiers · Luyện tập", "id": ""},
