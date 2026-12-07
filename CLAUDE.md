@@ -41,7 +41,7 @@ Cấu trúc thư mục và cách thêm bài: xem README.md.
 
 ## Bảng từ vựng bài giảng của Nhã (khối `vocabset`)
 
-Áp dụng cho mọi Unit từ vựng (đã làm: Unit 2, 4) và các Unit sau.
+Áp dụng cho mọi Unit từ vựng (đã làm: Unit 2, 4, 6) và các Unit sau.
 - Mọi nhóm đều có **cột Nghĩa tiếng Việt riêng**, không ghi nghĩa sau dấu gạch nối trong cột cấu trúc.
   - Phần 1 (Topic vocabulary), 2 (Phrasal verbs): `["Từ", "Nghĩa", "Ví dụ"]`.
   - Phần 3 (Phrases and collocations), 4 (Word patterns): `["Từ", "Cụm thường gặp"/"Cấu trúc", "Nghĩa", "Ví dụ"]`.
