@@ -1,37 +1,59 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Hóa đơn học phí</title>
-<link rel="stylesheet" href="style.css">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-main{max-width:960px}
+/* Hóa đơn: cùng tông kem với trang phụ huynh (nền kem, Bricolage Grotesque + Lexend, thẻ trắng ngà bo tròn) */
+:root{--bg:#ece3d5;--card:#f8f3eb;--tx:#2b2a33;--mut:#5c5767;--bd:#e6dccd;--bd2:#d9ccb9;--soft:#ede4d7;
+ --pri:#2f6b5e;--pri2:#2f6b5e;--accb:#dcece6;--org:#e06a1b;--orgb:#fde3cf;
+ --ok:#2f7d4f;--okb:#e2f1e6;--warn:#9a5b07;--bad:#c0392b;--badb:#fbe3de;
+ --sh:0 1px 2px rgba(60,40,20,.05),0 10px 26px -14px rgba(60,40,20,.22);
+ --head:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;--body:Lexend,"Avenir Next",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx)}
+body{font-family:var(--body);font-weight:400;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+b,strong{font-weight:600}
+a{color:var(--pri);text-decoration-thickness:1px;text-underline-offset:3px}
+h1,h2,h3{font-family:var(--head);letter-spacing:-.02em}
+#silk{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.45}
+main{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:22px 18px 56px}
+.mut{color:var(--mut)}.sc{overflow-x:auto}
+.card{background:var(--card);border-radius:22px;padding:22px 24px;margin:0 0 16px;box-shadow:var(--sh)}
+.card h2{font-weight:700;font-size:1.3rem;margin:0 0 12px}
+select,button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd2);border-radius:999px;padding:8px 16px;cursor:pointer}
+button.pri{background:var(--pri);color:#fbf6ef;border-color:var(--pri);font-weight:500}
+.bar{margin-bottom:16px}
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 .inv-h{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.inv-h h1{font-size:1.7rem;margin:0}.inv-h .no{font-weight:800;color:var(--pri2)}
-.stamp{display:inline-block;font-weight:800;border:2px solid;border-radius:10px;padding:4px 12px;transform:rotate(-3deg)}
-.stamp.paid{color:var(--ok);border-color:var(--ok)}.stamp.due{color:var(--bad);border-color:var(--bad)}.stamp.tmp{color:#b45309;border-color:#b45309}
-.kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin:0}.kv dt{color:var(--mut)}.kv dd{margin:0;font-weight:600}
-.sw{--pri:var(--fc1);--pri2:color-mix(in srgb,var(--fc2) 78%,var(--tx));--soft:color-mix(in srgb,var(--fc1) 13%,var(--card))}
-.sw.card{border-top:5px solid var(--fc1)}.sw h2{color:var(--pri2)}
+.inv-h h1{font-weight:800;font-size:2rem;line-height:1.1;margin:2px 0 4px}.inv-h .no{font-weight:600;color:var(--pri2)}
+.stamp{display:inline-block;font-weight:600;border:2px solid;border-radius:999px;padding:4px 12px;transform:rotate(-3deg)}
+.stamp.paid{color:var(--ok);border-color:var(--ok)}.stamp.due{color:var(--bad);border-color:var(--bad)}.stamp.tmp{color:var(--warn);border-color:var(--warn)}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin:0}.kv dt{color:var(--mut)}.kv dd{margin:0;font-weight:500}
+.sw h2{color:var(--tx)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:6px 0 14px}
-.stat{background:var(--soft);border-radius:12px;padding:10px 12px}.stat b{display:block;font-size:1.35rem;color:var(--pri2)}.stat span{font-size:.82rem;color:var(--mut)}
+.stat{background:var(--soft);border-radius:16px;padding:12px 14px}.stat b{display:block;font-family:var(--head);font-weight:800;font-size:1.6rem;color:var(--tx)}.stat span{font-size:.82rem;color:var(--mut)}
 table.ses{width:100%;border-collapse:collapse;font-size:.93rem}
-table.ses th{text-align:left;color:var(--mut);font-size:.8rem;border-bottom:2px solid var(--bd);padding:6px}
+table.ses th{text-align:left;color:var(--mut);font-weight:500;font-size:.8rem;border-bottom:1px solid var(--bd2);padding:6px}
 table.ses td{border-bottom:1px solid var(--bd);padding:8px 6px;vertical-align:top}
 table.ses tr.off td{opacity:.5}table.ses td.r,table.ses th.r{text-align:right;white-space:nowrap}
-.lt{font-weight:700}.ld{color:var(--mut);font-size:.85rem}.pts{margin:4px 0 0;padding-left:18px;font-size:.84rem;color:var(--mut)}
-.hw{font-size:.83rem;margin-top:4px}.flag{font-size:.8rem;color:#b45309;font-style:italic}
-.star{color:#f59e0b;letter-spacing:1px;white-space:nowrap}.note{font-size:.85rem;margin-top:2px;white-space:pre-wrap}
-.cm{border-left:4px solid var(--fc1);padding:4px 0 4px 12px;margin:10px 0}.cm .w{font-size:.8rem;font-weight:800;color:var(--pri2)}.cm p{margin:2px 0 0;white-space:pre-wrap}
+.lt{font-weight:600}.ldd{color:var(--mut);font-size:.85rem}.pts{margin:4px 0 0;padding-left:18px;font-size:.84rem;color:var(--mut)}
+.hw{font-size:.83rem;margin-top:4px}.flag{font-size:.8rem;color:var(--warn);font-style:italic}
+.star{color:#e0a21b;letter-spacing:1px;white-space:nowrap}.note{font-size:.85rem;margin-top:2px;white-space:pre-wrap}
+.cm{background:var(--soft);border-radius:14px;padding:10px 14px;margin:10px 0}.cm .w{font-size:.8rem;color:var(--mut)}.cm p{margin:2px 0 0;white-space:pre-wrap}
 .tot table{width:100%;border-collapse:collapse}.tot td{padding:6px 4px;border-bottom:1px dashed var(--bd)}.tot td.r{text-align:right;white-space:nowrap}
-.tot .big{font-size:1.8rem;font-weight:800;color:var(--pri2)}
-.pay{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}.pay img{width:200px;border-radius:12px;background:#fff}
-.pay dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0}.pay dt{color:var(--mut)}.pay dd{margin:0;font-weight:700}
-.copy{padding:2px 8px;font-size:.75rem;margin-left:6px}
+.tot .big{font-family:var(--head);font-size:2rem;font-weight:800;color:var(--pri2)}
+.pay{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}.pay img{width:200px;border-radius:14px;background:#fff}
+.pay dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0}.pay dt{color:var(--mut)}.pay dd{margin:0;font-weight:600}
+.copy{padding:2px 10px;font-size:.75rem;margin-left:6px}
 @media(max-width:640px){table.ses .hide-s{display:none}}
+/* Điện thoại: thẻ gọn hơn, bảng tổng cho phép xuống dòng để không tràn ngang */
+@media(max-width:560px){main{padding:16px 12px 44px}.card{padding:16px;border-radius:20px}.tot td.r{white-space:normal}.tot td.r:last-child{white-space:nowrap}.tot td{padding:6px 2px}.tot .big{font-size:1.5rem}.inv-h h1{font-size:1.6rem}}
 /* Hiệu ứng chờ tải hóa đơn */
-.ld{display:flex;align-items:center;gap:10px;color:var(--mut);margin:6px 0 16px}
+.ldr{display:flex;align-items:center;gap:10px;color:var(--mut);margin:6px 0 16px}
 .dots{display:inline-flex;gap:5px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--pri);animation:dot 1.2s ease-in-out infinite}
-.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+.dots i:nth-child(2){animation-delay:.15s;background:var(--org)}.dots i:nth-child(3){animation-delay:.3s}
 @keyframes dot{0%,80%,100%{transform:translateY(0);opacity:.35}40%{transform:translateY(-6px);opacity:1}}
 .ld-msg{transition:opacity .35s}.ld-msg.fade{opacity:0}
 .sk{display:block;border-radius:8px;height:13px;margin:10px 0;background:linear-gradient(90deg,var(--bd) 25%,var(--card) 50%,var(--bd) 75%);background-size:300% 100%;animation:sk 1.6s ease-in-out infinite}
@@ -39,13 +61,13 @@ table.ses tr.off td{opacity:.5}table.ses td.r,table.ses th.r{text-align:right;wh
 @keyframes sk{0%{background-position:100% 0}100%{background-position:0 0}}
 @media(prefers-reduced-motion:reduce){.dots i,.sk{animation:none}}
 @media print{
- html,body{background:#fff!important}body{font-size:12px}main{padding:0;max-width:none}
+ html,body{background:#fff!important}body{font-size:12px}main{padding:0;max-width:none}#silk{display:none}
  .np{display:none!important}.card{box-shadow:none;border:1px solid #ccc;break-inside:avoid-page;margin:8px 0}
  table.ses tr{break-inside:avoid}.sw.card{break-inside:auto}a{color:inherit;text-decoration:none}
 }
 </style>
-<script src="config.js"></script><script src="theme.js"></script>
-</head><body><main id="app"><div class="ld"><span class="dots"><i></i><i></i><i></i></span>Đang mở hóa đơn…</div></main>
+<script src="config.js"></script>
+</head><body><canvas id="silk" aria-hidden="true"></canvas><main id="app"><div class="ldr"><span class="dots"><i></i><i></i><i></i></span>Đang mở hóa đơn…</div></main>
 <script>
 const A=document.getElementById('app'),SITE=window.SITE||{},SHEET=SITE.sheet||'';
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -64,17 +86,17 @@ function stars(n){return n?`<span class="star">${'★'.repeat(n)}${'☆'.repeat(
 function student(s,v){
  const sm=s.summary,done=s.sessions.filter(x=>x.status!=='future'),up=s.sessions.filter(x=>x.status==='future');
  const row=(x,i)=>`<tr class="${x.counted?'':'off'}"><td>${x.counted?i:''}</td>
-  <td style="white-space:nowrap"><b>${wd(x.date)}, ${dm(x.date)}</b>${x.time?`<div class="ld">${esc(x.time)}</div>`:''}${x.zoomMin!=null?`<div class="ld">${esc(x.via||'Zoom')} ${x.zoomMin}′${x.present?' · có mặt '+esc(x.present):''}</div>`:''}</td>
+  <td style="white-space:nowrap"><b>${wd(x.date)}, ${dm(x.date)}</b>${x.time?`<div class="ldd">${esc(x.time)}</div>`:''}${x.zoomMin!=null?`<div class="ldd">${esc(x.via||'Zoom')} ${x.zoomMin}′${x.present?' · có mặt '+esc(x.present):''}</div>`:''}</td>
   <td><div class="lt">${x.lesson.k?esc(x.lesson.k)+' · ':''}${x.lesson.link?`<a href="${esc(x.lesson.link)}" target="_blank" rel="noopener">${esc(x.lesson.title)}</a>`:esc(x.lesson.title)}</div>
-   ${x.lesson.desc?`<div class="ld">${esc(x.lesson.desc)}</div>`:''}
+   ${x.lesson.desc?`<div class="ldd">${esc(x.lesson.desc)}</div>`:''}
    ${x.lesson.pts&&x.lesson.pts.length?`<ul class="pts">${x.lesson.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}
    ${x.hw.map(h=>`<div class="hw">🏠 ${esc(h.title)} (hạn ${dm(h.due)}): ${h.score?`<a href="${esc(h.score.link)}" target="_blank" rel="noopener">${h.score.t}/${h.score.x}</a> · `:''}${HW[h.st]}</div>`).join('')}
    ${x.flag?`<div class="flag">${esc(x.flag)}</div>`:''}</td>
-  <td style="white-space:nowrap">${x.score?`<a href="${esc(x.score.link)}" target="_blank" rel="noopener"><b>${x.score.t}/${x.score.x}</b></a><div class="ld">${x.score.pc}%</div>`:'<span class="mut">—</span>'}</td>
-  <td class="hide-s">${stars(x.rating)}${x.ratingText?`<div class="ld">${esc(x.ratingText)}</div>`:''}${x.note?`<div class="note">${esc(x.note)}</div>`:''}</td>
+  <td style="white-space:nowrap">${x.score?`<a href="${esc(x.score.link)}" target="_blank" rel="noopener"><b>${x.score.t}/${x.score.x}</b></a><div class="ldd">${x.score.pc}%</div>`:'<span class="mut">—</span>'}</td>
+  <td class="hide-s">${stars(x.rating)}${x.ratingText?`<div class="ldd">${esc(x.ratingText)}</div>`:''}${x.note?`<div class="note">${esc(x.note)}</div>`:''}</td>
   <td class="r">${x.counted?vnd(v.fee):'0 ₫'}</td></tr>`;
  let i=0;
- return `<div class="card sw" style="--fc1:${esc(s.group.c1)};--fc2:${esc(s.group.c2)}">
+ return `<div class="card sw">
  <h2>${esc(s.group.icon)} ${esc(s.name)} <span class="mut" style="font-weight:600">· ${esc(s.group.name)}${s.group.time?' · '+esc(s.group.time):''}</span></h2>
  <div class="stats">
   <div class="stat"><b>${s.count}</b><span>buổi đã học (tính phí)</span></div>
@@ -123,7 +145,7 @@ function render(v,key){
 // Hiệu ứng chờ: câu trạng thái đổi dần + khung xương hóa đơn
 const LD=['Đang đối chiếu lịch học tháng {m}…','Đang đếm số buổi học thực tế…','Đang tổng hợp điểm và nhận xét…','Đang lập hóa đơn, sắp xong rồi…'];
 function loading(m){const t=m.slice(5)+'/'+m.slice(0,4),bar=w=>`<span class="sk" style="width:${w}%"></span>`;
- return `<div class="ld" role="status" aria-live="polite"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ld-msg" data-i="0" data-t="${t}">${LD[0].replace('{m}',t)}</span></div>
+ return `<div class="ldr" role="status" aria-live="polite"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ld-msg" data-i="0" data-t="${t}">${LD[0].replace('{m}',t)}</span></div>
  <div class="card"><span class="sk h"></span>${[60,40,52,35].map(bar).join('')}</div><div class="card"><span class="sk h" style="width:30%"></span>${[95,88,92,80,90].map(bar).join('')}</div>`}
 setInterval(()=>document.querySelectorAll('.ld-msg[data-t]').forEach(el=>{const i=+el.dataset.i;if(i>=LD.length-1)return;el.classList.add('fade');
  setTimeout(()=>{el.dataset.i=i+1;el.textContent=LD[i+1].replace('{m}',el.dataset.t);el.classList.remove('fade')},350)}),1800);
@@ -139,4 +161,18 @@ function load(){
   document.title='Hóa đơn '+j.no+' – '+j.students.map(s=>s.name).join(', ');render(j,key)})
  .catch(()=>A.innerHTML=msg('Không tải được dữ liệu','Kiểm tra kết nối mạng rồi tải lại trang.'))}
 addEventListener('hashchange',load);load();
-</script></body></html>
+</script>
+<script>
+// Dải lụa mờ phía sau, cùng kiểu với trang chủ. Máy bật giảm chuyển động thì đứng yên.
+(function(){const cv=document.getElementById('silk'),c=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const R=[{y:.12,a:.06,w:.12,f:1.2,s:.08,p:0,col:['#fde3cf','#f8efd9','#dcece6']},{y:.6,a:.1,w:.2,f:.9,s:.06,p:2.1,col:['#dcece6','#fbe7d6','#f7dcc4']},{y:.92,a:.07,w:.14,f:1.4,s:.1,p:4,col:['#f7dcc4','#efe6f5','#dcece6']}];
+ let W=0,H=0;function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0)}
+ function edge(r,x,t,k){const u=x/W*Math.PI*2,m=H*(r.y+r.a*Math.sin(u*r.f+t*r.s*6+r.p)+r.a*.45*Math.sin(u*r.f*2.3-t*r.s*4+r.p*1.7));return m+k*H*r.w*(.55+.45*Math.sin(u*r.f*.8+t*r.s*5+r.p*2.3))/2}
+ function draw(ts){const t=ts/1000,st=Math.max(10,W/100);c.clearRect(0,0,W,H);
+  R.forEach(r=>{const g=c.createLinearGradient(0,0,W,0);g.addColorStop(0,r.col[0]);g.addColorStop(.5,r.col[1]);g.addColorStop(1,r.col[2]);
+   c.beginPath();for(let x=-st;x<=W+st;x+=st){const y=edge(r,x,t,-1);x<0?c.moveTo(x,y):c.lineTo(x,y)}for(let x=W+st;x>=-st;x-=st)c.lineTo(x,edge(r,x,t,1));c.closePath();c.globalAlpha=.8;c.fillStyle=g;c.fill();
+   c.lineWidth=1.2;c.strokeStyle='#f6efe4';for(let k=1;k<6;k++){const q=k/6;c.beginPath();for(let x=-st;x<=W+st;x+=st){const y=edge(r,x,t,-1)*(1-q)+edge(r,x,t,1)*q;x<0?c.moveTo(x,y):c.lineTo(x,y)}c.globalAlpha=.45*(1-q*.8);c.stroke()}});
+  c.globalAlpha=1;if(!still)requestAnimationFrame(draw)}
+ addEventListener('resize',()=>{size();if(still)draw(0)});size();still?draw(0):requestAnimationFrame(draw)})();
+</script>
+</body></html>
