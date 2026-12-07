@@ -52,7 +52,8 @@ Bài giảng làm tương tự với file `data/lesson-<id>.js` (dạng `window.
 ## Phát âm (nút 🔊)
 
 - Nút 🔊 có ở trang chủ (dải từ vựng), trang bài giảng (cạnh mỗi từ) và slide. Trên slide: thẻ từ có 🔊 từ và câu ví dụ,
-  lật thẻ / chọn hình / điền từ / chọn câu trả lời đúng thì tự đọc, slide so sánh từ có 🔊, slide gắn nhãn tranh bấm vào nhãn để nghe. Cách phát dùng chung trong `speak.js`.
+  lật thẻ / chọn hình / điền từ / chọn câu trả lời đúng thì tự đọc, slide so sánh từ có 🔊, slide gắn nhãn tranh bấm vào nhãn để nghe.
+  Bảng mẫu câu, hội thoại, bài đọc, kể chuyện: nút 🔊 nhỏ sau mỗi câu tiếng Anh (slide `rule` thêm `"say": "b"` / `"none"` để chỉ đọc cột phải / không đọc). Cách phát dùng chung trong `speak.js`.
 - Dùng **giọng đọc miễn phí của máy**, ưu tiên giọng Anh–Anh (không dùng dịch vụ trả phí). Giọng nghe khác nhau tùy thiết bị: iPhone, iPad, Android và Chrome thường đọc tốt.
 - Muốn dùng **file ghi âm thật** (ví dụ giọng cô/thầy) cho một từ: upload file vào thư mục `audio/` (ví dụ `audio/motorway.mp3`),
   rồi thêm `"audio": "audio/motorway.mp3"` vào dòng của từ đó trong `data/dict.js`. Từ có file thì nút 🔊 phát file, file lỗi thì tự quay về giọng đọc của máy.
