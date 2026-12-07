@@ -32,6 +32,10 @@ Cấu trúc thư mục và cách thêm bài: xem README.md.
   Workflow "Kiểm tra từ điển IPA" báo lỗi nếu còn thiếu.
 - Từ điển dùng cho cả bài giảng, slide và `data/words.js` (trang chủ).
 - Phát âm: `speak.js` (`speak(câu, file)`). Dùng file ghi âm khi từ có `"audio": "audio/<từ>.mp3"` trong `data/dict.js`, không có thì dùng giọng đọc của máy (en-GB).
+- **Âm thanh chỉ dùng giọng đọc miễn phí của trình duyệt** (chủ repo đã chọn, giữ cho đến khi chủ repo báo đổi):
+  không dùng dịch vụ đọc văn bản trả phí hay cần API key, không tự tạo file mp3. Trường `"audio"` chỉ để chủ repo tự gắn file ghi âm của mình.
+- Slide mới có từ hoặc câu tiếng Anh phải nghe được: `word` có 🔊 từ và câu, `flip` đọc khi lật thẻ, `pick` đọc từ đúng,
+  `gap`/`reply` đọc cả câu khi chọn đúng, `cols` có 🔊, `hot` bấm nhãn để nghe. Loại slide mới thì thêm `data-say` hoặc `say()` tương tự.
 
 ## Bảng từ vựng bài giảng của Nhã (khối `vocabset`)
 
