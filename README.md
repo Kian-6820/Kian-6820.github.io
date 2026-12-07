@@ -60,7 +60,7 @@ Bài giảng làm tương tự với file `data/lesson-<id>.js` (dạng `window.
 ## Slide trình chiếu (cho buổi học online)
 
 - Mở: `slides.html?id=<id>` → đọc `data/slides-<id>.js` (dạng `window.DECK={...}`, xem mẫu `data/slides-tan-w1b1.js`).
-  Trang bài giảng tự hiện nút **🎬 Slide trình chiếu** khi file bài giảng có `"slides": 1`.
+  Trang bài giảng tự hiện nút **🎬 Slide trình chiếu** khi file bài giảng có `"slides": 1`; bài giảng dùng cho nhiều buổi thì ghi danh sách `"slides": [["<id slide>", "Slide buổi 3/3"], …]`.
 - Phím: → / Space / PageDown = tiếp (hiện từng bước rồi sang slide), ← = lùi, **F** toàn màn hình, **O** mục lục,
   **N** ghi chú giáo viên, **T** đồng hồ, **M** tắt/bật âm thanh. Thêm `#5` vào cuối link để mở thẳng slide 5.
 - Hình minh hoạ là SVG tự vẽ trong `slides/art.js` (không cần tải ảnh ngoài). Thêm hình mới: viết thêm một hàm `A.ten_hinh`.

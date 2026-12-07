@@ -156,5 +156,15 @@ window.DICT = {
  "score a goal": {"ipa": "/ˌskɔːr ə ˈɡəʊl/"},
  "circus": {"ipa": "/ˈsɜːkəs/"},
  "clown": {"ipa": "/klaʊn/"},
- "balloon": {"ipa": "/bəˈluːn/"}
+ "balloon": {"ipa": "/bəˈluːn/"},
+ "experiment": {"ipa": "/ɪkˈsperɪmənt/", "form": "experiment (n/v) → experimental (adj)"},
+ "research": {"ipa": "/rɪˈsɜːtʃ/", "form": "research (n/v) → researcher (n)"},
+ "discovery": {"ipa": "/dɪˈskʌvəri/", "form": "discover (v) → discovery (n) → discoverer (n)"},
+ "invention": {"ipa": "/ɪnˈvenʃn/", "form": "invent (v) → invention (n) → inventor (n) → inventive (adj)"},
+ "laboratory": {"ipa": "/ləˈbɒrətri/", "form": "laboratory (n) → lab (viết tắt)"},
+ "evidence": {"ipa": "/ˈevɪdəns/", "form": "evidence (n) → evident (adj) → evidently (adv)"},
+ "device": {"ipa": "/dɪˈvaɪs/"},
+ "gadget": {"ipa": "/ˈɡædʒɪt/"},
+ "software": {"ipa": "/ˈsɒftweə(r)/", "form": "soft (mềm) + ware (đồ dùng) ↔ hardware (phần cứng)"},
+ "equipment": {"ipa": "/ɪˈkwɪpmənt/", "form": "equip (v) → equipment (n) → equipped (adj)"}
 };

@@ -1,0 +1,34 @@
+// Slide trình chiếu buổi 17/12 của Nhã. Mở: slides.html?id=b1-unit5-2
+// Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. Mission lấy từ data/missions-nha.js (buổi có id trùng "id").
+window.DECK = {
+ "id": "b1-unit5-2",
+ "title": "Unit 5 (2/3): Time clauses, prepositions of time and place",
+ "student": "nha",
+ "slides": [
+  {"type": "title", "kicker": "Destination B1 · Unit 5 (2/3)", "title": "When, Where? ⏰📍", "sub": "Time clauses & prepositions · Thứ 5, 17/12", "bubble": "As soon as we start, you'll see it's easy! 😉", "art": "⏰📍", "note": "Mệnh đề thời gian (when, as soon as, until… + hiện tại) → giới từ chỉ thời gian → giới từ chỉ nơi chốn → 10 câu thử thách."},
+  {"type": "missions"},
+  {"type": "flip", "title": "Warm-up: Which future? 🔮", "sub": "Đọc câu, nói cách dùng, rồi lật thẻ!", "cards": [{"art": "🌧️", "w": "It's going to rain.", "vi": "đoán có bằng chứng"}, {"art": "🤝", "w": "I'll help you.", "vi": "quyết định ngay, lời đề nghị"}, {"art": "🗓️", "w": "I'm meeting Lan at 5.", "vi": "việc đã hẹn"}, {"art": "🚆", "w": "The train leaves at 6.", "vi": "lịch trình"}, {"art": "🏖️", "w": "I'll be swimming.", "vi": "đang diễn ra lúc đó"}, {"art": "🏁", "w": "I'll have finished.", "vi": "xong trước một mốc"}]},
+  {"type": "section", "n": "1", "title": "Time clauses ⏰", "sub": "when, as soon as, until, before, after", "arts": ["⏰", "⏳"]},
+  {"type": "rule", "title": "Time clauses: no will! ⛔", "sub": "Sau **when, as soon as, until, before, after, by the time** dùng **thì hiện tại**", "rows": [["I'll call you ==as soon as== I [[get]] home.", "không dùng will get → **get**"], ["Wait here ==until== I [[come]] back.", "không dùng will come → **come**"], ["==When== she [[leaves]] school, she'll travel.", "chủ ngữ số ít → **leaves**"], ["I'll phone you ==after== I[[’ve finished]] this.", "nhấn mạnh **làm xong** → present perfect"]]},
+  {"type": "gap", "q": "I'll text you when I ___ at the airport.", "opts": ["arrive", "will arrive", "arrived"], "a": 0, "why": "Sau **when** (tương lai) → thì **hiện tại**."},
+  {"type": "gap", "q": "We won't start ___ everyone is here.", "opts": ["until", "by", "while"], "a": 0, "why": "**not … until** = chưa … cho đến khi."},
+  {"type": "gap", "q": "As soon as I ___ my homework, I'll go out.", "opts": ["will finish", "have finished", "had finished"], "a": 1, "why": "Nhấn mạnh **xong rồi mới** → present perfect."},
+  {"type": "write", "mission": "u5-when", "title": "My future 🔭", "toolsLabel": "Time words:", "panels": ["🎓", "✈️", "🏠"], "tools": ["when", "as soon as", "until", "before", "after"], "starters": ["As soon as I finish school, I…", "When I'm 20, I…", "I won't … until I…"], "note": "3 câu đúng (không dùng will sau từ chỉ thời gian) → ✓ Done."},
+  {"type": "section", "n": "2", "title": "Prepositions of time 🗓️", "sub": "at, on, in, by, until", "arts": ["🕖", "📅", "🗓️"]},
+  {"type": "rule", "title": "at, on, in (time)", "sub": "Từ **nhỏ** đến **lớn**", "rows": [["[[at]] 7 o'clock, at night, at the weekend", "**giờ**, thời điểm"], ["[[on]] Monday, on 14th May, on Monday morning", "**thứ**, **ngày**"], ["[[in]] May, in 2027, in summer, in the morning", "**tháng, năm, mùa**, buổi"], ["Finish it [[by]] Friday. / Wait [[until]] Friday.", "**by**: không muộn hơn · **until**: kéo dài đến"]]},
+  {"type": "section", "n": "3", "title": "Prepositions of place 📍", "sub": "at, on, in", "arts": ["🚏", "🏢", "🏙️"]},
+  {"type": "rule", "title": "at, on, in (place)", "sub": "**Điểm**, **bề mặt** hay **bên trong**?", "rows": [["[[at]] the bus stop, at school, at home", "một **điểm**, địa điểm"], ["[[on]] the table, on the third floor, on the wall", "**bề mặt**, tầng"], ["[[in]] the box, in Hanoi, in the kitchen", "**bên trong**, thành phố, đất nước"]]},
+  {"type": "gap", "q": "My birthday is ___ 14th May.", "opts": ["on", "in", "at"], "a": 0, "why": "Ngày cụ thể → **on**.", "mission": "u5-place", "title": "In, On, At 📍"},
+  {"type": "gap", "q": "It's very hot here ___ summer.", "opts": ["on", "in", "at"], "a": 1, "why": "Mùa → **in**.", "mission": "u5-place", "title": "In, On, At 📍"},
+  {"type": "gap", "q": "I'll meet you ___ the bus stop.", "opts": ["at", "in", "on"], "a": 0, "why": "Một **điểm** → **at**.", "mission": "u5-place", "title": "In, On, At 📍"},
+  {"type": "gap", "q": "My cousin lives ___ the third floor.", "opts": ["in", "on", "at"], "a": 1, "why": "Tầng → **on**.", "mission": "u5-place", "title": "In, On, At 📍"},
+  {"type": "gap", "q": "The shop opens ___ 9 a.m.", "opts": ["at", "on", "in"], "a": 0, "why": "Giờ → **at**.", "mission": "u5-place", "title": "In, On, At 📍"},
+  {"type": "gap", "q": "We usually go to Da Lat ___ December.", "opts": ["on", "at", "in"], "a": 2, "why": "Tháng → **in**.", "mission": "u5-place", "title": "In, On, At 📍"},
+  {"type": "gap", "q": "Please hand in your project ___ Friday – that's the deadline.", "opts": ["until", "by", "in"], "a": 1, "why": "Hạn chót, không muộn hơn → **by**.", "mission": "u5-place", "title": "In, On, At 📍"},
+  {"type": "gap", "q": "There's a picture ___ the wall.", "opts": ["on", "in", "at"], "a": 0, "why": "**Bề mặt** → on.", "mission": "u5-place", "title": "In, On, At 📍"},
+  {"type": "gap", "q": "I'll be ___ home all evening.", "opts": ["in", "at", "on"], "a": 1, "why": "**at home**.", "mission": "u5-place", "title": "In, On, At 📍"},
+  {"type": "gap", "q": "I'll see you ___ Monday morning.", "opts": ["in", "at", "on"], "a": 2, "why": "Có **thứ** → on (Monday morning).", "mission": "u5-place", "title": "In, On, At 📍"},
+  {"type": "missions", "report": true},
+  {"type": "end", "title": "Brilliant, Nhã! ⭐", "sub": "Next: review & practice 🎯", "art": "⏰📍"}
+ ]
+};
