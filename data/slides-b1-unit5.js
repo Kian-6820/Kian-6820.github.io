@@ -1,11 +1,11 @@
-// Slide trình chiếu buổi 15/12 của Nhã. Mở: slides.html?id=b1-unit5
+// Slide trình chiếu buổi 22/12 của Nhã. Mở: slides.html?id=b1-unit5
 // Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. Mission lấy từ data/missions-nha.js (buổi có id trùng "id").
 window.DECK = {
  "id": "b1-unit5",
  "title": "Unit 5 (1/3): Future time",
  "student": "nha",
  "slides": [
-  {"type": "title", "kicker": "Destination B1 · Unit 5 (1/3)", "title": "Into the Future 🔮", "sub": "Future time · Thứ 3, 15/12", "bubble": "What are you doing this Tet holiday? 🧧", "art": "🔮🚀", "note": "Lý thuyết các cách nói tương lai: will / going to → hiện tại tiếp diễn, hiện tại đơn → tương lai tiếp diễn, tương lai hoàn thành."},
+  {"type": "title", "kicker": "Destination B1 · Unit 5 (1/3)", "title": "Into the Future 🔮", "sub": "Future time · Thứ 3, 22/12", "bubble": "What are you doing this Tet holiday? 🧧", "art": "🔮🚀", "note": "Lý thuyết các cách nói tương lai: will / going to → hiện tại tiếp diễn, hiện tại đơn → tương lai tiếp diễn, tương lai hoàn thành."},
   {"type": "missions"},
   {"type": "section", "n": "1", "title": "will or going to? 🤔", "sub": "Hai cách nói tương lai quen thuộc", "arts": ["🌧️", "📝", "🤝"]},
   {"type": "rule", "title": "will vs going to", "sub": "Quyết định **ngay lúc nói** hay **đã có kế hoạch**?", "rows": [["I've decided. I'm [[going to]] study medicine.", "**kế hoạch**, dự định có từ trước"], ["Look at those clouds! It's [[going to]] rain.", "đoán có **bằng chứng** trước mắt"], ["The phone's ringing. I[[’ll]] get it!", "**quyết định ngay** lúc nói; lời đề nghị"], ["I think you[[’ll]] love this film. / I[[’ll]] call you, I promise.", "**ý kiến** dự đoán (I think, probably); **lời hứa**"]]},

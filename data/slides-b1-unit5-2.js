@@ -1,11 +1,11 @@
-// Slide trình chiếu buổi 17/12 của Nhã. Mở: slides.html?id=b1-unit5-2
+// Slide trình chiếu buổi 24/12 của Nhã. Mở: slides.html?id=b1-unit5-2
 // Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. Mission lấy từ data/missions-nha.js (buổi có id trùng "id").
 window.DECK = {
  "id": "b1-unit5-2",
  "title": "Unit 5 (2/3): Time clauses, prepositions of time and place",
  "student": "nha",
  "slides": [
-  {"type": "title", "kicker": "Destination B1 · Unit 5 (2/3)", "title": "When, Where? ⏰📍", "sub": "Time clauses & prepositions · Thứ 5, 17/12", "bubble": "As soon as we start, you'll see it's easy! 😉", "art": "⏰📍", "note": "Mệnh đề thời gian (when, as soon as, until… + hiện tại) → giới từ chỉ thời gian → giới từ chỉ nơi chốn → 10 câu thử thách."},
+  {"type": "title", "kicker": "Destination B1 · Unit 5 (2/3)", "title": "When, Where? ⏰📍", "sub": "Time clauses & prepositions · Thứ 5, 24/12", "bubble": "Merry Christmas! 🎄 As soon as we start, you'll see it's easy! 😉", "art": "⏰📍", "note": "Mệnh đề thời gian (when, as soon as, until… + hiện tại) → giới từ chỉ thời gian → giới từ chỉ nơi chốn → 10 câu thử thách."},
   {"type": "missions"},
   {"type": "flip", "title": "Warm-up: Which future? 🔮", "sub": "Đọc câu, nói cách dùng, rồi lật thẻ!", "cards": [{"art": "🌧️", "w": "It's going to rain.", "vi": "đoán có bằng chứng"}, {"art": "🤝", "w": "I'll help you.", "vi": "quyết định ngay, lời đề nghị"}, {"art": "🗓️", "w": "I'm meeting Lan at 5.", "vi": "việc đã hẹn"}, {"art": "🚆", "w": "The train leaves at 6.", "vi": "lịch trình"}, {"art": "🏖️", "w": "I'll be swimming.", "vi": "đang diễn ra lúc đó"}, {"art": "🏁", "w": "I'll have finished.", "vi": "xong trước một mốc"}]},
   {"type": "section", "n": "1", "title": "Time clauses ⏰", "sub": "when, as soon as, until, before, after", "arts": ["⏰", "⏳"]},
