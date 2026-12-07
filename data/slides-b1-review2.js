@@ -1,11 +1,11 @@
-// Slide trình chiếu buổi 17/12 của Nhã. Mở: slides.html?id=b1-review2
+// Slide trình chiếu buổi 15/12 của Nhã. Mở: slides.html?id=b1-review2
 // Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. Mission lấy từ data/missions-nha.js (buổi có id trùng "id").
 window.DECK = {
  "id": "b1-review2",
  "title": "Review 2: Units 3 & 4",
  "student": "nha",
  "slides": [
-  {"type": "title", "kicker": "Destination B1 · Review 2", "title": "Review Day 📝", "sub": "Units 3 & 4 · Thứ 5, 17/12", "bubble": "Let's see how much you remember! 💪", "art": "📝🧠", "note": "Ôn nhanh 10 phút → làm bài Review 2 (khoảng 30 phút) → cùng tìm lỗi sai."},
+  {"type": "title", "kicker": "Destination B1 · Review 2", "title": "Review Day 📝", "sub": "Units 3 & 4 · Thứ 3, 15/12", "bubble": "Let's see how much you remember! 💪", "art": "📝🧠", "note": "Ôn nhanh 10 phút → làm bài Review 2 (khoảng 30 phút) → cùng tìm lỗi sai."},
   {"type": "missions"},
   {"type": "section", "n": "1", "title": "Past time ⏳", "sub": "Unit 3 trong 1 phút", "arts": ["⏪", "🔁", "📖"]},
   {"type": "rule", "title": "Past tenses recap ⏳", "sub": "Chọn thì theo **mốc thời gian** trong câu", "rows": [["I [[was cooking]] when he [[rang]].", "**đang làm** + **xen vào**"], ["The film [[had started]] when I arrived.", "**xảy ra trước** → past perfect"], ["She [[had been crying]] for hours.", "**kéo dài trước** → had been + V-ing"], ["We [[used to]] / [[would]] swim there.", "**thói quen** trong quá khứ"]]},

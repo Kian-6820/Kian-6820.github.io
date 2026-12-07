@@ -1,11 +1,11 @@
-// Slide trình chiếu buổi 15/12 của Nhã. Mở: slides.html?id=b1-unit4-3
+// Slide trình chiếu buổi 12/12 (học bù) của Nhã. Mở: slides.html?id=b1-unit4-3
 // Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. Mission lấy từ data/missions-nha.js (buổi có id trùng "id").
 window.DECK = {
  "id": "b1-unit4-3",
  "title": "Unit 4 (3/3): Hobbies, sport and games – ôn tập",
  "student": "nha",
  "slides": [
-  {"type": "title", "kicker": "Destination B1 · Unit 4 (3/3)", "title": "Game On! 🏆", "sub": "Hobbies, sport and games · Thứ 3, 15/12", "bubble": "Ready for the final round, Nhã? 🎾", "art": "🏆⚽🎾", "note": "Buổi ôn tập Unit 4: nhắc từ → từ dễ nhầm → phrasal verbs → collocations, word patterns → word formation → giao bài luyện tập."},
+  {"type": "title", "kicker": "Destination B1 · Unit 4 (3/3)", "title": "Game On! 🏆", "sub": "Hobbies, sport and games · Thứ 7, 12/12", "bubble": "Ready for the final round, Nhã? 🎾", "art": "🏆⚽🎾", "note": "Buổi ôn tập Unit 4: nhắc từ → từ dễ nhầm → phrasal verbs → collocations, word patterns → word formation → giao bài luyện tập."},
   {"type": "missions"},
   {"type": "flip", "title": "Quick Recall 🧠", "sub": "Nói nghĩa tiếng Việt trước, rồi lật thẻ!", "cards": [{"art": "⚽", "w": "pitch", "vi": "sân (bóng đá, rugby)"}, {"art": "🎾", "w": "court", "vi": "sân (tennis, bóng rổ)"}, {"art": "⛸️", "w": "rink", "vi": "sân băng"}, {"art": "🧑‍⚖️", "w": "umpire", "vi": "trọng tài (tennis, cricket)"}, {"art": "🏟️", "w": "spectator", "vi": "khán giả xem trực tiếp"}, {"art": "🤺", "w": "opponent", "vi": "đối thủ"}, {"art": "🏸", "w": "take up", "vi": "bắt đầu (một sở thích)"}, {"art": "⛈️", "w": "put off", "vi": "hoãn lại"}], "mission": "u4-recall", "note": "Nhã nói nghĩa, không nhìn sách. Đúng 6/8 → bấm ✓ Done."},
   {"type": "section", "n": "1", "title": "Words in contrast 🤔", "sub": "Từ dễ nhầm", "arts": ["⚽", "🎾", "⛳", "⛸️"]},
@@ -29,7 +29,7 @@ window.DECK = {
   {"type": "gap", "q": "Our coach is very ___ about football.", "opts": ["knowledge", "knowledgeable", "knowing"], "a": 1, "why": "Sau **very** cần tính từ → knowledgeable."},
   {"type": "gap", "q": "___, it rained all day, so we stayed inside.", "opts": ["Unfortunately", "Unfortunate", "Misfortune"], "a": 0, "why": "Đứng đầu câu, bổ nghĩa cả câu → **trạng từ** Unfortunately."},
   {"type": "link", "mission": "u4-practice", "title": "Practice time 🎯", "sub": "Bài luyện tập Unit 4 · 56 câu. Cần đạt **60%** trở lên.", "href": "quiz.html?id=b1-unit4", "btn": "Start ▶", "art": "🎯", "note": "Có thể làm thử phần A trên lớp, phần còn lại về nhà."},
-  {"type": "hw", "mission": "u4-practice", "title": "Homework 🏠", "sub": "Vào trang chủ → mục Bài về nhà", "items": [{"t": "Unit 4 – Bài luyện tập", "d": "Từ vựng Hobbies, sport and games. Đạt 60% trở lên.", "due": "Thứ 5, 17/12"}, {"t": "Unit 3 – Bài luyện tập", "d": "Nếu chưa nộp: các thì quá khứ, used to, would.", "due": "Thứ 5, 17/12"}], "note": "Bonus Fix It: xem lại bài Unit 4, tự sửa và giải thích ít nhất 3 câu sai."},
+  {"type": "hw", "mission": "u4-practice", "title": "Homework 🏠", "sub": "Vào trang chủ → mục Bài về nhà", "items": [{"t": "Unit 4 – Bài luyện tập", "d": "Từ vựng Hobbies, sport and games. Đạt 60% trở lên.", "due": "Thứ 3, 15/12"}, {"t": "Unit 3 – Bài luyện tập", "d": "Nếu chưa nộp: các thì quá khứ, used to, would.", "due": "Thứ 3, 15/12"}], "note": "Bonus Fix It: xem lại bài Unit 4, tự sửa và giải thích ít nhất 3 câu sai."},
   {"type": "missions", "report": true},
   {"type": "end", "title": "Well played, Nhã! 🏆", "sub": "Next: Review 2 – Units 3 & 4 👋", "art": "🏆🎉"}
  ]

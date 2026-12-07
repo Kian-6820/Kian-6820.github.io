@@ -1,11 +1,11 @@
-// Slide trình chiếu buổi 07/01 của Nhã. Mở: slides.html?id=b1-unit6-3
+// Slide trình chiếu buổi 31/12 của Nhã. Mở: slides.html?id=b1-unit6-3
 // Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. Mission lấy từ data/missions-nha.js (buổi có id trùng "id").
 window.DECK = {
  "id": "b1-unit6-3",
  "title": "Unit 6 (3/3): Ôn tập & bài luyện tập",
  "student": "nha",
  "slides": [
-  {"type": "title", "kicker": "Destination B1 · Unit 6 (3/3)", "title": "Science Wrap-up 🔬", "sub": "Science and technology · Thứ 5, 07/01", "bubble": "Last lesson of Unit 6 – let's finish strong! 💪", "art": "🎆🔬", "note": "Buổi ôn tập Unit 6: nhắc từ → word formation → phrasal verbs → giao bài luyện tập Unit 6 → tổng kết mission."},
+  {"type": "title", "kicker": "Destination B1 · Unit 6 (3/3)", "title": "Goodbye 2026! 🎆", "sub": "Science and technology · Thứ 5, 31/12", "bubble": "Last lesson of the year – let's finish strong! 💪", "art": "🎆🔬", "note": "Buổi cuối năm: nhắc từ → word formation → phrasal verbs → giao bài luyện tập Unit 6 → tổng kết mission tháng 12."},
   {"type": "missions"},
   {"type": "flip", "title": "Tech Recall 🧠", "sub": "Không nhìn sách: nói nghĩa rồi lật thẻ!", "cards": [{"art": "🧪", "w": "experiment", "vi": "thí nghiệm"}, {"art": "🔎", "w": "evidence", "vi": "bằng chứng"}, {"art": "🔬", "w": "equipment", "vi": "thiết bị, dụng cụ"}, {"art": "⌚", "w": "gadget", "vi": "đồ công nghệ nhỏ"}, {"art": "🔧", "w": "carry out", "vi": "tiến hành"}, {"art": "💡", "w": "come up with", "vi": "nghĩ ra"}, {"art": "🤔", "w": "figure out", "vi": "hiểu ra"}, {"art": "💻", "w": "break down", "vi": "hỏng"}], "mission": "u6-recall", "note": "Đúng 6/8 → ✓ Done."},
   {"type": "section", "n": "1", "title": "Word formation 🔤", "sub": "Họ từ của Unit 6", "arts": ["⚙️", "🧑‍🔬", "⚡"]},
@@ -18,8 +18,8 @@ window.DECK = {
   {"type": "gap", "q": "Can you turn ___ the music? I can't hear it.", "opts": ["up", "down", "off"], "a": 0, "why": "Muốn nghe rõ hơn → **turn up** (vặn to)."},
   {"type": "gap", "q": "I can't ___ out how this machine works.", "opts": ["figure", "carry", "come"], "a": 0, "why": "**figure out** = hiểu ra."},
   {"type": "link", "mission": "u6-practice", "title": "Practice time 🎯", "sub": "Bài luyện tập Unit 6 · 35 câu. Cần đạt **60%** trở lên.", "href": "quiz.html?id=b1-unit6", "btn": "Start ▶", "art": "🎯"},
-  {"type": "hw", "mission": "u6-practice", "title": "Homework 🏠", "sub": "Vào trang chủ → mục Bài về nhà", "items": [{"t": "Unit 6 – Bài luyện tập", "d": "Từ vựng Science and technology, phrasal verbs, collocations, word formation. Đạt 60% trở lên. ~20 phút.", "due": "Thứ 3, 12/01"}], "note": "Đạt 60% và nộp trước hết ngày 12/01 → mission tự hoàn thành."},
-  {"type": "missions", "report": true},
-  {"type": "end", "title": "Unit 6 done! 🎉", "sub": "Next: Review 3 – Units 5 & 6 👋", "art": "🎉🔬"}
+  {"type": "hw", "mission": "u6-practice", "title": "Homework 🏠", "sub": "Vào trang chủ → mục Bài về nhà", "items": [{"t": "Unit 6 – Bài luyện tập", "d": "Từ vựng Science and technology, phrasal verbs, collocations, word formation. Đạt 60% trở lên. ~20 phút.", "due": "Thứ 7, 02/01"}], "note": "Đạt 60% và nộp trước hết ngày 02/01 → mission tự hoàn thành."},
+  {"type": "missions", "report": true, "note": "Buổi cuối tháng 12: xem tổng số ⭐ so với Small Gift (17) / Big Gift (22)."},
+  {"type": "end", "title": "Happy New Year, Nhã! 🎆", "sub": "See you in 2027! 👋", "art": "🎆🥳"}
  ]
 };

@@ -1,11 +1,11 @@
-// Slide trình chiếu buổi 31/12 của Nhã. Mở: slides.html?id=b1-unit6
+// Slide trình chiếu buổi 24/12 của Nhã. Mở: slides.html?id=b1-unit6
 // Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. Mission lấy từ data/missions-nha.js (buổi có id trùng "id").
 window.DECK = {
  "id": "b1-unit6",
  "title": "Unit 6 (1/3): Science and technology – từ mới",
  "student": "nha",
  "slides": [
-  {"type": "title", "kicker": "Destination B1 · Unit 6 (1/3)", "title": "Lab Time 🔬", "sub": "Science and technology · Thứ 5, 31/12", "bubble": "Last lesson of 2026! 🎆 Ready to experiment?", "art": "🔬🎆", "note": "Từ mới Unit 6: 6 từ khoa học + 4 từ công nghệ → invent / discover → kiểm tra nhanh → mô tả thiết bị của em."},
+  {"type": "title", "kicker": "Destination B1 · Unit 6 (1/3)", "title": "Lab Time 🔬", "sub": "Science and technology · Thứ 5, 24/12", "bubble": "Merry Christmas, Nhã! 🎄 Ready to experiment?", "art": "🔬🎄", "note": "Từ mới Unit 6: 6 từ khoa học + 4 từ công nghệ → invent / discover → kiểm tra nhanh → mô tả thiết bị của em."},
   {"type": "missions"},
   {"type": "section", "n": "1", "title": "Science 🧪", "sub": "Khoa học", "arts": ["🧪", "💡", "🥼", "🔎"], "note": "Mỗi từ: cho Nhã đoán từ hình → hiện từ, phiên âm → nghĩa, ví dụ. Nhã đọc to câu ví dụ."},
   {"type": "word", "group": "Science", "art": "🧪", "w": "experiment", "pos": "noun", "vi": "thí nghiệm", "ex": "Scientists are carrying out an **experiment** to test the new medicine."},
@@ -24,7 +24,7 @@ window.DECK = {
   {"type": "gap", "q": "We need some new ___ for the science lab.", "opts": ["equipments", "equipment", "an equipment"], "a": 1, "why": "**equipment** không đếm được: không thêm -s, không dùng an."},
   {"type": "flip", "title": "Tech Words check ✅", "sub": "Nói nghĩa tiếng Việt trước, rồi lật thẻ!", "cards": [{"art": "🧪", "w": "experiment", "vi": "thí nghiệm"}, {"art": "📊", "w": "research", "vi": "sự nghiên cứu"}, {"art": "💡", "w": "discovery", "vi": "sự khám phá"}, {"art": "🥼", "w": "laboratory", "vi": "phòng thí nghiệm"}, {"art": "🔎", "w": "evidence", "vi": "bằng chứng"}, {"art": "📱", "w": "device", "vi": "thiết bị"}, {"art": "💾", "w": "software", "vi": "phần mềm"}, {"art": "🔬", "w": "equipment", "vi": "thiết bị, dụng cụ"}], "mission": "u6-words", "note": "Đúng 6/8 → ✓ Done."},
   {"type": "write", "mission": "u6-gadget", "title": "My gadget 📱", "toolsLabel": "New words:", "panels": ["📱", "💻", "🎧"], "tools": ["device", "gadget", "software", "invention", "useful"], "starters": ["The gadget I use every day is…", "I use it to… / It can…", "I think it's a great invention because…"], "note": "4 câu, dùng ít nhất 3 từ mới → ✓ Done."},
-  {"type": "missions", "report": true, "note": "Buổi cuối tháng 12: xem tổng số ⭐ so với Small Gift / Big Gift."},
-  {"type": "end", "title": "Happy New Year, Nhã! 🎆", "sub": "See you in 2027! Next: phrasal verbs & collocations 🔧", "art": "🎆🥳"}
+  {"type": "missions", "report": true},
+  {"type": "end", "title": "Merry Christmas, Nhã! 🎄", "sub": "Next: phrasal verbs & collocations 🔧", "art": "🎄🎁"}
  ]
 };
