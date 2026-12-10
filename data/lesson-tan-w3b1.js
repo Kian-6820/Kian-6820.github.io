@@ -2,7 +2,7 @@ window.LESSON = {
  "id": "tan-w3b1",
  "slides": 1,
  "title": "Buổi 6: Health & the body (Part 1, 2)",
- "desc": "Thứ 5, 17/12 · 19:00–19:40. Các bệnh thường gặp (headache, cough, temperature…), thuốc, hỏi–đáp khi bị ốm (Part 1, 2).",
+ "desc": "Thứ 3, 22/12 · 19:00–19:40. Các bệnh thường gặp (headache, cough, temperature…), thuốc, hỏi–đáp khi bị ốm (Part 1, 2).",
  "blocks": [
   {
    "k": "1. Ôn nhanh",

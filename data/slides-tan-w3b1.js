@@ -6,7 +6,7 @@ window.DECK = {
  "title": "Buổi 6: Health & the body (Part 1, 2)",
  "student": "tan",
  "slides": [
-  {"type": "title", "kicker": "A2 Flyers · Buổi 6", "title": "Doctor Tan", "sub": "Health & the body · Thứ 5, 17/12", "bubble": "What’s the matter? 🩺", "art": "🧑‍⚕️", "note": "Hôm nay: bệnh thường gặp → Part 1 định nghĩa → Part 2 hỏi–đáp → đóng vai bác sĩ."},
+  {"type": "title", "kicker": "A2 Flyers · Buổi 6", "title": "Doctor Tan", "sub": "Health & the body · Thứ 3, 22/12", "bubble": "What’s the matter? 🩺", "art": "🧑‍⚕️", "note": "Hôm nay: bệnh thường gặp → Part 1 định nghĩa → Part 2 hỏi–đáp → đóng vai bác sĩ."},
   {"type": "missions"},
   {"type": "flip", "mission": "w3b1-warmup", "title": "Warm-up: Weather check 🧠", "sub": "Từ của Buổi 5", "cards": [{"art": "⛈️", "w": "storm", "vi": "cơn bão, giông"}, {"art": "🌫️", "w": "fog", "vi": "sương mù"}, {"art": "🧊", "w": "ice", "vi": "băng, nước đá"}, {"art": "🌈", "w": "rainbow", "vi": "cầu vồng"}, {"art": "🌸", "w": "spring", "vi": "mùa xuân"}, {"art": "🍂", "w": "autumn", "vi": "mùa thu"}], "note": "Đúng 5/6 → ✓ Done."},
   {"type": "section", "n": "1", "title": "What’s the matter? 🤒", "sub": "Em bị làm sao?", "arts": ["🤕", "🦷", "😷", "🤒"]},
@@ -31,8 +31,8 @@ window.DECK = {
   {"type": "reply", "title": "Your turn! What do you say? 💬", "q": "You [[should]] go to the dentist.", "opts": ["OK, I will.", "Yes, I did.", "So do I."], "a": 0},
   {"type": "reply", "title": "Your turn! What do you say? 💬", "q": "[[Shall I]] get you some medicine?", "opts": ["Yes, please.", "Yes, I shall.", "I’ve got a cough."], "a": 0},
   {"type": "link", "mission": "w3b1-exit", "title": "Exit ticket 🎟️", "sub": "10 câu · khoảng 5 phút. Làm xong bấm **Nộp bài** nhé!", "href": "quiz.html?id=tan-w3b1-lop", "btn": "Start ▶", "art": "dino"},
-  {"type": "hw", "mission": "w3b1-hw", "title": "Homework 🏠", "sub": "Vào trang chủ → mục Bài về nhà", "items": [{"t": "Bài 6 – Sức khoẻ", "d": "Từ vựng sức khoẻ, hỏi–đáp, viết tin nhắn xin nghỉ ốm. ~15 phút.", "due": "Thứ 3, 22/12"}], "note": "Đạt 7/10 và nộp trước hết ngày 22/12 → mission tự hoàn thành."},
+  {"type": "hw", "mission": "w3b1-hw", "title": "Homework 🏠", "sub": "Vào trang chủ → mục Bài về nhà", "items": [{"t": "Bài 6 – Sức khoẻ", "d": "Từ vựng sức khoẻ, hỏi–đáp, viết tin nhắn xin nghỉ ốm. ~15 phút.", "due": "Thứ 5, 24/12"}], "note": "Đạt 7/10 và nộp trước hết ngày 24/12 → mission tự hoàn thành."},
   {"type": "missions", "report": true},
-  {"type": "end", "title": "Well done, Doctor Tan! 🩺", "sub": "Next time: Review 1 – Mini test 💪", "art": "trophy"}
+  {"type": "end", "title": "Well done, Doctor Tan! 🩺", "sub": "Next time: The world around us 🌍", "art": "trophy"}
  ]
 };

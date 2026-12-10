@@ -6,7 +6,7 @@ window.DECK = {
  "title": "Buổi 4: Jobs & places of work (Part 2)",
  "student": "tan",
  "slides": [
-  {"type": "title", "kicker": "A2 Flyers · Buổi 4", "title": "Job Hunters", "sub": "Jobs & places of work · Thứ 5, 10/12", "bubble": "What do you want to be, Tan? 🤔", "art": "👩‍🚀", "note": "Hôm nay: nghề nghiệp + nơi làm việc → hỏi–đáp Part 2 → viết về nghề mơ ước."},
+  {"type": "title", "kicker": "A2 Flyers · Buổi 4", "title": "Job Hunters", "sub": "Jobs & places of work · Thứ 3, 15/12", "bubble": "What do you want to be, Tan? 🤔", "art": "👩‍🚀", "note": "Hôm nay: nghề nghiệp + nơi làm việc → hỏi–đáp Part 2 → viết về nghề mơ ước."},
   {"type": "missions"},
   {"type": "flip", "mission": "w2b1-warmup", "title": "Warm-up: Do you remember? 🧠", "sub": "Từ của Buổi 3", "cards": [{"art": "🏜️", "w": "desert", "vi": "sa mạc"}, {"art": "🐋🌊", "w": "ocean", "vi": "đại dương"}, {"art": "🦇", "w": "cave", "vi": "hang động"}, {"art": "🌲🌳", "w": "woods", "vi": "khu rừng nhỏ"}, {"art": "🌉", "w": "bridge", "vi": "cây cầu"}, {"art": "🏝️", "w": "island", "vi": "hòn đảo"}], "note": "0–5′. Đúng 5/6 → ✓ Done."},
   {"type": "section", "n": "1", "title": "Jobs 👩‍🚀", "sub": "Nghề nghiệp", "arts": ["🧑‍✈️", "🧑‍🔧", "📸", "👩‍🚀"]},
@@ -33,8 +33,8 @@ window.DECK = {
   {"type": "story", "title": "Meet Anna’s mum 👩‍🔧", "panels": ["👩‍🔧", "🏭", "🚗🔧"], "tools": ["and", "every day", "because"], "lines": ["Anna’s mum is a **mechanic**. She works in a big **garage**.", "~~Every day~~ she **repairs** cars ~~and~~ buses.", "She loves her job ~~because~~ she likes **engines**!"], "note": "Mẫu cho bài viết: 3 câu: nghề gì – làm ở đâu – làm gì – vì sao thích."},
   {"type": "write", "mission": "w2b1-dream", "title": "Your turn: My dream job ✍️", "panels": ["🧑‍✈️👩‍🚀📸", "🏢🛫🏭", "❤️"], "tools": ["and", "because", "but"], "starters": ["I want to be a/an…", "He/She works in/at… and…", "I like this job because…"], "note": "Tan nói, giáo viên gõ (hoặc Tan tự gõ). Đủ 20 từ → mission tự hoàn thành."},
   {"type": "link", "mission": "w2b1-exit", "title": "Exit ticket 🎟️", "sub": "10 câu · khoảng 5 phút. Làm xong bấm **Nộp bài** nhé!", "href": "quiz.html?id=tan-w2b1-lop", "btn": "Start ▶", "art": "dino"},
-  {"type": "hw", "mission": "w2b1-hw", "title": "Homework 🏠", "sub": "Vào trang chủ → mục Bài về nhà", "items": [{"t": "Bài 4 – Nghề nghiệp", "d": "Từ vựng nghề nghiệp, hỏi–đáp, viết về nghề của người thân. ~15 phút.", "due": "Thứ 3, 15/12"}], "note": "Đạt 7/10 và nộp trước hết ngày 15/12 → mission tự hoàn thành."},
+  {"type": "hw", "mission": "w2b1-hw", "title": "Homework 🏠", "sub": "Vào trang chủ → mục Bài về nhà", "items": [{"t": "Bài 4 – Nghề nghiệp", "d": "Từ vựng nghề nghiệp, hỏi–đáp, viết về nghề của người thân. ~15 phút.", "due": "Thứ 5, 17/12"}], "note": "Đạt 7/10 và nộp trước hết ngày 17/12 → mission tự hoàn thành."},
   {"type": "missions", "report": true},
-  {"type": "end", "title": "Great job, Tan! 🎉", "sub": "See you on Tuesday! 👋", "art": "trophy"}
+  {"type": "end", "title": "Great job, Tan! 🎉", "sub": "See you on Thursday! 👋", "art": "trophy"}
  ]
 };

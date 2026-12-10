@@ -2,7 +2,7 @@ window.LESSON = {
  "id": "tan-w2b1",
  "slides": 1,
  "title": "Buổi 4: Jobs & places of work (Part 2)",
- "desc": "Thứ 5, 10/12 · 19:00–19:40. 6 nghề (pilot, mechanic, journalist…), 4 nơi làm việc, hỏi–đáp về nghề nghiệp (Part 2).",
+ "desc": "Thứ 3, 15/12 · 19:00–19:40. 6 nghề (pilot, mechanic, journalist…), 4 nơi làm việc, hỏi–đáp về nghề nghiệp (Part 2).",
  "blocks": [
   {
    "k": "1. Ôn nhanh",
