@@ -186,5 +186,13 @@ window.DICT = {
  "data": {"ipa": "/ˈdeɪtə/"},
  "information": {"ipa": "/ˌɪnfəˈmeɪʃn/", "form": "inform (v) → information (n) → informative (adj)"},
  "digital": {"ipa": "/ˈdɪdʒɪtl/", "form": "digit (n) → digital (adj) → digitally (adv)"},
- "online": {"ipa": "/ˌɒnˈlaɪn/"}
+ "online": {"ipa": "/ˌɒnˈlaɪn/"},
+ "geography": {"ipa": "/dʒiˈɒɡrəfi/"},
+ "history": {"ipa": "/ˈhɪstri/"},
+ "science": {"ipa": "/ˈsaɪəns/"},
+ "language": {"ipa": "/ˈlæŋɡwɪdʒ/"},
+ "subject": {"ipa": "/ˈsʌbdʒɪkt/"},
+ "timetable": {"ipa": "/ˈtaɪmteɪbl/", "form": "time (thời gian) + table (bảng)"},
+ "project": {"ipa": "/ˈprɒdʒekt/"},
+ "university": {"ipa": "/ˌjuːnɪˈvɜːsəti/"}
 };
