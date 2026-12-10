@@ -1,8 +1,8 @@
 window.LESSON = {
  "id": "tan-w5b1",
  "slides": 1,
- "title": "Buổi 9: Future plans: going to, will (Part 6)",
- "desc": "Thứ 5, 31/12 · 19:00–19:40. Going to (kế hoạch) và will (đoán, hứa), điền từ Part 6, viết kế hoạch năm 2027.",
+ "title": "Buổi 8: Future plans: going to, will (Part 6)",
+ "desc": "Thứ 3, 29/12 · 19:00–19:40. Going to (kế hoạch) và will (đoán, hứa), điền từ Part 6, viết kế hoạch năm 2027.",
  "blocks": [
   {
    "k": "1. Ôn nhanh",
@@ -119,7 +119,7 @@ window.LESSON = {
   {
    "k": "4. Kiểm tra cuối giờ",
    "type": "practice",
-   "title": "Buổi 9 – Kiểm tra cuối giờ",
+   "title": "Buổi 8 – Kiểm tra cuối giờ",
    "desc": "5 câu điền từ (Part 6), 5 câu going to / will.",
    "quiz": "tan-w5b1-lop"
   }

@@ -43,12 +43,12 @@ window.MISSIONS = {
    {"id": "w3b2-fix", "icon": "🔍", "title": "Error Hunter", "desc": "Sau bài test: tự tìm và sửa ít nhất 3 câu sai (hoặc giải thích 3 câu đúng).", "where": "class"},
    {"id": "w3b2-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 7 đạt 70% trở lên, nộp đúng hạn (15/12).", "where": "hw", "auto": [{"quiz": "tan-hw7", "pct": 0.7, "by": "2026-12-15"}]}
   ]},
-  {"id": "tan-w2b1", "date": "2026-12-15", "title": "Buổi 4: Jobs & places of work (Part 2)", "missions": [
-   {"id": "w2b1-warmup", "icon": "🧠", "title": "Quick Recall", "desc": "Khởi động: nói đúng ít nhất 5/6 từ của Buổi 3 trước khi lật thẻ.", "where": "class"},
+  {"id": "tan-w2b1", "date": "2026-12-15", "title": "Buổi 4: Jobs & health (Part 1, 2)", "missions": [
    {"id": "w2b1-match", "icon": "👀", "title": "Job Matcher", "desc": "Who works here?: chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
-   {"id": "w2b1-dream", "icon": "✍️", "title": "Dream Job", "desc": "Viết về nghề mơ ước, đủ 20 từ trở lên.", "where": "class", "deck": {"words": 20}},
-   {"id": "w2b1-exit", "icon": "🎟️", "title": "Exit Ticket", "desc": "Kiểm tra cuối giờ đạt 8/10 trở lên.", "where": "class", "auto": [{"quiz": "tan-w2b1-lop", "pct": 0.8, "by": "2026-12-15"}]},
-   {"id": "w2b1-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 4 đạt 70% trở lên, nộp đúng hạn (17/12).", "where": "hw", "auto": [{"quiz": "tan-hw4", "pct": 0.7, "by": "2026-12-17"}]}
+   {"id": "w3b1-define", "icon": "👀", "title": "Definition Detective", "desc": "Part 1 – sức khoẻ: chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
+   {"id": "w3b1-doctor", "icon": "🩺", "title": "Doctor Doctor", "desc": "Đóng vai bác sĩ – bệnh nhân: hỏi và trả lời đủ 4 lượt, không nhìn câu mẫu.", "where": "class"},
+   {"id": "w2b1-exit", "icon": "🎟️", "title": "Exit Ticket", "desc": "Hai bài kiểm tra cuối giờ (Jobs và Health) đều đạt 8/10 trở lên.", "where": "class", "auto": [{"quiz": "tan-w2b1-lop", "pct": 0.8, "by": "2026-12-15"}, {"quiz": "tan-w3b1-lop", "pct": 0.8, "by": "2026-12-15"}]},
+   {"id": "w2b1-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 4 và Bài 6 đều đạt 70% trở lên, nộp đúng hạn (17/12 và 22/12).", "where": "hw", "auto": [{"quiz": "tan-hw4", "pct": 0.7, "by": "2026-12-17"}, {"quiz": "tan-hw6", "pct": 0.7, "by": "2026-12-22"}]}
   ]},
   {"id": "tan-w2b2", "date": "2026-12-17", "title": "Buổi 5: Weather & seasons (Part 6, 7)", "missions": [
    {"id": "w2b2-warmup", "icon": "🧠", "title": "Job Recall", "desc": "Khởi động: nói đúng ít nhất 5/6 nghề của Buổi 4.", "where": "class"},
@@ -57,33 +57,26 @@ window.MISSIONS = {
    {"id": "w2b2-exit", "icon": "🎟️", "title": "Exit Ticket", "desc": "Kiểm tra cuối giờ đạt 8/10 trở lên.", "where": "class", "auto": [{"quiz": "tan-w2b2-lop", "pct": 0.8, "by": "2026-12-17"}]},
    {"id": "w2b2-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 5 đạt 70% trở lên, nộp đúng hạn (22/12).", "where": "hw", "auto": [{"quiz": "tan-hw5", "pct": 0.7, "by": "2026-12-22"}]}
   ]},
-  {"id": "tan-w3b1", "date": "2026-12-22", "title": "Buổi 6: Health & the body (Part 1, 2)", "missions": [
-   {"id": "w3b1-warmup", "icon": "🧠", "title": "Weather Check", "desc": "Khởi động: nói đúng ít nhất 5/6 từ thời tiết của Buổi 5.", "where": "class"},
-   {"id": "w3b1-define", "icon": "👀", "title": "Definition Detective", "desc": "Part 1: chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
-   {"id": "w3b1-doctor", "icon": "🩺", "title": "Doctor Doctor", "desc": "Đóng vai bác sĩ – bệnh nhân: hỏi và trả lời đủ 4 lượt, không nhìn câu mẫu.", "where": "class"},
-   {"id": "w3b1-exit", "icon": "🎟️", "title": "Exit Ticket", "desc": "Kiểm tra cuối giờ đạt 8/10 trở lên.", "where": "class", "auto": [{"quiz": "tan-w3b1-lop", "pct": 0.8, "by": "2026-12-22"}]},
-   {"id": "w3b1-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 6 đạt 70% trở lên, nộp đúng hạn (24/12).", "where": "hw", "auto": [{"quiz": "tan-hw6", "pct": 0.7, "by": "2026-12-24"}]}
-  ]},
-  {"id": "tan-w4b1", "date": "2026-12-24", "title": "Buổi 7: The world around us (Part 3, 4)", "missions": [
-   {"id": "w4b1-warmup", "icon": "🧠", "title": "Health Check", "desc": "Khởi động: nói đúng ít nhất 5/6 từ sức khoẻ của Buổi 6.", "where": "class"},
+  {"id": "tan-w4b1", "date": "2026-12-22", "title": "Buổi 6: The world around us (Part 3, 4)", "missions": [
+   {"id": "w4b1-warmup", "icon": "🧠", "title": "Health Check", "desc": "Khởi động: nói đúng ít nhất 5/6 từ sức khoẻ của Buổi 4.", "where": "class"},
    {"id": "w4b1-reader", "icon": "📖", "title": "Super Reader", "desc": "Part 4 – The Moon: chọn đúng ngay lần đầu ít nhất 4/5 chỗ trống.", "where": "class", "deck": {"firstTry": 4}},
    {"id": "w4b1-chat", "icon": "💬", "title": "Chat Champ", "desc": "Part 3 – nói chuyện với Anna: chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
-   {"id": "w4b1-exit", "icon": "🎟️", "title": "Exit Ticket", "desc": "Kiểm tra cuối giờ đạt 8/10 trở lên.", "where": "class", "auto": [{"quiz": "tan-w4b1-lop", "pct": 0.8, "by": "2026-12-24"}]},
-   {"id": "w4b1-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 8 đạt 70% trở lên, nộp đúng hạn (29/12).", "where": "hw", "auto": [{"quiz": "tan-hw8", "pct": 0.7, "by": "2026-12-29"}]}
+   {"id": "w4b1-exit", "icon": "🎟️", "title": "Exit Ticket", "desc": "Kiểm tra cuối giờ đạt 8/10 trở lên.", "where": "class", "auto": [{"quiz": "tan-w4b1-lop", "pct": 0.8, "by": "2026-12-22"}]},
+   {"id": "w4b1-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 8 đạt 70% trở lên, nộp đúng hạn (24/12).", "where": "hw", "auto": [{"quiz": "tan-hw8", "pct": 0.7, "by": "2026-12-24"}]}
   ]},
-  {"id": "tan-w4b2", "date": "2026-12-29", "title": "Buổi 8: Food & materials (Part 5)", "missions": [
-   {"id": "w4b2-warmup", "icon": "🧠", "title": "Space Recall", "desc": "Khởi động: nói đúng ít nhất 5/6 từ vũ trụ của Buổi 7.", "where": "class"},
+  {"id": "tan-w4b2", "date": "2026-12-24", "title": "Buổi 7: Food & materials (Part 5)", "missions": [
+   {"id": "w4b2-warmup", "icon": "🧠", "title": "Space Recall", "desc": "Khởi động: nói đúng ít nhất 5/6 từ vũ trụ của Buổi 6.", "where": "class"},
    {"id": "w4b2-made", "icon": "👀", "title": "Made Of…", "desc": "What is it?: chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
    {"id": "w4b2-story", "icon": "📖", "title": "Story Detective", "desc": "Part 5: trả lời đúng ít nhất 4/5 câu về truyện, mỗi câu 1–4 từ.", "where": "class"},
-   {"id": "w4b2-exit", "icon": "🎟️", "title": "Exit Ticket", "desc": "Kiểm tra cuối giờ đạt 8/10 trở lên.", "where": "class", "auto": [{"quiz": "tan-w4b2-lop", "pct": 0.8, "by": "2026-12-29"}]},
-   {"id": "w4b2-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 9 đạt 70% trở lên, nộp đúng hạn (31/12).", "where": "hw", "auto": [{"quiz": "tan-hw9", "pct": 0.7, "by": "2026-12-31"}]}
+   {"id": "w4b2-exit", "icon": "🎟️", "title": "Exit Ticket", "desc": "Kiểm tra cuối giờ đạt 8/10 trở lên.", "where": "class", "auto": [{"quiz": "tan-w4b2-lop", "pct": 0.8, "by": "2026-12-24"}]},
+   {"id": "w4b2-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 9 đạt 70% trở lên, nộp đúng hạn (29/12).", "where": "hw", "auto": [{"quiz": "tan-hw9", "pct": 0.7, "by": "2026-12-29"}]}
   ]},
-  {"id": "tan-w5b1", "date": "2026-12-31", "title": "Buổi 9: Future plans: going to, will (Part 6)", "missions": [
-   {"id": "w5b1-warmup", "icon": "🧠", "title": "Kitchen Recall", "desc": "Khởi động: nói đúng ít nhất 5/6 từ của Buổi 8.", "where": "class"},
+  {"id": "tan-w5b1", "date": "2026-12-29", "title": "Buổi 8: Future plans: going to, will (Part 6)", "missions": [
+   {"id": "w5b1-warmup", "icon": "🧠", "title": "Kitchen Recall", "desc": "Khởi động: nói đúng ít nhất 5/6 từ của Buổi 7.", "where": "class"},
    {"id": "w5b1-gap", "icon": "🧩", "title": "Future Gap", "desc": "Fill the gap: chọn đúng ngay lần đầu ít nhất 4/5 câu.", "where": "class", "deck": {"firstTry": 4}},
    {"id": "w5b1-plans", "icon": "✍️", "title": "My 2027 Plans", "desc": "Viết kế hoạch năm 2027 với going to / will, đủ 20 từ trở lên.", "where": "class", "deck": {"words": 20}},
-   {"id": "w5b1-exit", "icon": "🎟️", "title": "Exit Ticket", "desc": "Kiểm tra cuối giờ đạt 8/10 trở lên.", "where": "class", "auto": [{"quiz": "tan-w5b1-lop", "pct": 0.8, "by": "2026-12-31"}]},
-   {"id": "w5b1-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 10 đạt 70% trở lên, nộp đúng hạn (05/01).", "where": "hw", "auto": [{"quiz": "tan-hw10", "pct": 0.7, "by": "2027-01-05"}]}
+   {"id": "w5b1-exit", "icon": "🎟️", "title": "Exit Ticket", "desc": "Kiểm tra cuối giờ đạt 8/10 trở lên.", "where": "class", "auto": [{"quiz": "tan-w5b1-lop", "pct": 0.8, "by": "2026-12-29"}]},
+   {"id": "w5b1-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 10 đạt 70% trở lên, nộp đúng hạn (31/12).", "where": "hw", "auto": [{"quiz": "tan-hw10", "pct": 0.7, "by": "2026-12-31"}]}
   ]}
  ]
 };

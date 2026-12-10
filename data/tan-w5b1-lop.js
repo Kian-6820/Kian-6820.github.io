@@ -1,6 +1,6 @@
 window.QUIZ = {
  "id": "tan-w5b1-lop",
- "title": "Buổi 9 – Kiểm tra cuối giờ",
+ "title": "Buổi 8 – Kiểm tra cuối giờ",
  "desc": "5 câu điền từ (Part 6), 5 câu going to / will.",
  "sections": [
   {

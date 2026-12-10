@@ -1,8 +1,8 @@
 window.LESSON = {
  "id": "tan-w2b1",
  "slides": 1,
- "title": "Buổi 4: Jobs & places of work (Part 2)",
- "desc": "Thứ 3, 15/12 · 19:00–19:40. 6 nghề (pilot, mechanic, journalist…), 4 nơi làm việc, hỏi–đáp về nghề nghiệp (Part 2).",
+ "title": "Buổi 4 (phần 1): Jobs & places of work (Part 2)",
+ "desc": "Thứ 3, 15/12 · 19:00–19:40. Buổi gộp hai chủ đề, phần 2 là bài Health & the body. 6 nghề (pilot, mechanic, journalist…), 4 nơi làm việc, hỏi–đáp về nghề nghiệp (Part 2).",
  "blocks": [
   {
    "k": "1. Ôn nhanh",
@@ -160,7 +160,7 @@ window.LESSON = {
   {
    "k": "5. Kiểm tra cuối giờ",
    "type": "practice",
-   "title": "Buổi 4 – Kiểm tra cuối giờ",
+   "title": "Buổi 4 – Kiểm tra cuối giờ (Jobs)",
    "desc": "6 từ nghề nghiệp, nơi làm việc; 4 hỏi–đáp.",
    "quiz": "tan-w2b1-lop"
   }

@@ -1,6 +1,6 @@
 window.QUIZ = {
  "id": "tan-w4b2-lop",
- "title": "Buổi 8 – Kiểm tra cuối giờ",
+ "title": "Buổi 7 – Kiểm tra cuối giờ",
  "desc": "5 từ vựng đồ ăn, chất liệu; 5 câu điền từ.",
  "sections": [
   {
