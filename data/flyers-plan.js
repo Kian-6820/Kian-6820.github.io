@@ -22,7 +22,7 @@ window.PLAN_flyers = {
   {"k": "Buổi 6", "type": "Skills", "title": "The world around us (Part 3, 4)", "id": "tan-w4b1"},
   {"k": "Buổi 7", "type": "Vocabulary", "title": "Food & materials (Part 5)", "id": "tan-w4b2"},
   {"k": "Buổi 8", "type": "Skills", "title": "Future plans: going to, will (Part 6)", "id": "tan-w5b1"},
-  {"k": "Buổi 9", "type": "Vocabulary", "title": "School & subjects (Part 2, 7)", "id": ""},
+  {"k": "Buổi 9", "type": "Vocabulary", "title": "School & subjects (Part 2, 7)", "id": "tan-w5b2"},
   {"k": "Buổi 10", "type": "Vocabulary", "title": "Sports & leisure (Part 1, 4)", "id": ""},
   {"k": "Review 2", "type": "Review", "title": "Mini test: Parts 3–7", "id": ""},
   {"k": "Buổi 11", "type": "Skills", "title": "Places & directions (Speaking)", "id": ""},

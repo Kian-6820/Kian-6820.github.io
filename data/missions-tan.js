@@ -77,6 +77,13 @@ window.MISSIONS = {
    {"id": "w5b1-plans", "icon": "✍️", "title": "My 2027 Plans", "desc": "Viết kế hoạch năm 2027 với going to / will, đủ 20 từ trở lên.", "where": "class", "deck": {"words": 20}},
    {"id": "w5b1-exit", "icon": "🎟️", "title": "Exit Ticket", "desc": "Kiểm tra cuối giờ đạt 8/10 trở lên.", "where": "class", "auto": [{"quiz": "tan-w5b1-lop", "pct": 0.8, "by": "2026-12-29"}]},
    {"id": "w5b1-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 10 đạt 70% trở lên, nộp đúng hạn (31/12).", "where": "hw", "auto": [{"quiz": "tan-hw10", "pct": 0.7, "by": "2026-12-31"}]}
+  ]},
+  {"id": "tan-w5b2", "date": "2026-12-31", "title": "Buổi 9: School & subjects (Part 2, 7)", "missions": [
+   {"id": "w5b2-warmup", "icon": "🧠", "title": "New Year Recall", "desc": "Khởi động: nói đúng ít nhất 4/5 từ của Buổi 8.", "where": "class"},
+   {"id": "w5b2-match", "icon": "👀", "title": "Subject Spotter", "desc": "Which subject?: chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
+   {"id": "w5b2-story", "icon": "✍️", "title": "My School Day", "desc": "Viết về một ngày ở trường, đủ 20 từ trở lên.", "where": "class", "deck": {"words": 20}},
+   {"id": "w5b2-exit", "icon": "🎟️", "title": "Exit Ticket", "desc": "Kiểm tra cuối giờ đạt 8/10 trở lên.", "where": "class", "auto": [{"quiz": "tan-w5b2-lop", "pct": 0.8, "by": "2026-12-31"}]},
+   {"id": "w5b2-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 11 đạt 70% trở lên, nộp đúng hạn (05/01).", "where": "hw", "auto": [{"quiz": "tan-hw11", "pct": 0.7, "by": "2027-01-05"}]}
   ]}
  ]
 };
