@@ -6,9 +6,9 @@ window.DECK = {
  "title": "Review 1: Mini test (Parts 1, 2, 6)",
  "student": "tan",
  "slides": [
-  {"type": "title", "kicker": "A2 Flyers · Review 1", "title": "Mini Test Day", "sub": "Parts 1, 2, 6 · Thứ 3, 22/12", "bubble": "You can do it, Tan! 💪", "art": "trophy", "note": "Buổi ôn: khởi động → nhắc 3 mẹo → mini test 15 câu (~15′) → chữa lỗi."},
+  {"type": "title", "kicker": "A2 Flyers · Review 1", "title": "Mini Test Day", "sub": "Parts 1, 2, 6 · Thứ 5, 10/12", "bubble": "You can do it, Tan! 💪", "art": "trophy", "note": "Buổi ôn: khởi động → nhắc 3 mẹo → mini test 15 câu (~15′) → chữa lỗi."},
   {"type": "missions"},
-  {"type": "flip", "mission": "w3b2-recall", "title": "December words 🧠", "sub": "Một từ của mỗi buổi", "cards": [{"art": "tyre", "w": "tyre", "vi": "lốp xe"}, {"art": "dictionary", "w": "dictionary", "vi": "từ điển"}, {"art": "🏜️", "w": "desert", "vi": "sa mạc"}, {"art": "📰", "w": "journalist", "vi": "nhà báo"}, {"art": "🌈", "w": "rainbow", "vi": "cầu vồng"}, {"art": "💊", "w": "medicine", "vi": "thuốc"}], "note": "Đúng 5/6 → ✓ Done."},
+  {"type": "flip", "mission": "w3b2-recall", "title": "Do you remember? 🧠", "sub": "Từ của Buổi 2 và Buổi 3", "cards": [{"art": "tyre", "w": "tyre", "vi": "lốp xe"}, {"art": "dictionary", "w": "dictionary", "vi": "từ điển"}, {"art": "🏜️", "w": "desert", "vi": "sa mạc"}, {"art": "motorway", "w": "motorway", "vi": "đường cao tốc"}, {"art": "engine", "w": "engine", "vi": "động cơ"}, {"art": "🦇", "w": "cave", "vi": "hang động"}], "note": "Đúng 5/6 → ✓ Done."},
   {"type": "section", "n": "1", "title": "Remember the tricks 💡", "sub": "3 bí kíp cho 3 phần thi", "arts": ["📚", "💬", "✏️"]},
   {"type": "rule", "mission": "w3b2-strategy", "title": "Three tricks 💡", "say": "none", "sub": "Tan nói lại mẹo trước khi bấm hiện", "rows": [["Part 1: [[Read the definition]]", "Tìm **dấu hiệu**: ==flies a plane== → pilot"], ["Part 2: [[Look at the FIRST word]]", "**Did…?** → Yes, I did. **Have you got…?** → Yes, I have."], ["Part 6: [[ONE word only]]", "Nhìn **trước và sau** chỗ trống. **Không bỏ trống!**"]], "note": "Tan tự nói được mẹo của cả 3 phần → ✓ Done (Strategy Star)."},
   {"type": "pick", "q": "This person **looks after your teeth**.", "a": 1, "opts": [{"art": "waiter", "w": "waiter"}, {"art": "dentist", "w": "dentist"}, {"art": "🧑‍✈️", "w": "pilot"}], "group": "Quiz time"},
@@ -17,8 +17,8 @@ window.DECK = {
   {"type": "link", "mission": "w3b2-test", "title": "Mini test 📝", "sub": "15 câu · khoảng 15 phút · Part 1, 2, 6. Đọc kỹ, **không bỏ trống**, rồi bấm **Nộp bài**!", "href": "quiz.html?id=tan-w3b2-lop", "btn": "Start ▶", "art": "✏️📒", "note": "Đạt 11/15 → mission tự hoàn thành (sau khi nộp khoảng 15 giây)."},
   {"type": "section", "n": "2", "title": "Error hunter 🔍", "sub": "Cùng chữa bài", "arts": ["🔍", "✅"]},
   {"type": "rule", "mission": "w3b2-fix", "title": "Spot the mistake! 🔍", "say": "b", "sub": "Câu bên trái sai ở đâu?", "rows": [["I like [[swim]].", "I like **swimming**."], ["Did you go? – Yes, I [[have]].", "Yes, I **did**."], ["He has [[be]] a pilot for ten years.", "He has **been** a pilot."], ["It is very [[fog]] today.", "It is very **foggy**."]], "note": "Sau đó mở bài test đã nộp, Tan tự tìm và sửa câu sai. Đủ 3 câu → ✓ Done."},
-  {"type": "hw", "mission": "w3b2-hw", "title": "Homework 🏠", "sub": "Vào trang chủ → mục Bài về nhà", "items": [{"t": "Bài 7 – Sửa lỗi sai", "d": "Chọn câu đúng, điền từ Part 6 – các lỗi hay gặp trong mini test. ~10 phút.", "due": "Thứ 5, 24/12"}], "note": "Đạt 7/10 và nộp trước hết ngày 24/12 → mission tự hoàn thành."},
+  {"type": "hw", "mission": "w3b2-hw", "title": "Homework 🏠", "sub": "Vào trang chủ → mục Bài về nhà", "items": [{"t": "Bài 7 – Sửa lỗi sai", "d": "Chọn câu đúng, điền từ Part 6 – các lỗi hay gặp trong mini test. ~10 phút.", "due": "Thứ 3, 15/12"}], "note": "Đạt 7/10 và nộp trước hết ngày 15/12 → mission tự hoàn thành."},
   {"type": "missions", "report": true},
-  {"type": "end", "title": "Merry Christmas, Tan! 🎄", "sub": "See you on Thursday! 👋", "art": "🎄"}
+  {"type": "end", "title": "Great job, Tan! 🌟", "sub": "Next time: Jobs & places of work 👷", "art": "trophy"}
  ]
 };

@@ -2,7 +2,7 @@ window.LESSON = {
  "id": "tan-w2b2",
  "slides": 1,
  "title": "Buổi 5: Weather & seasons (Part 6, 7)",
- "desc": "Thứ 3, 15/12 · 19:00–19:40. Từ vựng thời tiết, 4 mùa, điền từ Part 6 và kể chuyện theo tranh Part 7.",
+ "desc": "Thứ 5, 17/12 · 19:00–19:40. Từ vựng thời tiết, 4 mùa, điền từ Part 6 và kể chuyện theo tranh Part 7.",
  "blocks": [
   {
    "k": "1. Ôn nhanh",

@@ -16,10 +16,10 @@ window.PLAN_flyers = {
  "sessions": [
   {"k": "Buổi 2", "type": "Vocabulary", "title": "Words & short answers (Part 1, 2)", "id": "tan-w1b1"},
   {"k": "Buổi 3", "type": "Skills", "title": "Small words (Part 6)", "id": "tan-w1b2"},
+  {"k": "Review 1", "type": "Review", "title": "Mini test: Parts 1, 2, 6", "id": "tan-w3b2"},
   {"k": "Buổi 4", "type": "Vocabulary", "title": "Jobs & places of work (Part 2)", "id": "tan-w2b1"},
   {"k": "Buổi 5", "type": "Skills", "title": "Weather & seasons (Part 6, 7)", "id": "tan-w2b2"},
   {"k": "Buổi 6", "type": "Vocabulary", "title": "Health & the body (Part 1, 2)", "id": "tan-w3b1"},
-  {"k": "Review 1", "type": "Review", "title": "Mini test: Parts 1, 2, 6", "id": "tan-w3b2"},
   {"k": "Buổi 7", "type": "Skills", "title": "The world around us (Part 3, 4)", "id": "tan-w4b1"},
   {"k": "Buổi 8", "type": "Vocabulary", "title": "Food & materials (Part 5)", "id": "tan-w4b2"},
   {"k": "Buổi 9", "type": "Skills", "title": "Future plans: going to, will (Part 6)", "id": "tan-w5b1"},
