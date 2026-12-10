@@ -3,7 +3,7 @@
 window.SITE = {
   // Số phiên bản: mỗi lần sửa/thêm bài trong thư mục data/, tăng số này lên 1 (ví dụ '2', '3'…)
   // để máy học sinh tải bản mới thay vì dùng bản cũ đã lưu.
-  version: '41',
+  version: '42',
 
   // Link Google Sheet để lưu bảng điểm tự động (xem apps-script/HUONG-DAN.md).
   // Dán URL ứng dụng web dạng 'https://script.google.com/macros/s/.../exec'. Để trống '' = học sinh gửi mã kết quả như cũ.
@@ -13,9 +13,10 @@ window.SITE = {
   title: 'Cùng học Tiếng Anh với Kian nhé',
   subtitle: 'Chọn một đề bài phù hợp và bắt đầu ngay.',
 
-  // Giao diện mặc định khi học sinh mở trang lần đầu: 'auto' (theo thiết bị, máy bật chế độ tối sẽ ra nền tối), 'pastel' hoặc 'neon'.
+  // Giao diện mặc định khi học sinh mở trang lần đầu: 'kem' (tông kem giống trang chủ và trang phụ huynh),
+  // 'auto' (theo thiết bị, máy bật chế độ tối sẽ ra nền tối), 'pastel' hoặc 'neon'.
   // Học sinh có thể tự đổi bằng nút 🎨 ở góc phải dưới, và lựa chọn được nhớ trên thiết bị của em đó.
-  mode: 'pastel',
+  mode: 'kem',
 
   // Bảng tin ở cột trái trang chủ. Mỗi tin một dòng { date: 'ngày', text: 'nội dung' } (date có thể bỏ trống).
   // Tin mới nhất nên để trên cùng. Để news: [] nếu không muốn hiện bảng tin.

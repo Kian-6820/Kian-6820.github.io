@@ -2,15 +2,17 @@
 (function () {
   var S = window.SITE || {}, B = S.background || {}, H = S.hero || {}, d = document, r = d.documentElement;
   var url = function (u) { return 'url("' + String(u).replace(/["\\\n\r]/g, '') + '")'; };
-  var hex = /^#[0-9a-f]{6}$/i, KEY = 'site-mode', DEFOV = 'rgba(20,60,170,.78),rgba(47,107,255,.3)';
+  var hex = /^#[0-9a-f]{6}$/i, KEY = 'site-mode-v2', DEFOV = 'rgba(20,60,170,.78),rgba(47,107,255,.3)';
   var PAL = {
+    // Kem: cùng tông với trang chủ và trang phụ huynh (nền kem, xanh rêu, điểm nhấn cam)
+    kem: { bg: '#ece3d5', card: '#f8f3eb', tx: '#2b2a33', mut: '#5c5767', pri: '#2f6b5e', pri2: '#2f6b5e', pt: '#fbf6ef', ok: '#2f7d4f', okb: '#e2f1e6', bad: '#c0392b', badb: '#fbe3de', bd: '#e6dccd', soft: '#ede4d7', sh: '0 1px 2px rgba(60,40,20,.05),0 10px 26px -14px rgba(60,40,20,.25)', hero: 'linear-gradient(135deg,#2f6b5e,#4f9483 55%,#e8a56b)', ov: 'rgba(47,107,94,.82),rgba(224,106,27,.4)', bar: 'linear-gradient(90deg,#2f6b5e,#e06a1b)' },
     pastel: { bg: '#fbf7ff', card: '#ffffff', tx: '#3a3256', mut: '#7a7296', pri: '#a78bfa', pri2: '#7c3aed', pt: '#ffffff', ok: '#238a5c', okb: '#e2f7ec', bad: '#d0436a', badb: '#ffe7ee', bd: '#e7defa', soft: '#f1eaff', sh: '0 6px 20px rgba(167,139,250,.18)', hero: 'linear-gradient(135deg,#a78bfa,#f9a8d4 65%,#fcd34d)', ov: 'rgba(139,92,246,.6),rgba(249,168,212,.15)', bar: 'linear-gradient(90deg,#a78bfa,#f9a8d4)' },
     neon: { bg: '#f6fbff', card: '#ffffff', tx: '#1f2340', mut: '#6a7090', pri: '#ff2fa3', pri2: '#7a3cff', pt: '#ffffff', ok: '#00916e', okb: '#dcfff4', bad: '#e11d48', badb: '#ffe4ec', bd: '#d7e9ff', soft: '#e9f6ff', sh: '0 6px 22px rgba(122,60,255,.18)', hero: 'linear-gradient(135deg,#7a3cff,#ff2fa3 60%,#18d6ff)', ov: 'rgba(90,30,200,.6),rgba(255,47,163,.2)', bar: 'linear-gradient(90deg,#ff2fa3,#18d6ff)' }
   };
-  var MODES = [['auto', '💻', 'Theo thiết bị'], ['pastel', '🌸', 'Pastel'], ['neon', '⚡', 'Neon']];
+  var MODES = [['kem', '☕', 'Kem'], ['auto', '💻', 'Theo thiết bị'], ['pastel', '🌸', 'Pastel'], ['neon', '⚡', 'Neon']];
   var valid = function (m) { return MODES.some(function (x) { return x[0] === m; }); };
   var saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
-  var mode = valid(saved) ? saved : (valid(S.mode) ? S.mode : 'pastel');
+  var mode = valid(saved) ? saved : (valid(S.mode) ? S.mode : 'kem');
   var pos = /^[a-z0-9% .-]{1,30}$/i.test(H.position || '') ? H.position : 'center';
 
   // Phần cố định: ảnh nền, bố cục banner, nút đổi giao diện
@@ -33,6 +35,23 @@
     '.tm-menu[hidden]{display:none}.tm-menu button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:transparent;border-radius:10px;padding:9px 12px;box-shadow:none}' +
     '.tm-menu button:hover{background:var(--soft)}.tm-menu button.on{background:var(--soft);color:var(--pri2);font-weight:800}.tm-menu button.on:after{content:"✓";margin-left:auto}';
   var st = d.createElement('style'); st.textContent = css; d.head.appendChild(st);
+  // Font của chế độ Kem (giống trang chủ): Bricolage Grotesque cho tiêu đề, Lexend cho chữ
+  var fl = d.createElement('link'); fl.rel = 'stylesheet';
+  fl.href = 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Lexend:wght@400;500;600;700&display=swap';
+  d.head.appendChild(fl);
+
+  // Chế độ Kem: font, thẻ bo tròn bóng mềm, nút xanh rêu (giống trang phụ huynh)
+  var HEAD = '"Bricolage Grotesque","Avenir Next",system-ui,sans-serif', BODY = 'Lexend,"Avenir Next",system-ui,sans-serif';
+  var KEM = 'html,body{font-family:' + BODY + '}h1,h2,h3,.hero h1{font-family:' + HEAD + ';letter-spacing:-.02em}' +
+    '.card{border-color:transparent;border-radius:22px}button{border-radius:999px}button.pri{background:var(--pri);color:var(--pt)}' +
+    '.tabs button.on{background:var(--pri);border-color:var(--pri)}' +
+    // Nền kem trơn thay cho ảnh nền nhân vật; màu phần trống của banner theo tông kem
+    'body::before{background:var(--bg)!important}:root{--hero-fill:#3f7d6c!important}';
+
+  // Chế độ Kem: màu từng lớp lấy từ k1/k2 trong data/catalog.js (thay cho c1/c2) ngay khi danh mục được nạp
+  var cat;
+  function recolor(c) { if (mode !== 'kem' || !c || !c.groups) return; c.groups.forEach(function (g) { if (hex.test(g.k1 || '')) { g.c1 = g.k1; g.c2 = hex.test(g.k2 || '') ? g.k2 : g.k1; } }); }
+  try { Object.defineProperty(window, 'CATALOG', { configurable: true, get: function () { return cat; }, set: function (v) { cat = v; recolor(v); } }); } catch (e) {}
 
   // Phần đổi theo chế độ màu
   var dyn = d.createElement('style'); d.head.appendChild(dyn);
@@ -50,6 +69,7 @@
       var v = '';
       for (var k in P) if (!/^(hero|ov|bar)$/.test(k)) v += '--' + k + ':' + P[k] + ';';
       x += ':root{' + v + '}.bar i{background:' + P.bar + '}.hero h1,.hero p{text-shadow:0 2px 8px rgba(0,0,0,.25)}';
+      if (m === 'kem') x += KEM;
     }
     if (H.image) x += '.hero{background:linear-gradient(135deg,' + (P ? P.ov : DEFOV) + '),' + url(H.image) + ' ' + pos + '/cover!important}';
     else if (P) x += '.hero{background:' + P.hero + '}';
@@ -69,7 +89,7 @@
     d.body.appendChild(w);
     var menu = w.querySelector('.tm-menu');
     w.querySelector('.tm-btn').onclick = function (e) { e.stopPropagation(); menu.hidden = !menu.hidden; };
-    menu.querySelectorAll('button').forEach(function (b) { b.onclick = function () { apply(b.dataset.m); menu.hidden = true; }; });
+    menu.querySelectorAll('button').forEach(function (b) { b.onclick = function () { var was = mode; apply(b.dataset.m); menu.hidden = true; if ((was === 'kem') !== (b.dataset.m === 'kem') && cat) location.reload(); }; });
     d.addEventListener('click', function (e) { if (!w.contains(e.target)) menu.hidden = true; });
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape') menu.hidden = true; });
     apply(mode);

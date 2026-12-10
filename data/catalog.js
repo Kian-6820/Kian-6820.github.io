@@ -4,7 +4,7 @@
 //
 // students: học sinh. id = mã (dùng trong link riêng hocsinh.html#hs=<id>), g = thư mục của học sinh.
 // groups: thư mục. who = tiêu đề lớn, name = trình độ, days = thứ có buổi học (0 = Chủ nhật, 2 = Thứ 3, 4 = Thứ 5…), time = giờ học,
-//   c1/c2 = hai màu chủ đạo (#rrggbb), stickers = emoji trang trí, links = link ở đầu thư mục, open = mở sẵn lần đầu.
+//   c1/c2 = hai màu chủ đạo (#rrggbb), k1/k2 = hai màu dùng ở giao diện Kem (mặc định), stickers = emoji trang trí, links = link ở đầu thư mục, open = mở sẵn lần đầu.
 //   Từ chạy trên dải chữ ở trang chủ: xem data/words.js.
 // secs: thứ tự và biểu tượng các nhóm bài.
 // list: các bài. g = thư mục, sec = nhóm bài, lesson: 1 = trang bài giảng, hide: true = ẩn khỏi trang chủ.
@@ -19,8 +19,8 @@ window.CATALOG = {
   {"id": "tan", "name": "Tan", "g": "flyers"}
  ],
  "groups": [
-  {"id": "b1", "who": "Dành cho Nhã", "icon": "🌷", "name": "B1+ Upper-Intermediate", "days": [2, 4], "time": "18:15–19:00", "c1": "#d45d8c", "c2": "#8b5cf6", "stickers": ["🌸", "☕", "📖", "✨", "🌙"], "desc": "Ngữ pháp và từ vựng theo từng Unit, kèm bài Review sau mỗi 2 Unit. Mỗi ngày một chút nhé ☕", "open": true, "links": [["schedule.html?g=b1", "📅 Lộ trình học"], ["missions.html?hs=nha", "🚀 Mission"]]},
-  {"id": "flyers", "who": "Dành cho Tan", "icon": "🦖", "name": "A2 Flyers", "days": [2, 4], "time": "19:00–19:40", "c1": "#0ea5e9", "c2": "#16a34a", "stickers": ["🚀", "⚽", "⭐", "🦕", "🎈"], "desc": "Từ vựng và kỹ năng làm đề Flyers theo từng buổi, kèm bài về nhà sau mỗi buổi. Sẵn sàng chưa nào? 🚀", "links": [["schedule.html?g=flyers", "📅 Lộ trình học"], ["missions.html?hs=tan", "🚀 Mission"]]}
+  {"id": "b1", "who": "Dành cho Nhã", "icon": "🌷", "name": "B1+ Upper-Intermediate", "days": [2, 4], "time": "18:15–19:00", "k1": "#c9632f", "k2": "#9c4a22", "c1": "#d45d8c", "c2": "#8b5cf6", "stickers": ["🌸", "☕", "📖", "✨", "🌙"], "desc": "Ngữ pháp và từ vựng theo từng Unit, kèm bài Review sau mỗi 2 Unit. Mỗi ngày một chút nhé ☕", "open": true, "links": [["schedule.html?g=b1", "📅 Lộ trình học"], ["missions.html?hs=nha", "🚀 Mission"]]},
+  {"id": "flyers", "who": "Dành cho Tan", "icon": "🦖", "name": "A2 Flyers", "days": [2, 4], "time": "19:00–19:40", "k1": "#2f6b5e", "k2": "#4f8f7e", "c1": "#0ea5e9", "c2": "#16a34a", "stickers": ["🚀", "⚽", "⭐", "🦕", "🎈"], "desc": "Từ vựng và kỹ năng làm đề Flyers theo từng buổi, kèm bài về nhà sau mỗi buổi. Sẵn sàng chưa nào? 🚀", "links": [["schedule.html?g=flyers", "📅 Lộ trình học"], ["missions.html?hs=tan", "🚀 Mission"]]}
  ],
  "secs": {"Bài về nhà": "🏠", "Bài học": "📘", "Review": "📝", "Đề luyện": "🧩"},
  "list": [
