@@ -1,14 +1,14 @@
-// Slide trình chiếu Buổi 7 của Tan. Mở: slides.html?id=tan-w4b1
+// Slide trình chiếu Buổi 6 của Tan. Mở: slides.html?id=tan-w4b1
 // Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. "art" = tên hình trong slides/art.js hoặc emoji.
 // Thêm: "gap" (điền từ, ___ là chỗ trống, "why" = giải thích) · "read" (bài đọc + câu hỏi "qs").
 window.DECK = {
  "id": "tan-w4b1",
- "title": "Buổi 7: The world around us (Part 3, 4)",
+ "title": "Buổi 6: The world around us (Part 3, 4)",
  "student": "tan",
  "slides": [
-  {"type": "title", "kicker": "A2 Flyers · Buổi 7", "title": "Space Explorer", "sub": "The world around us · Thứ 5, 24/12", "bubble": "3, 2, 1… Blast off! 🚀", "art": "🚀", "note": "Đêm Giáng sinh! Hôm nay: vũ trụ → đọc Part 4 → hội thoại Part 3 → bonus thiệp Giáng sinh."},
+  {"type": "title", "kicker": "A2 Flyers · Buổi 6", "title": "Space Explorer", "sub": "The world around us · Thứ 3, 22/12", "bubble": "3, 2, 1… Blast off! 🚀", "art": "🚀", "note": "Sắp Giáng sinh! Hôm nay: vũ trụ → đọc Part 4 → hội thoại Part 3 → bonus thiệp Giáng sinh."},
   {"type": "missions"},
-  {"type": "flip", "mission": "w4b1-warmup", "title": "Warm-up: Health check 🧠", "sub": "Từ của Buổi 6", "cards": [{"art": "🤕", "w": "headache", "vi": "đau đầu"}, {"art": "🦷", "w": "toothache", "vi": "đau răng"}, {"art": "🤢", "w": "stomach-ache", "vi": "đau bụng"}, {"art": "👂", "w": "earache", "vi": "đau tai"}, {"art": "😷", "w": "cough", "vi": "ho"}, {"art": "🤒", "w": "temperature", "vi": "sốt (nhiệt độ cao)"}], "note": "Đúng 5/6 → ✓ Done."},
+  {"type": "flip", "mission": "w4b1-warmup", "title": "Warm-up: Health check 🧠", "sub": "Từ sức khoẻ của Buổi 4", "cards": [{"art": "🤕", "w": "headache", "vi": "đau đầu"}, {"art": "🦷", "w": "toothache", "vi": "đau răng"}, {"art": "🤢", "w": "stomach-ache", "vi": "đau bụng"}, {"art": "👂", "w": "earache", "vi": "đau tai"}, {"art": "😷", "w": "cough", "vi": "ho"}, {"art": "🤒", "w": "temperature", "vi": "sốt (nhiệt độ cao)"}], "note": "Đúng 5/6 → ✓ Done."},
   {"type": "section", "n": "1", "title": "Space & our world 🌍", "sub": "Vũ trụ và Trái Đất", "arts": ["🪐", "🌍", "🌙", "🚀"]},
   {"type": "word", "group": "Space & our world", "art": "🪐", "w": "planet", "pos": "noun", "vi": "hành tinh", "ex": "Jupiter is the biggest **planet**."},
   {"type": "word", "group": "Space & our world", "art": "🌍", "w": "Earth", "pos": "noun", "vi": "Trái Đất", "ex": "We live on the **Earth**."},
@@ -30,8 +30,8 @@ window.DECK = {
   {"type": "reply", "title": "Chat with Anna 💬", "q": "[[Would you like to]] come with me next time?", "opts": ["Yes, I’d love to!", "I’m ten.", "No, I didn’t."], "a": 0, "mission": "w4b1-chat"},
   {"type": "write", "title": "Bonus: A Christmas card 🎄", "panels": ["🎄", "🎁", "⛄"], "tools": ["and", "because", "will"], "starters": ["Dear …, Merry Christmas!", "This Christmas I am going to…", "I hope you… Love, Tan"], "note": "Bonus: viết thiệp cho người thân, đủ 20 từ (không tính mission)."},
   {"type": "link", "mission": "w4b1-exit", "title": "Exit ticket 🎟️", "sub": "10 câu · khoảng 5 phút. Làm xong bấm **Nộp bài** nhé!", "href": "quiz.html?id=tan-w4b1-lop", "btn": "Start ▶", "art": "dino"},
-  {"type": "hw", "mission": "w4b1-hw", "title": "Homework 🏠", "sub": "Vào trang chủ → mục Bài về nhà", "items": [{"t": "Bài 8 – Vũ trụ", "d": "Chọn từ Part 4, hội thoại Part 3, viết về ngày Giáng sinh. ~15 phút.", "due": "Thứ 3, 29/12"}], "note": "Đạt 7/10 và nộp trước hết ngày 29/12 → mission tự hoàn thành."},
+  {"type": "hw", "mission": "w4b1-hw", "title": "Homework 🏠", "sub": "Vào trang chủ → mục Bài về nhà", "items": [{"t": "Bài 8 – Vũ trụ", "d": "Chọn từ Part 4, hội thoại Part 3, viết về ngày Giáng sinh. ~15 phút.", "due": "Thứ 5, 24/12"}], "note": "Đạt 7/10 và nộp trước hết ngày 24/12 → mission tự hoàn thành."},
   {"type": "missions", "report": true},
-  {"type": "end", "title": "Merry Christmas, Tan! 🎄", "sub": "See you on Tuesday! 👋", "art": "🎅🎁"}
+  {"type": "end", "title": "Great job, Space Explorer! 🚀", "sub": "See you on Thursday! 👋", "art": "trophy"}
  ]
 };

@@ -1,8 +1,8 @@
 window.LESSON = {
  "id": "tan-w4b1",
  "slides": 1,
- "title": "Buổi 7: The world around us (Part 3, 4)",
- "desc": "Thứ 5, 24/12 · 19:00–19:40. Từ vựng vũ trụ (planet, Earth, rocket…), đọc điền từ Part 4, hội thoại Part 3. Bonus: thiệp Giáng sinh.",
+ "title": "Buổi 6: The world around us (Part 3, 4)",
+ "desc": "Thứ 3, 22/12 · 19:00–19:40. Từ vựng vũ trụ (planet, Earth, rocket…), đọc điền từ Part 4, hội thoại Part 3. Bonus: thiệp Giáng sinh.",
  "blocks": [
   {
    "k": "1. Ôn nhanh",
@@ -157,7 +157,7 @@ window.LESSON = {
   {
    "k": "5. Kiểm tra cuối giờ",
    "type": "practice",
-   "title": "Buổi 7 – Kiểm tra cuối giờ",
+   "title": "Buổi 6 – Kiểm tra cuối giờ",
    "desc": "5 từ vựng vũ trụ, 5 câu chọn từ (Part 4).",
    "quiz": "tan-w4b1-lop"
   }

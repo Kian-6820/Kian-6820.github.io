@@ -1,6 +1,6 @@
 window.QUIZ = {
  "id": "tan-w3b1-lop",
- "title": "Buổi 6 – Kiểm tra cuối giờ",
+ "title": "Buổi 4 – Kiểm tra cuối giờ (Health)",
  "desc": "6 từ vựng sức khoẻ (Part 1), 4 hỏi–đáp (Part 2).",
  "sections": [
   {

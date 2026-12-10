@@ -1,8 +1,8 @@
 window.LESSON = {
  "id": "tan-w4b2",
  "slides": 1,
- "title": "Buổi 8: Food & materials (Part 5)",
- "desc": "Thứ 3, 29/12 · 19:00–19:40. Từ vựng đồ ăn và chất liệu (flour, butter, plastic, wool…), đọc truyện và trả lời ngắn (Part 5).",
+ "title": "Buổi 7: Food & materials (Part 5)",
+ "desc": "Thứ 5, 24/12 · 19:00–19:40. Từ vựng đồ ăn và chất liệu (flour, butter, plastic, wool…), đọc truyện và trả lời ngắn (Part 5).",
  "blocks": [
   {
    "k": "1. Ôn nhanh",
@@ -178,7 +178,7 @@ window.LESSON = {
   {
    "k": "6. Kiểm tra cuối giờ",
    "type": "practice",
-   "title": "Buổi 8 – Kiểm tra cuối giờ",
+   "title": "Buổi 7 – Kiểm tra cuối giờ",
    "desc": "5 từ vựng đồ ăn, chất liệu; 5 câu điền từ.",
    "quiz": "tan-w4b2-lop"
   }

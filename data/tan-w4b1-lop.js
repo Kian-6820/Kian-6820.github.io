@@ -1,6 +1,6 @@
 window.QUIZ = {
  "id": "tan-w4b1-lop",
- "title": "Buổi 7 – Kiểm tra cuối giờ",
+ "title": "Buổi 6 – Kiểm tra cuối giờ",
  "desc": "5 từ vựng vũ trụ, 5 câu chọn từ (Part 4).",
  "sections": [
   {

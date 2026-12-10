@@ -1,14 +1,14 @@
-// Slide trình chiếu Buổi 8 của Tan. Mở: slides.html?id=tan-w4b2
+// Slide trình chiếu Buổi 7 của Tan. Mở: slides.html?id=tan-w4b2
 // Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. "art" = tên hình trong slides/art.js hoặc emoji.
 // Thêm: "gap" (điền từ, ___ là chỗ trống, "why" = giải thích) · "read" (bài đọc + câu hỏi "qs").
 window.DECK = {
  "id": "tan-w4b2",
- "title": "Buổi 8: Food & materials (Part 5)",
+ "title": "Buổi 7: Food & materials (Part 5)",
  "student": "tan",
  "slides": [
-  {"type": "title", "kicker": "A2 Flyers · Buổi 8", "title": "Kitchen Detective", "sub": "Food & materials · Thứ 3, 29/12", "bubble": "Let’s bake a cake! 🎂", "art": "🧁", "note": "Hôm nay: đồ trong bếp, chất liệu → Part 5 đọc truyện trả lời ngắn."},
+  {"type": "title", "kicker": "A2 Flyers · Buổi 7", "title": "Kitchen Detective", "sub": "Food & materials · Thứ 5, 24/12", "bubble": "Let’s bake a cake! 🎂", "art": "🧁", "note": "Hôm nay: đồ trong bếp, chất liệu → Part 5 đọc truyện trả lời ngắn."},
   {"type": "missions"},
-  {"type": "flip", "mission": "w4b2-warmup", "title": "Warm-up: Space recall 🧠", "sub": "Từ của Buổi 7", "cards": [{"art": "🪐", "w": "planet", "vi": "hành tinh"}, {"art": "🌍", "w": "Earth", "vi": "Trái Đất"}, {"art": "🌙", "w": "moon", "vi": "mặt trăng"}, {"art": "⭐", "w": "star", "vi": "ngôi sao"}, {"art": "🚀", "w": "rocket", "vi": "tên lửa"}, {"art": "🌌", "w": "space", "vi": "vũ trụ, không gian"}], "note": "Đúng 5/6 → ✓ Done."},
+  {"type": "flip", "mission": "w4b2-warmup", "title": "Warm-up: Space recall 🧠", "sub": "Từ của Buổi 6", "cards": [{"art": "🪐", "w": "planet", "vi": "hành tinh"}, {"art": "🌍", "w": "Earth", "vi": "Trái Đất"}, {"art": "🌙", "w": "moon", "vi": "mặt trăng"}, {"art": "⭐", "w": "star", "vi": "ngôi sao"}, {"art": "🚀", "w": "rocket", "vi": "tên lửa"}, {"art": "🌌", "w": "space", "vi": "vũ trụ, không gian"}], "note": "Đúng 5/6 → ✓ Done."},
   {"type": "section", "n": "1", "title": "In the kitchen 🧁", "sub": "Đồ ăn để làm bánh", "arts": ["🌾", "🧈", "🧂", "🍓"]},
   {"type": "word", "group": "In the kitchen", "art": "🌾", "w": "flour", "pos": "noun", "vi": "bột mì", "ex": "You need **flour** to make bread."},
   {"type": "word", "group": "In the kitchen", "art": "🧈", "w": "butter", "pos": "noun", "vi": "bơ", "ex": "I put **butter** on my toast."},
@@ -28,8 +28,8 @@ window.DECK = {
   {"type": "rule", "title": "Part 5: Story questions 📖", "say": "none", "sub": "Đọc truyện, viết 1–4 từ", "rows": [["[[1]] Read the questions first", "Gạch chân **từ khoá** trong câu hỏi."], ["[[2]] Find the same idea", "Tìm câu trong truyện có **cùng ý**."], ["[[3]] Copy 1–4 words", "Chép **đúng chính tả**, không viết cả câu."]]},
   {"type": "read", "mission": "w4b2-story", "title": "Grandma’s birthday cake 🎂", "art": "🎂", "text": ["Last Sunday was Grandma’s birthday. Tan and his sister Mai wanted to make a cake for [[Grandma]].", "First, they went to [[the shop]] and bought flour, butter and sugar. Mai carried everything home in a [[plastic bag]].", "Tan put it all in a big glass bowl. Then Mai put the cake in the oven for [[forty minutes]].", "Grandma loved the cake! It was cold, so she gave them [[a wool hat]] each."], "qs": [["Tan and Mai made a cake for…", "**Grandma**"], ["They bought flour at…", "**the shop**"], ["Mai carried everything in a…", "**plastic bag**"], ["The cake was in the oven for…", "**forty minutes**"], ["Grandma gave them…", "**a wool hat** each"]], "note": "Hiện câu hỏi → Tan tìm trong truyện và trả lời → bấm hiện đáp án. Đúng 4/5 → ✓ Done."},
   {"type": "link", "mission": "w4b2-exit", "title": "Exit ticket 🎟️", "sub": "10 câu · khoảng 5 phút. Làm xong bấm **Nộp bài** nhé!", "href": "quiz.html?id=tan-w4b2-lop", "btn": "Start ▶", "art": "dino"},
-  {"type": "hw", "mission": "w4b2-hw", "title": "Homework 🏠", "sub": "Vào trang chủ → mục Bài về nhà", "items": [{"t": "Bài 9 – Đọc truyện", "d": "Từ vựng đồ ăn, chất liệu; đọc truyện trả lời 1–4 từ (Part 5). ~15 phút.", "due": "Thứ 5, 31/12"}], "note": "Đạt 7/10 và nộp trước hết ngày 31/12 → mission tự hoàn thành."},
+  {"type": "hw", "mission": "w4b2-hw", "title": "Homework 🏠", "sub": "Vào trang chủ → mục Bài về nhà", "items": [{"t": "Bài 9 – Đọc truyện", "d": "Từ vựng đồ ăn, chất liệu; đọc truyện trả lời 1–4 từ (Part 5). ~15 phút.", "due": "Thứ 3, 29/12"}], "note": "Đạt 7/10 và nộp trước hết ngày 29/12 → mission tự hoàn thành."},
   {"type": "missions", "report": true},
-  {"type": "end", "title": "Yummy work, Tan! 🎂", "sub": "See you on Thursday! 👋", "art": "trophy"}
+  {"type": "end", "title": "Merry Christmas, Tan! 🎄", "sub": "See you on Tuesday! 👋", "art": "🎅🎁"}
  ]
 };

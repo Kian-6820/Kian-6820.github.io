@@ -1,54 +1,11 @@
 window.LESSON = {
  "id": "tan-w3b1",
- "slides": 1,
- "title": "Buổi 6: Health & the body (Part 1, 2)",
- "desc": "Thứ 3, 22/12 · 19:00–19:40. Các bệnh thường gặp (headache, cough, temperature…), thuốc, hỏi–đáp khi bị ốm (Part 1, 2).",
+ "slides": [["tan-w2b1", "Slide Buổi 4 (Jobs & Health)"]],
+ "title": "Buổi 4 (phần 2): Health & the body (Part 1, 2)",
+ "desc": "Thứ 3, 15/12 · 19:00–19:40. Phần 2 của buổi gộp (sau Jobs & places of work). Các bệnh thường gặp (headache, cough, temperature…), thuốc, hỏi–đáp khi bị ốm (Part 1, 2).",
  "blocks": [
   {
-   "k": "1. Ôn nhanh",
-   "type": "vocab",
-   "title": "Buổi trước – bấm “Ẩn nghĩa” rồi đố nhau",
-   "items": [
-    [
-     "storm",
-     "n",
-     "cơn bão, giông",
-     ""
-    ],
-    [
-     "fog",
-     "n",
-     "sương mù",
-     ""
-    ],
-    [
-     "ice",
-     "n",
-     "băng, nước đá",
-     ""
-    ],
-    [
-     "rainbow",
-     "n",
-     "cầu vồng",
-     ""
-    ],
-    [
-     "spring",
-     "n",
-     "mùa xuân",
-     ""
-    ],
-    [
-     "autumn",
-     "n",
-     "mùa thu",
-     ""
-    ]
-   ]
-  },
-  {
-   "k": "2. Từ mới",
+   "k": "1. Từ mới",
    "type": "vocab",
    "title": "What’s the matter? 🤒",
    "items": [
@@ -91,7 +48,7 @@ window.LESSON = {
    ]
   },
   {
-   "k": "3. Từ mới",
+   "k": "2. Từ mới",
    "type": "vocab",
    "title": "Get better! 💊",
    "items": [
@@ -110,7 +67,7 @@ window.LESSON = {
    ]
   },
   {
-   "k": "4. -ache = đau",
+   "k": "3. -ache = đau",
    "type": "grammar",
    "sections": [
     {
@@ -142,7 +99,7 @@ window.LESSON = {
    ]
   },
   {
-   "k": "5. Hỏi – đáp khi bị ốm",
+   "k": "4. Hỏi – đáp khi bị ốm",
    "type": "grammar",
    "sections": [
     {
@@ -178,9 +135,9 @@ window.LESSON = {
    ]
   },
   {
-   "k": "6. Kiểm tra cuối giờ",
+   "k": "5. Kiểm tra cuối giờ",
    "type": "practice",
-   "title": "Buổi 6 – Kiểm tra cuối giờ",
+   "title": "Buổi 4 – Kiểm tra cuối giờ (Health)",
    "desc": "6 từ vựng sức khoẻ (Part 1), 4 hỏi–đáp (Part 2).",
    "quiz": "tan-w3b1-lop"
   }
