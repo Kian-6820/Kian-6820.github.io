@@ -42,10 +42,12 @@ window.MISSIONS = {
    {"id": "u5-right", "icon": "🎯", "title": "Right Future", "desc": "Bài tập trong sách phần thì tương lai: đúng từ 60% trở lên.", "where": "class"}
   ]},
   {"id": "b1-unit5-2", "date": "2026-12-19", "title": "Unit 5 (2/3): Time clauses, prepositions of time & place (học bù 10/12)", "missions": [
+   {"id": "u5-which", "icon": "🔮", "title": "Which Future?", "desc": "Khởi động: đọc câu và nói đúng cách dùng ít nhất 5/6 thẻ.", "where": "class"},
    {"id": "u5-when", "icon": "⏰", "title": "Time Clauses", "desc": "Đặt 3 câu đúng với when / as soon as / until + hiện tại để nói về tương lai.", "where": "class"},
    {"id": "u5-place", "icon": "📍", "title": "In, On, At", "desc": "Chọn đúng giới từ chỉ thời gian, nơi chốn ít nhất 6/10 câu.", "where": "class", "deck": {"firstTry": 6}}
   ]},
   {"id": "b1-unit5-3", "date": "2026-12-22", "title": "Unit 5 (3/3): Ôn tập & bài luyện tập", "missions": [
+   {"id": "u5-recall", "icon": "🧠", "title": "Quick Recall", "desc": "Khởi động: nói đúng nghĩa ít nhất 5/6 cụm từ chỉ thời gian.", "where": "class"},
    {"id": "u5-wish", "icon": "🎆", "title": "New Year Goals", "desc": "Viết 3 mục tiêu cho năm 2027, mỗi câu dùng một cách nói tương lai khác nhau.", "where": "class"},
    {"id": "u5-practice", "icon": "🎯", "title": "Practice 60", "desc": "Bài luyện tập Unit 5 đạt 60% trở lên, nộp trước hết ngày 24/12.", "where": "hw", "auto": [{"quiz": "b1-unit5", "pct": 0.6, "by": "2026-12-24"}]}
   ]},
