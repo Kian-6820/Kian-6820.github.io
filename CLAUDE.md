@@ -39,7 +39,8 @@ Cấu trúc thư mục và cách thêm bài: xem README.md.
   `gap`/`reply` đọc cả câu khi chọn đúng, `cols` có 🔊, `hot` bấm nhãn để nghe; `rule`, `chat`, `read`, `story` tự có 🔊 nhỏ
   sau mỗi câu tiếng Anh (bỏ qua ô có tiếng Việt, `+`, `→`, `___`). Slide `rule` có câu sai hoặc chỉ là mẹo làm bài thì thêm
   `"say": "b"` (chỉ đọc cột phải) hoặc `"say": "none"`. Slide `rule` cho học sinh tự tìm lỗi thì thêm `"ask": 1`
-  (bấm ▶ lần 1 hiện câu sai, chưa tô chỗ sai; lần 2 mới hiện câu đúng). Loại slide mới thì thêm `data-say` hoặc `say()` tương tự.
+  (bấm ▶ lần 1 hiện câu sai, chưa tô chỗ sai; lần 2 mới hiện câu đúng). Slide `flip` của Nhã (từ trừu tượng, cụm động từ, câu) thêm `"front": "w"`
+  để mặt trước hiện từ tiếng Anh, lật ra là nghĩa; mặc định (Tan) mặt trước chỉ có hình. Loại slide mới thì thêm `data-say` hoặc `say()` tương tự.
 
 ## Bảng từ vựng bài giảng của Nhã (khối `vocabset`)
 
