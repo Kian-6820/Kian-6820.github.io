@@ -33,6 +33,7 @@ window.MISSIONS = {
    {"id": "u4-fix", "icon": "🔁", "title": "Fix It", "desc": "Xem lại bài luyện tập Unit 4, tự sửa và giải thích được ít nhất 3 câu sai.", "where": "bonus"}
   ]},
   {"id": "b1-review2", "date": "2026-12-15", "title": "Review 2: Units 3 & 4", "missions": [
+   {"id": "r2-recall", "icon": "🧠", "title": "Quick Recall", "desc": "Khởi động: nói đúng nghĩa ít nhất 5/6 từ của Unit 3 và 4.", "where": "class"},
    {"id": "r2-score", "icon": "📝", "title": "Review 60", "desc": "Bài Review 2 đạt 60% trở lên.", "where": "class", "auto": [{"quiz": "review2", "pct": 0.6, "by": "2026-12-15"}]},
    {"id": "r2-errors", "icon": "🔍", "title": "Error Hunter", "desc": "Tự tìm và sửa ít nhất 3 lỗi sai trong bài Review 2.", "where": "class"}
   ]},
