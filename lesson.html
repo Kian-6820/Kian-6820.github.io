@@ -46,7 +46,7 @@ const vrow=(r,ip)=>{const w=String(r[0]).split(/\s+\/\s+/),ps=r.slice(1).map(grp
  return `<tr>${r.map((c,i)=>vcell(c,i,ip)).join('')}</tr>`};
 let L,t=0,hid=false;
 if(!/^[a-z0-9-]+$/.test(id))A.innerHTML=`<p>Không tìm thấy bài. ${home}</p>`;
-else{const d=document.createElement('script');d.src='data/dict.js?v='+((window.SITE||{}).version||'');d.onload=d.onerror=()=>load('data/lesson-'+id+'.js',()=>load('lesson-'+id+'.js',()=>A.innerHTML=`<p>Không tìm thấy bài “${esc(id)}”. Cần có file data/lesson-${esc(id)}.js trong repository. ${home}</p>`));document.head.appendChild(d)}
+else{const d=document.createElement('script');d.src='data/dict.js?v='+((window.SITE||{}).version||'');d.onload=d.onerror=()=>load('data/lesson-'+id+'.js',()=>A.innerHTML=`<p>Không tìm thấy bài “${esc(id)}”. Cần có file data/lesson-${esc(id)}.js trong repository. ${home}</p>`);document.head.appendChild(d)}
 function load(src,fail){const s=document.createElement('script');s.src=src+'?v='+((window.SITE||{}).version||'');s.onload=()=>{L=window.LESSON;document.title=L.title;draw()};s.onerror=fail;document.head.appendChild(s)}
 function blk(b){
  if(b.type==='grammar')return '<div class="leg mut np">Chú thích: <b class="hl">cấu trúc cần học</b> · <span class="kw">dấu hiệu nhận biết</span> · <span class="err">lỗi sai</span></div>'+'<div class="gg">'+b.sections.map(s=>`<div class="card"><h2>${esc(s.h)}</h2><div class="sc"><table><tr><th>${esc((s.cols||['Cách dùng','Ví dụ'])[0])}</th><th>${esc((s.cols||['Cách dùng','Ví dụ'])[1])}</th></tr>${s.rows.map(r=>`<tr><td>${cell(r[0])}</td><td>${cell(r[1])}</td></tr>`).join('')}</table></div>${s.form?`<p class="mut">${fmt(s.form)}</p>`:''}${s.watch?`<div class="watch"><b>Watch out!</b> ${fmt(s.watch)}</div>`:''}</div>`).join('')+'</div>';
