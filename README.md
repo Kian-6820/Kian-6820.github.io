@@ -11,19 +11,23 @@ quiz.html       Làm bài:   quiz.html?id=<id>    → đọc data/<id>.js
 lesson.html     Bài giảng: lesson.html?id=<id>  → đọc data/lesson-<id>.js
 missions.html   Mission & phần thưởng: missions.html?hs=<id> → data/missions-<id>.js + data/missions-progress.json
 slides.html     Slide trình chiếu: slides.html?id=<id> → đọc data/slides-<id>.js (hình vẽ trong slides/art.js)
-schedule.html   Lộ trình lớp B1                  → đọc data/b1-plan.js
+schedule.html   Lộ trình: schedule.html?g=<mã thư mục> → đọc data/<mã>-plan.js (b1, flyers)
 teacher.html    Bảng điểm, nhận xét tuần cho phụ huynh
 phuhuynh.html   Trang phụ huynh: điểm số, nội dung bài học, lộ trình, học phí (đăng nhập bằng mã phụ huynh hoặc link riêng)
 invoice.html    Hóa đơn học phí tháng: buổi học thực tế, nội dung, điểm, đánh giá, QR chuyển khoản
+voice.html      Chọn giọng đọc tiếng Anh cho nút nghe phát âm
 
 config.js       Cấu hình giao diện: tiêu đề, ảnh nền, màu, số phiên bản  ← thường chỉ sửa file này
 theme.js        Áp dụng cấu hình (không cần sửa)
+plan.js         Tính ngày các buổi học từ lộ trình (dùng chung, không cần sửa)
+speak.js        Đọc phát âm tiếng Anh (dùng chung, không cần sửa)
 style.css       CSS dùng chung cho mọi trang
 
 data/           Nội dung bài: đề luyện tập, bài giảng, lộ trình; data/catalog.js = danh mục học sinh, lớp và bài
 img/            Ảnh (ảnh nền, ảnh minh họa trong đề)
 apps-script/    Mã Google Apps Script để lưu bảng điểm vào Google Sheet
 giao-an/        Giáo án theo tuần cho từng học sinh (đọc trực tiếp trên GitHub)
+tools/          Công cụ kiểm tra dữ liệu (chạy tự động bằng GitHub Actions)
 ```
 
 ## Thêm một bài luyện tập mới

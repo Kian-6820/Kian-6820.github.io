@@ -169,9 +169,9 @@ const ill=(v,cls)=>!v?'':isImg(v)?`<img class="${cls}" src="${esc(v)}" alt="" lo
 // Phiên âm, cấu tạo từ, file ghi âm: tra trong data/dict.js. Phát âm: speak.js (file ghi âm nếu có, không thì giọng đọc của máy).
 const dict=w=>(window.DICT||{})[String(w||'').trim().toLowerCase().replace(/[’‘]/g,"'")]||{};
 const say=t=>{if(window.speak)speak(t,dict(t).audio)};
-function drawMarquee(){const M=SITE.marquee||{},gs=GROUPS.filter(g=>(WORDS[g.id]||g.words||[]).length),el=document.getElementById('mq');
+function drawMarquee(){const M=SITE.marquee||{},gs=GROUPS.filter(g=>(WORDS[g.id]||[]).length),el=document.getElementById('mq');
  if(M.show===false||!gs.length)return;const rows=Math.max(1,Math.min(6,+M.rows||4)),speed=Math.max(10,+M.speed||45);
- const list=g=>(WORDS[g.id]||g.words||[]).map(x=>typeof x==='string'?{w:x}:x).filter(x=>x&&x.w);
+ const list=g=>(WORDS[g.id]||[]).filter(x=>x&&x.w);
  const mix=(a,r)=>{a=a.slice();let x=r*9301+49297;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
  let h='';for(let r=0;r<rows;r++){const g=gs[r%gs.length],hx=/^#[0-9a-f]{6}$/i,L=list(g);let w=mix(L.map((_,i)=>i),r+1);while(w.length<14)w=w.concat(w);
   const one=hid=>w.map((k,i)=>{const x=L[k];return `<button type="button" class="mq-w f${(i*3+r*5)%8}" data-g="${esc(g.id)}" data-i="${k}"${hid?' tabindex="-1" aria-hidden="true"':''}>${ill(x.img,'mq-i')}<span class="mq-t">${esc(x.w)}</span></button><span class="mq-dot" aria-hidden="true">✦</span>`}).join('');
