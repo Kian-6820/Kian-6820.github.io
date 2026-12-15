@@ -4,7 +4,9 @@
 <title>Cùng học Tiếng Anh với Kian</title>
 <script>
 // Link cũ vẫn dùng được: index.html#hs=<mã học sinh> → trang học sinh, index.html#k=<mã phụ huynh> → trang phụ huynh
-(function(){var h=location.hash;if(/^#hs=/.test(h))location.replace('hocsinh.html'+h);else if(/^#k=/.test(h))location.replace('phuhuynh.html'+h)})();
+(function(){var h=location.hash;if(/^#hs=/.test(h))location.replace('hocsinh.html'+h);else if(/^#k=/.test(h))location.replace('phuhuynh.html'+h);
+ // Máy của học sinh (đã chọn "Em là ai?" ở trang học sinh): vào thẳng trang của em. Muốn xem trang chọn này: index.html?chon=1
+ else if(!/[?&]chon=/.test(location.search)){var s='';try{s=JSON.parse(localStorage.getItem('sid')||'""')}catch(e){}if(s&&s!=='all')location.replace('hocsinh.html')}})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -57,7 +59,7 @@ body{font-family:var(--body);font-weight:350;background:var(--bg);color:var(--in
 .ch:hover .d,.ch:hover .chips,.ch:focus-visible .d,.ch:focus-visible .chips{transform:translateY(6px)}
 .ch:hover .go b,.ch:focus-visible .go b{transform:translateX(5px)}
 .ch:active h2{transform:scale(1.08)}
-footer{margin-top:clamp(14px,2.5vh,22px);color:var(--mut);font-size:.82rem}
+footer{margin-top:clamp(14px,2.5vh,22px);color:var(--mut);font-size:.82rem}footer .tlink{color:var(--mut)}
 @media(max-width:1080px){.grid{grid-template-columns:1fr 1fr}.hero{grid-column:1/-1;flex-direction:row;align-items:center;gap:28px;padding:0 0 6px}.hero>div{flex:1}.art{max-width:340px;flex:none;width:38%}}
 @media(max-width:680px){.grid{grid-template-columns:1fr}.hero{flex-direction:column;align-items:stretch;gap:0}.art{width:100%;max-width:none}.ch{min-height:340px}}
 @media(prefers-reduced-motion:reduce){.ch,.ch::before,.ch h2,.ch .d,.chips,.go b{transition:none}.steam path,.leaf{animation:none}}
@@ -103,7 +105,7 @@ footer{margin-top:clamp(14px,2.5vh,22px);color:var(--mut);font-size:.82rem}
    <span class="go">Vào học thôi <b>→</b></span>
   </a>
  </div>
- <footer>Lớp B1+ của Nhã và lớp A2 Flyers của Tan · Thứ 3 &amp; Thứ 5 hằng tuần.</footer>
+ <footer>Lớp B1+ của Nhã và lớp A2 Flyers của Tan · Thứ 3 &amp; Thứ 5 hằng tuần. · <a href="giaovien.html" class="tlink">Góc giáo viên</a></footer>
 </div>
 <script>
 // Dải lụa: băng lượn sóng màu ấm, trong suốt, kèm sợi sáng tạo nếp lụa. Máy bật giảm chuyển động thì đứng yên.
