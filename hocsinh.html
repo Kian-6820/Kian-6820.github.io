@@ -46,7 +46,7 @@
 .wp-ipa{font:400 1rem 'Segoe UI','Lucida Sans Unicode','Arial Unicode MS',sans-serif;color:var(--mut);margin-top:2px}.wp-fm{margin:6px 0 0;font-size:.85rem;color:var(--mut)}
 .wp-vi{margin:6px 0 0;font-weight:700}.wp-ex{margin:8px 0 0;font-size:.92rem;color:var(--mut);font-style:italic}.wp-ex b{color:var(--tx);font-style:normal}
 .wp-b{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.wp-b button{padding:5px 12px;font-size:.85rem;border-radius:999px}
-.wp-g{margin-top:10px;font-size:.75rem;color:var(--mut)}
+.wp-g{margin-top:10px;font-size:.75rem;color:var(--mut);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.wp-g a{color:var(--mut)}
 .wp-x{position:absolute;top:8px;right:8px;width:30px;height:30px;padding:0;border-radius:50%;font-size:1.2rem;line-height:1;background:rgba(255,255,255,.75);border:0;color:#333}
 .mq .f0,.mq .f2,.mq .f4,.mq .f6{font-weight:700}
 .mq .f1,.mq .f3,.mq .f5,.mq .f7{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:700}
@@ -190,7 +190,7 @@ function drawMarquee(){const M=SITE.marquee||{},gs=GROUPS.filter(g=>(WORDS[g.id]
   pop.innerHTML=`<button type="button" class="wp-x" aria-label="Đóng">×</button><div class="wp-art">${ill(x.img||'✨','wp-img')}</div><div class="wp-body">
    <div class="wp-w">${esc(x.w)}${x.t?` <span class="wp-t">${esc(TT[x.t]||x.t)}</span>`:''}</div>${dict(x.w).ipa?`<div class="wp-ipa">${esc(dict(x.w).ipa)}</div>`:''}${x.vi?`<div class="wp-vi">${esc(x.vi)}</div>`:''}
    ${dict(x.w).form?`<div class="wp-fm">🧩 ${esc(dict(x.w).form)}</div>`:''}${x.ex?`<div class="wp-ex">“${hl(x.ex,x)}”</div>`:''}<div class="wp-b"><button type="button" class="wp-say" data-say="w">🔊 Nghe từ</button>${x.ex?'<button type="button" class="wp-say" data-say="ex">🔊 Nghe câu</button>':''}</div>
-   <div class="wp-g">${esc(g.icon||'')} ${esc(g.who||g.name||'')}</div></div>`;
+   <div class="wp-g"><span>${esc(g.icon||'')} ${esc(g.who||g.name||'')}</span><a href="voice.html" title="Nghe chưa chuẩn? Chọn giọng đọc khác">🎙️ Đổi giọng đọc</a></div></div>`;
   pop.querySelector('.wp-x').onclick=()=>close(true);pop.querySelectorAll('[data-say]').forEach(k=>k.onclick=()=>say(k.dataset.say==='ex'?x.ex:x.w));
   pop.hidden=false;const r=b.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;
   pop.style.left=Math.max(8,Math.min(innerWidth-pw-8,r.left+r.width/2-pw/2))+'px';

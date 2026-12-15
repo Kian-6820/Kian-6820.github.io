@@ -17,18 +17,21 @@ Lựa chọn lưu trên máy này và dùng cho mọi nút 🔊 ở trang chủ,
 Máy Windows: mở trang bằng <b>Microsoft Edge</b> để có giọng <i>Natural</i> (rõ nhất), hoặc <b>Chrome</b> để có <i>Google UK English</i>.
 iPhone/iPad: vào Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → English (UK) để tải giọng <i>Enhanced/Premium</i>.<br>
 Dạy qua Zoom: khi chia sẻ màn hình, tick <b>Share sound</b>; nếu tiếng vẫn đục, trong Zoom bật <i>Share sound → Stereo (high fidelity)</i>.</div>
+<p><label for="smp"><b>Câu nghe thử</b> <span class="mut">(gõ những từ nghe bị sai để so giữa các giọng)</span></label><br><input id="smp" class="t wide" style="max-width:100%"></p>
 <p><button id="auto">↺ Để trang tự chọn giọng tốt nhất</button> <span id="cur" class="mut"></span></p>
 <div id="list"><p class="mut">Đang tải danh sách giọng…</p></div>
 <script>
-const SAMPLE='Hello! I have got a headache. The ambulance took the man to hospital.';
+const SAMPLE='motorway, tyre, desert, dictionary, ambulance. The ambulance took the man to hospital.';
+const sample=()=>(document.getElementById('smp').value||'').trim()||SAMPLE;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function draw(){const V=speakVoices,L=V.list(),c=V.current(),saved=V.saved(),el=document.getElementById('list');
  document.getElementById('cur').textContent=c?`Đang dùng: ${c.name}${saved?'':' (tự chọn)'}`:'';
  if(!window.speechSynthesis){el.innerHTML='<p>Trình duyệt này không có giọng đọc. Hãy dùng Chrome, Edge hoặc Safari.</p>';return}
  if(!L.length){el.innerHTML='<p class="mut">Máy này chưa có giọng tiếng Anh, hoặc danh sách chưa tải xong. Thử tải lại trang.</p>';return}
  el.innerHTML=L.map((v,k)=>{const s=V.score(v);return `<div class="v${c&&c.name===v.name?' on':''}"><div class="nm"><b>${esc(v.name)}${s>=50?'<span class="tag">rõ</span>':s<0?'<span class="tag lo">cũ</span>':''}</b><small>${esc(v.lang)} · ${v.localService?'trên máy':'trực tuyến'}</small></div><button data-t="${k}">🔊 Nghe thử</button><button class="pri" data-u="${k}">${c&&c.name===v.name?'✓ Đang dùng':'Dùng giọng này'}</button></div>`}).join('');
- el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>V.test(SAMPLE,L[+b.dataset.t]));
- el.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{V.set(L[+b.dataset.u].name);draw();V.test(SAMPLE)})}
+ el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>V.test(sample(),L[+b.dataset.t]));
+ el.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{V.set(L[+b.dataset.u].name);draw();V.test(sample())})}
 document.getElementById('auto').onclick=()=>{speakVoices.set(null);draw()};
+document.getElementById('smp').value=SAMPLE;
 draw();if(window.speechSynthesis)speechSynthesis.addEventListener('voiceschanged',draw);setTimeout(draw,800);
 </script></main></body></html>
