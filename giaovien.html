@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>Góc giáo viên – Cùng học Tiếng Anh với Kian</title>
+<link rel="stylesheet" href="style.css">
+<style>
+main{max-width:1100px}
+.gv-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 4px}.gv-head h1{margin:0;font-size:1.6rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:16px;align-items:start}
+.st{border-top:5px solid var(--fc1)}.st h2{display:flex;align-items:center;gap:8px;margin:0 0 4px;color:color-mix(in srgb,var(--fc2) 80%,var(--tx))}
+.st h2 small{font-size:.75rem;font-weight:700;color:var(--mut)}
+.blk{margin-top:14px}.blk>b{display:block;font-size:.85rem;color:var(--mut);margin-bottom:4px}
+.ses{background:var(--soft);border-radius:12px;padding:10px 12px}.ses .d{font-weight:800}.ses .t{margin:2px 0 8px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}.btns a.btn{padding:6px 14px;font-size:.9rem;margin:0}
+a.btn.ghost{background:var(--card);color:var(--pri2);border:1px solid var(--bd)}
+.hw{list-style:none;margin:0;padding:0}.hw li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--bd);font-size:.92rem}.hw li:last-child{border:0}
+.tag{display:inline-block;font-size:.75rem;font-weight:800;border-radius:999px;padding:1px 9px;white-space:nowrap;background:var(--soft);color:var(--pri2)}
+.tag.ok{background:var(--okb);color:var(--ok)}.tag.miss{background:var(--badb);color:var(--bad)}.tag.wait{background:#fff3cd;color:#8a5a00}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.tools a{display:block;text-decoration:none;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;box-shadow:var(--sh)}
+.tools a:hover{border-color:var(--pri)}.tools a b{display:block;font-size:1rem}.tools a span{font-size:.82rem;color:var(--mut)}
+.lk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}.lk code{background:var(--soft);border-radius:8px;padding:3px 8px;font-size:.82rem;word-break:break-all}
+td a{white-space:nowrap}
+</style>
+<script src="config.js"></script><script src="theme.js"></script><script src="plan.js"></script>
+<script>document.write('<script src="data/catalog.js?v='+((window.SITE||{}).version||'')+'"><\/script>')</script>
+</head><body><main id="app"><p class="mut">Đang tải…</p></main>
+<script>
+// ===== GÓC GIÁO VIÊN =====
+// Đăng nhập bằng mật khẩu giáo viên (giống teacher.html, mission, slide); máy này nhớ mật khẩu (localStorage 'tkey').
+// Dữ liệu bài nộp và nhận xét lấy từ Google Sheet qua Apps Script (GET ?key=…), lộ trình từ data/<lớp>-plan.js.
+const A=document.getElementById('app'),SITE=window.SITE||{},SHEET=SITE.sheet||'',CAT=window.CATALOG||{};
+const STU=CAT.students||[],GR=CAT.groups||[],LIST=CAT.list||[];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),TODAY=iso(new Date());
+const WD=['CN','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'];
+const dm=t=>{const d=new Date(t+'T00:00:00');return WD[d.getDay()]+', '+pad(d.getDate())+'/'+pad(d.getMonth()+1)};
+const addD=(t,n)=>{const d=new Date(t+'T00:00:00');d.setDate(d.getDate()+n);return iso(d)};
+const monday=()=>{const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return iso(d)};
+const pc=r=>r.x?Math.round(r.t/r.x*100):0;
+const titleOf=id=>{const x=LIST.find(y=>y.id===id||y.qid===id);return x?x.title:id};
+// Link xem bài làm chi tiết (giống teacher.html)
+const cleanA=a=>{if(typeof a==='string'){try{a=JSON.parse(a)}catch(e){return {}}}return a&&typeof a==='object'&&!Array.isArray(a)?a:{}};
+const viewUrl=r=>'quiz.html?id='+encodeURIComponent(r.i)+'#xem='+btoa(unescape(encodeURIComponent(JSON.stringify({n:r.n,ts:r.ts,a:cleanA(r.a),wr:r.wr||''})))).replace(/\+/g,'-').replace(/\//g,'_');
+let tkey='';try{tkey=localStorage.getItem('tkey')||''}catch(e){}
+
+function login(msg){A.innerHTML=`<div class="gv-head"><h1>👩‍🏫 Góc giáo viên</h1><a href="index.html?chon=1">← Trang chủ</a></div>
+ <div class="card" style="max-width:440px"><form id="lf"><label for="pw"><b>Mật khẩu giáo viên</b></label><br>
+ <input id="pw" type="password" class="t wide" autocomplete="current-password" required><button class="pri">Vào</button></form>
+ <p class="mut" style="margin:8px 0 0">${esc(msg||'Mật khẩu giống trang Bảng điểm. Máy này sẽ nhớ, lần sau vào thẳng.')}</p></div>`;
+ document.getElementById('lf').onsubmit=e=>{e.preventDefault();tkey=document.getElementById('pw').value.trim();load()};document.getElementById('pw').focus()}
+
+// Đọc trường slides của bài giảng (mỗi file bài giảng gán window.LESSON) – tải lần lượt để không ghi đè nhau
+function lessonInfo(ids){const out={};return ids.reduce((p,id)=>p.then(()=>new Promise(ok=>{window.LESSON=null;const s=document.createElement('script');
+ s.src='data/lesson-'+id+'.js?v='+(SITE.version||'');s.onload=()=>{out[id]=window.LESSON||{};ok()};s.onerror=()=>ok();document.head.appendChild(s)})),Promise.resolve()).then(()=>out)}
+const slidesOf=(id,L)=>{const v=L&&L.slides;if(!v)return [];return Array.isArray(v)?v:[[id,'Slide']]};
+
+function load(){if(!SHEET){A.innerHTML='<p>Website chưa kết nối Google Sheet.</p>';return}if(!tkey)return login();
+ A.innerHTML='<p class="mut">Đang tải dữ liệu…</p>';
+ const data=fetch(SHEET+(SHEET.includes('?')?'&':'?')+'key='+encodeURIComponent(tkey)).then(r=>r.json());
+ const plans=new Promise(ok=>Plan.load(GR.map(g=>g.id),ok));
+ Promise.all([data,plans]).then(([j])=>{
+  if(!j||!j.ok){tkey='';try{localStorage.removeItem('tkey')}catch(e){}return login(j&&j.error==='key'?'Sai mật khẩu, thử lại.':'Không tải được dữ liệu.')}
+  try{localStorage.setItem('tkey',tkey)}catch(e){}
+  const rows=(j.rows||[]).map(r=>Object.assign({},r,{ts:+r.ts||0,t:+r.t||0,x:+r.x||0})).sort((a,b)=>b.ts-a.ts);
+  // Buổi gần nhất và buổi tới của từng em
+  const S={};STU.forEach(st=>{const g=GR.find(x=>x.id===st.g)||{},ses=(Plan.sessions(g.id,g)||[]).filter(x=>x.date);
+   S[st.id]={g,next:ses.find(x=>x.next),last:ses.filter(x=>x.done).pop()}});
+  const ids=[...new Set(Object.values(S).flatMap(o=>[o.next,o.last]).filter(x=>x&&x.id).map(x=>x.id))];
+  lessonInfo(ids).then(L=>render(rows,j.comments||[],S,L))})
+ .catch(()=>{A.innerHTML='<p>Không kết nối được Google Sheet. Kiểm tra mạng rồi tải lại trang.</p>'})}
+
+function sesBox(x,L,label){if(!x)return '';const sl=x.id?slidesOf(x.id,L[x.id]):(/slides\.html/.test(x.link||'')?[[x.link.replace(/.*id=/,''),'Slide']]:[]);
+ return `<div class="blk"><b>${label}</b><div class="ses"><div class="d">${esc(dm(x.date))}</div><div class="t">${x.k?`<b>${esc(x.k)}</b> · `:''}${esc(x.title)}</div><div class="btns">
+ ${sl.map(([id,lb])=>`<a class="btn" href="slides.html?id=${encodeURIComponent(id)}">🖥️ ${esc(sl.length>1?lb:'Mở slide')}</a>`).join('')}
+ ${x.id?`<a class="btn ghost" href="lesson.html?id=${encodeURIComponent(x.id)}">📖 Bài giảng</a>`:x.link&&!sl.length?`<a class="btn ghost" href="${esc(x.link)}">Mở</a>`:''}
+ ${!x.id&&!x.link?'<span class="mut">Chưa có bài giảng</span>':''}</div></div></div>`}
+
+function render(rows,cms,S,L){const wk=monday();
+ const cols=STU.map(st=>{const o=S[st.id],g=o.g,mine=rows.filter(r=>r.sid===st.id);
+  const hws=LIST.filter(x=>x.g===g.id&&x.due&&!x.hide&&!(x.from&&x.from>TODAY)&&x.due>=addD(TODAY,-14)).sort((a,b)=>a.due.localeCompare(b.due)).slice(-5);
+  const hwLi=hws.map(x=>{const sub=mine.filter(r=>r.i===x.id).sort((a,b)=>a.ts-b.ts),best=sub.slice().sort((a,b)=>pc(b)-pc(a))[0];
+   const st=best?`<span class="tag ok">${best.t}/${best.x} · ${pc(best)}%</span> <a href="${esc(viewUrl(best))}" target="_blank" rel="noopener">Xem bài</a>`:x.due<TODAY?'<span class="tag miss">Chưa nộp</span>':`<span class="tag wait">Hạn ${esc(dm(x.due))}</span>`;
+   return `<li><span>${esc(x.title)}</span><span>${st}</span></li>`}).join('');
+  const cm=cms.find(c=>c.sid===st.id&&c.week===wk&&c.text);
+  return `<div class="card st" style="--fc1:${esc(g.c1||'#7c3aed')};--fc2:${esc(g.c2||g.c1||'#7c3aed')}"><h2>${esc(g.icon||'')} ${esc(st.name)} <small>${esc(g.name||'')} · ${esc((g.days||[]).map(n=>WD[n]).join(' & '))} ${esc(g.time||'')}</small></h2>
+   ${sesBox(o.next,L,'➡️ Buổi tới')}${sesBox(o.last,L,'✅ Buổi vừa học')}
+   <div class="blk"><b>🏠 Bài về nhà</b>${hwLi?`<ul class="hw">${hwLi}</ul>`:'<p class="mut" style="margin:0">Không có bài về nhà trong 2 tuần qua.</p>'}</div>
+   <div class="blk"><b>💬 Nhận xét tuần này (gửi phụ huynh Chủ nhật 20:00)</b>${cm?'<span class="tag ok">✓ Đã viết</span>':'<span class="tag wait">Chưa viết</span>'} <a href="teacher.html">${cm?'Sửa':'Viết nhận xét'} →</a></div>
+   <div class="btns blk"><a class="btn ghost" href="missions.html?hs=${encodeURIComponent(st.id)}">🚀 Mission</a><a class="btn ghost" href="schedule.html?g=${encodeURIComponent(g.id)}">📅 Lộ trình</a><a class="btn ghost" href="hocsinh.html?xem=${encodeURIComponent(st.id)}">👀 Xem trang của ${esc(st.name)}</a></div></div>`}).join('');
+ const nm=r=>(STU.find(s=>s.id===r.sid)||{}).name||r.n;
+ const recent=rows.slice(0,10).map(r=>`<tr><td>${esc(dm(iso(new Date(r.ts))))}</td><td>${esc(nm(r))}</td><td>${esc(titleOf(r.i))}</td><td><b>${r.t}/${r.x}</b> <span class="mut">${pc(r)}%</span></td><td><a href="${esc(viewUrl(r))}" target="_blank" rel="noopener">Xem bài</a></td></tr>`).join('');
+ const base=location.href.replace(/[^/]*$/,'');
+ A.innerHTML=`<div class="gv-head"><h1>👩‍🏫 Góc giáo viên</h1><span><a href="index.html?chon=1">Trang chủ</a> · <a href="#" id="out">Đăng xuất trên máy này</a></span></div>
+ <p class="mut">Hôm nay ${esc(dm(TODAY))}. Dữ liệu bài nộp lấy trực tiếp từ Google Sheet.</p>
+ <div class="cols">${cols}</div>
+ <div class="card sc"><h2>✏️ Bài nộp mới nhất</h2>${recent?`<table><tr><th>Ngày</th><th>Học sinh</th><th>Bài</th><th>Điểm</th><th></th></tr>${recent}</table>`:'<p class="mut">Chưa có bài nộp.</p>'}</div>
+ <h2 style="margin-top:22px">🧰 Công cụ</h2><div class="tools">
+  <a href="teacher.html"><b>📊 Bảng điểm, nhận xét & học phí</b><span>Toàn bộ bài nộp, nhận xét tuần, buổi học và hóa đơn tháng</span></a>
+  <a href="phuhuynh.html"><b>👪 Trang phụ huynh</b><span>Xem như phụ huynh (cần mã phụ huynh)</span></a>
+  <a href="voice.html"><b>🎙️ Giọng đọc</b><span>Chọn giọng phát âm cho máy này</span></a>
+  <a href="https://github.com/Kian-6820/Kian-6820.github.io/tree/main/giao-an" target="_blank" rel="noopener"><b>📁 Giáo án</b><span>Thư mục giao-an trên GitHub</span></a></div>
+ <div class="card" style="margin-top:16px"><h2>📱 Link riêng cho máy của học sinh</h2><p class="mut" style="margin:0">Mở một lần trên máy của em (iPad, MacBook…) là máy nhớ em đó. Trang học sinh cũng tự hỏi "Em là ai?" ở lần mở đầu tiên.</p>
+  ${STU.map(st=>{const u=base+'hocsinh.html#hs='+st.id;return `<div class="lk"><b style="min-width:3em">${esc(st.name)}</b><code>${esc(u)}</code><button type="button" data-copy="${esc(u)}">Sao chép</button></div>`}).join('')}</div>`;
+ document.getElementById('out').onclick=e=>{e.preventDefault();if(!confirm('Đăng xuất Góc giáo viên trên máy này?'))return;tkey='';try{localStorage.removeItem('tkey')}catch(err){}login('Đã đăng xuất.')};
+ A.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{const t=b.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>b.textContent='✓ Đã chép',()=>prompt('Sao chép link:',t))})}
+load();
+</script></body></html>

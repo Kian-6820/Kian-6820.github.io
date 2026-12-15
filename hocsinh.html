@@ -51,6 +51,11 @@
 .mq .f0,.mq .f2,.mq .f4,.mq .f6{font-weight:700}
 .mq .f1,.mq .f3,.mq .f5,.mq .f7{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:700}
 .wpop[hidden]{display:none}
+/* Thanh chào / chọn người học */
+.who-bar{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;margin:0 0 10px;padding:8px 14px;border-radius:14px;background:var(--soft);font-size:.92rem}.who-bar a{font-size:.85rem}
+.who-ask{margin:0 0 14px;text-align:center}.who-ask>b{font-size:1.2rem}.who-btns{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:12px 0}
+.who-btns button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:140px;padding:14px 18px;border-radius:18px;border:0;color:#fff;font-size:1.15rem;font-weight:800;background:linear-gradient(135deg,var(--fc1),var(--fc2));box-shadow:0 6px 16px color-mix(in srgb,var(--fc1) 30%,transparent)}
+.who-btns button span{font-size:1.8rem}.who-btns button small{font-weight:600;font-size:.75rem;opacity:.9}.who-foot{font-size:.82rem}
 /* Banner gọn: máy tính 120px (config.js > hero.height); điện thoại khoảng một nửa, ẩn dòng mô tả phụ */
 main.home>.hero{padding:16px 22px;margin-bottom:12px}main.home>.hero h1{font-size:1.5rem}
 @media(max-width:600px){main.home>.hero{padding:14px 18px}main.home>.hero h1{font-size:1.25rem;max-width:58%}main.home>.hero p{display:none}main.home>.hero{background-size:auto,auto 135%!important;background-position:0 0,calc(100% + 95px) 42%!important;background-repeat:no-repeat!important;background-color:var(--hero-fill,#b285d9)!important}}
@@ -98,17 +103,23 @@ main.home>.hero{grid-area:hero}main.home>.center{grid-area:c;min-width:0}.sl{gri
 <div class="hero"><h1 data-site="title">Luyện thi tiếng Anh</h1><p data-site="subtitle">Chọn một bài, làm trực tiếp và nhận kết quả ngay.</p></div>
 <section class="mq" id="mq" aria-label="Từ vựng của các lớp – bấm vào từ để nghe phát âm" hidden></section>
 <aside class="side sl"><div class="card w" id="wNext" hidden></div><div class="card w" id="wNews" hidden></div></aside>
-<div class="center"><input id="sr" class="t wide" placeholder="Tìm bài…" style="max-width:100%"><div id="ls"></div>
-<p class="mut" style="margin-top:28px"><a href="teacher.html">Dành cho giáo viên</a></p></div>
+<div class="center"><div id="who"></div><input id="sr" class="t wide" placeholder="Tìm bài…" style="max-width:100%"><div id="ls"></div>
+<p class="mut" style="margin-top:28px"><a href="index.html?chon=1">← Trang chủ chung</a></p></div>
 <aside class="side sr"><div class="card w" id="wProg"></div><div class="card w mascot" id="wPet"></div></aside></main>
 <script>document.write('<script src="data/catalog.js?v='+((window.SITE||{}).version||'')+'"><\/script><script src="data/words.js?v='+((window.SITE||{}).version||'')+'"><\/script><script src="data/dict.js?v='+((window.SITE||{}).version||'')+'"><\/script>')</script>
 <script>
 // Danh mục lớp, học sinh và bài học nằm trong data/catalog.js
-const CAT=window.CATALOG||{},GROUPS=CAT.groups||[],SECS=CAT.secs||{},LIST=CAT.list||[],STUDENTS=CAT.students||[];
-// Link riêng của học sinh: hocsinh.html#hs=<mã> → máy này nhớ học sinh, bài nộp được gắn đúng mã
-(function(){const m=location.hash.match(/^#hs=([a-z0-9-]+)$/);if(!m)return;const st=STUDENTS.find(x=>x.id===m[1]);if(!st)return;
- try{localStorage.setItem('sid',JSON.stringify(st.id));localStorage.setItem('name',JSON.stringify(st.name));localStorage.setItem('open:'+st.g,'true')}catch(e){}
- history.replaceState(null,'',location.pathname+location.search)})();
+const CAT=window.CATALOG||{},SECS=CAT.secs||{},STUDENTS=CAT.students||[];
+// ===== Học sinh của máy này =====
+// Máy nhớ học sinh (localStorage 'sid'): chọn ở ô "Em là ai?" hoặc mở link riêng hocsinh.html#hs=<mã>.
+// Đã nhớ thì trang chỉ hiện bài, lịch, dải từ, tiến độ của em đó. 'sid' = "all" nghĩa là máy dùng chung, xem cả hai lớp.
+// Giáo viên xem thử trang của một em: hocsinh.html?xem=<mã> (không lưu gì trên máy).
+function setMe(id){const st=STUDENTS.find(x=>x.id===id);try{if(st){localStorage.setItem('sid',JSON.stringify(st.id));localStorage.setItem('name',JSON.stringify(st.name));localStorage.setItem('open:'+st.g,'true')}else localStorage.setItem('sid',JSON.stringify(id||''))}catch(e){}}
+(function(){const m=location.hash.match(/^#hs=([a-z0-9-]+)$/);if(!m)return;if(STUDENTS.some(x=>x.id===m[1]))setMe(m[1]);history.replaceState(null,'',location.pathname+location.search)})();
+const PREVIEW=STUDENTS.find(x=>x.id===new URLSearchParams(location.search).get('xem'))||null;
+const SID=(()=>{try{return JSON.parse(localStorage.getItem('sid'))||''}catch(e){return ''}})();
+const ME=PREVIEW||STUDENTS.find(x=>x.id===SID)||null,ASK=!PREVIEW&&!ME&&SID!=='all';
+const GROUPS=(CAT.groups||[]).filter(g=>!ME||g.id===ME.g),LIST=(CAT.list||[]).filter(x=>!ME||x.g===ME.g);
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -124,6 +135,19 @@ const sidOfG=g=>(STUDENTS.find(s=>s.g===g)||{}).id;
 const done=x=>{const k=x.qid||x.id;return get('done:'+k)||(((REMOTE[sidOfG(x.g)]||[]).includes(k))?{remote:true}:null)};
 (function(){const u=(window.SITE||{}).sheet;if(!u)return;fetch(u+(u.includes('?')?'&':'?')+'done=1&t='+Date.now()).then(r=>r.json()).then(j=>{if(!j.ok||!j.data)return;
  if(JSON.stringify(j.data)===JSON.stringify(REMOTE))return;REMOTE=j.data;put('remoteDone',REMOTE);draw()}).catch(()=>{})})();
+// Thanh "Chào …" / ô "Em là ai?" ở đầu danh sách bài
+(function(){const el=document.getElementById('who'),gOf=st=>(CAT.groups||[]).find(g=>g.id===st.g)||{};
+ const pick=(t,cancel)=>`<div class="who-ask card"><b>${t}</b><div class="who-btns">${STUDENTS.map(st=>{const g=gOf(st);return `<button type="button" data-me="${esc(st.id)}" style="--fc1:${esc(g.c1||'#7c3aed')};--fc2:${esc(g.c2||g.c1||'#7c3aed')}"><span>${esc(g.icon||'🙂')}</span>${esc(st.name)}<small>${esc(g.name||'')}</small></button>`}).join('')}</div>
+  <div class="mut who-foot">Máy này sẽ nhớ, lần sau mở là vào thẳng trang của em. · <a href="#" data-me="all">Máy dùng chung, xem cả hai lớp</a>${cancel?' · <a href="#" data-cancel="1">Thôi</a>':''}</div></div>`;
+ function bar(){if(PREVIEW){el.innerHTML=`<div class="who-bar">👀 Đang xem thử trang của <b>${esc(PREVIEW.name)}</b> – không lưu gì trên máy này. <a href="hocsinh.html">Thoát xem thử</a></div>`;return}
+  if(ASK){el.innerHTML=pick('👋 Em là ai?');return}
+  el.innerHTML=ME?`<div class="who-bar"><span>${esc(gOf(ME).icon||'👋')} Chào <b>${esc(ME.name)}</b>!</span><a href="#" data-ch="1">Không phải ${esc(ME.name)}? Đổi người học</a></div>`
+   :`<div class="who-bar"><span>Đang xem cả hai lớp</span><a href="#" data-ch="1">Chọn người học cho máy này</a></div>`}
+ el.addEventListener('click',e=>{const a=e.target.closest('[data-me],[data-ch],[data-cancel]');if(!a)return;e.preventDefault();
+  if(a.dataset.ch){el.innerHTML=pick('Ai đang dùng máy này?',true);return}if(a.dataset.cancel){bar();return}
+  setMe(a.dataset.me);location.replace('hocsinh.html')});
+ bar()})();
+
 function dueTag(x,d){if(!x.due)return '';if(d)return `<span class="tag ok">✓ Đã nộp</span>`;const n=dayDiff(x.due);
  return n<0?`<span class="tag late">⚠️ Quá hạn ${dmy(x.due)}</span>`:n===0?`<span class="tag soon">⏰ Hạn: hôm nay</span>`:`<span class="tag${n===1?' soon':''}">⏰ Hạn: ${dmy(x.due)}</span>`}
 function card(x){const d=done(x);

@@ -12,6 +12,7 @@ lesson.html     Bài giảng: lesson.html?id=<id>  → đọc data/lesson-<id>.j
 missions.html   Mission & phần thưởng: missions.html?hs=<id> → data/missions-<id>.js + data/missions-progress.json
 slides.html     Slide trình chiếu: slides.html?id=<id> → đọc data/slides-<id>.js (hình vẽ trong slides/art.js)
 schedule.html   Lộ trình: schedule.html?g=<mã thư mục> → đọc data/<mã>-plan.js (b1, flyers)
+giaovien.html   Góc giáo viên: buổi tới / vừa học của từng em (mở nhanh slide, bài giảng), bài về nhà đã nộp chưa, bài nộp mới nhất, công cụ
 teacher.html    Bảng điểm, nhận xét tuần cho phụ huynh
 phuhuynh.html   Trang phụ huynh: điểm số, nội dung bài học, lộ trình, học phí (đăng nhập bằng mã phụ huynh hoặc link riêng)
 invoice.html    Hóa đơn học phí tháng: buổi học thực tế, nội dung, điểm, đánh giá, QR chuyển khoản
@@ -110,6 +111,12 @@ từ các bài học sinh đã nộp trên máy của em đó.
 ## Phụ huynh
 
 Trang chủ `index.html` có hai lựa chọn: **Phụ huynh** → `phuhuynh.html`, **Học sinh** → `hocsinh.html`.
+Cuối trang chủ có link nhỏ **Góc giáo viên** → `giaovien.html` (đăng nhập bằng mật khẩu giáo viên, máy nhớ mật khẩu).
+
+**Máy của học sinh nhớ học sinh:** lần đầu mở `hocsinh.html`, trang hỏi "Em là ai?" (hoặc mở link riêng `hocsinh.html#hs=<mã>`).
+Từ đó máy đó chỉ hiện bài, lịch, dải từ, tiến độ của em đó, và trang chủ đưa thẳng vào trang học sinh.
+Đổi người học: nút "Không phải …? Đổi người học" trên trang học sinh; máy dùng chung chọn "xem cả hai lớp".
+Xem lại trang chọn Phụ huynh/Học sinh trên máy học sinh: `index.html?chon=1`. Giáo viên xem thử trang của một em: `hocsinh.html?xem=<mã>` (không lưu trên máy).
 Link cũ `index.html#hs=<mã>` và `index.html#k=<mã>` vẫn dùng được (tự chuyển sang đúng trang).
 
 `phuhuynh.html` có giao diện riêng, đơn giản (không dùng ảnh nền, màu của trang học sinh), gồm 4 mục: **Điểm số**
