@@ -402,8 +402,10 @@ function missionAuto_(sid) {
   const def = fetchJson_('data/missions-' + sid + '.js');
   if (!def || !def.sessions) return [];
   const mine = rows_().filter(function (r) { return r.sid === sid && Number(r.x) > 0; });
+  // Đạt khi điểm gộp (mỗi phần lấy lần nộp cao nhất) của các lần nộp đến hạn "by" đạt tỉ lệ yêu cầu
   const pass = function (c) {
-    return mine.some(function (r) { return r.i === c.quiz && Number(r.t) / Number(r.x) >= Number(c.pct || 0) - 1e-9 && (!c.by || day_(new Date(r.ts)) <= c.by); });
+    const m = merge_(mine.filter(function (r) { return r.i === c.quiz && (!c.by || day_(new Date(r.ts)) <= c.by); }));
+    return !!m && m.x > 0 && m.t / m.x >= Number(c.pct || 0) - 1e-9;
   };
   const ok = [];
   def.sessions.forEach(function (s) {
@@ -468,10 +470,7 @@ function sessions_(cat, plans, sid, from, to) {
 // ---------- Báo cáo hằng tuần cho phụ huynh ----------
 function reportHtml_(P, from, to, cat, plans, rows, cms) {
   const pc = function (r) { return r.x ? Math.round(r.t / r.x * 100) : 0; };
-  const view = function (r) {
-    const data = JSON.stringify({ n: r.n, ts: r.ts, a: (function () { try { return JSON.parse(r.a || '{}'); } catch (e) { return {}; } })(), wr: r.wr || '' });
-    return SITE_URL + 'quiz.html?id=' + encodeURIComponent(r.i) + '#xem=' + Utilities.base64EncodeWebSafe(data, Utilities.Charset.UTF_8);
-  };
+  const view = rowView_;
   const title = function (id) { const x = (cat.list || []).find(function (y) { return y.id === id || y.qid === id; }); return x ? x.title : id; };
   const box = 'style="background:#f6f4ff;border-radius:12px;padding:14px 16px;margin:12px 0"';
   const h4 = function (t) { return '<div style="font-weight:bold;margin:12px 0 4px">' + t + '</div>'; };
@@ -495,12 +494,15 @@ function reportHtml_(P, from, to, cat, plans, rows, cms) {
         const subs = mine.filter(function (r) { return r.i === x.id; }).sort(function (a, b) { return a.ts - b.ts; });
         if (!subs.length) return '<li>' + html_(x.title) + ' (hạn ' + WD[dow_(x.due)] + ', ' + dm_(x.due) + '): ' +
           (x.due < today ? '<b style="color:#c62828">chưa nộp</b>' : '<span style="color:#667195">chưa đến hạn</span>') + '</li>';
-        const first = subs[0], best = subs.slice().sort(function (a, b) { return pc(b) - pc(a); })[0], late = day_(new Date(first.ts)) > x.due;
+        const first = subs[0], best = merge_(subs), late = day_(new Date(first.ts)) > x.due; // điểm gộp
         return '<li>' + html_(x.title) + ': <b style="color:' + (late ? '#b45309' : '#15803d') + '">' + (late ? 'nộp trễ' : 'đã nộp') + '</b> ' + dm_(day_(new Date(first.ts))) +
-          ' · ' + best.t + '/' + best.x + ' (' + pc(best) + '%) · <a href="' + html_(view(best)) + '">xem bài</a></li>';
+          ' · ' + best.t + '/' + best.x + ' (' + pc(best) + '%)' + (best.count > 1 ? ' – gộp ' + best.count + ' lần nộp' : '') + ' · <a href="' + html_(view(best)) + '">xem bài</a></li>';
       }).join('') + '</ul>';
     }
-    const others = inWeek.filter(function (r) { return !hws.some(function (x) { return x.id === r.i; }); });
+    // Bài khác làm trong tuần: mỗi bài một dòng, điểm gộp mọi lần nộp của bài đó
+    const others = [];
+    inWeek.forEach(function (r) { if (!hws.some(function (x) { return x.id === r.i; }) && others.indexOf(r.i) < 0) others.push(r.i); });
+    for (let k = 0; k < others.length; k++) others[k] = merge_(mine.filter(function (r) { return r.i === others[k]; }));
     if (others.length) html += h4('✏️ Bài đã làm khác') + '<ul style="margin:0;padding-left:20px">' + others.map(function (r) {
       return '<li>' + html_(title(r.i)) + ': ' + r.t + '/' + r.x + ' (' + pc(r) + '%) · <a href="' + html_(view(r)) + '">xem bài</a></li>';
     }).join('') + '</ul>';
@@ -580,10 +582,41 @@ function monthOf_(m) {
   return { m: m, from: m + '-01', to: addDays_(next, -1), label: p[1] + '/' + p[0] };
 }
 function rowView_(r) {
+  if (r && r.subs) return mergedView_(r);
   let a = {};
   try { a = JSON.parse(r.a || '{}'); } catch (e) { }
   const data = JSON.stringify({ n: r.n, ts: r.ts, a: a, wr: r.wr || '' });
   return SITE_URL + 'quiz.html?id=' + encodeURIComponent(r.i) + '#xem=' + Utilities.base64EncodeWebSafe(data, Utilities.Charset.UTF_8);
+}
+
+// ---------- Gộp điểm nhiều lần nộp của cùng một bài (giống combine.js trên website) ----------
+// Một bài có thể nộp nhiều lần: một phần trên lớp, phần còn lại ở nhà, hoặc làm lại.
+// Điểm tổng = điểm cao nhất của TỪNG PHẦN qua mọi lần nộp.
+function partsOf_(s) {
+  const o = {};
+  String(s || '').split(' ').forEach(function (p) { const k = p.lastIndexOf(':'); if (k > 0) o[p.slice(0, k)] = Number(p.slice(k + 1)) || 0; });
+  return o;
+}
+function merge_(subs) {
+  subs = (subs || []).filter(Boolean).slice().sort(function (a, b) { return (Number(a.ts) || 0) - (Number(b.ts) || 0); });
+  if (!subs.length) return null;
+  const best = {};
+  let any = false, x = 0, top = 0, wr = '';
+  subs.forEach(function (r) {
+    x = Math.max(x, Number(r.x) || 0); top = Math.max(top, Number(r.t) || 0); if (r.wr) wr = r.wr;
+    const p = partsOf_(r.s); Object.keys(p).forEach(function (k) { any = true; best[k] = Math.max(best[k] || 0, p[k]); });
+  });
+  const sum = Object.keys(best).reduce(function (a, k) { return a + best[k]; }, 0);
+  const last = subs[subs.length - 1];
+  return { i: last.i, n: last.n, sid: last.sid, ts: Number(last.ts) || 0, first: Number(subs[0].ts) || 0,
+    t: Math.min(x || Infinity, any ? Math.max(sum, top) : top), x: x, count: subs.length, subs: subs, wr: wr };
+}
+// Link xem bài đã gộp: gửi kèm câu trả lời của mọi lần nộp, quiz.html chọn cho mỗi phần lần nộp tốt nhất
+function mergedView_(m) {
+  if (m.count === 1) return rowView_(m.subs[0]);
+  const parts = m.subs.map(function (r) { try { return JSON.parse(r.a || '{}'); } catch (e) { return {}; } });
+  const data = JSON.stringify({ n: m.n, ts: m.ts, parts: parts, wr: m.wr || '' });
+  return SITE_URL + 'quiz.html?id=' + encodeURIComponent(m.i) + '#xem=' + Utilities.base64EncodeWebSafe(data, Utilities.Charset.UTF_8);
 }
 
 // ---------- Đánh giá từng buổi (trang tính "Buổi học") ----------
@@ -1044,12 +1077,13 @@ function studentInvoice_(sid, ctx) {
     let sc = null;
     if (L && L.qids.length) {
       const subs = mine.filter(function (r) { return L.qids.indexOf(r.i) >= 0; }).sort(function (a, b) { return a.ts - b.ts; });
-      sc = score(subs.find(function (r) { return day_(new Date(r.ts)) >= x.date; }) || subs[subs.length - 1]);
+      const after = subs.filter(function (r) { return day_(new Date(r.ts)) >= x.date; });
+      sc = score(merge_(after.length ? after : subs)); // điểm gộp các lần nộp từ ngày học
     }
     // Bài về nhà giao trong buổi
     const hw = (ctx.cat.list || []).filter(function (h) { return h.g === st.g && h.due && h.from === x.date; }).map(function (h) {
       const subs = mine.filter(function (r) { return r.i === h.id; }).sort(function (a, b) { return a.ts - b.ts; });
-      const best = subs.slice().sort(function (a, b) { return pc(b) - pc(a); })[0];
+      const best = merge_(subs); // điểm gộp: mỗi phần lấy lần nộp cao nhất
       return { title: h.title, due: h.due, st: !subs.length ? (h.due < today ? 'miss' : 'todo') : day_(new Date(subs[0].ts)) > h.due ? 'late' : 'ok', score: score(best) };
     });
     return {

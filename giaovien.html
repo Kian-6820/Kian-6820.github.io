@@ -21,7 +21,7 @@ a.btn.ghost{background:var(--card);color:var(--pri2);border:1px solid var(--bd)}
 .lk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}.lk code{background:var(--soft);border-radius:8px;padding:3px 8px;font-size:.82rem;word-break:break-all}
 td a{white-space:nowrap}
 </style>
-<script src="config.js"></script><script src="theme.js"></script><script src="plan.js"></script>
+<script src="config.js"></script><script src="theme.js"></script><script src="plan.js"></script><script src="combine.js"></script>
 <script>document.write('<script src="data/catalog.js?v='+((window.SITE||{}).version||'')+'"><\/script>')</script>
 </head><body><main id="app"><p class="mut">Đang tải…</p></main>
 <script>
@@ -78,8 +78,8 @@ function sesBox(x,L,label){if(!x)return '';const sl=x.id?slidesOf(x.id,L[x.id]):
 function render(rows,cms,S,L){const wk=monday();
  const cols=STU.map(st=>{const o=S[st.id],g=o.g,mine=rows.filter(r=>r.sid===st.id);
   const hws=LIST.filter(x=>x.g===g.id&&x.due&&!x.hide&&!(x.from&&x.from>TODAY)&&x.due>=addD(TODAY,-14)).sort((a,b)=>a.due.localeCompare(b.due)).slice(-5);
-  const hwLi=hws.map(x=>{const sub=mine.filter(r=>r.i===x.id).sort((a,b)=>a.ts-b.ts),best=sub.slice().sort((a,b)=>pc(b)-pc(a))[0];
-   const st=best?`<span class="tag ok">${best.t}/${best.x} · ${pc(best)}%</span> <a href="${esc(viewUrl(best))}" target="_blank" rel="noopener">Xem bài</a>`:x.due<TODAY?'<span class="tag miss">Chưa nộp</span>':`<span class="tag wait">Hạn ${esc(dm(x.due))}</span>`;
+  const hwLi=hws.map(x=>{const best=Combine.merge(mine.filter(r=>r.i===x.id)); // điểm gộp: mỗi phần lấy lần nộp cao nhất
+   const st=best?`<span class="tag ok">${best.t}/${best.x} · ${pc(best)}%</span>${best.count>1?` <span class="mut" title="Mỗi phần lấy lần nộp cao nhất">gộp ${best.count} lần</span>`:''} <a href="${esc(Combine.viewUrl(best))}" target="_blank" rel="noopener">Xem bài</a>`:x.due<TODAY?'<span class="tag miss">Chưa nộp</span>':`<span class="tag wait">Hạn ${esc(dm(x.due))}</span>`;
    return `<li><span>${esc(x.title)}</span><span>${st}</span></li>`}).join('');
   const cm=cms.find(c=>c.sid===st.id&&c.week===wk&&c.text);
   return `<div class="card st" style="--fc1:${esc(g.c1||'#7c3aed')};--fc2:${esc(g.c2||g.c1||'#7c3aed')}"><h2>${esc(g.icon||'')} ${esc(st.name)} <small>${esc(g.name||'')} · ${esc((g.days||[]).map(n=>WD[n]).join(' & '))} ${esc(g.time||'')}</small></h2>

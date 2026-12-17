@@ -14,6 +14,10 @@ Cấu trúc thư mục và cách thêm bài: xem README.md.
 
 ## Quy ước
 
+- **Điểm tổng của một bài = gộp từng phần**: một bài có thể nộp nhiều lần (một phần trên lớp, phần còn lại ở nhà, hoặc làm lại);
+  mỗi phần lấy điểm cao nhất qua mọi lần nộp. Web dùng `combine.js` (`Combine.merge`, `Combine.viewUrl`), Apps Script dùng `merge_`/`mergedView_` –
+  sửa cách gộp thì sửa **cả hai** cho giống nhau. Link xem bài đã gộp gửi `parts` (câu trả lời từng lần), `quiz.html` tự chọn lần tốt nhất cho mỗi phần.
+
 - Sửa hay thêm file trong `data/` thì **tăng `version` trong `config.js`**.
 - File `data/*.js` viết đúng cú pháp JSON bên trong `window.X = {...}`.
 - Giữ nguyên mã bài (`tan-w1b1`, `tan-hw1`…) và mã mission: bài đã nộp trong Google Sheet và tiến độ mission gắn với các mã này.

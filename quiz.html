@@ -27,13 +27,19 @@ else load('data/'+id+'.js',()=>A.innerHTML=`<p>Không tìm thấy bài “${esc(
 function load(src,fail){const s=document.createElement('script');s.src=src+'?v='+((window.SITE||{}).version||'');s.onload=init;s.onerror=fail;document.head.appendChild(s)}
 function init(){Q=window.QUIZ;document.title=Q.title;
  const m=location.hash.match(/^#xem=([\w\-+/=]+)$/);if(m){try{const o=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')))));
-  teach=true;ans=Object.assign({},o.a&&typeof o.a==='object'?o.a:{});if(o.wr)ans.wr=String(o.wr);name=String(o.n||'?');const g=grade();res=Object.assign(g,{ts:Number(o.ts)||0});view='result';document.title='Bài làm: '+name+' – '+Q.title;render();return}catch(e){}}
+  teach=true;
+  // Bài gộp từ nhiều lần nộp (combine.js): mỗi phần lấy câu trả lời của lần nộp có điểm phần đó cao nhất
+  if(Array.isArray(o.parts)&&o.parts.length){const P=o.parts.map(x=>x&&typeof x==='object'?x:{});nParts=P.length;ans={};
+   Q.sections.forEach(sec=>{const qs=qsOf(sec);let bi=0,bs=-1;P.forEach((p,k)=>{ans=p;const sc=qs.filter(q=>p[q]!=null&&p[q]!==''&&ok(q)).length;if(sc>=bs){bs=sc;bi=k}});
+    ans={};qs.forEach(q=>{const v=P[bi][q];if(v!=null&&v!=='')MERGED[q]=v})});ans=Object.assign({},MERGED)}
+  else ans=Object.assign({},o.a&&typeof o.a==='object'?o.a:{});
+  if(o.wr)ans.wr=String(o.wr);name=String(o.n||'?');const g=grade();res=Object.assign(g,{ts:Number(o.ts)||0});view='result';document.title='Bài làm: '+name+' – '+Q.title;render();return}catch(e){}}
  const d=get('draft:'+id)||{};ans=d.ans||{};name=d.name||get('name')||'';
  // Học sinh làm bài: ưu tiên học sinh của thư mục chứa bài này (máy dùng chung), rồi đến học sinh đã chọn lần trước
  const grp=(CL.find(x=>x.id===id||x.qid===id)||{}).g,own=STU.filter(x=>x.g===grp);
  sid=d.sid!=null?d.sid:own.length===1?own[0].id:(STU.some(x=>x.id===get('sid'))?get('sid'):'');render()}
 const CAT=window.CATALOG||{},STU=CAT.students||[],CL=CAT.list||[];let sid='';
-let teach=false;
+let teach=false,nParts=0;const MERGED={};
 const save=()=>put('draft:'+id,{ans,name,sid});
 const rev=()=>view==='result';
 const qsOf=s=>s.type==='write'?[]:s.type==='cloze'?[...s.paras.join(' ').matchAll(/\{(\d+)\}/g)].map(m=>+m[1]).concat((s.mcq||[]).map(i=>i[0])):s.items.map(i=>i[0]);
@@ -78,7 +84,7 @@ function render(){
   document.getElementById('pv').onclick=()=>{sec--;render();scrollTo(0,0)};
   if(last){const b=document.getElementById('sb');b.textContent=sure&&left()?`Còn ${left()} câu trống – bấm lần nữa để nộp`:'Nộp bài';b.onclick=()=>{if(left()&&!sure){sure=true;render();return}submit()}}
   else document.getElementById('nx').onclick=()=>{sec++;sure=false;render();scrollTo(0,0)}}
- if(view==='result'){const pc=res.x?Math.round(res.t/res.x*100):0;A.innerHTML=`<div class="row np">${home}${teach?'<button id="pr">🖨️ In / Lưu PDF</button>':''}</div>${teach?`<div class="tv"><div class="mut">👩‍🏫 Xem bài làm của học sinh</div><h1>${esc(name)}</h1><div>${esc(Q.title)}${res.ts?' · nộp lúc '+new Date(res.ts).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'}):''}</div></div>`:'<h1>Kết quả</h1>'}<div class="card"><div class="score">${res.t} / ${res.x} <span class="pc">${pc}%</span></div><table><tr>${Q.sections.filter(s=>qsOf(s).length).map(s=>`<th>${esc(s.k)}</th>`).join('')}</tr><tr>${Q.sections.filter(s=>qsOf(s).length).map(s=>`<td>${res.s[s.k]}/${s.m*qsOf(s).length}</td>`).join('')}</tr></table>
+ if(view==='result'){const pc=res.x?Math.round(res.t/res.x*100):0;A.innerHTML=`<div class="row np">${home}${teach?'<button id="pr">🖨️ In / Lưu PDF</button>':''}</div>${teach?`<div class="tv"><div class="mut">👩‍🏫 Xem bài làm của học sinh${nParts>1?` · <b>gộp từ ${nParts} lần nộp</b> (mỗi phần lấy lần làm tốt nhất)`:''}</div><h1>${esc(name)}</h1><div>${esc(Q.title)}${res.ts?' · nộp lúc '+new Date(res.ts).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'}):''}</div></div>`:'<h1>Kết quả</h1>'}<div class="card"><div class="score">${res.t} / ${res.x} <span class="pc">${pc}%</span></div><table><tr>${Q.sections.filter(s=>qsOf(s).length).map(s=>`<th>${esc(s.k)}</th>`).join('')}</tr><tr>${Q.sections.filter(s=>qsOf(s).length).map(s=>`<td>${res.s[s.k]}/${s.m*qsOf(s).length}</td>`).join('')}</tr></table>
   ${teach?wrongList():'<div id="sbox" style="margin:12px 0"></div><button id="rt">Làm lại từ đầu</button>'}</div>${tabs}${teach?Q.sections.map((_,i)=>secHTML(i)).join(''):secHTML(sec)}`;
   if(teach){updWc();document.getElementById('pr').onclick=()=>print();A.querySelectorAll('.tabs [data-t]').forEach(b=>b.onclick=()=>{const c=A.querySelectorAll('.tabs ~ .card')[+b.dataset.t];if(c)c.scrollIntoView({behavior:'smooth'})});return}
   box();

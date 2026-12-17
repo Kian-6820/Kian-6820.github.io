@@ -18,6 +18,7 @@ phuhuynh.html   Trang phụ huynh: điểm số, nội dung bài học, lộ tr�
 invoice.html    Hóa đơn học phí tháng: buổi học thực tế, nội dung, điểm, đánh giá, QR chuyển khoản
 voice.html      Chọn giọng đọc tiếng Anh cho nút nghe phát âm
 
+combine.js      Gộp điểm nhiều lần nộp của cùng một bài: mỗi phần lấy lần nộp cao nhất (dùng chung, không cần sửa)
 config.js       Cấu hình giao diện: tiêu đề, ảnh nền, màu, số phiên bản  ← thường chỉ sửa file này
 theme.js        Áp dụng cấu hình (không cần sửa)
 plan.js         Tính ngày các buổi học từ lộ trình (dùng chung, không cần sửa)
