@@ -139,7 +139,7 @@ const done=x=>{const k=x.qid||x.id;return get('done:'+k)||(((REMOTE[sidOfG(x.g)]
 (function(){const el=document.getElementById('who'),gOf=st=>(CAT.groups||[]).find(g=>g.id===st.g)||{};
  const pick=(t,cancel)=>`<div class="who-ask card"><b>${t}</b><div class="who-btns">${STUDENTS.map(st=>{const g=gOf(st);return `<button type="button" data-me="${esc(st.id)}" style="--fc1:${esc(g.c1||'#7c3aed')};--fc2:${esc(g.c2||g.c1||'#7c3aed')}"><span>${esc(g.icon||'🙂')}</span>${esc(st.name)}<small>${esc(g.name||'')}</small></button>`}).join('')}</div>
   <div class="mut who-foot">Máy này sẽ nhớ, lần sau mở là vào thẳng trang của em. · <a href="#" data-me="all">Máy dùng chung, xem cả hai lớp</a>${cancel?' · <a href="#" data-cancel="1">Thôi</a>':''}</div></div>`;
- function bar(){if(PREVIEW){el.innerHTML=`<div class="who-bar">👀 Đang xem thử trang của <b>${esc(PREVIEW.name)}</b> – không lưu gì trên máy này. <a href="hocsinh.html">Thoát xem thử</a></div>`;return}
+ function bar(){if(PREVIEW){el.innerHTML=`<div class="who-bar">👀 Đang xem thử trang của <b>${esc(PREVIEW.name)}</b> – không lưu gì trên máy này. <a href="${(()=>{try{return localStorage.getItem('tkey')}catch(e){}})()?'giaovien.html':'hocsinh.html'}">Thoát xem thử</a></div>`;return}
   if(ASK){el.innerHTML=pick('👋 Em là ai?');return}
   el.innerHTML=ME?`<div class="who-bar"><span>${esc(gOf(ME).icon||'👋')} Chào <b>${esc(ME.name)}</b>!</span><a href="#" data-ch="1">Không phải ${esc(ME.name)}? Đổi người học</a></div>`
    :`<div class="who-bar"><span>Đang xem cả hai lớp</span><a href="#" data-ch="1">Chọn người học cho máy này</a></div>`}

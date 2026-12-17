@@ -41,7 +41,7 @@ button{font:inherit;font-weight:700;cursor:pointer;border-radius:12px;border:1.5
 .confetti{position:fixed;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall linear forwards;z-index:20;pointer-events:none}@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
 .mut{color:#64748b;font-size:.9rem}.err{background:#fff;border-radius:18px;padding:18px}
 </style></head><body><main id="app"><p class="mut">Đang tải…</p></main><div class="live off" id="live" hidden></div>
-<script src="config.js"></script>
+<script src="config.js"></script><script src="nav.js"></script>
 <script>
 const Q=new URLSearchParams(location.search),SHEET=(window.SITE||{}).sheet||'',A=document.getElementById('app'),LV=document.getElementById('live');
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
