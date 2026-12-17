@@ -269,6 +269,18 @@ web app (URL giữ nguyên) – không cần dán mã hay bấm *Phiên bản m�
 6. **Chạy thử:** tab **Actions** → *Deploy Apps Script* → **Run workflow** (nhánh main). Xanh ✓ là xong.
    Sau đó trong Apps Script chạy **xemCauHinh** để chắc thông tin riêng vẫn đúng.
 
+### Xử lý sự cố
+
+- **Workflow báo `invalid_grant`** (bước *Đưa mã lên Apps Script*): đăng nhập clasp đã hết hạn hoặc bị Google thu hồi.
+  Chạy lại `npx @google/clasp@2.4.2 login` (cửa sổ InPrivate, **chỉ** đăng nhập tài khoản sở hữu Apps Script),
+  rồi cập nhật secret `CLASPRC_JSON` bằng nội dung file `.clasprc.json` mới. Trên Windows nên chạy trong Command Prompt (`cmd`).
+- **Web app báo 403 "You need access"** (Góc giáo viên báo "Không kết nối được Google Sheet", bước *Kiểm tra web app* đỏ):
+  Google đã thu hồi quyền của Apps Script. Bằng tài khoản sở hữu: mở Apps Script → chạy hàm `xemCauHinh` → **Cho phép**,
+  rồi **Triển khai → Quản lý triển khai** → ✏️ → *Thực thi với tư cách: Tôi*, *Người có quyền truy cập: Bất kỳ ai*, **Phiên bản mới**.
+  Bài học sinh nộp trong lúc lỗi nằm chờ trên máy các em và tự gửi lại khi web app chạy lại.
+- **Mở Apps Script báo "Sorry, unable to open the file at this time"**: trình duyệt đang đăng nhập nhiều tài khoản Google.
+  Dùng cửa sổ InPrivate chỉ đăng nhập tài khoản sở hữu, hoặc vào https://script.google.com/home và chuyển tài khoản.
+
 ### Lưu ý
 
 - Khi mã mới cần **quyền Google mới** (ví dụ lần đầu đọc Calendar), web app báo lỗi quyền cho đến khi bạn mở Apps Script,

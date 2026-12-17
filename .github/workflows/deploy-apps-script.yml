@@ -53,6 +53,19 @@ jobs:
           if grep -qiE 'error|not enabled|failed|invalid|permission|not found|read-only' deploy.log || ! grep -qiE "^- *$DEPLOYMENT_ID|Deployed $DEPLOYMENT_ID|$DEPLOYMENT_ID @[0-9]+" deploy.log; then
             echo "::error title=clasp deploy không thành công::$(tr '\n' ' ' < deploy.log | cut -c1-600)"; exit 1
           fi
+      # Gọi thử web app (đúng URL trong config.js) sau khi triển khai. Google từng thu hồi quyền của Apps Script:
+      # triển khai vẫn "thành công" nhưng web app trả 403 "You need access" – bước này báo đỏ ngay để biết mà cấp lại quyền.
+      - name: Kiểm tra web app
+        run: |
+          U=$(grep -o "https://script.google.com/macros/s/[A-Za-z0-9_-]*/exec" config.js | head -1)
+          [ -n "$U" ] || { echo "::warning::Không thấy URL web app trong config.js – bỏ qua bước kiểm tra"; exit 0; }
+          for i in 1 2 3; do
+            code=$(curl -sL -m 60 -o webapp.txt -w '%{http_code}' "$U?done=1&t=$(date +%s)" || true)
+            if [ "$code" = "200" ] && grep -q '"ok":true' webapp.txt; then echo "Web app trả dữ liệu bình thường."; exit 0; fi
+            sleep 15
+          done
+          echo "::error title=Web app không truy cập được (HTTP $code)::Google có thể đã thu hồi quyền của Apps Script. Mở Apps Script bằng tài khoản chủ sở hữu, chạy hàm xemCauHinh và bấm Cho phép, rồi Triển khai → Quản lý triển khai → ✏️ → Phiên bản mới. Xem apps-script/HUONG-DAN.md, mục Web app báo 403."
+          exit 1
       - name: Xóa thông tin đăng nhập
         if: always()
         run: rm -f ~/.clasprc.json
