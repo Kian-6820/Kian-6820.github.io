@@ -89,7 +89,7 @@ input:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3
 @media(max-width:380px){nav.tabs{gap:0}nav.tabs button{padding:8px 7px!important;font-size:.8rem!important}}
 @media(max-width:560px){nav.tabs button{padding:8px 10px;font-size:.86rem}.hs{display:none}main{padding:16px 12px 44px}.card{padding:16px;border-radius:20px}.stat b{font-size:1.6rem}}
 </style>
-<script src="config.js"></script><script src="plan.js"></script>
+<script src="config.js"></script><script src="plan.js"></script><script src="combine.js"></script>
 <script>document.write('<script src="data/catalog.js?v='+((window.SITE||{}).version||'')+'"><\/script>')</script>
 </head><body><canvas id="silk" aria-hidden="true"></canvas><main id="app"><div class="ld"><span class="dots"><i></i><i></i><i></i></span>Đang mở trang…</div></main>
 <script>
@@ -124,7 +124,7 @@ function sessionsOf(g){const S=Plan.sessions(g.id,g);if(S)return S;
 
 // Bài về nhà đã giao (đến ngày hiện bài) và tình trạng nộp
 function homeworkOf(g,rows){return LIST.filter(x=>x.g===g.id&&x.due&&!x.hide&&!(x.from&&x.from>TODAY)).sort((a,b)=>b.due.localeCompare(a.due)).map(x=>{
- const subs=rows.filter(r=>r.i===x.id).sort((a,b)=>a.ts-b.ts),best=subs.slice().sort((a,b)=>pc(b)-pc(a))[0];
+ const subs=rows.filter(r=>r.i===x.id).sort((a,b)=>a.ts-b.ts),best=Combine.merge(subs); // điểm gộp: mỗi phần lấy lần nộp cao nhất
  const st=!subs.length?(x.due<TODAY?'miss':'todo'):dayOf(subs[0].ts)>x.due?'late':'ok';return {x,subs,best,st}})}
 const HW={ok:'<span class="st ok">✓ Đúng hạn</span>',late:'<span class="st warn">Nộp trễ</span>',miss:'<span class="st bad">✗ Chưa nộp</span>',todo:'<span class="st">Chưa đến hạn</span>'};
 
@@ -135,7 +135,7 @@ function lessonsOf(g,rows){const P=Plan.sessions(g.id,g)||[],pd={};P.forEach(s=>
  // Bài giảng đã được một buổi học có ngày trỏ tới thì không hiện lặp lại
  return all.filter(x=>!(linked.has(x.id)&&!x.date&&!pd[x.id])).map(x=>{
   const date=x.date||pd[x.id]||'',link=x.lesson?'lesson.html?id='+encodeURIComponent(x.id):(x.link||'');
-  const ex=x.qid?rows.filter(r=>r.i===x.qid).sort((a,b)=>pc(b)-pc(a))[0]:null;
+  const ex=x.qid?Combine.merge(rows.filter(r=>r.i===x.qid)):null;
   return {x,date,link,ex,done:date?Plan.over(g,date):false}})}
 
 let DATA=null,KEY='',INV={};
@@ -168,7 +168,7 @@ function tabScore(s,g,rows){
  <div class="card"><h2>${esc(s.name)} <span class="mut">· ${esc(g.name||'')}${g.days?` · ${g.days.map(n=>WDL[n]).join(' & ')}${g.time?', '+esc(g.time):''}`:''}</span></h2>
   <div class="sm">${nx?`Buổi tới: <b>${nx.date?esc(dmy(nx.date))+' – ':''}${nx.k?esc(nx.k)+': ':''}${esc(nx.title)}</b>`:'Chưa có lịch buổi tới.'}${nDone?` <span class="mut">· đã học ${nDone} buổi theo lộ trình</span>`:''}</div></div>
  <div class="card"><h2>Nhận xét của giáo viên</h2>${s.comments.length?s.comments.slice(0,3).map(c=>`<div class="cm"><div class="w">Tuần ${esc(wk(c.week))}</div><p>${esc(c.text)}</p></div>`).join('')+(s.comments.length>3?`<details><summary class="mut sm" style="cursor:pointer">Xem ${s.comments.length-3} nhận xét cũ hơn</summary>${s.comments.slice(3).map(c=>`<div class="cm"><div class="w">Tuần ${esc(wk(c.week))}</div><p>${esc(c.text)}</p></div>`).join('')}</details>`:''):'<p class="mut sm" style="margin:0">Chưa có nhận xét. Giáo viên gửi nhận xét mỗi tuần.</p>'}</div>
- ${hw.length?`<div class="card sc"><h2>Bài về nhà</h2><table><tr><th>Bài</th><th>Hạn nộp</th><th>Tình trạng</th><th class="n">Điểm</th><th></th></tr>${hw.map(h=>`<tr><td>${esc(h.x.title)}</td><td class="nw">${esc(dmy(h.x.due))}</td><td>${HW[h.st]}${h.subs.length?`<div class="mut sm">nộp ${esc(dmy(dayOf(h.subs[0].ts)))}</div>`:''}</td><td class="n">${h.best?score(h.best):'—'}</td><td class="nw">${h.best?`<a href="${esc(viewUrl(h.best))}" target="_blank" rel="noopener">Xem bài</a>`:''}</td></tr>`).join('')}</table></div>`:''}
+ ${hw.length?`<div class="card sc"><h2>Bài về nhà</h2><table><tr><th>Bài</th><th>Hạn nộp</th><th>Tình trạng</th><th class="n">Điểm</th><th></th></tr>${hw.map(h=>`<tr><td>${esc(h.x.title)}</td><td class="nw">${esc(dmy(h.x.due))}</td><td>${HW[h.st]}${h.subs.length?`<div class="mut sm">nộp ${esc(dmy(dayOf(h.subs[0].ts)))}</div>`:''}</td><td class="n">${h.best?score(h.best):'—'}</td><td class="nw">${h.best?`<a href="${esc(Combine.viewUrl(h.best))}" target="_blank" rel="noopener">Xem bài</a>`:''}</td></tr>`).join('')}</table></div>`:''}
  <div class="card sc"><h2>Tất cả bài đã làm <span class="mut">· mới nhất trước</span></h2>${rows.length?`<table><tr><th>Ngày</th><th>Bài</th><th class="n">Điểm</th><th></th></tr>${rows.map(r=>`<tr><td class="nw">${esc(dmy(dayOf(r.ts)))}</td><td>${esc(titleOf(r))}</td><td class="n">${score(r)}</td><td class="nw"><a href="${esc(viewUrl(r))}" target="_blank" rel="noopener">Xem bài</a></td></tr>`).join('')}</table>`:'<p class="mut sm" style="margin:0">Chưa có bài nào.</p>'}</div>`}
 
 // ----- Nội dung bài học -----
@@ -176,7 +176,7 @@ function tabLessons(s,g,rows){const L=lessonsOf(g,rows);
  const past=L.filter(l=>l.date&&l.done).sort((a,b)=>b.date.localeCompare(a.date)),up=L.filter(l=>l.date&&!l.done).sort((a,b)=>a.date.localeCompare(b.date)),other=L.filter(l=>!l.date);
  const li=l=>`<li><div class="hd"><span class="t">${l.x.k?esc(l.x.k)+' · ':''}${esc(l.x.title)}</span><span class="d">${l.date?esc(dmy(l.date)):''}</span></div>
   ${l.x.desc?`<div class="sm">${esc(l.x.desc)}</div>`:''}${l.x.pts&&l.x.pts.length?`<ul>${l.x.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}
-  <div class="ex">${l.link?`<a href="${esc(l.link)}" target="_blank" rel="noopener">Xem bài giảng</a>`:''}${l.x.qid&&l.done?`${l.link?' · ':''}Kiểm tra cuối giờ: ${l.ex?`${score(l.ex)} · <a href="${esc(viewUrl(l.ex))}" target="_blank" rel="noopener">xem bài</a>`:'<span class="mut">chưa có điểm</span>'}`:''}</div></li>`;
+  <div class="ex">${l.link?`<a href="${esc(l.link)}" target="_blank" rel="noopener">Xem bài giảng</a>`:''}${l.x.qid&&l.done?`${l.link?' · ':''}Kiểm tra cuối giờ: ${l.ex?`${score(l.ex)} · <a href="${esc(Combine.viewUrl(l.ex))}" target="_blank" rel="noopener">xem bài</a>`:'<span class="mut">chưa có điểm</span>'}`:''}</div></li>`;
  return `<div class="card"><h2>Đã học <span class="mut">· ${past.length} buổi</span></h2>${past.length?`<ul class="ls">${past.map(li).join('')}</ul>`:'<p class="mut sm" style="margin:0">Chưa có buổi học nào.</p>'}</div>
  ${up.length?`<div class="card"><h2>Sắp học</h2><ul class="ls">${up.slice(0,4).map(li).join('')}</ul>${up.length>4?`<p class="mut sm" style="margin:8px 0 0">Xem toàn bộ ở mục Lộ trình.</p>`:''}</div>`:''}
  ${other.length?`<div class="card"><h2>Tài liệu khác</h2><ul class="ls">${other.map(li).join('')}</ul></div>`:''}`}
