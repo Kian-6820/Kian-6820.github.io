@@ -47,7 +47,8 @@ window.MISSIONS = {
    {"id": "w2b1-match", "icon": "👀", "title": "Job Matcher", "desc": "Who works here?: chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
    {"id": "w3b1-define", "icon": "👀", "title": "Definition Detective", "desc": "Part 1 – sức khoẻ: chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
    {"id": "w3b1-doctor", "icon": "🩺", "title": "Doctor Doctor", "desc": "Đóng vai bác sĩ – bệnh nhân: hỏi và trả lời đủ 4 lượt, không nhìn câu mẫu.", "where": "class"},
-   {"id": "w2b1-exit", "icon": "🎟️", "title": "Exit Ticket", "desc": "Hai bài kiểm tra cuối giờ (Jobs và Health) đều đạt 8/10 trở lên.", "where": "class", "auto": [{"quiz": "tan-w2b1-lop", "pct": 0.8, "by": "2026-12-15"}, {"quiz": "tan-w3b1-lop", "pct": 0.8, "by": "2026-12-15"}]},
+   {"id": "w2b1-exit", "icon": "🎟️", "title": "Exit Ticket: Jobs", "desc": "Kiểm tra cuối giờ phần Jobs đạt 8/10 trở lên.", "where": "class", "auto": [{"quiz": "tan-w2b1-lop", "pct": 0.8, "by": "2026-12-15"}]},
+   {"id": "w3b1-exit", "icon": "🎟️", "title": "Exit Ticket: Health", "desc": "Kiểm tra cuối giờ phần Health đạt 8/10 trở lên.", "where": "class", "auto": [{"quiz": "tan-w3b1-lop", "pct": 0.8, "by": "2026-12-15"}]},
    {"id": "w2b1-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 4 và Bài 6 đều đạt 70% trở lên, nộp đúng hạn (17/12 và 22/12).", "where": "hw", "auto": [{"quiz": "tan-hw4", "pct": 0.7, "by": "2026-12-17"}, {"quiz": "tan-hw6", "pct": 0.7, "by": "2026-12-22"}]}
   ]},
   {"id": "tan-w2b2", "date": "2026-12-17", "title": "Buổi 5: Weather & seasons (Part 6, 7)", "missions": [
