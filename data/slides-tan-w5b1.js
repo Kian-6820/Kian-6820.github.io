@@ -25,7 +25,7 @@ window.DECK = {
   {"type": "gap", "q": "Next year I ___ learn to swim. I promise!", "opts": ["will", "was", "did"], "a": 0, "why": "Lời **hứa** → **will**.", "mission": "w5b1-gap"},
   {"type": "write", "mission": "w5b1-plans", "title": "My plans for 2027 🎆", "panels": ["📚", "⚽🏊", "✈️🏝️"], "tools": ["going to", "will", "because", "and"], "starters": ["Next year, I am going to…", "I will also…", "I think 2027 will be… because…"], "note": "Đủ 20 từ → mission tự hoàn thành."},
   {"type": "link", "mission": "w5b1-exit", "title": "Exit ticket 🎟️", "sub": "10 câu · khoảng 5 phút. Làm xong bấm **Nộp bài** nhé!", "href": "quiz.html?id=tan-w5b1-lop", "btn": "Start ▶", "art": "dino"},
-  {"type": "hw", "mission": "w5b1-hw", "title": "Homework 🏠", "sub": "Vào trang chủ → mục Bài về nhà", "items": [{"t": "Bài 10 – Kế hoạch năm mới", "d": "Điền going to / will, chọn câu đúng, viết kế hoạch năm 2027. ~15 phút.", "due": "Thứ 5, 31/12"}], "note": "Đạt 7/10 và nộp trước hết ngày 31/12 → mission tự hoàn thành."},
+  {"type": "hw", "mission": "w5b1-hw", "title": "Homework 🏠", "sub": "Vào trang chủ → mục Bài về nhà", "items": [{"t": "Bài 10 – Kế hoạch năm mới", "d": "Điền going to / will, chọn câu đúng, viết kế hoạch năm 2027. ~20 phút.", "due": "Thứ 5, 31/12"}], "note": "Đạt 11/15 và nộp trước hết ngày 31/12 → mission tự hoàn thành."},
   {"type": "missions", "report": true, "note": "Xem tổng số ⭐ so với Small Gift / Big Gift (còn buổi 31/12)."},
   {"type": "end", "title": "Great job, Tan! 🎆", "sub": "See you on Thursday! 👋", "art": "🎆🥳"}
  ]

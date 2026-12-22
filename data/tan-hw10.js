@@ -1,7 +1,7 @@
-window.QUIZ={
+window.QUIZ = {
  "id": "tan-hw10",
  "title": "Bài về nhà 10 – Kế hoạch năm mới",
- "desc": "Điền going to / will, chọn câu đúng, viết 20+ từ về kế hoạch năm 2027. Khoảng 15 phút.",
+ "desc": "Điền going to / will, chọn câu đúng, viết 20+ từ về kế hoạch năm 2027. 15 câu, khoảng 20 phút.",
  "sections": [
   {
    "k": "A",
@@ -96,7 +96,60 @@ window.QUIZ={
    ]
   },
   {
-   "k": "C",
+   "type": "mcq",
+   "m": 1,
+   "title": "Choose the correct answer.",
+   "items": [
+    [
+     11,
+     "I think it ___ snow tomorrow.",
+     [
+      "will",
+      "is going",
+      "going"
+     ]
+    ],
+    [
+     12,
+     "Are you going to play football? – No, I ___.",
+     [
+      "’m not",
+      "won’t",
+      "don’t"
+     ]
+    ],
+    [
+     13,
+     "It’s cold. – OK, I ___ close the window.",
+     [
+      "will",
+      "am",
+      "going"
+     ]
+    ],
+    [
+     14,
+     "My sister ___ going to study in England next year.",
+     [
+      "am",
+      "is",
+      "are"
+     ]
+    ],
+    [
+     15,
+     "___ you help me with my homework, please?",
+     [
+      "Will",
+      "Are",
+      "Going"
+     ]
+    ]
+   ],
+   "k": "C"
+  },
+  {
+   "k": "D",
    "type": "write",
    "m": 0,
    "min": 20,
@@ -123,6 +176,11 @@ window.QUIZ={
   "7": "A",
   "8": "B",
   "9": "A",
-  "10": "C"
+  "10": "C",
+  "11": "A",
+  "12": "A",
+  "13": "A",
+  "14": "B",
+  "15": "A"
  }
 };

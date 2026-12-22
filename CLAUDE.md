@@ -71,6 +71,7 @@ Cấu trúc thư mục và cách thêm bài: xem README.md.
   **Big Gift** = mốc tháng = số mission tối thiểu mỗi buổi × số buổi tháng đầu, mỗi tháng sau +10%, làm tròn lên;
   **Small Gift** = 75% mốc tháng (`goal.small`).
   - Tan: mỗi buổi 3–5 mission, tháng 12/2026 Big Gift 30, Small Gift 23.
+    Bài về nhà của Tan có 15 câu chấm điểm (từ Bài 8), cần đạt 70% (11/15).
   - Nhã: lớn hơn nhưng tiếp thu chậm hơn → mỗi buổi 2–3 mission, bài luyện tập chỉ cần 60%; tháng 12/2026 có 11 buổi (học bù 05/12) nên Big Gift 22, Small Gift 17.
     Mỗi Unit của Nhã thường học 3 buổi (Unit 3 xong trong 1 buổi) (lộ trình `data/b1-plan.js`), Review và Progress Test mỗi bài 1 buổi.
 - Khi làm slide cho một buổi mới, thêm luôn mission của buổi đó và gắn `"mission": "<mã>"` vào các slide liên quan.

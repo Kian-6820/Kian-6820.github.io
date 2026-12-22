@@ -30,7 +30,7 @@ window.DECK = {
   {"type": "reply", "title": "Chat with Anna 💬", "q": "[[Would you like to]] come with me next time?", "opts": ["Yes, I’d love to!", "I’m ten.", "No, I didn’t."], "a": 0, "mission": "w4b1-chat"},
   {"type": "write", "title": "Bonus: A Christmas card 🎄", "panels": ["🎄", "🎁", "⛄"], "tools": ["and", "because", "will"], "starters": ["Dear …, Merry Christmas!", "This Christmas I am going to…", "I hope you… Love, Tan"], "note": "Bonus: viết thiệp cho người thân, đủ 20 từ (không tính mission)."},
   {"type": "link", "mission": "w4b1-exit", "title": "Exit ticket 🎟️", "sub": "10 câu · khoảng 5 phút. Làm xong bấm **Nộp bài** nhé!", "href": "quiz.html?id=tan-w4b1-lop", "btn": "Start ▶", "art": "dino"},
-  {"type": "hw", "mission": "w4b1-hw", "title": "Homework 🏠", "sub": "Vào trang chủ → mục Bài về nhà", "items": [{"t": "Bài 8 – Vũ trụ", "d": "Chọn từ Part 4, hội thoại Part 3, viết về ngày Giáng sinh. ~15 phút.", "due": "Thứ 5, 24/12"}], "note": "Đạt 7/10 và nộp trước hết ngày 24/12 → mission tự hoàn thành."},
+  {"type": "hw", "mission": "w4b1-hw", "title": "Homework 🏠", "sub": "Vào trang chủ → mục Bài về nhà", "items": [{"t": "Bài 8 – Vũ trụ", "d": "Chọn từ Part 4, hội thoại Part 3, viết về ngày Giáng sinh. ~20 phút.", "due": "Thứ 5, 24/12"}], "note": "Đạt 11/15 và nộp trước hết ngày 24/12 → mission tự hoàn thành."},
   {"type": "missions", "report": true},
   {"type": "end", "title": "Great job, Space Explorer! 🚀", "sub": "See you on Thursday! 👋", "art": "trophy"}
  ]
