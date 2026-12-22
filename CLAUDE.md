@@ -62,6 +62,12 @@ Cấu trúc thư mục và cách thêm bài: xem README.md.
   Nếu có câu ví dụ dùng chính từ gốc thì thêm từ gốc làm dòng đầu của cột Từ phái sinh.
 - **Không dịch** câu ví dụ tiếng Anh.
 
+## Bài về nhà Flashcard (tự chọn)
+
+- Phần `"type": "flash"` trong `quiz.html`: `"dir": "ev"` (Anh → Việt, lật thẻ rồi tự đánh dấu Biết/Chưa biết, đáp án `"1"`) và `"dir": "ve"` (Việt → Anh, gõ từ, đáp án là danh sách cách viết đúng).
+  `items`: `[số câu, "từ", "nghĩa", "hình emoji", "loại"]`. Mỗi bài có hai phần A (ev) và B (ve) cùng một bộ thẻ.
+- Tan: chỉ từ vựng, hình emoji màu. Nhã: từ vựng, phrasal verb, collocation (ghi `"loại"`), bài có `"flat": 1` để hình hiện phẳng một màu (phong cách người lớn hơn).
+
 ## Slide và mission
 
 - Slide trình chiếu: `slides.html?id=<id>` đọc `data/slides-<id>.js`. Hình minh hoạ là SVG tự vẽ trong `slides/art.js`.
