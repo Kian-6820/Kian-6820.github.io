@@ -66,6 +66,8 @@ Cấu trúc thư mục và cách thêm bài: xem README.md.
 
 - Phần `"type": "flash"` trong `quiz.html`: `"dir": "ev"` (Anh → Việt, lật thẻ rồi tự đánh dấu Biết/Chưa biết, đáp án `"1"`) và `"dir": "ve"` (Việt → Anh, gõ từ, đáp án là danh sách cách viết đúng).
   `items`: `[số câu, "từ", "nghĩa", "hình emoji", "loại"]`. Mỗi bài có hai phần A (ev) và B (ve) cùng một bộ thẻ.
+- Khi làm bài chỉ hiện **một thẻ mỗi lần** (nút trước/sau, chấm tròn đánh số); trang kết quả mới hiện cả bộ.
+  Nút 💡 Gợi ý hiện nghĩa (ev) hoặc từ tiếng Anh (ve) và đọc từ; thẻ đã xem gợi ý (`h<số câu>`) tính là chưa biết.
 - Tan: chỉ từ vựng, hình emoji màu. Nhã: từ vựng, phrasal verb, collocation (ghi `"loại"`), bài có `"flat": 1` để hình hiện phẳng một màu (phong cách người lớn hơn).
 
 ## Slide và mission
