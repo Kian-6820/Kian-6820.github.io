@@ -154,6 +154,52 @@ textarea.tw{width:100%;height:150px;border-radius:18px;border:4px solid #e2e8f0;
 .confetti{position:absolute;top:-30px;width:16px;height:24px;border-radius:4px;animation:fall linear forwards;z-index:9;pointer-events:none}
 @keyframes fall{to{transform:translate(var(--dx),980px) rotate(var(--r));}}
 .err{color:#fff;padding:40px;font-size:20px}.err a{color:#7dd3fc}
+/* ===== Giao diện "clean" cho slide của Nhã (B1): font đơn giản, không chuyển động, hình phẳng một màu =====
+   Bật tự động cho slide có mã bắt đầu bằng "b1-"; deck có "style": "clean" / "fun" để chọn riêng. */
+body.clean{font-family:"Be Vietnam Pro","Noto Emoji",system-ui,sans-serif;background:#1f2937}
+.clean #stage{border-radius:0}
+.clean *,.clean *::before,.clean *::after{animation:none!important}
+.clean .slide{animation:cfade .25s ease-out!important;color:#1f2937}@keyframes cfade{from{opacity:0}}
+.clean [data-step]{transform:none!important;transition:opacity .3s}
+.clean h1,.clean h2,.clean .big,.clean .word .w{font-family:"Be Vietnam Pro","Noto Emoji",sans-serif;font-weight:700;letter-spacing:-.01em}
+.clean h2{color:#1e3a5f;font-size:58px}.clean .sub{color:#64748b;font-weight:500}
+.clean [class*=bg-]{background:#f8fafc}.clean .bg-space{background:#1e3a5f}.clean .deco{display:none}
+.clean .slide::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;background:#2563eb}
+.clean .hl{color:#1d4ed8;background:#eff6ff;border-radius:6px;padding:0 8px}.clean .kw{color:#1f2937;border-bottom:4px solid #93c5fd}
+.clean .glow{color:#fff;background:#2563eb;border-radius:6px;padding:0 10px;box-shadow:none}
+.clean .card,.clean .opt,.clean .col,.clean .gapq,.clean .read .txt,.clean .rq>div,.clean .rule .a,.clean .msg .tx,.clean .hw>div,.clean .mcard,.clean .lines>div,.clean .word .ex,.clean .bubble{border-radius:12px;box-shadow:none;border:2px solid #e2e8f0}
+.clean .rule .a{background:#fff}.clean .rule .b{background:#ecfdf5;color:#065f46;border-radius:12px}.clean .rule .arr{color:#94a3b8}
+.clean .rule,.clean .msg,.clean .q,.clean .opt.txt{font-weight:600}.clean .rule{font-size:42px;gap:24px}.clean .rule .a{min-width:0}
+.clean .say{background:#fff;color:#2563eb;border:2px solid #cbd5e1;box-shadow:none;width:64px;height:64px;font-size:28px}.clean .say:active{transform:none}
+.clean .say.sm{width:44px;height:44px;font-size:19px;box-shadow:none}
+.clean .kicker{background:#dbeafe;color:#1e3a8a;font-weight:600;border-radius:6px}
+.clean .title-wrap h1{font-size:96px;color:#1e3a5f}.clean .bg-space .title-wrap h1{color:#fff}
+.clean .title-wrap .art-box{width:420px;height:420px}
+.clean .sec{background:#1e3a5f!important;color:#fff}.clean .sec h2{color:#fff}.clean .sec .sub{color:#cbd5e1}
+.clean .sec .num{font-family:"Be Vietnam Pro","Noto Emoji";font-weight:300;font-size:160px;color:#93c5fd;-webkit-text-stroke:0}
+.clean .sec .emo text{fill:#93c5fd}
+.clean .emo text{font-family:"Noto Emoji",sans-serif;font-weight:400;fill:#1e3a5f}
+.clean .flip .in2{transition:transform .45s ease}.clean .flip .f{border:2px solid #cbd5e1;border-radius:14px}.clean .flip .b{background:#1e3a5f;border-radius:14px;font-family:"Be Vietnam Pro","Noto Emoji";font-weight:700}.clean .flip .b small{font-family:"Be Vietnam Pro","Noto Emoji";font-weight:500}
+.clean .flip .f .q{font-family:"Be Vietnam Pro","Noto Emoji";color:#94a3b8;font-size:30px;font-weight:600}.clean .flip .fw .wd{font-family:"Be Vietnam Pro","Noto Emoji";font-weight:700;color:#1e3a5f}
+.clean .word .pic .hint{display:none}.clean .word .w{color:#1e3a5f}.clean .word .vi{color:#047857}.clean .word .form{background:#f1f5f9;color:#334155;border-radius:8px;font-weight:500}.clean .word .ex{border-left:6px solid #2563eb}
+.clean .group{box-shadow:none;border:2px solid #e2e8f0;border-radius:8px;font-weight:600;color:#1e3a5f}
+.clean .opt:hover{transform:none;border-color:#93c5fd}.clean .opt.ok{border-color:#10b981;background:#ecfdf5}.clean .opt.ok::after{width:56px;height:56px;font:700 34px/56px "Be Vietnam Pro";top:-20px;right:-14px;background:#10b981}.clean .opt.no{opacity:.45}
+.clean .opt .lab,.clean .col .w{font-family:"Be Vietnam Pro","Noto Emoji";font-weight:700}.clean .col{border-top-width:8px}
+.clean .gap{border-bottom:4px solid #2563eb;color:#2563eb}.clean .gap.on{color:#047857;border-color:#10b981}.clean .why{background:#f1f5f9;border-radius:12px;font-weight:500}
+.clean .msg .av,.clean .who .av{display:none}.clean .msg.me .tx{background:#1e3a5f}
+.clean .counter{font-family:"Be Vietnam Pro","Noto Emoji";font-weight:700;box-shadow:none;border:2px solid #e2e8f0;border-radius:10px}.clean .counter .bar i{background:#2563eb}
+.clean .cta{background:#2563eb;box-shadow:none;border-radius:12px;font-family:"Be Vietnam Pro","Noto Emoji";font-weight:700;font-size:44px}.clean .cta:active{transform:none}
+.clean .hw b,.clean .mcard b,.clean .mmonth,.clean .mdone .t,.clean .mdone .n,.clean .mchip b,.clean .panel .n{font-family:"Be Vietnam Pro","Noto Emoji";font-weight:700}.clean .hw>div{border-left:8px solid #2563eb}
+.clean .mcard .ic{font-family:"Noto Emoji";filter:none;background:#f1f5f9;color:#1e3a5f}.clean .mcard.on{border-color:#2563eb;background:#eff6ff}.clean .mcard.on .ic{background:#2563eb;color:#fff;box-shadow:none}
+.clean .mcard::after{content:"○";font-size:44px;top:-6px;right:10px;color:#cbd5e1}.clean .mcard.on::after{content:"✓";color:#2563eb;font-weight:700}
+.clean .mmonth{background:#1e3a5f;border-radius:12px}.clean .mmonth .bar i{background:#60a5fa}.clean .gfm{font-family:"Noto Emoji"}
+.clean .mdone{background:rgba(30,58,95,.92)}.clean .mdone .bs{font-family:"Noto Emoji";font-size:160px;color:#93c5fd}.clean .mdone .t{text-shadow:none;color:#fff;font-size:80px}
+.clean .mchip{background:#1e3a5f;box-shadow:none}.clean .mchip.on{background:#2563eb;color:#fff}.clean .mchip.on b{color:#fff}
+.clean .confetti{display:none}
+.clean .tools span{background:#1e3a5f;border-radius:6px}.clean textarea.tw{border:2px solid #e2e8f0;border-radius:10px;font-family:"Be Vietnam Pro","Noto Emoji";font-weight:500}.clean textarea.tw:focus{border-color:#2563eb}.clean .starter{color:#1e3a5f;font-weight:600}
+.clean .rq .n{background:#1e3a5f}.clean .ra{color:#047857}.clean .lines .c{background:#1e3a5f;border-radius:4px}
+.clean .spot .dot{background:#2563eb}.clean .spot .lbl{background:#1e3a5f;border-radius:8px}
+.clean .bg-space .sub,.clean .bg-space p{color:#cbd5e1}body.clean #prog{background:#2563eb}.clean .art.crop{background:none;border:0;box-shadow:none}.clean .bg-space .emo text,.clean .sec .emo text{fill:#bfdbfe}
 </style></head><body>
 <div id="prog"></div><div id="stage"></div><div id="notes"></div><div id="clock"></div>
 <div id="bar"><button id="b-home" title="Về trang bài học">🏠</button><button id="b-prev" title="Lùi (←)">◀</button><span id="cnt"></span><span id="mstar" title="Mission buổi này"></span><button id="b-next" title="Tiếp (→ / Space)">▶</button><button id="b-ov" title="Mục lục (O)">🗂</button><button id="b-notes" title="Ghi chú giáo viên (N)">📝</button><button id="b-clock" title="Đồng hồ (T)">⏱</button><button id="b-voice" title="Chọn giọng đọc (mở tab mới)">🎙️</button><button id="b-snd" title="Âm thanh (M)">🔔</button><button id="b-fs" title="Toàn màn hình (F)">⛶</button></div>
@@ -163,9 +209,9 @@ textarea.tw{width:100%;height:150px;border-radius:18px;border:4px solid #e2e8f0;
 const Q=new URLSearchParams(location.search),id=(Q.get('id')||'').toLowerCase(),ST=document.getElementById('stage');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // **đậm** · ==dấu hiệu== · [[từ phát sáng]]
-const fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b class="hl">$1</b>').replace(/==(.+?)==/g,'<span class="kw">$1</span>').replace(/\[\[(.+?)\]\]/g,'<span class="glow">$1</span>');
+const fmt=s=>esc(CLEAN?String(s).replace(/\uFE0F/g,''):s).replace(/\*\*(.+?)\*\*/g,'<b class="hl">$1</b>').replace(/==(.+?)==/g,'<span class="kw">$1</span>').replace(/\[\[(.+?)\]\]/g,'<span class="glow">$1</span>');
 // Hình: tên trong slides/art.js, hoặc emoji (một hay nhiều emoji, ví dụ "⛈️" hay "👩‍🚀🚀") → vẽ emoji có chuyển động nhẹ.
-const emo=n=>{const g=window.Intl&&Intl.Segmenter?[...new Intl.Segmenter().segment(n)].map(x=>x.segment):[...n];return `<svg viewBox="0 0 ${100*g.length} 100" xmlns="http://www.w3.org/2000/svg" class="art emo">${g.map((c,k)=>`<g transform="translate(${100*k+50},54)"><text class="emob" style="animation-delay:${(k*.4).toFixed(1)}s" text-anchor="middle" dominant-baseline="central" font-size="76">${esc(c)}</text></g>`).join('')}</svg>`};
+const emo=n=>{if(CLEAN)n=n.replace(/\uFE0F/g,'');const g=window.Intl&&Intl.Segmenter?[...new Intl.Segmenter().segment(n)].map(x=>x.segment):[...n];return `<svg viewBox="0 0 ${100*g.length} 100" xmlns="http://www.w3.org/2000/svg" class="art emo">${g.map((c,k)=>`<g transform="translate(${100*k+50},54)"><text class="emob" style="animation-delay:${(k*.4).toFixed(1)}s" text-anchor="middle" dominant-baseline="central" font-size="76">${esc(c)}</text></g>`).join('')}</svg>`};
 const art=(n,o)=>!n?'':window.ART[n]?window.ART[n](o):/[^\x00-\x7f]/.test(n)?emo(n):'';
 // Phiên âm, cấu tạo từ: lấy trong data/dict.js; slide có "ipa"/"form" riêng thì dùng của slide
 const dict=w=>(window.DICT||{})[String(w||'').trim().toLowerCase().replace(/[’‘]/g,"'")]||{};
@@ -174,13 +220,13 @@ const dict=w=>(window.DICT||{})[String(w||'').trim().toLowerCase().replace(/[’
 const VI=/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
 const enOf=t=>String(t||'').split(/\s+·\s+/).filter(x=>!VI.test(x)&&!/\+|→|➜|___|==/.test(x)).join(', ').replace(/\*\*|\[\[|\]\]|~~/g,'').trim();
 const sb=t=>{const e=enOf(t);return /[a-z]/i.test(e)?`<button class="say sm" data-say="${esc(e)}" aria-label="Nghe">🔊</button>`:''};
-const QZ={pick:1,reply:1,gap:1};
+const QZ={pick:1,reply:1,gap:1};let CLEAN=false;
 let D,i=0,st=0,max=0,sound=true,t0=Date.now();
 // ----- âm thanh tự tạo (không cần file) -----
 let AC;function tone(f,d,type,when,vol){if(!sound)return;AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+(when||0);o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(vol||.18,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}
 const SFX={ok:()=>{tone(660,.15,'triangle');tone(880,.15,'triangle',.12);tone(1320,.3,'triangle',.24)},no:()=>{tone(180,.25,'square',0,.08);tone(140,.3,'square',.18,.08)},pop:()=>tone(520,.08,'sine',0,.15),flip:()=>{tone(400,.07);tone(700,.1,'sine',.06)},win:()=>[523,659,784,1047].forEach((f,k)=>tone(f,.25,'triangle',k*.12))};
 function say(t){t=String(t||'').replace(/\*\*|==|\[\[|\]\]|~~/g,'');if(window.speak)speak(t,dict(t).audio)} // speak.js: file ghi âm trong data/dict.js hoặc giọng đọc của máy
-function confetti(n){const c=['#f97316','#22c55e','#38bdf8','#facc15','#ec4899','#a855f7'];for(let k=0;k<(n||90);k++){const e=document.createElement('i');e.className='confetti';e.style.left=Math.random()*1600+'px';e.style.background=c[k%c.length];e.style.setProperty('--dx',(Math.random()*300-150)+'px');e.style.setProperty('--r',(Math.random()*900)+'deg');e.style.animationDuration=(1.6+Math.random()*1.6)+'s';e.style.animationDelay=Math.random()*.3+'s';ST.appendChild(e);setTimeout(()=>e.remove(),3600)}}
+function confetti(n){if(CLEAN)return;const c=['#f97316','#22c55e','#38bdf8','#facc15','#ec4899','#a855f7'];for(let k=0;k<(n||90);k++){const e=document.createElement('i');e.className='confetti';e.style.left=Math.random()*1600+'px';e.style.background=c[k%c.length];e.style.setProperty('--dx',(Math.random()*300-150)+'px');e.style.setProperty('--r',(Math.random()*900)+'deg');e.style.animationDuration=(1.6+Math.random()*1.6)+'s';e.style.animationDelay=Math.random()*.3+'s';ST.appendChild(e);setTimeout(()=>e.remove(),3600)}}
 const words=s=>String(s).replace(/\*\*|==|\[\[|\]\]/g,'').split(/\s+/).filter(w=>/[a-z0-9]/i.test(w)).length;
 // ----- Vẽ từng loại slide -----
 const R={
@@ -297,7 +343,7 @@ addEventListener('resize',fit);fit();
 addEventListener('hashchange',()=>{const h=parseInt(location.hash.slice(1));if(D&&h>0&&h-1!==i)go(h-1)});
 if(!/^[a-z0-9-]+$/.test(id))ST.innerHTML='<div class="err">Thiếu mã bài. Mở dạng slides.html?id=tan-w1b1</div>';
 else{const sc=document.createElement('script'),dc=document.createElement('script');sc.src='data/slides-'+id+'.js?v='+((window.SITE||{}).version||'');
- sc.onload=()=>{D=window.DECK;document.title='🎬 '+(D.title||id);const h=parseInt(location.hash.slice(1));i=h>0?Math.min(h-1,D.slides.length-1):0;mInit(()=>render(1))};
+ sc.onload=()=>{D=window.DECK;CLEAN=D.style?D.style==='clean':/^b1-/.test(id);if(CLEAN){document.body.classList.add('clean');const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Noto+Emoji:wght@400&display=swap';document.head.appendChild(l)}document.title='🎬 '+(D.title||id);const h=parseInt(location.hash.slice(1));i=h>0?Math.min(h-1,D.slides.length-1):0;mInit(()=>render(1))};
  sc.onerror=()=>ST.innerHTML=`<div class="err">Không tìm thấy data/slides-${esc(id)}.js. <a href="lesson.html?id=${esc(id)}">Về trang bài học</a></div>`;
  dc.src='data/dict.js?v='+((window.SITE||{}).version||'');dc.onload=dc.onerror=()=>document.head.appendChild(sc);document.head.appendChild(dc)}
 </script></body></html>
