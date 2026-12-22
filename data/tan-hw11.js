@@ -1,7 +1,7 @@
 window.QUIZ = {
  "id": "tan-hw11",
  "title": "Bài về nhà 11 – Trường học",
- "desc": "Điền từ Part 6 (có chữ cái đầu), từ vựng môn học, viết 20+ từ về trường của em. Khoảng 15 phút.",
+ "desc": "Điền từ Part 6 (có chữ cái đầu), từ vựng môn học, hỏi–đáp Part 2, viết 20+ từ về trường của em. 15 câu, khoảng 20 phút.",
  "sections": [
   {
    "k": "A",
@@ -86,7 +86,67 @@ window.QUIZ = {
    ]
   },
   {
-   "k": "C",
+   "type": "select",
+   "m": 1,
+   "title": "Lucy is talking to Ben. What does Ben say? Choose the best answer (A–G).",
+   "list": "lines",
+   "reply": "Ben:",
+   "opts": [
+    [
+     "A",
+     "On Mondays and Wednesdays."
+    ],
+    [
+     "B",
+     "Mrs Hill. She’s great!"
+    ],
+    [
+     "C",
+     "Yes, I have. It’s in my bag."
+    ],
+    [
+     "D",
+     "Because it’s fun."
+    ],
+    [
+     "E",
+     "In the library."
+    ],
+    [
+     "F",
+     "Yes, I did. It was about rivers."
+    ],
+    [
+     "G",
+     "Science."
+    ]
+   ],
+   "items": [
+    [
+     11,
+     "Lucy: “What’s your favourite subject?”"
+    ],
+    [
+     12,
+     "Lucy: “Why do you like it?”"
+    ],
+    [
+     13,
+     "Lucy: “When do you have English?”"
+    ],
+    [
+     14,
+     "Lucy: “Have you got your dictionary?”"
+    ],
+    [
+     15,
+     "Lucy: “Did you finish your project?”"
+    ]
+   ],
+   "k": "C"
+  },
+  {
+   "k": "D",
    "type": "write",
    "m": 0,
    "min": 20,
@@ -123,6 +183,11 @@ window.QUIZ = {
   ],
   "10": [
    "a language"
-  ]
+  ],
+  "11": "G",
+  "12": "D",
+  "13": "A",
+  "14": "C",
+  "15": "F"
  }
 };

@@ -1,7 +1,7 @@
-window.QUIZ={
+window.QUIZ = {
  "id": "tan-hw9",
  "title": "Bài về nhà 9 – Đọc truyện",
- "desc": "Từ vựng đồ ăn, chất liệu và đọc truyện trả lời ngắn (Part 5). Khoảng 15 phút.",
+ "desc": "Từ vựng đồ ăn, chất liệu, đọc truyện trả lời ngắn (Part 5) và điền từ Part 6. 15 câu, khoảng 20 phút.",
  "sections": [
   {
    "k": "A",
@@ -113,6 +113,25 @@ window.QUIZ={
      "."
     ]
    ]
+  },
+  {
+   "type": "cloze",
+   "m": 1,
+   "title": "Read the diary. Write ONE word. The first letter is there to help you.",
+   "head": "Making pancakes",
+   "paras": [
+    "Yesterday I made pancakes {11} my grandma. First, we put some flour and milk {12} a big bowl.",
+    "Then Grandma cooked them {13} butter. The pancakes were {14} delicious that I ate five!",
+    "I have never {15} better pancakes!"
+   ],
+   "hint": {
+    "11": "w _ _ _",
+    "12": "i _ _ _",
+    "13": "i _",
+    "14": "s _",
+    "15": "e _ _ _ _"
+   },
+   "k": "C"
   }
  ],
  "key": {
@@ -153,6 +172,21 @@ window.QUIZ={
    "her younger brother",
    "his little brother",
    "little brother"
+  ],
+  "11": [
+   "with"
+  ],
+  "12": [
+   "into"
+  ],
+  "13": [
+   "in"
+  ],
+  "14": [
+   "so"
+  ],
+  "15": [
+   "eaten"
   ]
  }
 };

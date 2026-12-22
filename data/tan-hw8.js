@@ -1,7 +1,7 @@
-window.QUIZ={
+window.QUIZ = {
  "id": "tan-hw8",
  "title": "Bài về nhà 8 – Vũ trụ",
- "desc": "Chọn từ Part 4, hội thoại Part 3, viết 20+ từ về ngày Giáng sinh. Khoảng 15 phút.",
+ "desc": "Chọn từ Part 4, hội thoại Part 3, từ vựng vũ trụ, viết 20+ từ về ngày Giáng sinh. 15 câu, khoảng 20 phút.",
  "sections": [
   {
    "k": "A",
@@ -117,7 +117,66 @@ window.QUIZ={
    ]
   },
   {
-   "k": "C",
+   "type": "select",
+   "m": 1,
+   "title": "Read and choose the correct word.",
+   "list": "chips",
+   "opts": [
+    [
+     "a planet",
+     "a planet"
+    ],
+    [
+     "a rocket",
+     "a rocket"
+    ],
+    [
+     "a star",
+     "a star"
+    ],
+    [
+     "an astronaut",
+     "an astronaut"
+    ],
+    [
+     "space",
+     "space"
+    ],
+    [
+     "the Earth",
+     "the Earth"
+    ],
+    [
+     "the Moon",
+     "the Moon"
+    ]
+   ],
+   "items": [
+    [
+     11,
+     "We live on this planet."
+    ],
+    [
+     12,
+     "This goes round the Earth. You can often see it at night."
+    ],
+    [
+     13,
+     "Astronauts travel into space in this."
+    ],
+    [
+     14,
+     "Mars and Jupiter are examples of this."
+    ],
+    [
+     15,
+     "This person travels into space."
+    ]
+   ],
+   "k": "C"
+  },
+  {
+   "k": "D",
    "type": "write",
    "m": 0,
    "min": 20,
@@ -134,6 +193,21 @@ window.QUIZ={
   "7": "C",
   "8": "B",
   "9": "A",
-  "10": "E"
+  "10": "E",
+  "11": [
+   "the earth"
+  ],
+  "12": [
+   "the moon"
+  ],
+  "13": [
+   "a rocket"
+  ],
+  "14": [
+   "a planet"
+  ],
+  "15": [
+   "an astronaut"
+  ]
  }
 };
