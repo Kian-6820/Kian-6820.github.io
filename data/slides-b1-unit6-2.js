@@ -1,11 +1,11 @@
-// Slide trình chiếu buổi 29/12 của Nhã. Mở: slides.html?id=b1-unit6-2
+// Slide trình chiếu buổi 30/12 của Nhã (học bù 24/12). Mở: slides.html?id=b1-unit6-2
 // Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. Mission lấy từ data/missions-nha.js (buổi có id trùng "id").
 window.DECK = {
  "id": "b1-unit6-2",
  "title": "Unit 6 (2/3): Phrasal verbs & collocations",
  "student": "nha",
  "slides": [
-  {"type": "title", "kicker": "Destination B1 · Unit 6 (2/3)", "title": "Tech Talk 🔧", "sub": "Science and technology · Thứ 3, 29/12", "bubble": "Let's figure out some phrasal verbs! 🤖", "art": "🔧🤖", "note": "Ôn từ buổi trước → phrasal verbs → viết câu → collocations & word patterns → 6 câu thử thách."},
+  {"type": "title", "kicker": "Destination B1 · Unit 6 (2/3)", "title": "Tech Talk 🔧", "sub": "Science and technology · Thứ 4, 30/12", "bubble": "Let's figure out some phrasal verbs! 🤖", "art": "🔧🤖", "note": "Ôn từ buổi trước → phrasal verbs → viết câu → collocations & word patterns → 6 câu thử thách."},
   {"type": "missions"},
   {"type": "flip", "front": "w", "title": "Warm-up: Lab words 🧠", "sub": "Nói nghĩa, rồi lật thẻ!", "cards": [{"art": "🧪", "w": "experiment", "vi": "thí nghiệm"}, {"art": "⚙️", "w": "invention", "vi": "phát minh"}, {"art": "💡", "w": "discovery", "vi": "sự khám phá"}, {"art": "⌚", "w": "gadget", "vi": "đồ công nghệ nhỏ"}, {"art": "💾", "w": "software", "vi": "phần mềm"}, {"art": "🔎", "w": "evidence", "vi": "bằng chứng"}]},
   {"type": "section", "n": "1", "title": "Phrasal verbs 🔧", "sub": "Động từ hai, ba thành phần", "arts": ["🔌", "💻", "🤔"]},
@@ -23,6 +23,6 @@ window.DECK = {
   {"type": "gap", "q": "She is an expert ___ computer science.", "opts": ["in", "at", "for"], "a": 0, "why": "**an expert in** a subject.", "mission": "u6-partners", "title": "Word Partners 🧩"},
   {"type": "gap", "q": "The film is based ___ a true story.", "opts": ["on", "in", "from"], "a": 0, "why": "**based on**.", "mission": "u6-partners", "title": "Word Partners 🧩"},
   {"type": "missions", "report": true},
-  {"type": "end", "title": "Awesome, Nhã! 🤖", "sub": "Next: review & practice 🎯", "art": "🔧✨"}
+  {"type": "end", "title": "Awesome, Nhã! 🤖", "sub": "Tomorrow: review & practice 🎯", "art": "🔧✨"}
  ]
 };

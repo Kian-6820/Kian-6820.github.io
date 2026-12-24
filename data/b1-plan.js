@@ -11,8 +11,8 @@ window.PLAN_b1 = {
  "desc": "Mỗi Unit học trong 3 buổi: lý thuyết → luyện tập → ôn tập & bài luyện tập. Sau mỗi 2 Unit có 1 buổi Review, giữa và cuối sách có Progress Test. Giáo trình: Destination B1 Grammar & Vocabulary.",
  "start": "2026-12-01",
  "days": [2, 4],
- "skip": ["2026-12-08", "2026-12-10"],
- "extra": ["2026-12-05", "2026-12-12", "2026-12-19"],
+ "skip": ["2026-12-08", "2026-12-10", "2026-12-24"],
+ "extra": ["2026-12-05", "2026-12-12", "2026-12-19", "2026-12-30"],
  "done": [
   {"k": "Unit 1", "type": "Grammar", "title": "Present time", "link": "lesson.html?id=b1-unit1"},
   {"k": "Unit 2", "type": "Vocabulary", "title": "Travel and transport", "link": "lesson.html?id=b1-unit2"},

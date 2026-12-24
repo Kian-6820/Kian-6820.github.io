@@ -51,11 +51,11 @@ window.MISSIONS = {
    {"id": "u5-wish", "icon": "🎆", "title": "New Year Goals", "desc": "Viết 3 mục tiêu cho năm 2027, mỗi câu dùng một cách nói tương lai khác nhau.", "where": "class"},
    {"id": "u5-practice", "icon": "🎯", "title": "Practice 60", "desc": "Bài luyện tập Unit 5 đạt 60% trở lên, nộp trước hết ngày 24/12.", "where": "hw", "auto": [{"quiz": "b1-unit5", "pct": 0.6, "by": "2026-12-24"}]}
   ]},
-  {"id": "b1-unit6", "date": "2026-12-24", "title": "Unit 6 (1/3): Science and technology – từ mới", "missions": [
+  {"id": "b1-unit6", "date": "2026-12-29", "title": "Unit 6 (1/3): Science and technology – từ mới", "missions": [
    {"id": "u6-words", "icon": "🔬", "title": "Tech Words", "desc": "Nói đúng nghĩa ít nhất 6/8 từ mới về khoa học, công nghệ của Unit 6.", "where": "class"},
    {"id": "u6-gadget", "icon": "📱", "title": "My Gadget", "desc": "Mô tả một thiết bị em dùng hằng ngày trong 4 câu, dùng ít nhất 3 từ mới.", "where": "class"}
   ]},
-  {"id": "b1-unit6-2", "date": "2026-12-29", "title": "Unit 6 (2/3): Phrasal verbs & collocations", "missions": [
+  {"id": "b1-unit6-2", "date": "2026-12-30", "title": "Unit 6 (2/3): Phrasal verbs & collocations (học bù 24/12)", "missions": [
    {"id": "u6-phrasal", "icon": "🔧", "title": "Phrasal Power", "desc": "Dùng đúng ít nhất 3 phrasal verb của Unit 6 trong câu của mình.", "where": "class"},
    {"id": "u6-partners", "icon": "🧩", "title": "Word Partners", "desc": "Ghép đúng ít nhất 4/6 cụm từ đi kèm (collocation, giới từ) của Unit 6.", "where": "class", "deck": {"firstTry": 4}}
   ]},
