@@ -56,6 +56,7 @@ window.MISSIONS = {
    {"id": "u6-gadget", "icon": "📱", "title": "My Gadget", "desc": "Mô tả một thiết bị em dùng hằng ngày trong 4 câu, dùng ít nhất 3 từ mới.", "where": "class"}
   ]},
   {"id": "b1-unit6-2", "date": "2026-12-30", "title": "Unit 6 (2/3): Phrasal verbs & collocations (học bù 24/12)", "missions": [
+   {"id": "u6-pv", "icon": "👀", "title": "Phrasal Check", "desc": "Chọn đúng ngay lần đầu ít nhất 4/6 câu phrasal verb trên slide.", "where": "class", "deck": {"firstTry": 4}},
    {"id": "u6-phrasal", "icon": "🔧", "title": "Phrasal Power", "desc": "Dùng đúng ít nhất 3 phrasal verb của Unit 6 trong câu của mình.", "where": "class"},
    {"id": "u6-partners", "icon": "🧩", "title": "Word Partners", "desc": "Ghép đúng ít nhất 4/6 cụm từ đi kèm (collocation, giới từ) của Unit 6.", "where": "class", "deck": {"firstTry": 4}}
   ]},
