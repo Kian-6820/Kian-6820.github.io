@@ -16,7 +16,7 @@
 window.MISSIONS = {
  "sid": "tan",
  "name": "Tan",
- "goal": {"month": "2026-12", "base": 30, "growth": 0.1, "small": 0.75, "targets": {}},
+ "goal": {"month": "2026-12", "base": 30, "growth": 0.1, "small": 0.75, "targets": {"2027-01": 21}},
  "sessions": [
   {"id": "tan-20261201", "date": "2026-12-01", "title": "Buổi 1: Đầu vào – Flyers Reading & Writing", "missions": [
    {"id": "d1-start", "icon": "🚀", "title": "Brave Start", "desc": "Làm và nộp bài kiểm tra đầu vào Flyers Reading & Writing.", "where": "class"},

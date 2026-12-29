@@ -12,7 +12,7 @@
 window.MISSIONS = {
  "sid": "nha",
  "name": "Nhã",
- "goal": {"month": "2026-12", "base": 22, "growth": 0.1, "small": 0.75, "targets": {}},
+ "goal": {"month": "2026-12", "base": 22, "growth": 0.1, "small": 0.75, "targets": {"2027-01": 20}},
  "sessions": [
   {"id": "b1-unit3", "date": "2026-12-01", "title": "Unit 3: Past time (học xong trong 1 buổi)", "missions": [
    {"id": "u3-story", "icon": "🗣️", "title": "Story Time", "desc": "Kể một chuyện đã xảy ra, ít nhất 4 câu, có cả past simple và past continuous.", "where": "class"},
