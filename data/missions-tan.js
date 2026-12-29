@@ -85,6 +85,44 @@ window.MISSIONS = {
    {"id": "w5b2-story", "icon": "✍️", "title": "My School Day", "desc": "Viết về một ngày ở trường, đủ 20 từ trở lên.", "where": "class", "deck": {"words": 20}},
    {"id": "w5b2-exit", "icon": "🎟️", "title": "Exit Ticket", "desc": "Kiểm tra cuối giờ đạt 8/10 trở lên.", "where": "class", "auto": [{"quiz": "tan-w5b2-lop", "pct": 0.8, "by": "2026-12-31"}]},
    {"id": "w5b2-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 11 đạt 70% trở lên, nộp đúng hạn (05/01).", "where": "hw", "auto": [{"quiz": "tan-hw11", "pct": 0.7, "by": "2027-01-05"}]}
+  ]},
+  {"id": "tan-w6b1", "date": "2027-01-05", "title": "Buổi 10: Sports & leisure (Part 1, 4)", "missions": [
+   {"id": "w6b1-define", "icon": "👀", "title": "Sport Spotter", "desc": "Part 1 – thể thao: chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
+   {"id": "w6b1-part4", "icon": "✏️", "title": "Word Chooser", "desc": "Part 4: chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
+   {"id": "w6b1-sport", "icon": "✍️", "title": "My Sport", "desc": "Viết về môn thể thao em thích, đủ 20 từ trở lên.", "where": "class", "deck": {"words": 20}},
+   {"id": "w6b1-exit", "icon": "🎟️", "title": "Exit Ticket", "desc": "Kiểm tra cuối giờ đạt 8/10 trở lên.", "where": "class", "auto": [{"quiz": "tan-w6b1-lop", "pct": 0.8, "by": "2027-01-05"}]},
+   {"id": "w6b1-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 12 đạt 70% trở lên, nộp đúng hạn (07/01).", "where": "hw", "auto": [{"quiz": "tan-hw12", "pct": 0.7, "by": "2027-01-07"}]}
+  ]},
+  {"id": "tan-w6b2", "date": "2027-01-07", "title": "Review 2: Mini test (Parts 3–7)", "missions": [
+   {"id": "w6b2-recall", "icon": "🧠", "title": "Super Recall", "desc": "Ôn Buổi 6–10: nói đúng ít nhất 5/6 từ trước khi lật thẻ.", "where": "class"},
+   {"id": "w6b2-strategy", "icon": "💡", "title": "Strategy Star", "desc": "Tự nói lại mẹo làm Parts 3–7 trước khi làm bài.", "where": "class"},
+   {"id": "w6b2-test", "icon": "📝", "title": "Mini Test 70", "desc": "Mini test Parts 3–7 đạt 70% trở lên (11/15).", "where": "class", "auto": [{"quiz": "tan-w6b2-lop", "pct": 0.7, "by": "2027-01-07"}]},
+   {"id": "w6b2-fix", "icon": "🔍", "title": "Error Hunter", "desc": "Sau bài test: tự tìm và sửa ít nhất 3 câu sai.", "where": "class"},
+   {"id": "w6b2-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 13 đạt 70% trở lên, nộp đúng hạn (12/01).", "where": "hw", "auto": [{"quiz": "tan-hw13", "pct": 0.7, "by": "2027-01-12"}]}
+  ]},
+  {"id": "tan-w7b1", "date": "2027-01-12", "title": "Buổi 11: Places & directions (Speaking)", "missions": [
+   {"id": "w7b1-where", "icon": "👀", "title": "Where Is It?", "desc": "Vị trí và địa điểm: chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
+   {"id": "w7b1-guide", "icon": "🧭", "title": "Tour Guide", "desc": "Chỉ đường đúng cho 3 địa điểm trên bản đồ, không nhìn câu mẫu.", "where": "class"},
+   {"id": "w7b1-diff", "icon": "🔍", "title": "Spot the Difference", "desc": "Speaking: nói đúng 4 điểm khác nhau giữa hai bức tranh.", "where": "class"},
+   {"id": "w7b1-exit", "icon": "🎟️", "title": "Exit Ticket", "desc": "Kiểm tra cuối giờ đạt 8/10 trở lên.", "where": "class", "auto": [{"quiz": "tan-w7b1-lop", "pct": 0.8, "by": "2027-01-12"}]},
+   {"id": "w7b1-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 14 đạt 70% trở lên, nộp đúng hạn (14/01).", "where": "hw", "auto": [{"quiz": "tan-hw14", "pct": 0.7, "by": "2027-01-14"}]}
+  ]},
+  {"id": "tan-w7b2", "date": "2027-01-14", "title": "Buổi 12: Telling a story (Speaking, Part 7)", "missions": [
+   {"id": "w7b2-verbs", "icon": "⏪", "title": "Past Master", "desc": "Động từ quá khứ: chọn đúng ngay lần đầu ít nhất 4/6 câu.", "where": "class", "deck": {"firstTry": 4}},
+   {"id": "w7b2-tell", "icon": "🗣️", "title": "Storyteller", "desc": "Kể lại câu chuyện 3 tranh, dùng ít nhất 3 động từ quá khứ, không nhìn chữ.", "where": "class"},
+   {"id": "w7b2-story", "icon": "✍️", "title": "Story Writer", "desc": "Viết truyện theo tranh, đủ 20 từ trở lên.", "where": "class", "deck": {"words": 20}},
+   {"id": "w7b2-exit", "icon": "🎟️", "title": "Exit Ticket", "desc": "Kiểm tra cuối giờ đạt 8/10 trở lên.", "where": "class", "auto": [{"quiz": "tan-w7b2-lop", "pct": 0.8, "by": "2027-01-14"}]},
+   {"id": "w7b2-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 15 đạt 70% trở lên, nộp đúng hạn (19/01).", "where": "hw", "auto": [{"quiz": "tan-hw15", "pct": 0.7, "by": "2027-01-19"}]}
+  ]},
+  {"id": "tan-w8b1", "date": "2027-01-19", "title": "Thi thử: Reading & Writing – full test", "missions": [
+   {"id": "w8b1-ready", "icon": "💡", "title": "Ready Set Go", "desc": "Tự nói lại mẹo làm cả 7 phần trước khi thi.", "where": "class"},
+   {"id": "w8b1-mock", "icon": "📝", "title": "Mock Star", "desc": "Đề thi thử đạt 70% trở lên (24/34).", "where": "class", "auto": [{"quiz": "tan-mock1", "pct": 0.7, "by": "2027-01-19"}]},
+   {"id": "w8b1-time", "icon": "⏱️", "title": "On Time", "desc": "Làm xong và nộp đề thi thử trong 40 phút.", "where": "class"}
+  ]},
+  {"id": "tan-w8b2", "date": "2027-01-21", "title": "Chữa đề: Review the mock test & next steps", "missions": [
+   {"id": "w8b2-fix", "icon": "🔍", "title": "Error Hunter", "desc": "Tự tìm và sửa ít nhất 5 câu sai trong đề thi thử.", "where": "class"},
+   {"id": "w8b2-goal", "icon": "🎯", "title": "Goal Setter", "desc": "Chọn 2 mục tiêu cho chặng tiếp theo và nói vì sao.", "where": "class"},
+   {"id": "w8b2-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 16 đạt 70% trở lên, nộp đúng hạn (26/01).", "where": "hw", "auto": [{"quiz": "tan-hw16", "pct": 0.7, "by": "2027-01-26"}]}
   ]}
  ]
 };

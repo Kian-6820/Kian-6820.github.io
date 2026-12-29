@@ -194,5 +194,20 @@ window.DICT = {
  "subject": {"ipa": "/ˈsʌbdʒɪkt/"},
  "timetable": {"ipa": "/ˈtaɪmteɪbl/", "form": "time (thời gian) + table (bảng)"},
  "project": {"ipa": "/ˈprɒdʒekt/"},
- "university": {"ipa": "/ˌjuːnɪˈvɜːsəti/"}
+ "university": {"ipa": "/ˌjuːnɪˈvɜːsəti/"},
+ "hockey": {"ipa": "/ˈhɒki/"},
+ "golf": {"ipa": "/ɡɒlf/"},
+ "skiing": {"ipa": "/ˈskiːɪŋ/", "form": "ski (trượt tuyết) + -ing"},
+ "snowboard": {"ipa": "/ˈsnəʊbɔːd/", "form": "snow (tuyết) + board (tấm ván)"},
+ "sledge": {"ipa": "/sledʒ/"},
+ "race": {"ipa": "/reɪs/"},
+ "prize": {"ipa": "/praɪz/"},
+ "team": {"ipa": "/tiːm/"},
+ "opposite": {"ipa": "/ˈɒpəzɪt/"},
+ "between": {"ipa": "/bɪˈtwiːn/"},
+ "behind": {"ipa": "/bɪˈhaɪnd/"},
+ "corner": {"ipa": "/ˈkɔːnə/"},
+ "straight": {"ipa": "/streɪt/"},
+ "museum": {"ipa": "/mjuˈziːəm/"},
+ "map": {"ipa": "/mæp/"}
 };
