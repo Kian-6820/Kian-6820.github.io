@@ -209,5 +209,14 @@ window.DICT = {
  "corner": {"ipa": "/ˈkɔːnə/"},
  "straight": {"ipa": "/streɪt/"},
  "museum": {"ipa": "/mjuˈziːəm/"},
- "map": {"ipa": "/mæp/"}
+ "map": {"ipa": "/mæp/"},
+ "headline": {"ipa": "/ˈhedlaɪn/", "form": "head + line"},
+ "article": {"ipa": "/ˈɑːtɪkl/"},
+ "gossip": {"ipa": "/ˈɡɒsɪp/", "form": "gossip (n, v) → gossipy (adj)"},
+ "documentary": {"ipa": "/ˌdɒkjuˈmentri/", "form": "document (n) → documentary (n, adj)"},
+ "presenter": {"ipa": "/prɪˈzentə/", "form": "present (v) → presenter (n) → presentation (n)"},
+ "audience": {"ipa": "/ˈɔːdiəns/"},
+ "broadcast": {"ipa": "/ˈbrɔːdkɑːst/", "form": "broadcast (v, n) → broadcaster (n)"},
+ "advert": {"ipa": "/ˈædvɜːt/", "form": "advertise (v) → advert, advertisement (n)"},
+ "channel": {"ipa": "/ˈtʃænl/"}
 };
