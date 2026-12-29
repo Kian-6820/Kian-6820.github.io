@@ -23,11 +23,11 @@ window.PLAN_flyers = {
   {"k": "Buổi 7", "type": "Vocabulary", "title": "Food & materials (Part 5)", "id": "tan-w4b2"},
   {"k": "Buổi 8", "type": "Skills", "title": "Future plans: going to, will (Part 6)", "id": "tan-w5b1"},
   {"k": "Buổi 9", "type": "Vocabulary", "title": "School & subjects (Part 2, 7)", "id": "tan-w5b2"},
-  {"k": "Buổi 10", "type": "Vocabulary", "title": "Sports & leisure (Part 1, 4)", "id": ""},
-  {"k": "Review 2", "type": "Review", "title": "Mini test: Parts 3–7", "id": ""},
-  {"k": "Buổi 11", "type": "Skills", "title": "Places & directions (Speaking)", "id": ""},
-  {"k": "Buổi 12", "type": "Skills", "title": "Telling a story (Speaking, Part 7)", "id": ""},
-  {"k": "Thi thử", "type": "Mock test", "title": "Reading & Writing – full test", "id": ""},
-  {"k": "Chữa đề", "type": "Review", "title": "Review the mock test & next steps", "id": ""}
+  {"k": "Buổi 10", "type": "Vocabulary", "title": "Sports & leisure (Part 1, 4)", "id": "tan-w6b1"},
+  {"k": "Review 2", "type": "Review", "title": "Mini test: Parts 3–7", "id": "tan-w6b2"},
+  {"k": "Buổi 11", "type": "Skills", "title": "Places & directions (Speaking)", "id": "tan-w7b1"},
+  {"k": "Buổi 12", "type": "Skills", "title": "Telling a story (Speaking, Part 7)", "id": "tan-w7b2"},
+  {"k": "Thi thử", "type": "Mock test", "title": "Reading & Writing – full test", "id": "tan-w8b1"},
+  {"k": "Chữa đề", "type": "Review", "title": "Review the mock test & next steps", "id": "tan-w8b2"}
  ]
 };
