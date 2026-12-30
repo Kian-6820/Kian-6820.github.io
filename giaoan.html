@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Giáo án – Cùng học Tiếng Anh với Kian</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* Trang giáo án: đọc "plan" trong data/slides-<id>.js (mỗi buổi một file slide). Ghi chú từng slide ("note") cũng được liệt kê ở cuối. */
+main{max-width:1000px}h2{font-size:1.15rem;color:var(--pri2);border-left:5px solid var(--pri);padding:2px 0 2px 12px;margin:0 0 10px}
+.ghead{background:linear-gradient(135deg,var(--soft),var(--card));border:2px solid var(--pri);border-radius:20px;padding:16px 20px;box-shadow:var(--sh);margin:12px 0 14px}
+.ghead h1{font-size:1.7rem;color:var(--pri2);margin:0 0 4px;line-height:1.25}.ghead p{margin:2px 0}
+table{width:100%;font-size:.95rem}th,td{vertical-align:top;text-align:left}td.t{white-space:nowrap;font-weight:800;color:var(--pri2)}td.s{white-space:nowrap;color:var(--mut,#64748b);font-size:.9em}
+ul{margin:4px 0 0;padding-left:22px}li+li{margin-top:4px}.hl{font-weight:800;color:var(--pri2)}
+.tot{font-weight:700;margin-top:8px}.mut{color:var(--mut,#64748b)}
+@media print{.np{display:none!important}.card{box-shadow:none;break-inside:avoid}body{font-size:12pt}}
+</style><script src="config.js"></script><script src="nav.js"></script><script src="theme.js"></script></head><body><main id="app"></main>
+<script>
+const id=(new URLSearchParams(location.search).get('id')||'').toLowerCase(),A=document.getElementById('app'),home='<a href="hocsinh.html">← Trang chủ</a>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b class="hl">$1</b>').replace(/\[\[(.+?)\]\]/g,'$1').replace(/==(.+?)==/g,'$1').replace(/~~(.+?)~~/g,'$1');
+const li=a=>a&&a.length?'<ul>'+a.map(x=>'<li>'+fmt(x)+'</li>').join('')+'</ul>':'';
+if(!/^[a-z0-9-]+$/.test(id))A.innerHTML='<p>Không tìm thấy giáo án. '+home+'</p>';
+else{const s=document.createElement('script');s.src='data/slides-'+id+'.js?v='+((window.SITE||{}).version||'');s.onload=draw;s.onerror=()=>A.innerHTML='<p>Không tìm thấy buổi “'+esc(id)+'”. '+home+'</p>';document.head.appendChild(s)}
+function draw(){
+ const D=window.DECK||{},P=D.plan||{},S=D.slides||[],T=S.find(x=>x.type==='title')||{};
+ const mins=(P.steps||[]).reduce((n,x)=>n+(parseInt(x[0])||0),0);
+ const links=S.filter(x=>x.type==='link'&&x.href).map(x=>`<a class="btn" style="margin:0" href="${esc(x.href)}">${esc(x.title.replace(/\s*\S+$/u,'')||'Bài')}</a>`).join('');
+ const notes=S.map((x,i)=>x.note?`<tr><td class="s">Slide ${i+1}</td><td>${fmt(x.title||x.q||x.type)}</td><td>${fmt(x.note)}</td></tr>`:'').join('');
+ A.innerHTML=`<div class="row np">${home}<span class="row" style="gap:8px"><a class="btn" style="margin:0" href="slides.html?id=${encodeURIComponent(id)}">🎬 Mở slide</a>${links}<button onclick="print()">🖨 In</button></span></div>
+ <div class="ghead"><p class="mut">${esc(T.kicker||'')}</p><h1>📋 Giáo án: ${fmt(D.title||id)}</h1><p>${fmt(T.sub||'')}${P.time?' · '+esc(P.time):''}</p></div>
+ ${P.steps?'':'<div class="card"><p>Buổi này chưa có giáo án chi tiết. Ghi chú từng slide ở bên dưới.</p></div>'}
+ ${P.goals?`<div class="card"><h2>🎯 Mục tiêu</h2>${li(P.goals)}</div>`:''}
+ ${P.prep?`<div class="card"><h2>🧰 Chuẩn bị</h2>${li(P.prep)}</div>`:''}
+ ${P.steps?`<div class="card"><h2>⏱ Tiến trình</h2><div class="sc"><table><tr><th>Thời gian</th><th>Hoạt động</th><th>Cách làm</th><th>Slide</th></tr>${P.steps.map(x=>`<tr><td class="t">${esc(x[0])}</td><td><b>${fmt(x[1])}</b></td><td>${fmt(x[2]||'')}</td><td class="s">${esc(x[3]||'')}</td></tr>`).join('')}</table></div><p class="tot">Tổng: ${mins} phút</p></div>`:''}
+ ${P.hw?`<div class="card"><h2>🏠 Bài về nhà</h2><p>${fmt(P.hw)}</p></div>`:''}
+ ${P.tips?`<div class="card"><h2>💡 Lưu ý</h2>${li(P.tips)}</div>`:''}
+ ${notes?`<div class="card"><h2>📝 Ghi chú từng slide</h2><div class="sc"><table>${notes}</table></div></div>`:''}`;
+ document.title='Giáo án – '+(D.title||id)}
+</script></body></html>
