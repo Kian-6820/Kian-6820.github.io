@@ -1,0 +1,35 @@
+// Slide trình chiếu Buổi 20 của Tan. Mở: slides.html?id=tan-w13b2 · Giáo án: giaoan.html?id=tan-w13b2
+// Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. "plan" = giáo án (giaoan.html).
+window.DECK = {
+ "id": "tan-w13b2",
+ "title": "Buổi 20: Flyers word booster 1 (Part 1, Listening Part 5)",
+ "student": "tan",
+ "plan": {"time": "40 phút", "goals": ["Hiểu và dùng 6 từ: ambulance, envelope, glue, ladder, firefighter, castle.", "Làm Reading Part 1: đọc định nghĩa, tìm từ khoá (person, place, thing), chép đúng chính tả (có a / an).", "Ôn Listening Part 5: nghe vị trí và màu."], "steps": [["3′", "Chào, xem mission", "Mở slide Today’s missions, nhắc Tan mục tiêu buổi học.", "1–2"], ["5′", "Khởi động", "Lật thẻ ôn từ buổi trước: Tan nói từ trước khi lật.", "3"], ["8′", "Từ mới", "6 từ: đoán từ hình → nghe 🔊 → đọc to câu ví dụ → 4 câu Which one?", "4–14"], ["5′", "Mẹo Reading Part 1", "Slide tips + 4 câu định nghĩa: Tan gạch chân từ khoá trước khi chọn.", "15–18"], ["8′", "Nghe và tô màu", "Slide Listen & colour: Tan vẽ nhanh, cô bấm 🔊, Tan tô màu.", "19–21"], ["6′", "Exit ticket", "Tan tự làm, có nghe 🔊. Nộp xong xem điểm, chữa nhanh 1–2 câu sai.", "22"], ["3′", "Giao bài, tổng kết", "Slide Homework, Mission report: đếm sao của buổi.", "23–25"]], "hw": "Bài 26 – Từ khó A–L (15 câu, ~20 phút), hạn hết Thứ 5, 04/03. Cần đạt 11/15.", "tips": ["Hỏi Tan “Is it a person, a place or a thing?” trước mỗi định nghĩa.", "Nhắc Tan chép cả a / an khi làm Part 1."], "prep": ["Giấy trắng và bút màu cho phần nghe và tô màu."]},
+ "slides": [
+  {"type": "title", "kicker": "A2 Flyers · Buổi 20", "title": "Word Booster 1", "sub": "Reading Part 1 · Listening Part 5 · Thứ 3, 02/03", "bubble": "Can you guess the word? 🤔", "art": "🚑", "note": "Tháng 3: về đích Flyers. Từ khó A–L → mẹo Reading Part 1 (đọc định nghĩa, viết từ) → nghe và tô màu (Listening Part 5) → exit ticket."},
+  {"type": "missions"},
+  {"type": "flip", "mission": "w13b2-warmup", "title": "Warm-up 🧠", "sub": "Từ của Buổi 18–19", "cards": [{"art": "🦅", "w": "eagle", "vi": "đại bàng"}, {"art": "🐢", "w": "tortoise", "vi": "con rùa"}, {"art": "🐬", "w": "dolphin", "vi": "cá heo"}, {"art": "🧳", "w": "suitcase", "vi": "va li"}, {"art": "🛂", "w": "passport", "vi": "hộ chiếu"}, {"art": "⛺", "w": "tent", "vi": "cái lều"}], "note": "Tan nhìn hình nói từ trước khi lật. Đúng 5/6 → bấm ✓ Done."},
+  {"type": "section", "n": "1", "title": "Words A–L 🔤", "sub": "Từ Flyers khó (A–L)", "arts": ["🚑", "✉️", "🧴", "🪜"]},
+  {"type": "word", "group": "Words", "art": "🚑", "w": "ambulance", "pos": "noun", "vi": "xe cứu thương", "ex": "The **ambulance** took the man to hospital."},
+  {"type": "word", "group": "Words", "art": "✉️", "w": "envelope", "pos": "noun", "vi": "phong bì", "ex": "Put the letter in an **envelope**."},
+  {"type": "word", "group": "Words", "art": "🧴", "w": "glue", "pos": "noun", "vi": "keo dán", "ex": "I stuck the pictures in my book with **glue**."},
+  {"type": "word", "group": "Words", "art": "🪜", "w": "ladder", "pos": "noun", "vi": "cái thang", "ex": "Dad climbed the **ladder** to fix the roof."},
+  {"type": "word", "group": "Words", "art": "🧑‍🚒", "w": "firefighter", "pos": "noun", "vi": "lính cứu hoả", "ex": "The **firefighter** saved the cat from the tree."},
+  {"type": "word", "group": "Words", "art": "🏰", "w": "castle", "pos": "noun", "vi": "lâu đài", "ex": "The king lived in a big **castle**."},
+  {"type": "pick", "mission": "w13b2-words", "q": "This takes people who are ill or hurt to **hospital**.", "a": 0, "opts": [{"art": "🚑", "w": "ambulance"}, {"art": "🏰", "w": "castle"}, {"art": "🪜", "w": "ladder"}], "note": "Tan nói đáp án trước, giáo viên bấm. Đúng ngay lần đầu 3/4 → mission tự hoàn thành."},
+  {"type": "pick", "mission": "w13b2-words", "q": "You put a **letter** in this before you send it.", "a": 1, "opts": [{"art": "🧴", "w": "glue"}, {"art": "✉️", "w": "envelope"}, {"art": "🧑‍🚒", "w": "firefighter"}], "note": "Tan nói đáp án trước, giáo viên bấm. Đúng ngay lần đầu 3/4 → mission tự hoàn thành."},
+  {"type": "pick", "mission": "w13b2-words", "q": "You climb this to get to a **high** place.", "a": 2, "opts": [{"art": "✉️", "w": "envelope"}, {"art": "🚑", "w": "ambulance"}, {"art": "🪜", "w": "ladder"}], "note": "Tan nói đáp án trước, giáo viên bấm. Đúng ngay lần đầu 3/4 → mission tự hoàn thành."},
+  {"type": "pick", "mission": "w13b2-words", "q": "This person **stops fires**.", "a": 0, "opts": [{"art": "🧑‍🚒", "w": "firefighter"}, {"art": "🧴", "w": "glue"}, {"art": "🏰", "w": "castle"}], "note": "Tan nói đáp án trước, giáo viên bấm. Đúng ngay lần đầu 3/4 → mission tự hoàn thành."},
+  {"type": "section", "n": "2", "title": "Part 1 & Listening Part 5 ✏️", "sub": "Đọc định nghĩa · nghe và tô màu", "arts": ["📖", "🎧", "🖍️"]},
+  {"type": "rule", "title": "Reading Part 1: tips 💡", "sub": "Đọc định nghĩa, viết từ", "say": "none", "rows": [["Tìm từ khoá: **person / place / thing**", "This person… · You can… here · You use this to…"], ["Có **10 từ**, chỉ dùng **5–7 từ**", "gạch từ đã dùng"], ["Chép **đúng** cả **a / an**", "an ambulance · a ladder"]]},
+  {"type": "pick", "mission": "w13b2-skill", "group": "Reading Part 1", "q": "**This person** works in a hospital and helps doctors.", "a": 1, "opts": [{"art": "🧑‍🚒", "w": "a firefighter"}, {"art": "👩‍⚕️", "w": "a nurse"}, {"art": "🧑‍🍳", "w": "a cook"}]},
+  {"type": "pick", "mission": "w13b2-skill", "group": "Reading Part 1", "q": "**You can visit this place** to see old things from the past.", "a": 0, "opts": [{"art": "🏛️", "w": "a museum"}, {"art": "🏰", "w": "a castle"}, {"art": "🏥", "w": "a hospital"}]},
+  {"type": "pick", "mission": "w13b2-skill", "group": "Reading Part 1", "q": "**You use this** to stick paper together.", "a": 2, "opts": [{"art": "✂️", "w": "scissors"}, {"art": "✉️", "w": "an envelope"}, {"art": "🧴", "w": "glue"}]},
+  {"type": "pick", "mission": "w13b2-skill", "group": "Reading Part 1", "q": "**Kings and queens** lived in this big, old building.", "a": 1, "opts": [{"art": "🏛️", "w": "a museum"}, {"art": "🏰", "w": "a castle"}, {"art": "🏠", "w": "a flat"}]},
+  {"type": "chat", "title": "Listen & colour 🎧", "sub": "Bấm 🔊, Tan tô màu trên giấy", "pairs": [["Colour the ambulance [[next to the hospital]] red.", "OK! It's red now."], ["The ladder [[against the castle]]. Colour it green.", "Done!"], ["Write the word [[LOVE]] on the envelope.", "L-O-V-E. Done!"]]},
+  {"type": "link", "mission": "w13b2-exit", "title": "Exit ticket 🎟️", "sub": "10 câu · khoảng 6 phút. Bấm 🔊 để nghe. Làm xong bấm **Nộp bài** nhé!", "href": "quiz.html?id=tan-w13b2-lop", "btn": "Start ▶", "art": "dino"},
+  {"type": "hw", "mission": "w13b2-hw", "title": "Homework 🏠", "sub": "Vào trang chủ → mục Bài về nhà", "items": [{"t": "Bài 26 – Từ khó A–L", "d": "Đọc định nghĩa, nghe và tô màu, Part 4. ~20 phút.", "due": "Thứ 5, 04/03"}], "note": "Đạt 11/15 và nộp trước hết ngày 04/03 → mission tự hoàn thành."},
+  {"type": "missions", "report": true},
+  {"type": "end", "title": "Word power, Tan! 🔤", "sub": "Thursday: Present perfect – ever, never, just 🌋", "art": "🚑⭐"}
+ ]
+};
