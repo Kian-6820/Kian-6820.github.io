@@ -5,7 +5,7 @@ window.DECK = {
  "title": "Unit 6 (3/3): Ôn tập & bài luyện tập",
  "student": "nha",
  "slides": [
-  {"type": "title", "kicker": "Destination B1 · Unit 6 (3/3)", "title": "Hello 2027! 🎆", "sub": "Science and technology · Thứ 3, 05/01", "bubble": "First lesson of the year – let's start strong! 💪", "art": "🎆🔬", "note": "Buổi cuối năm: nhắc từ → word formation → phrasal verbs → giao bài luyện tập Unit 6 → tổng kết mission tháng 12."},
+  {"type": "title", "kicker": "Destination B1 · Unit 6 (3/3)", "title": "Hello 2027! 🎆", "sub": "Science and technology · Thứ 3, 05/01", "bubble": "Let's finish Unit 6 strong! 💪", "art": "🎆🔬", "note": "Buổi cuối năm: nhắc từ → word formation → phrasal verbs → giao bài luyện tập Unit 6 → tổng kết mission tháng 12."},
   {"type": "missions"},
   {"type": "flip", "front": "w", "title": "Tech Recall 🧠", "sub": "Không nhìn sách: nói nghĩa rồi lật thẻ!", "cards": [{"art": "🧪", "w": "experiment", "vi": "thí nghiệm"}, {"art": "🔎", "w": "evidence", "vi": "bằng chứng"}, {"art": "🔬", "w": "equipment", "vi": "thiết bị, dụng cụ"}, {"art": "⌚", "w": "gadget", "vi": "đồ công nghệ nhỏ"}, {"art": "🔧", "w": "carry out", "vi": "tiến hành"}, {"art": "💡", "w": "come up with", "vi": "nghĩ ra"}, {"art": "🤔", "w": "figure out", "vi": "hiểu ra"}, {"art": "💻", "w": "break down", "vi": "hỏng"}], "mission": "u6-recall", "note": "Đúng 6/8 → ✓ Done."},
   {"type": "section", "n": "1", "title": "Word formation 🔤", "sub": "Họ từ của Unit 6", "arts": ["⚙️", "🧑‍🔬", "⚡"]},

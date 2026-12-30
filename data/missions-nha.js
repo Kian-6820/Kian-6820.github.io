@@ -12,7 +12,7 @@
 window.MISSIONS = {
  "sid": "nha",
  "name": "Nhã",
- "goal": {"month": "2026-12", "base": 22, "growth": 0.1, "small": 0.75, "targets": {"2026-12": 20, "2027-01": 19}},
+ "goal": {"month": "2026-12", "base": 22, "growth": 0.1, "small": 0.75, "targets": {"2026-12": 20, "2027-01": 21}},
  "sessions": [
   {"id": "b1-unit3", "date": "2026-12-01", "title": "Unit 3: Past time (học xong trong 1 buổi)", "missions": [
    {"id": "u3-story", "icon": "🗣️", "title": "Story Time", "desc": "Kể một chuyện đã xảy ra, ít nhất 4 câu, có cả past simple và past continuous.", "where": "class"},
@@ -59,6 +59,11 @@ window.MISSIONS = {
    {"id": "u6-pv", "icon": "👀", "title": "Phrasal Check", "desc": "Chọn đúng ngay lần đầu ít nhất 4/6 câu phrasal verb trên slide.", "where": "class", "deck": {"firstTry": 4}},
    {"id": "u6-phrasal", "icon": "🔧", "title": "Phrasal Power", "desc": "Dùng đúng ít nhất 3 phrasal verb của Unit 6 trong câu của mình.", "where": "class"},
    {"id": "u6-partners", "icon": "🧩", "title": "Word Partners", "desc": "Ghép đúng ít nhất 4/6 cụm từ đi kèm (collocation, giới từ) của Unit 6.", "where": "class", "deck": {"firstTry": 4}}
+  ]},
+  {"id": "b1-st1", "date": "2027-01-01", "title": "Super test: Units 1–6", "missions": [
+   {"id": "bst-recall", "icon": "🧠", "title": "Quick Recall", "desc": "Khởi động: nói đúng nghĩa ít nhất 5/6 cụm từ của Unit 1–6.", "where": "class"},
+   {"id": "bst-score", "icon": "🏆", "title": "Super 60", "desc": "Super test đạt 60% trở lên.", "where": "class", "auto": [{"quiz": "b1-st1-test", "pct": 0.6, "by": "2027-01-01"}]},
+   {"id": "bst-fix", "icon": "🔍", "title": "Error Hunter", "desc": "Tự tìm và sửa ít nhất 3 câu sai trong Super test.", "where": "class"}
   ]},
   {"id": "b1-unit6-3", "date": "2027-01-05", "title": "Unit 6 (3/3): Ôn tập & bài luyện tập", "missions": [
    {"id": "u6-recall", "icon": "🧠", "title": "Tech Recall", "desc": "Nói lại nghĩa ít nhất 6/8 từ, cụm từ của Unit 6 không nhìn sách.", "where": "class"},

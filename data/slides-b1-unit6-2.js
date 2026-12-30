@@ -34,6 +34,6 @@ window.DECK = {
   {"type": "gap", "title": "More partners 🔗", "q": "Too much screen time can result ___ poor sleep.", "opts": ["in", "from", "to"], "a": 0, "why": "**result in** = dẫn đến. (**result from** = do… gây ra)"},
   {"type": "rule", "ask": 1, "say": "b", "title": "Spot the mistake 🔍", "sub": "Mỗi câu có **một** lỗi – tìm trước khi bấm ▶", "rows": [["We did [[a research]] about robots.", "We did **research** into robots."], ["She [[made]] an experiment.", "She **did** an experiment."], ["He is an expert [[of]] computers.", "He is an expert **in** computers."], ["I'm addicted [[with]] games.", "I'm addicted **to** games."]], "note": "Bấm ▶ lần 1: Nhã tìm lỗi. Lần 2: hiện câu đúng."},
   {"type": "missions", "report": true},
-  {"type": "end", "title": "Happy New Year, Nhã! 🎆", "sub": "See you in 2027: review & practice 🎯", "art": "🔧✨"}
+  {"type": "end", "title": "Happy New Year, Nhã! 🎆", "sub": "Friday: Super test – Units 1–6 📝", "art": "🔧✨"}
  ]
 };
