@@ -12,7 +12,7 @@
 window.MISSIONS = {
  "sid": "nha",
  "name": "Nhã",
- "goal": {"month": "2026-12", "base": 22, "growth": 0.1, "small": 0.75, "targets": {"2026-12": 20, "2027-01": 21, "2027-02": 20, "2027-03": 22, "2027-04": 22, "2027-05": 20}},
+ "goal": {"month": "2026-12", "base": 22, "growth": 0.1, "small": 0.75, "targets": {"2026-12": 20, "2027-01": 21, "2027-02": 20, "2027-03": 22, "2027-04": 22, "2027-05": 20, "2027-06": 22}},
  "sessions": [
   {"id": "b1-unit3", "date": "2026-12-01", "title": "Unit 3: Past time (học xong trong 1 buổi)", "missions": [
    {"id": "u3-story", "icon": "🗣️", "title": "Story Time", "desc": "Kể một chuyện đã xảy ra, ít nhất 4 câu, có cả past simple và past continuous.", "where": "class"},
@@ -273,6 +273,51 @@ window.MISSIONS = {
    {"id": "u18-words", "icon": "🎓", "title": "School Words", "desc": "Chọn đúng từ ngay lần đầu ít nhất 4/6 câu trên slide.", "where": "class", "deck": {"firstTry": 4}},
    {"id": "u18-check", "icon": "✅", "title": "Word Check", "desc": "Nói đúng nghĩa ít nhất 5/6 từ mới không nhìn slide.", "where": "class"},
    {"id": "u18-school", "icon": "🏫", "title": "My School", "desc": "Viết 4–5 câu về trường và cách học, dùng ít nhất 3 từ mới (30 từ trở lên).", "where": "class", "deck": {"words": 30}}
+  ]},
+  {"id": "b1-unit18-2", "date": "2027-06-01", "title": "Unit 18 (2/3): Phrasal verbs & collocations", "missions": [
+   {"id": "u18-pv", "icon": "🔧", "title": "Phrasal Check", "desc": "Chọn đúng phrasal verb ngay lần đầu ít nhất 4/6 câu.", "where": "class", "deck": {"firstTry": 4}},
+   {"id": "u18-partners", "icon": "🧩", "title": "Word Partners", "desc": "Chọn đúng ngay lần đầu ít nhất 4/6 câu collocation, giới từ.", "where": "class", "deck": {"firstTry": 4}},
+   {"id": "u18-spot", "icon": "🔍", "title": "Spot the Mistake", "desc": "Tự tìm đúng ít nhất 3/4 lỗi trên slide trước khi bấm hiện đáp án.", "where": "class"}
+  ]},
+  {"id": "b1-unit18-3", "date": "2027-06-03", "title": "Unit 18 (3/3): Word formation & bài luyện tập", "missions": [
+   {"id": "u18-recall", "icon": "🧠", "title": "School Recall", "desc": "Nói đúng nghĩa ít nhất 5/6 cụm từ của Unit 18.", "where": "class"},
+   {"id": "u18-form", "icon": "🧱", "title": "Word Builder", "desc": "Chọn đúng dạng từ ngay lần đầu ít nhất 4/6 câu.", "where": "class", "deck": {"firstTry": 4}},
+   {"id": "u18-practice", "icon": "🎯", "title": "Practice 60", "desc": "Bài luyện tập Unit 18 đạt 60% trở lên, nộp trước hết ngày 03/06.", "where": "hw", "auto": [{"quiz": "b1-unit18", "pct": 0.6, "by": "2027-06-03"}]}
+  ]},
+  {"id": "b1-review9", "date": "2027-06-08", "title": "Review 9: Units 17 & 18", "missions": [
+   {"id": "r9-recall", "icon": "🧠", "title": "Quick Recall", "desc": "Khởi động: nói đúng ít nhất 5/6 thẻ của Unit 17 và 18.", "where": "class"},
+   {"id": "r9-score", "icon": "📝", "title": "Review 60", "desc": "Bài Review 9 đạt 60% trở lên.", "where": "class", "auto": [{"quiz": "review9", "pct": 0.6, "by": "2027-06-08"}]},
+   {"id": "r9-errors", "icon": "🔍", "title": "Error Hunter", "desc": "Tự tìm và sửa ít nhất 3 lỗi sai trong bài Review 9.", "where": "class"}
+  ]},
+  {"id": "b1-unit19", "date": "2027-06-10", "title": "Unit 19 (1/3): Wh- questions & subject questions", "missions": [
+   {"id": "u19-wh", "icon": "❓", "title": "Wh- Expert", "desc": "Wh- questions: chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
+   {"id": "u19-subj", "icon": "🎯", "title": "Who Did It?", "desc": "Câu hỏi về chủ ngữ: chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
+   {"id": "u19-ask", "icon": "🎤", "title": "Interviewer", "desc": "Viết 5 câu hỏi phỏng vấn giáo viên (25 từ trở lên) rồi hỏi thật.", "where": "class", "deck": {"words": 25}}
+  ]},
+  {"id": "b1-unit19-2", "date": "2027-06-15", "title": "Unit 19 (2/3): Question tags & indirect questions", "missions": [
+   {"id": "u19-tags", "icon": "💬", "title": "Tag Master", "desc": "Question tags: chọn đúng ngay lần đầu ít nhất 4/6 câu.", "where": "class", "deck": {"firstTry": 4}},
+   {"id": "u19-indirect", "icon": "🙏", "title": "Polite Asker", "desc": "Câu hỏi gián tiếp: chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
+   {"id": "u19-spot", "icon": "🔍", "title": "Spot the Mistake", "desc": "Tự tìm đúng ít nhất 3/4 lỗi trên slide trước khi bấm hiện đáp án.", "where": "class"}
+  ]},
+  {"id": "b1-unit19-3", "date": "2027-06-17", "title": "Unit 19 (3/3): Ôn tập & bài luyện tập", "missions": [
+   {"id": "u19-recall", "icon": "🧠", "title": "Question Recall", "desc": "Nói đúng ít nhất 5/6 thẻ của Unit 19.", "where": "class"},
+   {"id": "u19-mixed", "icon": "🔀", "title": "Mixed Master", "desc": "Chọn đúng ngay lần đầu ít nhất 4/6 câu tổng hợp Unit 19.", "where": "class", "deck": {"firstTry": 4}},
+   {"id": "u19-practice", "icon": "🎯", "title": "Practice 60", "desc": "Bài luyện tập Unit 19 đạt 60% trở lên, nộp trước hết ngày 17/06.", "where": "hw", "auto": [{"quiz": "b1-unit19", "pct": 0.6, "by": "2027-06-17"}]}
+  ]},
+  {"id": "b1-unit20", "date": "2027-06-22", "title": "Unit 20 (1/3): Weather and the environment – từ mới", "missions": [
+   {"id": "u20-words", "icon": "🌍", "title": "Planet Words", "desc": "Chọn đúng từ ngay lần đầu ít nhất 4/6 câu trên slide.", "where": "class", "deck": {"firstTry": 4}},
+   {"id": "u20-check", "icon": "✅", "title": "Word Check", "desc": "Nói đúng nghĩa ít nhất 5/6 từ mới không nhìn slide.", "where": "class"},
+   {"id": "u20-planet", "icon": "🌳", "title": "Our Planet", "desc": "Viết 4–5 câu về một vấn đề môi trường, dùng ít nhất 3 từ mới (30 từ trở lên).", "where": "class", "deck": {"words": 30}}
+  ]},
+  {"id": "b1-unit20-2", "date": "2027-06-24", "title": "Unit 20 (2/3): Phrasal verbs & collocations", "missions": [
+   {"id": "u20-pv", "icon": "🔧", "title": "Phrasal Check", "desc": "Chọn đúng phrasal verb ngay lần đầu ít nhất 4/6 câu.", "where": "class", "deck": {"firstTry": 4}},
+   {"id": "u20-partners", "icon": "🧩", "title": "Word Partners", "desc": "Chọn đúng ngay lần đầu ít nhất 4/6 câu collocation, giới từ.", "where": "class", "deck": {"firstTry": 4}},
+   {"id": "u20-spot", "icon": "🔍", "title": "Spot the Mistake", "desc": "Tự tìm đúng ít nhất 3/4 lỗi trên slide trước khi bấm hiện đáp án.", "where": "class"}
+  ]},
+  {"id": "b1-unit20-3", "date": "2027-06-29", "title": "Unit 20 (3/3): Word formation & bài luyện tập", "missions": [
+   {"id": "u20-recall", "icon": "🧠", "title": "Planet Recall", "desc": "Nói đúng nghĩa ít nhất 5/6 cụm từ của Unit 20.", "where": "class"},
+   {"id": "u20-form", "icon": "🧱", "title": "Word Builder", "desc": "Chọn đúng dạng từ ngay lần đầu ít nhất 4/6 câu.", "where": "class", "deck": {"firstTry": 4}},
+   {"id": "u20-practice", "icon": "🎯", "title": "Practice 60", "desc": "Bài luyện tập Unit 20 đạt 60% trở lên, nộp trước hết ngày 29/06.", "where": "hw", "auto": [{"quiz": "b1-unit20", "pct": 0.6, "by": "2027-06-29"}]}
   ]}
  ]
 };
