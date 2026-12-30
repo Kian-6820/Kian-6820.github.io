@@ -72,16 +72,18 @@ Cấu trúc thư mục và cách thêm bài: xem README.md.
 
 ## Slide và mission
 
-- Slide trình chiếu: `slides.html?id=<id>` đọc `data/slides-<id>.js`. Hình minh hoạ là SVG tự vẽ trong `slides/art.js`.
+- Slide trình chiếu: `slides.html?id=<id>` đọc `data/slides-<id>.js`. Giáo án: `giaoan.html?id=<id>` đọc khối `"plan"` trong cùng file slide (`time`, `goals`, `prep`, `steps` = `[thời gian, hoạt động, cách làm, slide]`, `hw`, `tips`); slide mới nên có `plan`. Hình minh hoạ là SVG tự vẽ trong `slides/art.js`.
   Trang bài giảng có nút mở slide khi file bài giảng có `"slides": 1` (hoặc danh sách `[["<id slide>", "nhãn"], …]` khi một bài giảng dùng cho nhiều buổi).
   Buổi chưa có bài giảng: gắn slide vào lộ trình bằng `"link": "slides.html?id=<id>"`.
+- Lộ trình 2027: Tan học Flyers Listening & Speaking đến hết tháng 3, từ tháng 4 chuyển sang A2 Key (`Key 1`, `Key 2`…); Nhã học hết Destination B1 (Progress Test 2 tháng 10) rồi luyện đề B1 Preliminary (`PET 1`…). Không có kỳ nghỉ dài.
+- Bài nghe trong bài làm: phần có `"listen": ["câu", …]` hiện nút 🔊 Nghe bài (giọng đọc của máy); lời bài nghe chỉ hiện ở trang kết quả.
 - Mission: định nghĩa trong `data/missions-<mã HS>.js`. Mỗi tháng có hai mốc quà:
   **Big Gift** = mốc tháng = số mission tối thiểu mỗi buổi × số buổi tháng đầu, mỗi tháng sau +10%, làm tròn lên;
   tháng có ít buổi hơn thì đặt tay mốc tháng trong `goal.targets` (khoảng 80% tổng số mission của tháng);
   **Small Gift** = 75% mốc tháng (`goal.small`).
-  - Tan: mỗi buổi 3–5 mission, tháng 12/2026 Big Gift 30, Small Gift 23; tháng 1/2027 (8 buổi gồm Super test 01/01, 34 mission) Big Gift 28, Small Gift 21.
+  - Tan: mỗi buổi 3–5 mission, tháng 12/2026 Big Gift 30, Small Gift 23; tháng 1/2027 (9 buổi gồm Super test 01/01, 39 mission) Big Gift 32, Small Gift 24; tháng 2/2027 (8 buổi, 39 mission) Big Gift 31, Small Gift 24.
     Bài về nhà của Tan có 15 câu chấm điểm (từ Bài 8), cần đạt 70% (11/15).
-  - Nhã: lớn hơn nhưng tiếp thu chậm hơn → mỗi buổi 2–3 mission, bài luyện tập chỉ cần 60%; tháng 12/2026 có 10 buổi (học bù 05/12, nghỉ 29/12) nên Big Gift 20, Small Gift 15; tháng 1/2027 (9 buổi gồm Super test 01/01, 26 mission) Big Gift 21, Small Gift 16.
+  - Nhã: lớn hơn nhưng tiếp thu chậm hơn → mỗi buổi 2–3 mission, bài luyện tập chỉ cần 60%; tháng 12/2026 có 10 buổi (học bù 05/12, nghỉ 29/12) nên Big Gift 20, Small Gift 15; tháng 1/2027 (9 buổi gồm Super test 01/01, 26 mission) Big Gift 21, Small Gift 16; tháng 2/2027 (8 buổi, 24 mission) Big Gift 20, Small Gift 15.
     Mỗi Unit của Nhã thường học 3 buổi (Unit 3 xong trong 1 buổi) (lộ trình `data/b1-plan.js`), Review và Progress Test mỗi bài 1 buổi.
 - Slide của Nhã (mã bắt đầu bằng `b1-`) tự dùng giao diện **clean**: font Be Vietnam Pro, không chuyển động, emoji hiện phẳng một màu (Noto Emoji), không pháo giấy.
   Deck có `"style": "clean"` hoặc `"fun"` để chọn riêng. Slide của Nhã nên dùng emoji đơn giản, tránh hình nhân vật hoạt hình trong `slides/art.js`.

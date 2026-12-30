@@ -1,9 +1,10 @@
-// Slide trình chiếu buổi 02/02 của Nhã. Mở: slides.html?id=b1-review4
+// Slide trình chiếu buổi 02/02 của Nhã. Mở: slides.html?id=b1-review4 · Giáo án: giaoan.html?id=b1-review4
 // Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. Mission lấy từ data/missions-nha.js (buổi có id trùng "id").
 window.DECK = {
  "id": "b1-review4",
  "title": "Review 4: Units 7 & 8",
  "student": "nha",
+ "plan": {"time": "45 phút", "goals": ["Ôn nhanh Unit 7 (mạo từ, danh từ đếm được, từ chỉ số lượng) và Unit 8 (The media).", "Làm Review 4 đạt 60% trở lên.", "Tự tìm và sửa ít nhất 3 lỗi sai."], "steps": [["2′", "Chào, xem mission", "Slide Today’s missions.", "1–2"], ["5′", "Quick Recall", "Nhã nói nghĩa trước khi lật thẻ.", "3"], ["8′", "Ôn nhanh, mẹo làm bài", "6 câu chọn ôn Unit 7 và 8 (Nhã nói lý do), rồi slide Before you start: nhắc các dạng bài.", "4–12"], ["25′", "Review 4", "Nhã tự làm, không gợi ý. Hết giờ nộp bài, phần còn lại làm ở nhà.", "13"], ["5′", "Chữa lỗi, tổng kết", "Mở kết quả, Nhã tự tìm lỗi của 3 câu sai. Mission report.", "14–16"]], "hw": "Làm nốt Review 4 nếu chưa xong (gộp điểm cao nhất từng phần). Chuẩn bị: Unit 9 – Conditionals.", "tips": ["Nếu Nhã làm chậm, ưu tiên phần viết lại câu (2 điểm mỗi câu)."]},
  "slides": [
   {"type": "title", "kicker": "Destination B1 · Review 4", "title": "Review Day 📝", "sub": "Units 7 & 8 · Thứ 3, 02/02", "bubble": "First review of February!", "art": "📝🧠", "note": "Ôn nhanh Unit 7 & 8 (khoảng 15′) → mẹo làm bài → Review 4 (khoảng 30′) → chữa lỗi."},
   {"type": "missions"},
