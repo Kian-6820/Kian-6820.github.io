@@ -5,7 +5,7 @@ window.DECK = {
  "title": "Buổi 11: Places & directions (Speaking)",
  "student": "tan",
  "slides": [
-  {"type": "title", "kicker": "A2 Flyers · Buổi 11", "title": "Find the Way", "sub": "Places & directions · Thứ 3, 12/01", "bubble": "Excuse me, where’s the museum? 🗺️", "art": "🗺️", "note": "Vị trí (opposite, between, behind…) → chỉ đường → Speaking: tìm điểm khác nhau, hỏi đường."},
+  {"type": "title", "kicker": "A2 Flyers · Buổi 11", "title": "Find the Way", "sub": "Places & directions · Thứ 5, 14/01", "bubble": "Excuse me, where’s the museum? 🗺️", "art": "🗺️", "note": "Vị trí (opposite, between, behind…) → chỉ đường → Speaking: tìm điểm khác nhau, hỏi đường."},
   {"type": "missions"},
   {"type": "flip", "title": "Warm-up: Sports words 🧠", "sub": "Từ của Buổi 10", "cards": [{"art": "🏑", "w": "hockey", "vi": "khúc côn cầu"}, {"art": "⛳", "w": "golf", "vi": "đánh gôn"}, {"art": "🛷", "w": "sledge", "vi": "xe trượt tuyết"}, {"art": "🏁", "w": "race", "vi": "cuộc đua"}, {"art": "🏆", "w": "prize", "vi": "giải thưởng"}, {"art": "👥", "w": "team", "vi": "đội"}]},
   {"type": "section", "n": "1", "title": "Where is it? 📍", "sub": "Vị trí", "arts": ["↔️", "🏠", "🌳"]},
@@ -28,8 +28,8 @@ window.DECK = {
   {"type": "reply", "title": "What do you say? 💬", "q": "[[How long]] does it take to walk there?", "opts": ["By bus.", "About ten minutes.", "Next to the bank."], "a": 1},
   {"type": "cols", "mission": "w7b1-diff", "title": "Speaking: find the differences 🔍", "sub": "Tranh của Tan khác tranh của cô thế nào?", "items": [{"w": "My picture", "art": "🏦🌳", "clue": "In my picture, the park is **opposite** the bank.", "vi": "Tranh của em", "c": "#0ea5e9"}, {"w": "Your picture", "art": "🏦🏫", "clue": "In your picture, the school is opposite the bank.", "vi": "Tranh của cô", "c": "#f97316"}], "note": "Speaking Part 1: giáo viên tả tranh của mình, Tan nói điểm khác. Nói đúng 4 điểm khác → bấm ✓ Done."},
   {"type": "link", "mission": "w7b1-exit", "title": "Exit ticket 🎟️", "sub": "10 câu · khoảng 5 phút. Làm xong bấm **Nộp bài** nhé!", "href": "quiz.html?id=tan-w7b1-lop", "btn": "Start ▶", "art": "dino"},
-  {"type": "hw", "mission": "w7b1-hw", "title": "Homework 🏠", "sub": "Vào trang chủ → mục Bài về nhà", "items": [{"t": "Bài 14 – Chỉ đường", "d": "Từ vựng địa điểm, vị trí, hỏi–đáp đường đi, viết đường từ nhà đến trường. ~20 phút.", "due": "Thứ 5, 14/01"}], "note": "Đạt 11/15 và nộp trước hết ngày 14/01 → mission tự hoàn thành."},
+  {"type": "hw", "mission": "w7b1-hw", "title": "Homework 🏠", "sub": "Vào trang chủ → mục Bài về nhà", "items": [{"t": "Bài 14 – Chỉ đường", "d": "Từ vựng địa điểm, vị trí, hỏi–đáp đường đi, viết đường từ nhà đến trường. ~20 phút.", "due": "Thứ 3, 19/01"}], "note": "Đạt 11/15 và nộp trước hết ngày 19/01 → mission tự hoàn thành."},
   {"type": "missions", "report": true},
-  {"type": "end", "title": "Great guide, Tan! 🗺️", "sub": "Thursday: Telling a story 📖", "art": "🗺️⭐"}
+  {"type": "end", "title": "Great guide, Tan! 🗺️", "sub": "Tuesday: Telling a story 📖", "art": "🗺️⭐"}
  ]
 };

@@ -2,7 +2,7 @@ window.LESSON = {
  "id": "tan-w6b2",
  "slides": 1,
  "title": "Review 2: Mini test (Parts 3–7)",
- "desc": "Thứ 5, 07/01 · 19:00–19:40. Ôn từ Buổi 6–10, mẹo làm Parts 3–7, làm mini test 15 câu và chữa lỗi.",
+ "desc": "Thứ 3, 12/01 · 19:00–19:40. Ôn từ Buổi 6–10, mẹo làm Parts 3–7, làm mini test 15 câu và chữa lỗi.",
  "blocks": [
   {
    "k": "1. Ôn từ",

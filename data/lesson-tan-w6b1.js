@@ -2,7 +2,7 @@ window.LESSON = {
  "id": "tan-w6b1",
  "slides": 1,
  "title": "Buổi 10: Sports & leisure (Part 1, 4)",
- "desc": "Thứ 3, 05/01 · 19:00–19:40. Từ vựng thể thao mùa đông và thi đấu (Part 1), play / go / do, chọn từ đúng trong bài đọc (Part 4).",
+ "desc": "Thứ 5, 07/01 · 19:00–19:40. Từ vựng thể thao mùa đông và thi đấu (Part 1), play / go / do, chọn từ đúng trong bài đọc (Part 4).",
  "blocks": [
   {
    "k": "1. Ôn nhanh",

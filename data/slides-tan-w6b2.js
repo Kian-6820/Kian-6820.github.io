@@ -5,7 +5,7 @@ window.DECK = {
  "title": "Review 2: Mini test (Parts 3–7)",
  "student": "tan",
  "slides": [
-  {"type": "title", "kicker": "A2 Flyers · Review 2", "title": "Review Day 2", "sub": "Mini test Parts 3–7 · Thứ 5, 07/01", "bubble": "Let’s see how much you remember! 💪", "art": "📝", "note": "Ôn từ Buổi 4–10 → mẹo làm Parts 3–7 → mini test 15 câu → chữa lỗi."},
+  {"type": "title", "kicker": "A2 Flyers · Review 2", "title": "Review Day 2", "sub": "Mini test Parts 3–7 · Thứ 3, 12/01", "bubble": "Let’s see how much you remember! 💪", "art": "📝", "note": "Ôn từ Buổi 4–10 → mẹo làm Parts 3–7 → mini test 15 câu → chữa lỗi."},
   {"type": "missions"},
   {"type": "flip", "mission": "w6b2-recall", "title": "Super Recall 🧠", "sub": "Từ của Buổi 6–10", "cards": [{"art": "🪐", "w": "planet", "vi": "hành tinh"}, {"art": "🌾", "w": "flour", "vi": "bột mì"}, {"art": "🧶", "w": "wool", "vi": "len"}, {"art": "🔮", "w": "future", "vi": "tương lai"}, {"art": "🗓️", "w": "timetable", "vi": "thời khoá biểu"}, {"art": "🛷", "w": "sledge", "vi": "xe trượt tuyết"}], "note": "Nói đúng 5/6 từ trước khi lật → ✓ Done."},
   {"type": "section", "n": "1", "title": "Test tricks 💡", "sub": "Mẹo làm Parts 3–7", "arts": ["📖", "✏️"]},
@@ -15,7 +15,7 @@ window.DECK = {
   {"type": "read", "title": "Warm-up: Part 5 📖", "sub": "Viết 1–4 từ, chép đúng từ trong truyện", "art": "🦕", "text": ["Last Friday, Mai went to the museum with her [[class]].", "They saw a big dinosaur. It was taller than [[a house]]!"], "qs": [["Mai went to the museum with…", "her **class**"], ["The dinosaur was taller than…", "**a house**"]]},
   {"type": "link", "mission": "w6b2-test", "title": "Mini test time 📝", "sub": "15 câu + viết truyện · khoảng 20 phút. Cần đạt **11/15**.", "href": "quiz.html?id=tan-w6b2-lop", "btn": "Start ▶", "art": "dino"},
   {"type": "rule", "mission": "w6b2-fix", "title": "Error Hunter 🔍", "sub": "Xem bài làm: tìm và sửa ít nhất 3 câu sai", "say": "none", "rows": [["1. Đọc lại câu sai", "chỗ nào chưa đúng?"], ["2. Nói lý do", "thì? giới từ? chép sai từ?"], ["3. Sửa lại", "đọc to câu đúng"]], "note": "Mở kết quả mini test, cùng Tan sửa 3 câu → ✓ Done."},
-  {"type": "hw", "mission": "w6b2-hw", "title": "Homework 🏠", "sub": "Vào trang chủ → mục Bài về nhà", "items": [{"t": "Bài 13 – Sửa lỗi mini test", "d": "Chọn câu đúng, trả lời ngắn Part 5, điền từ Part 6. ~20 phút.", "due": "Thứ 3, 12/01"}], "note": "Đạt 11/15 và nộp trước hết ngày 12/01 → mission tự hoàn thành."},
+  {"type": "hw", "mission": "w6b2-hw", "title": "Homework 🏠", "sub": "Vào trang chủ → mục Bài về nhà", "items": [{"t": "Bài 13 – Sửa lỗi mini test", "d": "Chọn câu đúng, trả lời ngắn Part 5, điền từ Part 6. ~20 phút.", "due": "Thứ 5, 14/01"}], "note": "Đạt 11/15 và nộp trước hết ngày 14/01 → mission tự hoàn thành."},
   {"type": "missions", "report": true},
   {"type": "end", "title": "Well done, Tan! 🌟", "sub": "Next: Places & directions 🗺️", "art": "🌟📚"}
  ]
