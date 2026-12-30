@@ -1,0 +1,36 @@
+// Slide trình chiếu Buổi 23 của Tan. Mở: slides.html?id=tan-w15b1 · Giáo án: giaoan.html?id=tan-w15b1
+// Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. "plan" = giáo án (giaoan.html).
+window.DECK = {
+ "id": "tan-w15b1",
+ "title": "Buổi 23: Flyers word booster 2: M–Z (Listening Parts 3, 5)",
+ "student": "tan",
+ "plan": {"time": "40 phút", "goals": ["Hiểu và dùng 6 từ: scissors, stamp, torch, rucksack, vase, tyre.", "Ôn Listening Part 3: nghe hết câu, cẩn thận bẫy but / instead / in the end.", "Nói về đồ cần mang theo khi đi dã ngoại."], "steps": [["3′", "Chào, xem mission", "Mở slide Today’s missions, nhắc Tan mục tiêu buổi học.", "1–2"], ["5′", "Khởi động", "Lật thẻ ôn từ buổi trước: Tan nói từ trước khi lật.", "3"], ["8′", "Từ mới", "6 từ: đoán từ hình → nghe 🔊 → đọc to câu ví dụ → 4 câu Which one?", "4–14"], ["5′", "Ôn bẫy Part 3", "Slide remember: Tan nói từ nào làm đổi đáp án.", "15–19"], ["8′", "Luyện nghe Part 3", "Slide Listen + 4 câu chọn (đọc 🔊 câu trong ngoặc). Viết danh sách đồ cắm trại nếu còn thời gian.", "20–22"], ["6′", "Exit ticket", "Tan tự làm, có nghe 🔊. Nộp xong xem điểm, chữa nhanh 1–2 câu sai.", "23"], ["3′", "Giao bài, tổng kết", "Slide Homework, Mission report: đếm sao của buổi.", "24–26"]], "hw": "Bài 29 – Từ khó M–Z (15 câu, ~20 phút), hạn hết Thứ 3, 16/03. Cần đạt 11/15.", "tips": ["scissors luôn số nhiều: some scissors / a pair of scissors.", "Ôn lại các từ khó của Buổi 20 nếu còn thời gian."]},
+ "slides": [
+  {"type": "title", "kicker": "A2 Flyers · Buổi 23", "title": "Word Booster 2", "sub": "Listening Part 3 · Thứ 5, 11/03", "bubble": "What did Grandpa pack? 🎒", "art": "🎒", "note": "Từ khó M–Z → Listening Part 3 (nghe và nối người – đồ vật, cẩn thận bẫy) → exit ticket."},
+  {"type": "missions"},
+  {"type": "flip", "mission": "w15b1-warmup", "title": "Warm-up 🧠", "sub": "Từ của Buổi 22", "cards": [{"art": "🕳️", "w": "cave", "vi": "hang động"}, {"art": "👣", "w": "footprint", "vi": "dấu chân"}, {"art": "💰", "w": "treasure", "vi": "kho báu"}, {"art": "😨", "w": "frightened", "vi": "sợ hãi"}, {"art": "🦁", "w": "brave", "vi": "dũng cảm"}, {"art": "📣", "w": "shout", "vi": "hét to"}], "note": "Tan nhìn hình nói từ trước khi lật. Đúng 5/6 → bấm ✓ Done."},
+  {"type": "section", "n": "1", "title": "Words M–Z 🔤", "sub": "Từ Flyers khó (M–Z)", "arts": ["✂️", "📮", "🔦", "🎒"]},
+  {"type": "word", "group": "Words", "art": "✂️", "w": "scissors", "pos": "noun", "vi": "cái kéo", "ex": "Cut the paper with your **scissors**."},
+  {"type": "word", "group": "Words", "art": "📮", "w": "stamp", "pos": "noun", "vi": "con tem", "ex": "You need a **stamp** to send a letter."},
+  {"type": "word", "group": "Words", "art": "🔦", "w": "torch", "pos": "noun", "vi": "đèn pin", "ex": "Take a **torch** – it's dark in the cave."},
+  {"type": "word", "group": "Words", "art": "🎒", "w": "rucksack", "pos": "noun", "vi": "ba lô", "ex": "I put my water bottle in my **rucksack**."},
+  {"type": "word", "group": "Words", "art": "🏺", "w": "vase", "pos": "noun", "vi": "lọ hoa", "ex": "Mum put the flowers in a **vase**."},
+  {"type": "word", "group": "Words", "art": "🛞", "w": "tyre", "pos": "noun", "vi": "lốp xe", "ex": "My bike has a flat **tyre**."},
+  {"type": "pick", "mission": "w15b1-words", "q": "You use these to **cut** paper.", "a": 0, "opts": [{"art": "✂️", "w": "scissors"}, {"art": "🔦", "w": "torch"}, {"art": "🏺", "w": "vase"}], "note": "Tan nói đáp án trước, giáo viên bấm. Đúng ngay lần đầu 3/4 → mission tự hoàn thành."},
+  {"type": "pick", "mission": "w15b1-words", "q": "You put this on an **envelope** before you post it.", "a": 1, "opts": [{"art": "🛞", "w": "tyre"}, {"art": "📮", "w": "stamp"}, {"art": "🎒", "w": "rucksack"}], "note": "Tan nói đáp án trước, giáo viên bấm. Đúng ngay lần đầu 3/4 → mission tự hoàn thành."},
+  {"type": "pick", "mission": "w15b1-words", "q": "You carry this bag **on your back**.", "a": 2, "opts": [{"art": "🏺", "w": "vase"}, {"art": "✂️", "w": "scissors"}, {"art": "🎒", "w": "rucksack"}], "note": "Tan nói đáp án trước, giáo viên bấm. Đúng ngay lần đầu 3/4 → mission tự hoàn thành."},
+  {"type": "pick", "mission": "w15b1-words", "q": "You use this to **see** in the dark.", "a": 0, "opts": [{"art": "🔦", "w": "torch"}, {"art": "📮", "w": "stamp"}, {"art": "🛞", "w": "tyre"}], "note": "Tan nói đáp án trước, giáo viên bấm. Đúng ngay lần đầu 3/4 → mission tự hoàn thành."},
+  {"type": "section", "n": "2", "title": "Listening Part 3 🎧", "sub": "Ai mang theo gì?", "arts": ["🎧", "🎒", "🔗"]},
+  {"type": "rule", "title": "Listening Part 3: remember 🪤", "sub": "Bẫy hay gặp", "rows": [["He wanted a vase, [[but]] he's bringing a torch.", "đáp án: **torch**"], ["He didn't want to, but [[in the end]] he's bringing a rucksack.", "đáp án: **rucksack**"], ["She's bringing stamps [[because]] she wants to send postcards.", "nghe lý do để chắc chắn"]]},
+  {"type": "chat", "title": "Listen: The camping trip 🎧", "sub": "Bấm 🔊 nghe từng câu", "pairs": [["What is [[Grandpa]] bringing?", "He wanted a vase, **but** he's bringing a **torch**."], ["What about [[Ben]]?", "**In the end** he's bringing his **rucksack**."], ["And [[Lucy]]?", "Some **stamps** – she wants to send postcards."]]},
+  {"type": "pick", "mission": "w15b1-skill", "group": "Listening Part 3", "q": "🔊 “Grandpa wanted to bring a vase, **but** he's bringing a torch.” Grandpa brings…", "a": 1, "opts": [{"art": "🏺", "w": "a vase"}, {"art": "🔦", "w": "a torch"}, {"art": "✂️", "w": "scissors"}]},
+  {"type": "pick", "mission": "w15b1-skill", "group": "Listening Part 3", "q": "🔊 “Mum is bringing **the scissors** to cut the rope.” Mum brings…", "a": 0, "opts": [{"art": "✂️", "w": "scissors"}, {"art": "🎒", "w": "a rucksack"}, {"art": "📮", "w": "stamps"}]},
+  {"type": "pick", "mission": "w15b1-skill", "group": "Listening Part 3", "q": "🔊 “Ben didn't want to carry anything, but **in the end** he's bringing his rucksack.” Ben brings…", "a": 2, "opts": [{"art": "🔦", "w": "a torch"}, {"art": "🛞", "w": "a tyre"}, {"art": "🎒", "w": "a rucksack"}]},
+  {"type": "pick", "mission": "w15b1-skill", "group": "Listening Part 3", "q": "🔊 “Dad is bringing **a new tyre** for the car!” Dad brings…", "a": 1, "opts": [{"art": "🏺", "w": "a vase"}, {"art": "🛞", "w": "a tyre"}, {"art": "📮", "w": "stamps"}]},
+  {"type": "write", "title": "My camping list ✍️", "panels": ["⛺", "🎒", "🔦"], "tools": ["I'm going to bring", "because", "and"], "starters": ["I'm going to bring a torch because…", "I'll put … in my rucksack.", "I won't bring … because…"], "note": "Tan viết 3 câu: mang gì đi cắm trại, vì sao."},
+  {"type": "link", "mission": "w15b1-exit", "title": "Exit ticket 🎟️", "sub": "10 câu · khoảng 6 phút. Bấm 🔊 để nghe. Làm xong bấm **Nộp bài** nhé!", "href": "quiz.html?id=tan-w15b1-lop", "btn": "Start ▶", "art": "dino"},
+  {"type": "hw", "mission": "w15b1-hw", "title": "Homework 🏠", "sub": "Vào trang chủ → mục Bài về nhà", "items": [{"t": "Bài 29 – Từ khó M–Z", "d": "Nghe Part 3, Part 4, đọc định nghĩa. ~20 phút.", "due": "Thứ 3, 16/03"}], "note": "Đạt 11/15 và nộp trước hết ngày 16/03 → mission tự hoàn thành."},
+  {"type": "missions", "report": true},
+  {"type": "end", "title": "Super listening, Tan! 🎒", "sub": "Tuesday: Review 5 – mini test 📝", "art": "🎒⭐"}
+ ]
+};
