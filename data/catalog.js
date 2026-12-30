@@ -60,6 +60,7 @@ window.CATALOG = {
   {"id": "review1", "g": "b1", "sec": "Review", "title": "Review 1 – Units 1 & 2", "desc": "Điền từ, đổi dạng từ, viết lại câu, trắc nghiệm.", "n": 42, "max": 50},
   {"id": "review2", "g": "b1", "sec": "Review", "title": "Review 2 – Units 3 & 4", "desc": "Điền từ, đổi dạng từ, viết lại câu, trắc nghiệm. Cần đạt 60% trở lên.", "n": 31, "max": 36},
   {"id": "review3", "g": "b1", "sec": "Review", "title": "Review 3 – Units 5 & 6", "desc": "Điền từ, đổi dạng từ, viết lại câu, trắc nghiệm. Cần đạt 60% trở lên.", "n": 30, "max": 35},
+  {"id": "b1-st1-test", "g": "b1", "sec": "Review", "title": "Super test – Units 1–6", "desc": "Ôn toàn bộ Unit 1–6, 28 câu, khoảng 35 phút. Cần đạt 60% trở lên.", "n": 28, "max": 32},
   {"id": "review4", "g": "b1", "sec": "Review", "title": "Review 4 – Units 7 & 8", "desc": "Điền từ, đổi dạng từ, viết lại câu, trắc nghiệm. Cần đạt 60% trở lên.", "n": 30, "max": 35},
   {"id": "flyers-rw", "g": "flyers", "sec": "Đề luyện", "title": "Reading & Writing", "desc": "Chọn từ, ghép hội thoại, điền từ vào truyện, viết theo tranh.", "n": 26, "max": 26},
   {"id": "tan-w1b1", "g": "flyers", "sec": "Bài học", "lesson": 1, "date": "2026-12-03", "title": "Buổi 2: Words & short answers (Part 1, 2)", "desc": "Ôn 11 từ trong đề (calendar, dictionary, tyre, waiter, engine, motorway…), mẫu hỏi–đáp Part 2, khung viết Part 7.", "n": 10, "max": 10, "qid": "tan-w1b1-lop"},
