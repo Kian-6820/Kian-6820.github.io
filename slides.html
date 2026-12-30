@@ -202,7 +202,7 @@ body.clean{font-family:"Be Vietnam Pro","Noto Emoji",system-ui,sans-serif;backgr
 .clean .bg-space .sub,.clean .bg-space p{color:#cbd5e1}body.clean #prog{background:#2563eb}.clean .art.crop{background:none;border:0;box-shadow:none}.clean .bg-space .emo text,.clean .sec .emo text{fill:#bfdbfe}
 </style></head><body>
 <div id="prog"></div><div id="stage"></div><div id="notes"></div><div id="clock"></div>
-<div id="bar"><button id="b-home" title="Về trang bài học">🏠</button><button id="b-prev" title="Lùi (←)">◀</button><span id="cnt"></span><span id="mstar" title="Mission buổi này"></span><button id="b-next" title="Tiếp (→ / Space)">▶</button><button id="b-ov" title="Mục lục (O)">🗂</button><button id="b-notes" title="Ghi chú giáo viên (N)">📝</button><button id="b-clock" title="Đồng hồ (T)">⏱</button><button id="b-voice" title="Chọn giọng đọc (mở tab mới)">🎙️</button><button id="b-snd" title="Âm thanh (M)">🔔</button><button id="b-fs" title="Toàn màn hình (F)">⛶</button></div>
+<div id="bar"><button id="b-home" title="Về trang bài học">🏠</button><button id="b-prev" title="Lùi (←)">◀</button><span id="cnt"></span><span id="mstar" title="Mission buổi này"></span><button id="b-next" title="Tiếp (→ / Space)">▶</button><button id="b-ov" title="Mục lục (O)">🗂</button><button id="b-notes" title="Ghi chú giáo viên (N)">📝</button><button id="b-plan" title="Giáo án buổi này (mở tab mới)">📋</button><button id="b-clock" title="Đồng hồ (T)">⏱</button><button id="b-voice" title="Chọn giọng đọc (mở tab mới)">🎙️</button><button id="b-snd" title="Âm thanh (M)">🔔</button><button id="b-fs" title="Toàn màn hình (F)">⛶</button></div>
 <div id="ov"><div class="g"></div><div id="help">→ / Space / PageDown: tiếp · ← / PageUp: lùi · F: toàn màn hình · O: mục lục · N: ghi chú · T: đồng hồ · M: tắt/bật âm thanh · bấm vào thẻ, đáp án để tương tác</div></div>
 <script src="config.js"></script><script src="speak.js"></script><script src="slides/art.js"></script>
 <script>
@@ -341,6 +341,7 @@ document.getElementById('b-notes').onclick=()=>tog('notes');document.getElementB
 document.getElementById('b-voice').onclick=()=>window.open('voice.html','_blank');
 document.getElementById('b-snd').onclick=()=>{sound=!sound;document.getElementById('b-snd').textContent=sound?'🔔':'🔕'};
 document.getElementById('b-home').onclick=()=>location.href='lesson.html?id='+encodeURIComponent(id);
+document.getElementById('b-plan').onclick=()=>open('giaoan.html?id='+encodeURIComponent(id),'_blank');
 addEventListener('resize',fit);fit();
 addEventListener('hashchange',()=>{const h=parseInt(location.hash.slice(1));if(D&&h>0&&h-1!==i)go(h-1)});
 if(!/^[a-z0-9-]+$/.test(id))ST.innerHTML='<div class="err">Thiếu mã bài. Mở dạng slides.html?id=tan-w1b1</div>';

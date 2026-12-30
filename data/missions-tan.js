@@ -16,7 +16,7 @@
 window.MISSIONS = {
  "sid": "tan",
  "name": "Tan",
- "goal": {"month": "2026-12", "base": 30, "growth": 0.1, "small": 0.75, "targets": {"2027-01": 28}},
+ "goal": {"month": "2026-12", "base": 30, "growth": 0.1, "small": 0.75, "targets": {"2027-01": 32, "2027-02": 31}},
  "sessions": [
   {"id": "tan-20261201", "date": "2026-12-01", "title": "Buổi 1: Đầu vào – Flyers Reading & Writing", "missions": [
    {"id": "d1-start", "icon": "🚀", "title": "Brave Start", "desc": "Làm và nộp bài kiểm tra đầu vào Flyers Reading & Writing.", "where": "class"},
@@ -128,6 +128,68 @@ window.MISSIONS = {
    {"id": "w8b2-fix", "icon": "🔍", "title": "Error Hunter", "desc": "Tự tìm và sửa ít nhất 5 câu sai trong đề thi thử.", "where": "class"},
    {"id": "w8b2-goal", "icon": "🎯", "title": "Goal Setter", "desc": "Chọn 2 mục tiêu cho chặng tiếp theo và nói vì sao.", "where": "class"},
    {"id": "w8b2-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 16 đạt 70% trở lên, nộp đúng hạn (28/01).", "where": "hw", "auto": [{"quiz": "tan-hw16", "pct": 0.7, "by": "2027-01-28"}]}
+  ]},
+  {"id": "tan-w9b1", "date": "2027-01-28", "title": "Buổi 13: Describing people (Listening Part 1)", "missions": [
+   {"id": "w9b1-warmup", "icon": "🧠", "title": "Quick Recall", "desc": "Khởi động: nói đúng ít nhất 5/6 từ của Buổi 11–12.", "where": "class"},
+   {"id": "w9b1-words", "icon": "👀", "title": "People Spotter", "desc": "Từ mới: chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
+   {"id": "w9b1-skill", "icon": "🎧", "title": "Name Matcher", "desc": "Listening Part 1: nghe và chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
+   {"id": "w9b1-exit", "icon": "🎟️", "title": "Exit Ticket", "desc": "Kiểm tra cuối giờ đạt 8/10 trở lên.", "where": "class", "auto": [{"quiz": "tan-w9b1-lop", "pct": 0.8, "by": "2027-01-28"}]},
+   {"id": "w9b1-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 17 đạt 70% trở lên, nộp đúng hạn (02/02).", "where": "hw", "auto": [{"quiz": "tan-hw17", "pct": 0.7, "by": "2027-02-02"}]}
+  ]},
+  {"id": "tan-w9b2", "date": "2027-02-02", "title": "Buổi 14: Names, numbers & spelling (Listening Part 2)", "missions": [
+   {"id": "w9b2-warmup", "icon": "🧠", "title": "Quick Recall", "desc": "Khởi động: nói đúng ít nhất 5/6 từ của Buổi 13.", "where": "class"},
+   {"id": "w9b2-words", "icon": "👀", "title": "Info Spotter", "desc": "Từ mới: chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
+   {"id": "w9b2-skill", "icon": "🔤", "title": "Spelling Bee", "desc": "Đánh vần đúng tên, họ và địa chỉ của mình bằng tiếng Anh, không nhìn chữ.", "where": "class"},
+   {"id": "w9b2-exit", "icon": "🎟️", "title": "Exit Ticket", "desc": "Kiểm tra cuối giờ đạt 8/10 trở lên.", "where": "class", "auto": [{"quiz": "tan-w9b2-lop", "pct": 0.8, "by": "2027-02-02"}]},
+   {"id": "w9b2-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 18 đạt 70% trở lên, nộp đúng hạn (04/02).", "where": "hw", "auto": [{"quiz": "tan-hw18", "pct": 0.7, "by": "2027-02-04"}]}
+  ]},
+  {"id": "tan-w10b1", "date": "2027-02-04", "title": "Buổi 15: Presents & shopping (Listening Part 3)", "missions": [
+   {"id": "w10b1-warmup", "icon": "🧠", "title": "Quick Recall", "desc": "Khởi động: nói đúng ít nhất 5/6 từ của Buổi 14.", "where": "class"},
+   {"id": "w10b1-words", "icon": "👀", "title": "Gift Spotter", "desc": "Từ mới: chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
+   {"id": "w10b1-skill", "icon": "🎁", "title": "Present Matcher", "desc": "Listening Part 3: nghe và chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
+   {"id": "w10b1-exit", "icon": "🎟️", "title": "Exit Ticket", "desc": "Kiểm tra cuối giờ đạt 8/10 trở lên.", "where": "class", "auto": [{"quiz": "tan-w10b1-lop", "pct": 0.8, "by": "2027-02-04"}]},
+   {"id": "w10b1-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 19 đạt 70% trở lên, nộp đúng hạn (09/02).", "where": "hw", "auto": [{"quiz": "tan-hw19", "pct": 0.7, "by": "2027-02-09"}]}
+  ]},
+  {"id": "tan-w10b2", "date": "2027-02-09", "title": "Buổi 16: Times & daily routines (Listening Part 4)", "missions": [
+   {"id": "w10b2-warmup", "icon": "🧠", "title": "Quick Recall", "desc": "Khởi động: nói đúng ít nhất 5/6 từ của Buổi 15.", "where": "class"},
+   {"id": "w10b2-words", "icon": "👀", "title": "Time Spotter", "desc": "Từ mới: chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
+   {"id": "w10b2-skill", "icon": "✅", "title": "Tick the Box", "desc": "Listening Part 4: nghe và chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
+   {"id": "w10b2-exit", "icon": "🎟️", "title": "Exit Ticket", "desc": "Kiểm tra cuối giờ đạt 8/10 trở lên.", "where": "class", "auto": [{"quiz": "tan-w10b2-lop", "pct": 0.8, "by": "2027-02-09"}]},
+   {"id": "w10b2-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 20 đạt 70% trở lên, nộp đúng hạn (11/02).", "where": "hw", "auto": [{"quiz": "tan-hw20", "pct": 0.7, "by": "2027-02-11"}]}
+  ]},
+  {"id": "tan-w11b1", "date": "2027-02-11", "title": "Review 3: Listening mini test (Parts 1–4)", "missions": [
+   {"id": "w11b1-recall", "icon": "🧠", "title": "Super Recall", "desc": "Ôn Buổi 13–16: nói đúng ít nhất 5/6 từ trước khi lật thẻ.", "where": "class"},
+   {"id": "w11b1-strategy", "icon": "💡", "title": "Strategy Star", "desc": "Tự nói lại mẹo Listening Parts 1–4 trước khi làm bài.", "where": "class"},
+   {"id": "w11b1-test", "icon": "🎧", "title": "Mini Test 70", "desc": "Listening mini test đạt 70% trở lên (11/15).", "where": "class", "auto": [{"quiz": "tan-w11b1-lop", "pct": 0.7, "by": "2027-02-11"}]},
+   {"id": "w11b1-fix", "icon": "🔍", "title": "Error Hunter", "desc": "Nghe lại và sửa ít nhất 3 câu sai.", "where": "class"},
+   {"id": "w11b1-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 21 đạt 70% trở lên, nộp đúng hạn (16/02).", "where": "hw", "auto": [{"quiz": "tan-hw21", "pct": 0.7, "by": "2027-02-16"}]}
+  ]},
+  {"id": "tan-w11b2", "date": "2027-02-16", "title": "Buổi 17: In the playground (Listening Part 5)", "missions": [
+   {"id": "w11b2-warmup", "icon": "🧠", "title": "Quick Recall", "desc": "Khởi động: nói đúng ít nhất 5/6 từ của Buổi 16.", "where": "class"},
+   {"id": "w11b2-words", "icon": "👀", "title": "Playground Spotter", "desc": "Từ mới: chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
+   {"id": "w11b2-skill", "icon": "🖍️", "title": "Colour Master", "desc": "Listening Part 5: chọn đúng màu và vị trí ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
+   {"id": "w11b2-exit", "icon": "🎟️", "title": "Exit Ticket", "desc": "Kiểm tra cuối giờ đạt 8/10 trở lên.", "where": "class", "auto": [{"quiz": "tan-w11b2-lop", "pct": 0.8, "by": "2027-02-16"}]},
+   {"id": "w11b2-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 22 đạt 70% trở lên, nộp đúng hạn (18/02).", "where": "hw", "auto": [{"quiz": "tan-hw22", "pct": 0.7, "by": "2027-02-18"}]}
+  ]},
+  {"id": "tan-w12b1", "date": "2027-02-18", "title": "Buổi 18: Animals (Speaking Parts 1–2)", "missions": [
+   {"id": "w12b1-warmup", "icon": "🧠", "title": "Quick Recall", "desc": "Khởi động: nói đúng ít nhất 5/6 từ của Buổi 17.", "where": "class"},
+   {"id": "w12b1-words", "icon": "👀", "title": "Animal Spotter", "desc": "Từ mới: chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
+   {"id": "w12b1-skill", "icon": "❓", "title": "Question Master", "desc": "Speaking Part 2: hỏi đúng 5 câu hỏi thông tin (What / Where / How many…) và trả lời đủ câu.", "where": "class"},
+   {"id": "w12b1-exit", "icon": "🎟️", "title": "Exit Ticket", "desc": "Kiểm tra cuối giờ đạt 8/10 trở lên.", "where": "class", "auto": [{"quiz": "tan-w12b1-lop", "pct": 0.8, "by": "2027-02-18"}]},
+   {"id": "w12b1-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 23 đạt 70% trở lên, nộp đúng hạn (23/02).", "where": "hw", "auto": [{"quiz": "tan-hw23", "pct": 0.7, "by": "2027-02-23"}]}
+  ]},
+  {"id": "tan-w12b2", "date": "2027-02-23", "title": "Buổi 19: Holidays (Speaking Parts 3–4)", "missions": [
+   {"id": "w12b2-warmup", "icon": "🧠", "title": "Quick Recall", "desc": "Khởi động: nói đúng ít nhất 5/6 từ của Buổi 18.", "where": "class"},
+   {"id": "w12b2-words", "icon": "👀", "title": "Travel Spotter", "desc": "Từ mới: chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
+   {"id": "w12b2-skill", "icon": "📖", "title": "Storyteller", "desc": "Speaking Part 3: kể đủ 5 tranh bằng thì quá khứ, mỗi tranh ít nhất một câu.", "where": "class"},
+   {"id": "w12b2-exit", "icon": "🎟️", "title": "Exit Ticket", "desc": "Kiểm tra cuối giờ đạt 8/10 trở lên.", "where": "class", "auto": [{"quiz": "tan-w12b2-lop", "pct": 0.8, "by": "2027-02-23"}]},
+   {"id": "w12b2-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 24 đạt 70% trở lên, nộp đúng hạn (25/02).", "where": "hw", "auto": [{"quiz": "tan-hw24", "pct": 0.7, "by": "2027-02-25"}]}
+  ]},
+  {"id": "tan-w13b1", "date": "2027-02-25", "title": "Review 4: Listening & Speaking mock", "missions": [
+   {"id": "w13b1-ready", "icon": "💡", "title": "Ready Set Go", "desc": "Tự nói lại mẹo Listening và Speaking trước khi làm bài.", "where": "class"},
+   {"id": "w13b1-mock", "icon": "🎧", "title": "Listening Star", "desc": "Listening mock đạt 70% trở lên (14/20).", "where": "class", "auto": [{"quiz": "tan-w13b1-lop", "pct": 0.7, "by": "2027-02-25"}]},
+   {"id": "w13b1-speak", "icon": "🎤", "title": "Speaking Star", "desc": "Làm đủ 4 phần Speaking mock, nói cả câu.", "where": "class"},
+   {"id": "w13b1-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 25 đạt 70% trở lên, nộp đúng hạn (02/03).", "where": "hw", "auto": [{"quiz": "tan-hw25", "pct": 0.7, "by": "2027-03-02"}]}
   ]}
  ]
 };

@@ -12,7 +12,7 @@
 window.MISSIONS = {
  "sid": "nha",
  "name": "Nhã",
- "goal": {"month": "2026-12", "base": 22, "growth": 0.1, "small": 0.75, "targets": {"2026-12": 20, "2027-01": 21}},
+ "goal": {"month": "2026-12", "base": 22, "growth": 0.1, "small": 0.75, "targets": {"2026-12": 20, "2027-01": 21, "2027-02": 20}},
  "sessions": [
   {"id": "b1-unit3", "date": "2026-12-01", "title": "Unit 3: Past time (học xong trong 1 buổi)", "missions": [
    {"id": "u3-story", "icon": "🗣️", "title": "Story Time", "desc": "Kể một chuyện đã xảy ra, ít nhất 4 câu, có cả past simple và past continuous.", "where": "class"},
@@ -108,6 +108,41 @@ window.MISSIONS = {
    {"id": "r4-recall", "icon": "🧠", "title": "Quick Recall", "desc": "Khởi động: nói đúng nghĩa ít nhất 5/6 cụm từ của Unit 7 và 8.", "where": "class"},
    {"id": "r4-score", "icon": "📝", "title": "Review 60", "desc": "Bài Review 4 đạt 60% trở lên.", "where": "class", "auto": [{"quiz": "review4", "pct": 0.6, "by": "2027-02-02"}]},
    {"id": "r4-errors", "icon": "🔍", "title": "Error Hunter", "desc": "Tự tìm và sửa ít nhất 3 lỗi sai trong bài Review 4.", "where": "class"}
+  ]},
+  {"id": "b1-unit9", "date": "2027-02-04", "title": "Unit 9 (1/3): Zero, first & second conditionals", "missions": [
+   {"id": "u9-real", "icon": "✅", "title": "Real Conditions", "desc": "Loại 0 và 1: chọn đúng ngay lần đầu ít nhất 4/6 câu.", "where": "class", "deck": {"firstTry": 4}},
+   {"id": "u9-unreal", "icon": "💭", "title": "Dream Big", "desc": "Loại 2: chọn đúng ngay lần đầu ít nhất 4/6 câu.", "where": "class", "deck": {"firstTry": 4}},
+   {"id": "u9-ifwrite", "icon": "✍️", "title": "If I Could…", "desc": "Viết 4 câu điều kiện loại 2 về bản thân (30 từ trở lên).", "where": "class", "deck": {"words": 30}}
+  ]},
+  {"id": "b1-unit9-2", "date": "2027-02-09", "title": "Unit 9 (2/3): Third conditional, unless, in case", "missions": [
+   {"id": "u9-third", "icon": "⏪", "title": "Back in Time", "desc": "Loại 3: chọn đúng ngay lần đầu ít nhất 4/6 câu.", "where": "class", "deck": {"firstTry": 4}},
+   {"id": "u9-link", "icon": "🔗", "title": "Linker Master", "desc": "unless, in case, as long as, provided: chọn đúng ngay lần đầu ít nhất 4/6 câu.", "where": "class", "deck": {"firstTry": 4}},
+   {"id": "u9-spot", "icon": "🔍", "title": "Mistake Finder", "desc": "Tự tìm đúng ít nhất 3/4 lỗi trên slide trước khi bấm hiện đáp án.", "where": "class"}
+  ]},
+  {"id": "b1-unit9-3", "date": "2027-02-11", "title": "Unit 9 (3/3): Ôn tập & bài luyện tập", "missions": [
+   {"id": "u9-recall", "icon": "🧠", "title": "Grammar Recall", "desc": "Nói đúng cấu trúc ít nhất 5/6 thẻ của Unit 9.", "where": "class"},
+   {"id": "u9-mixed", "icon": "🔀", "title": "Mixed Master", "desc": "Chọn đúng ngay lần đầu ít nhất 4/6 câu tổng hợp Unit 9.", "where": "class", "deck": {"firstTry": 4}},
+   {"id": "u9-practice", "icon": "🎯", "title": "Practice 60", "desc": "Bài luyện tập Unit 9 đạt 60% trở lên, nộp trước hết ngày 16/02.", "where": "hw", "auto": [{"quiz": "b1-unit9", "pct": 0.6, "by": "2027-02-16"}]}
+  ]},
+  {"id": "b1-unit10", "date": "2027-02-16", "title": "Unit 10 (1/3): People and society – từ mới", "missions": [
+   {"id": "u10-words", "icon": "👥", "title": "Society Words", "desc": "Chọn đúng từ ngay lần đầu ít nhất 4/6 câu trên slide.", "where": "class", "deck": {"firstTry": 4}},
+   {"id": "u10-check", "icon": "✅", "title": "Word Check", "desc": "Nói đúng nghĩa ít nhất 5/6 từ mới không nhìn slide.", "where": "class"},
+   {"id": "u10-hood", "icon": "🏘️", "title": "My Neighbourhood", "desc": "Viết 4–5 câu về khu phố, dùng ít nhất 3 từ mới (30 từ trở lên).", "where": "class", "deck": {"words": 30}}
+  ]},
+  {"id": "b1-unit10-2", "date": "2027-02-18", "title": "Unit 10 (2/3): Phrasal verbs & collocations", "missions": [
+   {"id": "u10-pv", "icon": "🔧", "title": "Phrasal Check", "desc": "Chọn đúng phrasal verb ngay lần đầu ít nhất 4/6 câu.", "where": "class", "deck": {"firstTry": 4}},
+   {"id": "u10-partners", "icon": "🧩", "title": "Word Partners", "desc": "Chọn đúng ngay lần đầu ít nhất 4/6 câu collocation, giới từ.", "where": "class", "deck": {"firstTry": 4}},
+   {"id": "u10-spot", "icon": "🔍", "title": "Spot the Mistake", "desc": "Tự tìm đúng cả 4 lỗi trên slide trước khi bấm hiện đáp án.", "where": "class"}
+  ]},
+  {"id": "b1-unit10-3", "date": "2027-02-23", "title": "Unit 10 (3/3): Word formation & bài luyện tập", "missions": [
+   {"id": "u10-recall", "icon": "🧠", "title": "Society Recall", "desc": "Nói đúng nghĩa ít nhất 5/6 cụm từ của Unit 10.", "where": "class"},
+   {"id": "u10-form", "icon": "🧱", "title": "Word Builder", "desc": "Chọn đúng dạng từ ngay lần đầu ít nhất 4/6 câu.", "where": "class", "deck": {"firstTry": 4}},
+   {"id": "u10-practice", "icon": "🎯", "title": "Practice 60", "desc": "Bài luyện tập Unit 10 đạt 60% trở lên, nộp trước hết ngày 25/02.", "where": "hw", "auto": [{"quiz": "b1-unit10", "pct": 0.6, "by": "2027-02-25"}]}
+  ]},
+  {"id": "b1-review5", "date": "2027-02-25", "title": "Review 5: Units 9 & 10", "missions": [
+   {"id": "r5-recall", "icon": "🧠", "title": "Quick Recall", "desc": "Khởi động: nói đúng ít nhất 5/6 thẻ của Unit 9 và 10.", "where": "class"},
+   {"id": "r5-score", "icon": "📝", "title": "Review 60", "desc": "Bài Review 5 đạt 60% trở lên.", "where": "class", "auto": [{"quiz": "review5", "pct": 0.6, "by": "2027-02-25"}]},
+   {"id": "r5-errors", "icon": "🔍", "title": "Error Hunter", "desc": "Tự tìm và sửa ít nhất 3 lỗi sai trong bài Review 5.", "where": "class"}
   ]}
  ]
 };
