@@ -12,7 +12,7 @@
 window.MISSIONS = {
  "sid": "nha",
  "name": "Nhã",
- "goal": {"month": "2026-12", "base": 22, "growth": 0.1, "small": 0.75, "targets": {"2026-12": 20, "2027-01": 21, "2027-02": 20, "2027-03": 22, "2027-04": 22}},
+ "goal": {"month": "2026-12", "base": 22, "growth": 0.1, "small": 0.75, "targets": {"2026-12": 20, "2027-01": 21, "2027-02": 20, "2027-03": 22, "2027-04": 22, "2027-05": 20}},
  "sessions": [
   {"id": "b1-unit3", "date": "2026-12-01", "title": "Unit 3: Past time (học xong trong 1 buổi)", "missions": [
    {"id": "u3-story", "icon": "🗣️", "title": "Story Time", "desc": "Kể một chuyện đã xảy ra, ít nhất 4 câu, có cả past simple và past continuous.", "where": "class"},
@@ -233,6 +233,46 @@ window.MISSIONS = {
    {"id": "u15-recall", "icon": "🧠", "title": "Passive Recall", "desc": "Nói đúng cấu trúc ít nhất 5/6 thẻ của Unit 15.", "where": "class"},
    {"id": "u15-mixed", "icon": "🔀", "title": "Mixed Master", "desc": "Chọn đúng ngay lần đầu ít nhất 4/6 câu tổng hợp Unit 15.", "where": "class", "deck": {"firstTry": 4}},
    {"id": "u15-practice", "icon": "🎯", "title": "Practice 60", "desc": "Bài luyện tập Unit 15 đạt 60% trở lên, nộp trước hết ngày 29/04.", "where": "hw", "auto": [{"quiz": "b1-unit15", "pct": 0.6, "by": "2027-04-29"}]}
+  ]},
+  {"id": "b1-unit16", "date": "2027-05-04", "title": "Unit 16 (1/3): Food and drink – từ mới", "missions": [
+   {"id": "u16-words", "icon": "🍲", "title": "Food Words", "desc": "Chọn đúng từ ngay lần đầu ít nhất 4/6 câu trên slide.", "where": "class", "deck": {"firstTry": 4}},
+   {"id": "u16-check", "icon": "✅", "title": "Word Check", "desc": "Nói đúng nghĩa ít nhất 5/6 từ mới không nhìn slide.", "where": "class"},
+   {"id": "u16-order", "icon": "🍽️", "title": "Table for One", "desc": "Đóng vai gọi món ở nhà hàng, dùng ít nhất 4 từ mới.", "where": "class"}
+  ]},
+  {"id": "b1-unit16-2", "date": "2027-05-06", "title": "Unit 16 (2/3): Phrasal verbs & collocations", "missions": [
+   {"id": "u16-pv", "icon": "🔧", "title": "Phrasal Check", "desc": "Chọn đúng phrasal verb ngay lần đầu ít nhất 4/6 câu.", "where": "class", "deck": {"firstTry": 4}},
+   {"id": "u16-partners", "icon": "🧩", "title": "Word Partners", "desc": "Chọn đúng ngay lần đầu ít nhất 4/6 câu collocation, giới từ.", "where": "class", "deck": {"firstTry": 4}},
+   {"id": "u16-spot", "icon": "🔍", "title": "Spot the Mistake", "desc": "Tự tìm đúng ít nhất 3/4 lỗi trên slide trước khi bấm hiện đáp án.", "where": "class"}
+  ]},
+  {"id": "b1-unit16-3", "date": "2027-05-11", "title": "Unit 16 (3/3): Word formation & bài luyện tập", "missions": [
+   {"id": "u16-recall", "icon": "🧠", "title": "Food Recall", "desc": "Nói đúng nghĩa ít nhất 5/6 cụm từ của Unit 16.", "where": "class"},
+   {"id": "u16-form", "icon": "🧱", "title": "Word Builder", "desc": "Chọn đúng dạng từ ngay lần đầu ít nhất 4/6 câu.", "where": "class", "deck": {"firstTry": 4}},
+   {"id": "u16-practice", "icon": "🎯", "title": "Practice 60", "desc": "Bài luyện tập Unit 16 đạt 60% trở lên, nộp trước hết ngày 11/05.", "where": "hw", "auto": [{"quiz": "b1-unit16", "pct": 0.6, "by": "2027-05-11"}]}
+  ]},
+  {"id": "b1-review8", "date": "2027-05-13", "title": "Review 8: Units 15 & 16", "missions": [
+   {"id": "r8-recall", "icon": "🧠", "title": "Quick Recall", "desc": "Khởi động: nói đúng ít nhất 5/6 thẻ của Unit 15 và 16.", "where": "class"},
+   {"id": "r8-score", "icon": "📝", "title": "Review 60", "desc": "Bài Review 8 đạt 60% trở lên.", "where": "class", "auto": [{"quiz": "review8", "pct": 0.6, "by": "2027-05-13"}]},
+   {"id": "r8-errors", "icon": "🔍", "title": "Error Hunter", "desc": "Tự tìm và sửa ít nhất 3 lỗi sai trong bài Review 8.", "where": "class"}
+  ]},
+  {"id": "b1-unit17", "date": "2027-05-18", "title": "Unit 17 (1/3): -ing form or infinitive", "missions": [
+   {"id": "u17-ing", "icon": "🎧", "title": "-ing Expert", "desc": "Verb + -ing: chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
+   {"id": "u17-to", "icon": "🎯", "title": "To Do", "desc": "Verb + to V: chọn đúng ngay lần đầu ít nhất 4/6 câu.", "where": "class", "deck": {"firstTry": 4}},
+   {"id": "u17-me", "icon": "✍️", "title": "Likes & Plans", "desc": "Viết 4–5 câu về sở thích và kế hoạch (30 từ trở lên).", "where": "class", "deck": {"words": 30}}
+  ]},
+  {"id": "b1-unit17-2", "date": "2027-05-20", "title": "Unit 17 (2/3): remember, stop · prefer, would rather, had better", "missions": [
+   {"id": "u17-change", "icon": "🔁", "title": "Meaning Changer", "desc": "remember / stop: chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
+   {"id": "u17-rather", "icon": "🤔", "title": "I'd Rather", "desc": "prefer, would rather, had better: chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
+   {"id": "u17-spot", "icon": "🔍", "title": "Spot the Mistake", "desc": "Tự tìm đúng ít nhất 3/4 lỗi trên slide trước khi bấm hiện đáp án.", "where": "class"}
+  ]},
+  {"id": "b1-unit17-3", "date": "2027-05-25", "title": "Unit 17 (3/3): Ôn tập & bài luyện tập", "missions": [
+   {"id": "u17-recall", "icon": "🧠", "title": "Grammar Recall", "desc": "Nói đúng dạng đi sau ít nhất 5/6 thẻ của Unit 17.", "where": "class"},
+   {"id": "u17-mixed", "icon": "🔀", "title": "Mixed Master", "desc": "Chọn đúng ngay lần đầu ít nhất 4/6 câu tổng hợp Unit 17.", "where": "class", "deck": {"firstTry": 4}},
+   {"id": "u17-practice", "icon": "🎯", "title": "Practice 60", "desc": "Bài luyện tập Unit 17 đạt 60% trở lên, nộp trước hết ngày 25/05.", "where": "hw", "auto": [{"quiz": "b1-unit17", "pct": 0.6, "by": "2027-05-25"}]}
+  ]},
+  {"id": "b1-unit18", "date": "2027-05-27", "title": "Unit 18 (1/3): Education and learning – từ mới", "missions": [
+   {"id": "u18-words", "icon": "🎓", "title": "School Words", "desc": "Chọn đúng từ ngay lần đầu ít nhất 4/6 câu trên slide.", "where": "class", "deck": {"firstTry": 4}},
+   {"id": "u18-check", "icon": "✅", "title": "Word Check", "desc": "Nói đúng nghĩa ít nhất 5/6 từ mới không nhìn slide.", "where": "class"},
+   {"id": "u18-school", "icon": "🏫", "title": "My School", "desc": "Viết 4–5 câu về trường và cách học, dùng ít nhất 3 từ mới (30 từ trở lên).", "where": "class", "deck": {"words": 30}}
   ]}
  ]
 };
