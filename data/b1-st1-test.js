@@ -32,9 +32,9 @@ window.QUIZ = {
     ],
     [
      8,
-     "Our team won a gold",
+     "She is an Olympic gold",
      "MEDAL",
-     "– we were so proud!"
+     "– she won the 100 metres."
     ],
     [
      9,
@@ -259,7 +259,8 @@ window.QUIZ = {
    "distance"
   ],
   "8": [
-   "medal"
+   "medallist",
+   "medalist"
   ],
   "9": [
    "inventor"
