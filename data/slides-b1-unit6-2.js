@@ -1,11 +1,11 @@
-// Slide trình chiếu buổi 30/12 của Nhã (học bù 24/12). Mở: slides.html?id=b1-unit6-2
+// Slide trình chiếu buổi 31/12 của Nhã (học bù 24/12). Mở: slides.html?id=b1-unit6-2
 // Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. Mission lấy từ data/missions-nha.js (buổi có id trùng "id").
 window.DECK = {
  "id": "b1-unit6-2",
  "title": "Unit 6 (2/3): Phrasal verbs & collocations",
  "student": "nha",
  "slides": [
-  {"type": "title", "kicker": "Destination B1 · Unit 6 (2/3)", "title": "Tech Talk 🔧", "sub": "Science and technology · Thứ 4, 30/12", "bubble": "Let's figure out some phrasal verbs! 🤖", "art": "🔧🤖", "note": "Ôn từ buổi trước → phrasal verbs → viết câu → collocations & word patterns → 6 câu thử thách."},
+  {"type": "title", "kicker": "Destination B1 · Unit 6 (2/3)", "title": "Tech Talk 🔧", "sub": "Science and technology · Thứ 5, 31/12", "bubble": "Let's figure out some phrasal verbs! 🤖", "art": "🔧🤖", "note": "Ôn từ buổi trước → phrasal verbs → viết câu → collocations & word patterns → 6 câu thử thách."},
   {"type": "missions"},
   {"type": "flip", "front": "w", "title": "Warm-up: Lab words 🧠", "sub": "Nói nghĩa, rồi lật thẻ!", "cards": [{"art": "🧪", "w": "experiment", "vi": "thí nghiệm"}, {"art": "⚙️", "w": "invention", "vi": "phát minh"}, {"art": "💡", "w": "discovery", "vi": "sự khám phá"}, {"art": "⌚", "w": "gadget", "vi": "đồ công nghệ nhỏ"}, {"art": "💾", "w": "software", "vi": "phần mềm"}, {"art": "🔎", "w": "evidence", "vi": "bằng chứng"}]},
   {"type": "section", "n": "1", "title": "Phrasal verbs 🔧", "sub": "Động từ hai, ba thành phần", "arts": ["🔌", "💻", "🤔"]},
@@ -34,6 +34,6 @@ window.DECK = {
   {"type": "gap", "title": "More partners 🔗", "q": "Too much screen time can result ___ poor sleep.", "opts": ["in", "from", "to"], "a": 0, "why": "**result in** = dẫn đến. (**result from** = do… gây ra)"},
   {"type": "rule", "ask": 1, "say": "b", "title": "Spot the mistake 🔍", "sub": "Mỗi câu có **một** lỗi – tìm trước khi bấm ▶", "rows": [["We did [[a research]] about robots.", "We did **research** into robots."], ["She [[made]] an experiment.", "She **did** an experiment."], ["He is an expert [[of]] computers.", "He is an expert **in** computers."], ["I'm addicted [[with]] games.", "I'm addicted **to** games."]], "note": "Bấm ▶ lần 1: Nhã tìm lỗi. Lần 2: hiện câu đúng."},
   {"type": "missions", "report": true},
-  {"type": "end", "title": "Awesome, Nhã! 🤖", "sub": "Tomorrow: review & practice 🎯", "art": "🔧✨"}
+  {"type": "end", "title": "Happy New Year, Nhã! 🎆", "sub": "See you in 2027: review & practice 🎯", "art": "🔧✨"}
  ]
 };

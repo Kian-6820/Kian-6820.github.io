@@ -1,11 +1,11 @@
-// Slide trình chiếu buổi 29/12 của Nhã. Mở: slides.html?id=b1-unit6
+// Slide trình chiếu buổi 30/12 của Nhã. Mở: slides.html?id=b1-unit6
 // Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. Mission lấy từ data/missions-nha.js (buổi có id trùng "id").
 window.DECK = {
  "id": "b1-unit6",
  "title": "Unit 6 (1/3): Science and technology – từ mới",
  "student": "nha",
  "slides": [
-  {"type": "title", "kicker": "Destination B1 · Unit 6 (1/3)", "title": "Lab Time 🔬", "sub": "Science and technology · Thứ 3, 29/12", "bubble": "Welcome back, Nhã! Ready to experiment?", "art": "🔬🧪", "note": "Từ mới Unit 6: 6 từ khoa học + 4 từ công nghệ → invent / discover → kiểm tra nhanh → mô tả thiết bị của em."},
+  {"type": "title", "kicker": "Destination B1 · Unit 6 (1/3)", "title": "Lab Time 🔬", "sub": "Science and technology · Thứ 4, 30/12", "bubble": "Welcome back, Nhã! Ready to experiment?", "art": "🔬🧪", "note": "Từ mới Unit 6: 6 từ khoa học + 4 từ công nghệ → invent / discover → kiểm tra nhanh → mô tả thiết bị của em."},
   {"type": "missions"},
   {"type": "section", "n": "1", "title": "Science 🧪", "sub": "Khoa học", "arts": ["🧪", "💡", "🥼", "🔎"], "note": "Mỗi từ: cho Nhã đoán từ hình → hiện từ, phiên âm → nghĩa, ví dụ. Nhã đọc to câu ví dụ."},
   {"type": "word", "group": "Science", "art": "🧪", "w": "experiment", "pos": "noun", "vi": "thí nghiệm", "ex": "Scientists are carrying out an **experiment** to test the new medicine."},

@@ -81,7 +81,7 @@ Cấu trúc thư mục và cách thêm bài: xem README.md.
   **Small Gift** = 75% mốc tháng (`goal.small`).
   - Tan: mỗi buổi 3–5 mission, tháng 12/2026 Big Gift 30, Small Gift 23; tháng 1/2027 (6 buổi, 26 mission) Big Gift 21, Small Gift 16.
     Bài về nhà của Tan có 15 câu chấm điểm (từ Bài 8), cần đạt 70% (11/15).
-  - Nhã: lớn hơn nhưng tiếp thu chậm hơn → mỗi buổi 2–3 mission, bài luyện tập chỉ cần 60%; tháng 12/2026 có 11 buổi (học bù 05/12) nên Big Gift 22, Small Gift 17; tháng 1/2027 (8 buổi, 24 mission) Big Gift 20, Small Gift 15.
+  - Nhã: lớn hơn nhưng tiếp thu chậm hơn → mỗi buổi 2–3 mission, bài luyện tập chỉ cần 60%; tháng 12/2026 có 10 buổi (học bù 05/12, nghỉ 29/12) nên Big Gift 20, Small Gift 15; tháng 1/2027 (8 buổi, 23 mission) Big Gift 19, Small Gift 15.
     Mỗi Unit của Nhã thường học 3 buổi (Unit 3 xong trong 1 buổi) (lộ trình `data/b1-plan.js`), Review và Progress Test mỗi bài 1 buổi.
 - Slide của Nhã (mã bắt đầu bằng `b1-`) tự dùng giao diện **clean**: font Be Vietnam Pro, không chuyển động, emoji hiện phẳng một màu (Noto Emoji), không pháo giấy.
   Deck có `"style": "clean"` hoặc `"fun"` để chọn riêng. Slide của Nhã nên dùng emoji đơn giản, tránh hình nhân vật hoạt hình trong `slides/art.js`.

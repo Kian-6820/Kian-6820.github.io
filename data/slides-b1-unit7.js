@@ -1,11 +1,11 @@
-// Slide trình chiếu buổi 07/01 của Nhã. Mở: slides.html?id=b1-unit7
+// Slide trình chiếu buổi 12/01 của Nhã. Mở: slides.html?id=b1-unit7
 // Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. Mission lấy từ data/missions-nha.js (buổi có id trùng "id").
 window.DECK = {
  "id": "b1-unit7",
  "title": "Unit 7 (1/3): Articles, countable & uncountable nouns",
  "student": "nha",
  "slides": [
-  {"type": "title", "kicker": "Destination B1 · Unit 7 (1/3)", "title": "A, An or The? 📘", "sub": "Articles · countable & uncountable · Thứ 5, 07/01", "bubble": "Small words, big difference!", "art": "🔤📚", "note": "Mạo từ a/an/the/không mạo từ → danh từ đếm được / không đếm được → danh từ dễ nhầm (news, advice, police)."},
+  {"type": "title", "kicker": "Destination B1 · Unit 7 (1/3)", "title": "A, An or The? 📘", "sub": "Articles · countable & uncountable · Thứ 3, 12/01", "bubble": "Small words, big difference!", "art": "🔤📚", "note": "Mạo từ a/an/the/không mạo từ → danh từ đếm được / không đếm được → danh từ dễ nhầm (news, advice, police)."},
   {"type": "missions"},
   {"type": "section", "n": "1", "title": "Articles 📘", "sub": "Mạo từ", "arts": ["🅰️", "🔤", "∅"]},
   {"type": "rule", "title": "a / an", "sub": "Lần đầu nhắc tới, một trong nhiều", "rows": [["I saw [[a]] film last night.", "nhắc **lần đầu**"], ["My brother is [[an]] engineer.", "**nghề nghiệp**"], ["It's [[an]] hour away. · [[a]] university", "theo **âm** đầu: /aʊ/ → an · /juː/ → a"]]},

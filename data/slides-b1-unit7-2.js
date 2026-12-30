@@ -1,11 +1,11 @@
-// Slide trình chiếu buổi 12/01 của Nhã. Mở: slides.html?id=b1-unit7-2
+// Slide trình chiếu buổi 14/01 của Nhã. Mở: slides.html?id=b1-unit7-2
 // Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. Mission lấy từ data/missions-nha.js (buổi có id trùng "id").
 window.DECK = {
  "id": "b1-unit7-2",
  "title": "Unit 7 (2/3): Quantifiers",
  "student": "nha",
  "slides": [
-  {"type": "title", "kicker": "Destination B1 · Unit 7 (2/3)", "title": "How Much? How Many? ⚖️", "sub": "Quantifiers · Thứ 3, 12/01", "bubble": "A few or a little?", "art": "⚖️🛒", "note": "Ôn nhanh a/an/the → much/many, a few/a little, few/little → all/each/most/none, another/other → đoạn văn đi chợ."},
+  {"type": "title", "kicker": "Destination B1 · Unit 7 (2/3)", "title": "How Much? How Many? ⚖️", "sub": "Quantifiers · Thứ 5, 14/01", "bubble": "A few or a little?", "art": "⚖️🛒", "note": "Ôn nhanh a/an/the → much/many, a few/a little, few/little → all/each/most/none, another/other → đoạn văn đi chợ."},
   {"type": "missions"},
   {"type": "flip", "front": "w", "title": "Warm-up: count or not? 🧠", "sub": "Nói nghĩa tiếng Việt trước, rồi lật thẻ!", "cards": [{"art": "💬", "w": "advice", "vi": "không đếm được · some advice"}, {"art": "📰", "w": "news", "vi": "không đếm được · the news is"}, {"art": "🛋️", "w": "furniture", "vi": "không đếm được"}, {"art": "👮", "w": "police", "vi": "luôn số nhiều · the police are"}, {"art": "🍞", "w": "loaf → loaves", "vi": "ổ bánh mì"}, {"art": "👓", "w": "glasses", "vi": "kính · luôn số nhiều"}]},
   {"type": "section", "n": "1", "title": "Quantifiers ⚖️", "sub": "Từ chỉ số lượng", "arts": ["🔢", "⚖️"]},
@@ -25,6 +25,6 @@ window.DECK = {
   {"type": "read", "title": "Shopping for a picnic 🧺", "sub": "Điền một từ vào mỗi chỗ trống", "art": "🧺", "text": ["Yesterday we went to [[the]] supermarket to buy food for a picnic.", "We didn't have [[much]] money, so we were careful.", "We bought some bread, a [[few]] apples and [[a]] bottle of juice."], "qs": [["…went to ___ supermarket near my house", "**the** (siêu thị gần nhà, người nghe biết)"], ["We didn't have ___ money", "**much** (money không đếm được)"], ["a ___ apples", "**few** (apples đếm được)"], ["___ bottle of juice", "**a** (nhắc lần đầu)"]]},
   {"type": "write", "mission": "u7-shop", "title": "My shopping list 🛒", "toolsLabel": "Use:", "panels": ["🛒", "🍞", "🧃"], "tools": ["a few", "a little", "some", "any", "much", "many"], "starters": ["For the party, we need a few… and a little…", "We don't need any…", "How much / How many… do we need?"], "note": "Nhã viết 4 câu dùng đúng ít nhất 4 từ chỉ số lượng khác nhau → ✓ Done (hoặc đủ 30 từ)."},
   {"type": "missions", "report": true},
-  {"type": "end", "title": "Great work, Nhã! ⚖️", "sub": "Thursday: review & practice", "art": "⚖️✨"}
+  {"type": "end", "title": "Great work, Nhã! ⚖️", "sub": "Tuesday: review & practice", "art": "⚖️✨"}
  ]
 };
