@@ -16,7 +16,7 @@
 window.MISSIONS = {
  "sid": "tan",
  "name": "Tan",
- "goal": {"month": "2026-12", "base": 30, "growth": 0.1, "small": 0.75, "targets": {"2027-01": 32, "2027-02": 31, "2027-03": 32}},
+ "goal": {"month": "2026-12", "base": 30, "growth": 0.1, "small": 0.75, "targets": {"2027-01": 32, "2027-02": 31, "2027-03": 32, "2027-04": 36}},
  "sessions": [
   {"id": "tan-20261201", "date": "2026-12-01", "title": "Buổi 1: Đầu vào – Flyers Reading & Writing", "missions": [
    {"id": "d1-start", "icon": "🚀", "title": "Brave Start", "desc": "Làm và nộp bài kiểm tra đầu vào Flyers Reading & Writing.", "where": "class"},
@@ -248,6 +248,69 @@ window.MISSIONS = {
    {"id": "w17b2-skill", "icon": "🪧", "title": "Notice Reader", "desc": "A2 Key Reading Part 1: chọn đúng ngay lần đầu ít nhất 3/4 biển báo.", "where": "class", "deck": {"firstTry": 3}},
    {"id": "w17b2-exit", "icon": "🎟️", "title": "Exit Ticket", "desc": "Kiểm tra cuối giờ đạt 8/10 trở lên.", "where": "class", "auto": [{"quiz": "tan-w17b2-lop", "pct": 0.8, "by": "2027-03-30"}]},
    {"id": "w17b2-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 33 đạt 70% trở lên, nộp đúng hạn (01/04).", "where": "hw", "auto": [{"quiz": "tan-hw33", "pct": 0.7, "by": "2027-04-01"}]}
+  ]},
+  {"id": "tan-w18b1", "date": "2027-04-01", "title": "Key 1: Personal details & family · Reading Part 1 (notices)", "missions": [
+   {"id": "w18b1-warmup", "icon": "🧠", "title": "Quick Recall", "desc": "Khởi động: nói đúng ít nhất 5/6 từ của Buổi 25.", "where": "class"},
+   {"id": "w18b1-words", "icon": "👀", "title": "Family Spotter", "desc": "Từ mới: chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
+   {"id": "w18b1-skill", "icon": "📩", "title": "Message Reader", "desc": "Reading Part 1: chọn đúng ngay lần đầu ít nhất 3/4 tin nhắn.", "where": "class", "deck": {"firstTry": 3}},
+   {"id": "w18b1-exit", "icon": "🎟️", "title": "Exit Ticket", "desc": "Kiểm tra cuối giờ đạt 8/10 trở lên.", "where": "class", "auto": [{"quiz": "tan-w18b1-lop", "pct": 0.8, "by": "2027-04-01"}]},
+   {"id": "w18b1-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 34 đạt 70% trở lên, nộp đúng hạn (06/04).", "where": "hw", "auto": [{"quiz": "tan-hw34", "pct": 0.7, "by": "2027-04-06"}]}
+  ]},
+  {"id": "tan-w18b2", "date": "2027-04-06", "title": "Key 2: Personal details & family · present simple & continuous + Speaking Part 1", "missions": [
+   {"id": "w18b2-warmup", "icon": "🧠", "title": "Quick Recall", "desc": "Khởi động: nói đúng ít nhất 5/6 từ của Key 1.", "where": "class"},
+   {"id": "w18b2-words", "icon": "👀", "title": "Personality Spotter", "desc": "Từ mới: chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
+   {"id": "w18b2-skill", "icon": "⏳", "title": "Tense Master", "desc": "Present simple / continuous: chọn đúng ngay lần đầu ít nhất 4/6 câu.", "where": "class", "deck": {"firstTry": 4}},
+   {"id": "w18b2-exit", "icon": "🎟️", "title": "Exit Ticket", "desc": "Kiểm tra cuối giờ đạt 8/10 trở lên.", "where": "class", "auto": [{"quiz": "tan-w18b2-lop", "pct": 0.8, "by": "2027-04-06"}]},
+   {"id": "w18b2-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 35 đạt 70% trở lên, nộp đúng hạn (08/04).", "where": "hw", "auto": [{"quiz": "tan-hw35", "pct": 0.7, "by": "2027-04-08"}]}
+  ]},
+  {"id": "tan-w19b1", "date": "2027-04-08", "title": "Key 3: Personal details & family · luyện đề: Listening Parts 1–2", "missions": [
+   {"id": "w19b1-warmup", "icon": "🧠", "title": "Quick Recall", "desc": "Khởi động: nói đúng ít nhất 5/6 từ của Key 2.", "where": "class"},
+   {"id": "w19b1-words", "icon": "👀", "title": "Party Spotter", "desc": "Từ mới: chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
+   {"id": "w19b1-skill", "icon": "🎧", "title": "Sharp Ears", "desc": "Listening Parts 1–2: chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
+   {"id": "w19b1-exit", "icon": "🎟️", "title": "Exit Ticket", "desc": "Kiểm tra cuối giờ đạt 8/10 trở lên.", "where": "class", "auto": [{"quiz": "tan-w19b1-lop", "pct": 0.8, "by": "2027-04-08"}]},
+   {"id": "w19b1-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 36 đạt 70% trở lên, nộp đúng hạn (13/04).", "where": "hw", "auto": [{"quiz": "tan-hw36", "pct": 0.7, "by": "2027-04-13"}]}
+  ]},
+  {"id": "tan-w19b2", "date": "2027-04-13", "title": "Key 4: House & home · từ vựng + Reading Part 2 (matching)", "missions": [
+   {"id": "w19b2-warmup", "icon": "🧠", "title": "Quick Recall", "desc": "Khởi động: nói đúng ít nhất 5/6 từ của Key 3.", "where": "class"},
+   {"id": "w19b2-words", "icon": "👀", "title": "Home Spotter", "desc": "Từ mới: chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
+   {"id": "w19b2-skill", "icon": "🔗", "title": "Who's Who", "desc": "Reading Part 2: chọn đúng người ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
+   {"id": "w19b2-exit", "icon": "🎟️", "title": "Exit Ticket", "desc": "Kiểm tra cuối giờ đạt 8/10 trở lên.", "where": "class", "auto": [{"quiz": "tan-w19b2-lop", "pct": 0.8, "by": "2027-04-13"}]},
+   {"id": "w19b2-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 37 đạt 70% trở lên, nộp đúng hạn (15/04).", "where": "hw", "auto": [{"quiz": "tan-hw37", "pct": 0.7, "by": "2027-04-15"}]}
+  ]},
+  {"id": "tan-w20b1", "date": "2027-04-15", "title": "Key 5: House & home · past simple + Writing Part 6 (email)", "missions": [
+   {"id": "w20b1-warmup", "icon": "🧠", "title": "Quick Recall", "desc": "Khởi động: nói đúng ít nhất 5/6 từ của Key 4.", "where": "class"},
+   {"id": "w20b1-words", "icon": "👀", "title": "Moving Spotter", "desc": "Từ mới: chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
+   {"id": "w20b1-skill", "icon": "⏪", "title": "Past Master", "desc": "Past simple: chọn đúng ngay lần đầu ít nhất 4/6 câu.", "where": "class", "deck": {"firstTry": 4}},
+   {"id": "w20b1-exit", "icon": "🎟️", "title": "Exit Ticket", "desc": "Kiểm tra cuối giờ đạt 8/10 trở lên.", "where": "class", "auto": [{"quiz": "tan-w20b1-lop", "pct": 0.8, "by": "2027-04-15"}]},
+   {"id": "w20b1-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 38 đạt 70% trở lên, nộp đúng hạn (20/04).", "where": "hw", "auto": [{"quiz": "tan-hw38", "pct": 0.7, "by": "2027-04-20"}]}
+  ]},
+  {"id": "tan-w20b2", "date": "2027-04-20", "title": "Key 6: House & home · luyện đề: Reading Parts 1–3", "missions": [
+   {"id": "w20b2-warmup", "icon": "🧠", "title": "Quick Recall", "desc": "Khởi động: nói đúng ít nhất 5/6 từ của Key 5.", "where": "class"},
+   {"id": "w20b2-words", "icon": "👀", "title": "Housework Spotter", "desc": "Từ mới: chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
+   {"id": "w20b2-skill", "icon": "📖", "title": "Long Reader", "desc": "Reading Part 3: chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
+   {"id": "w20b2-exit", "icon": "🎟️", "title": "Exit Ticket", "desc": "Kiểm tra cuối giờ đạt 8/10 trở lên.", "where": "class", "auto": [{"quiz": "tan-w20b2-lop", "pct": 0.8, "by": "2027-04-20"}]},
+   {"id": "w20b2-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 39 đạt 70% trở lên, nộp đúng hạn (22/04).", "where": "hw", "auto": [{"quiz": "tan-hw39", "pct": 0.7, "by": "2027-04-22"}]}
+  ]},
+  {"id": "tan-w21b1", "date": "2027-04-22", "title": "Key Review 1: Mini test (Personal details & family, House & home)", "missions": [
+   {"id": "w21b1-recall", "icon": "🧠", "title": "Super Recall", "desc": "Nói đúng ít nhất 5/6 từ trước khi lật thẻ.", "where": "class"},
+   {"id": "w21b1-strategy", "icon": "💡", "title": "Strategy Star", "desc": "Tự nói lại mẹo làm bài trước khi làm.", "where": "class"},
+   {"id": "w21b1-test", "icon": "📝", "title": "Mini Test 70", "desc": "Mini test đạt 70% trở lên.", "where": "class", "auto": [{"quiz": "tan-w21b1-lop", "pct": 0.7, "by": "2027-04-22"}]},
+   {"id": "w21b1-fix", "icon": "🔍", "title": "Error Hunter", "desc": "Tự sửa ít nhất 3 câu sai.", "where": "class"},
+   {"id": "w21b1-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 40 đạt 70% trở lên, nộp đúng hạn (27/04).", "where": "hw", "auto": [{"quiz": "tan-hw40", "pct": 0.7, "by": "2027-04-27"}]}
+  ]},
+  {"id": "tan-w21b2", "date": "2027-04-27", "title": "Key 7: Daily life & routines · từ vựng + Listening Part 1", "missions": [
+   {"id": "w21b2-warmup", "icon": "🧠", "title": "Quick Recall", "desc": "Khởi động: nói đúng ít nhất 5/6 từ của Key 6.", "where": "class"},
+   {"id": "w21b2-words", "icon": "👀", "title": "Routine Spotter", "desc": "Từ mới: chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
+   {"id": "w21b2-skill", "icon": "🎧", "title": "Listening Pro", "desc": "Listening Part 1: chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
+   {"id": "w21b2-exit", "icon": "🎟️", "title": "Exit Ticket", "desc": "Kiểm tra cuối giờ đạt 8/10 trở lên.", "where": "class", "auto": [{"quiz": "tan-w21b2-lop", "pct": 0.8, "by": "2027-04-27"}]},
+   {"id": "w21b2-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 41 đạt 70% trở lên, nộp đúng hạn (29/04).", "where": "hw", "auto": [{"quiz": "tan-hw41", "pct": 0.7, "by": "2027-04-29"}]}
+  ]},
+  {"id": "tan-w22b1", "date": "2027-04-29", "title": "Key 8: Daily life & routines · comparatives & superlatives + Reading Part 5 (open cloze)", "missions": [
+   {"id": "w22b1-warmup", "icon": "🧠", "title": "Quick Recall", "desc": "Khởi động: nói đúng ít nhất 5/6 từ của Key 7.", "where": "class"},
+   {"id": "w22b1-words", "icon": "👀", "title": "Place Spotter", "desc": "Từ mới: chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
+   {"id": "w22b1-skill", "icon": "🏆", "title": "Compare Champ", "desc": "So sánh hơn, so sánh nhất: chọn đúng ngay lần đầu ít nhất 4/6 câu.", "where": "class", "deck": {"firstTry": 4}},
+   {"id": "w22b1-exit", "icon": "🎟️", "title": "Exit Ticket", "desc": "Kiểm tra cuối giờ đạt 8/10 trở lên.", "where": "class", "auto": [{"quiz": "tan-w22b1-lop", "pct": 0.8, "by": "2027-04-29"}]},
+   {"id": "w22b1-hw", "icon": "🏠", "title": "Homework Hero", "desc": "Bài 42 đạt 70% trở lên, nộp đúng hạn (04/05).", "where": "hw", "auto": [{"quiz": "tan-hw42", "pct": 0.7, "by": "2027-05-04"}]}
   ]}
  ]
 };

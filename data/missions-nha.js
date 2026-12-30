@@ -12,7 +12,7 @@
 window.MISSIONS = {
  "sid": "nha",
  "name": "Nhã",
- "goal": {"month": "2026-12", "base": 22, "growth": 0.1, "small": 0.75, "targets": {"2026-12": 20, "2027-01": 21, "2027-02": 20, "2027-03": 22}},
+ "goal": {"month": "2026-12", "base": 22, "growth": 0.1, "small": 0.75, "targets": {"2026-12": 20, "2027-01": 21, "2027-02": 20, "2027-03": 22, "2027-04": 22}},
  "sessions": [
   {"id": "b1-unit3", "date": "2026-12-01", "title": "Unit 3: Past time (học xong trong 1 buổi)", "missions": [
    {"id": "u3-story", "icon": "🗣️", "title": "Story Time", "desc": "Kể một chuyện đã xảy ra, ít nhất 4 câu, có cả past simple và past continuous.", "where": "class"},
@@ -193,6 +193,46 @@ window.MISSIONS = {
    {"id": "u13-recall", "icon": "🧠", "title": "Modal Recall", "desc": "Nói đúng nghĩa ít nhất 5/6 thẻ của Unit 13.", "where": "class"},
    {"id": "u13-mixed", "icon": "🔀", "title": "Mixed Master", "desc": "Chọn đúng ngay lần đầu ít nhất 4/6 câu tổng hợp Unit 13.", "where": "class", "deck": {"firstTry": 4}},
    {"id": "u13-practice", "icon": "🎯", "title": "Practice 60", "desc": "Bài luyện tập Unit 13 đạt 60% trở lên, nộp trước hết ngày 06/04.", "where": "hw", "auto": [{"quiz": "b1-unit13", "pct": 0.6, "by": "2027-04-06"}]}
+  ]},
+  {"id": "b1-unit14", "date": "2027-04-06", "title": "Unit 14 (1/3): Health and fitness – từ mới", "missions": [
+   {"id": "u14-words", "icon": "🩺", "title": "Health Words", "desc": "Chọn đúng từ ngay lần đầu ít nhất 4/6 câu trên slide.", "where": "class", "deck": {"firstTry": 4}},
+   {"id": "u14-check", "icon": "✅", "title": "Word Check", "desc": "Nói đúng nghĩa ít nhất 5/6 từ mới không nhìn slide.", "where": "class"},
+   {"id": "u14-role", "icon": "🗣️", "title": "Doctor Doctor", "desc": "Đóng vai bác sĩ – bệnh nhân, dùng ít nhất 4 từ mới.", "where": "class"}
+  ]},
+  {"id": "b1-unit14-2", "date": "2027-04-08", "title": "Unit 14 (2/3): Phrasal verbs & collocations", "missions": [
+   {"id": "u14-pv", "icon": "🔧", "title": "Phrasal Check", "desc": "Chọn đúng phrasal verb ngay lần đầu ít nhất 4/6 câu.", "where": "class", "deck": {"firstTry": 4}},
+   {"id": "u14-partners", "icon": "🧩", "title": "Word Partners", "desc": "Chọn đúng ngay lần đầu ít nhất 4/6 câu collocation, giới từ.", "where": "class", "deck": {"firstTry": 4}},
+   {"id": "u14-spot", "icon": "🔍", "title": "Spot the Mistake", "desc": "Tự nhận ra đúng cả 4 câu (3 câu sai, 1 câu đúng) trước khi bấm hiện đáp án.", "where": "class"}
+  ]},
+  {"id": "b1-unit14-3", "date": "2027-04-13", "title": "Unit 14 (3/3): Word formation & bài luyện tập", "missions": [
+   {"id": "u14-recall", "icon": "🧠", "title": "Health Recall", "desc": "Nói đúng nghĩa ít nhất 5/6 cụm từ của Unit 14.", "where": "class"},
+   {"id": "u14-form", "icon": "🧱", "title": "Word Builder", "desc": "Chọn đúng dạng từ ngay lần đầu ít nhất 4/6 câu.", "where": "class", "deck": {"firstTry": 4}},
+   {"id": "u14-practice", "icon": "🎯", "title": "Practice 60", "desc": "Bài luyện tập Unit 14 đạt 60% trở lên, nộp trước hết ngày 13/04.", "where": "hw", "auto": [{"quiz": "b1-unit14", "pct": 0.6, "by": "2027-04-13"}]}
+  ]},
+  {"id": "b1-review7", "date": "2027-04-15", "title": "Review 7: Units 13 & 14", "missions": [
+   {"id": "r7-recall", "icon": "🧠", "title": "Quick Recall", "desc": "Khởi động: nói đúng ít nhất 5/6 thẻ của Unit 13 và 14.", "where": "class"},
+   {"id": "r7-score", "icon": "📝", "title": "Review 60", "desc": "Bài Review 7 đạt 60% trở lên.", "where": "class", "auto": [{"quiz": "review7", "pct": 0.6, "by": "2027-04-15"}]},
+   {"id": "r7-errors", "icon": "🔍", "title": "Error Hunter", "desc": "Tự tìm và sửa ít nhất 3 lỗi sai trong bài Review 7.", "where": "class"}
+  ]},
+  {"id": "b1-progress1", "date": "2027-04-20", "title": "Progress Test 1: Units 1–14", "missions": [
+   {"id": "pt1-ready", "icon": "💡", "title": "Ready to Go", "desc": "Tự nói lại mẹo làm 5 phần trước khi làm bài.", "where": "class"},
+   {"id": "pt1-score", "icon": "🏁", "title": "Halfway 60", "desc": "Progress Test 1 đạt 60% trở lên.", "where": "class", "auto": [{"quiz": "progress1", "pct": 0.6, "by": "2027-04-20"}]},
+   {"id": "pt1-review", "icon": "🔍", "title": "Know Myself", "desc": "Nói được phần mạnh nhất, phần yếu nhất và sửa 3 câu sai.", "where": "class"}
+  ]},
+  {"id": "b1-unit15", "date": "2027-04-22", "title": "Unit 15 (1/3): The passive", "missions": [
+   {"id": "u15-form", "icon": "🏭", "title": "Passive Former", "desc": "be + V3: chọn đúng ngay lần đầu ít nhất 4/6 câu.", "where": "class", "deck": {"firstTry": 4}},
+   {"id": "u15-by", "icon": "🎨", "title": "By Whom?", "desc": "Chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
+   {"id": "u15-object", "icon": "📦", "title": "Made in…", "desc": "Viết 4–5 câu bị động về một đồ vật (30 từ trở lên).", "where": "class", "deck": {"words": 30}}
+  ]},
+  {"id": "b1-unit15-2", "date": "2027-04-27", "title": "Unit 15 (2/3): Active → passive & causative", "missions": [
+   {"id": "u15-have", "icon": "💇", "title": "Get It Done", "desc": "have / get something done: chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
+   {"id": "u15-obj", "icon": "🎁", "title": "Object Order", "desc": "Tân ngữ trực tiếp, gián tiếp: chọn đúng ngay lần đầu ít nhất 3/4 câu.", "where": "class", "deck": {"firstTry": 3}},
+   {"id": "u15-change", "icon": "🔁", "title": "Change It", "desc": "Tự chuyển đúng ít nhất 3/4 câu chủ động sang bị động trước khi bấm hiện đáp án.", "where": "class"}
+  ]},
+  {"id": "b1-unit15-3", "date": "2027-04-29", "title": "Unit 15 (3/3): Ôn tập & bài luyện tập", "missions": [
+   {"id": "u15-recall", "icon": "🧠", "title": "Passive Recall", "desc": "Nói đúng cấu trúc ít nhất 5/6 thẻ của Unit 15.", "where": "class"},
+   {"id": "u15-mixed", "icon": "🔀", "title": "Mixed Master", "desc": "Chọn đúng ngay lần đầu ít nhất 4/6 câu tổng hợp Unit 15.", "where": "class", "deck": {"firstTry": 4}},
+   {"id": "u15-practice", "icon": "🎯", "title": "Practice 60", "desc": "Bài luyện tập Unit 15 đạt 60% trở lên, nộp trước hết ngày 29/04.", "where": "hw", "auto": [{"quiz": "b1-unit15", "pct": 0.6, "by": "2027-04-29"}]}
   ]}
  ]
 };
