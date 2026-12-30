@@ -5,7 +5,7 @@ window.DECK = {
  "title": "Buổi 10: Sports & leisure (Part 1, 4)",
  "student": "tan",
  "slides": [
-  {"type": "title", "kicker": "A2 Flyers · Buổi 10", "title": "Sports Day", "sub": "Sports & leisure · Thứ 3, 05/01", "bubble": "Happy New Year! Do you like sport? ⚽", "art": "🏆", "note": "Buổi đầu năm 2027: từ vựng thể thao mùa đông (Part 1) → play/go/do → đọc chọn từ (Part 4) → viết về môn thể thao em thích."},
+  {"type": "title", "kicker": "A2 Flyers · Buổi 10", "title": "Sports Day", "sub": "Sports & leisure · Thứ 5, 07/01", "bubble": "Do you like sport? ⚽", "art": "🏆", "note": "Từ vựng thể thao mùa đông (Part 1) → play/go/do → đọc chọn từ (Part 4) → viết về môn thể thao em thích."},
   {"type": "missions"},
   {"type": "flip", "title": "Warm-up: School words 🧠", "sub": "Từ của Buổi 9", "cards": [{"art": "🌍", "w": "geography", "vi": "môn địa lý"}, {"art": "🏛️", "w": "history", "vi": "môn lịch sử"}, {"art": "🔬", "w": "science", "vi": "môn khoa học"}, {"art": "🗓️", "w": "timetable", "vi": "thời khoá biểu"}, {"art": "📋", "w": "project", "vi": "dự án"}, {"art": "🎓", "w": "university", "vi": "trường đại học"}], "note": "Tan nhìn hình nói từ trước khi lật."},
   {"type": "section", "n": "1", "title": "Winter sports ❄️", "sub": "Thể thao mùa đông", "arts": ["🏑", "⛷️", "🏂", "🛷"]},
@@ -31,8 +31,8 @@ window.DECK = {
   {"type": "chat", "title": "Talk about sport 💬", "sub": "Đóng vai rồi đổi vai!", "pairs": [["[[What’s]] your favourite sport?", "**Football!** I play it with my friends."], ["[[Have you ever]] been skiing?", "**No, I haven’t**, but I’d like to!"]]},
   {"type": "write", "mission": "w6b1-sport", "title": "Your turn: My favourite sport ✍️", "panels": ["⚽", "👫", "🏆"], "tools": ["and", "because", "with"], "starters": ["My favourite sport is… because…", "I play it with…", "Last week, I…"], "note": "Tan nói, giáo viên gõ (hoặc Tan tự gõ). Đủ 20 từ → mission tự hoàn thành."},
   {"type": "link", "mission": "w6b1-exit", "title": "Exit ticket 🎟️", "sub": "10 câu · khoảng 5 phút. Làm xong bấm **Nộp bài** nhé!", "href": "quiz.html?id=tan-w6b1-lop", "btn": "Start ▶", "art": "dino"},
-  {"type": "hw", "mission": "w6b1-hw", "title": "Homework 🏠", "sub": "Vào trang chủ → mục Bài về nhà", "items": [{"t": "Bài 12 – Thể thao", "d": "Từ vựng thể thao, chọn từ Part 4, play/go/do, viết về môn em thích. ~20 phút.", "due": "Thứ 5, 07/01"}], "note": "Đạt 11/15 và nộp trước hết ngày 07/01 → mission tự hoàn thành."},
+  {"type": "hw", "mission": "w6b1-hw", "title": "Homework 🏠", "sub": "Vào trang chủ → mục Bài về nhà", "items": [{"t": "Bài 12 – Thể thao", "d": "Từ vựng thể thao, chọn từ Part 4, play/go/do, viết về môn em thích. ~20 phút.", "due": "Thứ 3, 12/01"}], "note": "Đạt 11/15 và nộp trước hết ngày 12/01 → mission tự hoàn thành."},
   {"type": "missions", "report": true},
-  {"type": "end", "title": "Great job, Tan! 🏆", "sub": "Thursday: Review 2 – mini test Parts 3–7 📝", "art": "🏆⚽"}
+  {"type": "end", "title": "Great job, Tan! 🏆", "sub": "Tuesday: Review 2 – mini test Parts 3–7 📝", "art": "🏆⚽"}
  ]
 };

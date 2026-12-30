@@ -2,7 +2,7 @@ window.LESSON = {
  "id": "tan-w7b1",
  "slides": 1,
  "title": "Buổi 11: Places & directions (Speaking)",
- "desc": "Thứ 3, 12/01 · 19:00–19:40. Từ chỉ vị trí và địa điểm, chỉ đường, Speaking: tìm điểm khác nhau và hỏi đường.",
+ "desc": "Thứ 5, 14/01 · 19:00–19:40. Từ chỉ vị trí và địa điểm, chỉ đường, Speaking: tìm điểm khác nhau và hỏi đường.",
  "blocks": [
   {
    "k": "1. Ôn nhanh",

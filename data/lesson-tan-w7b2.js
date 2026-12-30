@@ -2,7 +2,7 @@ window.LESSON = {
  "id": "tan-w7b2",
  "slides": 1,
  "title": "Buổi 12: Telling a story (Speaking, Part 7)",
- "desc": "Thứ 5, 14/01 · 19:00–19:40. Động từ quá khứ bất quy tắc, từ nối kể chuyện, kể chuyện theo tranh (Speaking) và viết truyện 20+ từ (Part 7).",
+ "desc": "Thứ 3, 19/01 · 19:00–19:40. Động từ quá khứ bất quy tắc, từ nối kể chuyện, kể chuyện theo tranh (Speaking) và viết truyện 20+ từ (Part 7).",
  "blocks": [
   {
    "k": "1. Ôn nhanh",

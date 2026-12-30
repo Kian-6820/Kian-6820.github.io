@@ -2,7 +2,7 @@ window.LESSON = {
  "id": "tan-w8b2",
  "slides": 1,
  "title": "Chữa đề: Review the mock test & next steps",
- "desc": "Thứ 5, 21/01 · 19:00–19:40. Chữa đề thi thử: các bẫy hay gặp ở Part 2, 4, 5, 6; Tan tự sửa lỗi trong bài và đặt mục tiêu cho chặng tiếp theo.",
+ "desc": "Thứ 3, 26/01 · 19:00–19:40. Chữa đề thi thử: các bẫy hay gặp ở Part 2, 4, 5, 6; Tan tự sửa lỗi trong bài và đặt mục tiêu cho chặng tiếp theo.",
  "blocks": [
   {
    "k": "1. Bẫy hay gặp",

@@ -6,7 +6,7 @@ window.DECK = {
  "title": "Buổi 9: School & subjects (Part 2, 7)",
  "student": "tan",
  "slides": [
-  {"type": "title", "kicker": "A2 Flyers · Buổi 9", "title": "School Star", "sub": "School & subjects · Thứ 5, 31/12", "bubble": "What’s your favourite subject? 📚", "art": "🏫", "note": "Buổi cuối năm: môn học → hỏi–đáp Part 2 → kể chuyện Part 7 → tổng kết mission tháng 12."},
+  {"type": "title", "kicker": "A2 Flyers · Buổi 9", "title": "School Star", "sub": "School & subjects · Thứ 3, 05/01", "bubble": "What’s your favourite subject? 📚", "art": "🏫", "note": "Môn học → hỏi–đáp Part 2 → kể chuyện Part 7 → tổng kết mission."},
   {"type": "missions"},
   {"type": "flip", "mission": "w5b2-warmup", "title": "Warm-up: New Year words 🧠", "sub": "Từ của Buổi 8", "cards": [{"art": "🎆", "w": "fireworks", "vi": "pháo hoa"}, {"art": "🕛", "w": "midnight", "vi": "nửa đêm"}, {"art": "🥳", "w": "celebrate", "vi": "ăn mừng"}, {"art": "🔮", "w": "future", "vi": "tương lai"}, {"art": "📝", "w": "plan", "vi": "kế hoạch"}], "note": "Đúng 4/5 → ✓ Done."},
   {"type": "section", "n": "1", "title": "School subjects 📚", "sub": "Các môn học", "arts": ["🌍", "🏛️", "🔬", "🗣️"]},
@@ -31,8 +31,8 @@ window.DECK = {
   {"type": "story", "title": "Tell the story: The school project 📋", "panels": ["📚👦👧", "🌍✂️🖍️", "🏆😄"], "tools": ["then", "and", "so"], "lines": ["In picture 1, Tom and Lucy **are reading** books about rivers in the library.", "~~Then~~ they **are making** a big poster ~~and~~ drawing a map.", "In the end, their **project** wins a prize, ~~so~~ they are very happy!"], "note": "Part 7: mỗi tranh 1 câu, ai đang làm gì (is/are + V-ing)."},
   {"type": "write", "mission": "w5b2-story", "title": "Your turn: My school day ✍️", "panels": ["🏫", "📚🔬", "⚽🎨"], "tools": ["and", "because", "then"], "starters": ["My favourite subject is… because…", "On Mondays I have…", "After school, I…"], "note": "Tan nói, giáo viên gõ (hoặc Tan tự gõ). Đủ 20 từ → mission tự hoàn thành."},
   {"type": "link", "mission": "w5b2-exit", "title": "Exit ticket 🎟️", "sub": "10 câu · khoảng 5 phút. Làm xong bấm **Nộp bài** nhé!", "href": "quiz.html?id=tan-w5b2-lop", "btn": "Start ▶", "art": "dino"},
-  {"type": "hw", "mission": "w5b2-hw", "title": "Homework 🏠", "sub": "Vào trang chủ → mục Bài về nhà", "items": [{"t": "Bài 11 – Trường học", "d": "Điền từ Part 6, từ vựng môn học, viết về trường của em. ~20 phút.", "due": "Thứ 3, 05/01"}], "note": "Đạt 11/15 và nộp trước hết ngày 05/01 → mission tự hoàn thành."},
+  {"type": "hw", "mission": "w5b2-hw", "title": "Homework 🏠", "sub": "Vào trang chủ → mục Bài về nhà", "items": [{"t": "Bài 11 – Trường học", "d": "Điền từ Part 6, từ vựng môn học, viết về trường của em. ~20 phút.", "due": "Thứ 5, 07/01"}], "note": "Đạt 11/15 và nộp trước hết ngày 07/01 → mission tự hoàn thành."},
   {"type": "missions", "report": true, "note": "Buổi cuối tháng 12: xem tổng số ⭐ so với Small Gift / Big Gift."},
-  {"type": "end", "title": "Happy New Year, Tan! 🎆", "sub": "See you in 2027! 👋", "art": "🎆🥳"}
+  {"type": "end", "title": "Great job, Tan! 🎆", "sub": "Thursday: Sports & leisure ⚽", "art": "🎆🥳"}
  ]
 };

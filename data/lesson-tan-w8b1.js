@@ -2,7 +2,7 @@ window.LESSON = {
  "id": "tan-w8b1",
  "slides": 1,
  "title": "Thi thử: Reading & Writing – full test",
- "desc": "Thứ 3, 19/01 · 19:00–19:40. Làm đề thi thử A2 Flyers Reading & Writing đủ 7 phần trong 40 phút. Buổi sau chữa đề.",
+ "desc": "Thứ 5, 21/01 · 19:00–19:40. Làm đề thi thử A2 Flyers Reading & Writing đủ 7 phần trong 40 phút. Buổi sau chữa đề.",
  "blocks": [
   {
    "k": "1. Mẹo nhanh",

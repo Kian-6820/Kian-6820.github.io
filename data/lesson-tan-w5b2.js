@@ -2,7 +2,7 @@ window.LESSON = {
  "id": "tan-w5b2",
  "slides": 1,
  "title": "Buổi 9: School & subjects (Part 2, 7)",
- "desc": "Thứ 5, 31/12 · 19:00–19:40. Từ vựng môn học và trường học, hỏi–đáp về trường (Part 2), kể chuyện theo tranh (Part 7).",
+ "desc": "Thứ 3, 05/01 · 19:00–19:40. Từ vựng môn học và trường học, hỏi–đáp về trường (Part 2), kể chuyện theo tranh (Part 7).",
  "blocks": [
   {
    "k": "1. Ôn nhanh",
