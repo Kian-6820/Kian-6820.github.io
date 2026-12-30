@@ -1,11 +1,11 @@
-// Slide trình chiếu buổi 14/01 của Nhã. Mở: slides.html?id=b1-unit7-3
+// Slide trình chiếu buổi 19/01 của Nhã. Mở: slides.html?id=b1-unit7-3
 // Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. Mission lấy từ data/missions-nha.js (buổi có id trùng "id").
 window.DECK = {
  "id": "b1-unit7-3",
  "title": "Unit 7 (3/3): Ôn tập & bài luyện tập",
  "student": "nha",
  "slides": [
-  {"type": "title", "kicker": "Destination B1 · Unit 7 (3/3)", "title": "Grammar Check ✅", "sub": "Unit 7 review & practice · Thứ 5, 14/01", "bubble": "Let's put it all together!", "art": "✅📘", "note": "Ôn tổng hợp Unit 7 → key word transformation → bài luyện tập Unit 7 (hạn 19/01)."},
+  {"type": "title", "kicker": "Destination B1 · Unit 7 (3/3)", "title": "Grammar Check ✅", "sub": "Unit 7 review & practice · Thứ 3, 19/01", "bubble": "Let's put it all together!", "art": "✅📘", "note": "Ôn tổng hợp Unit 7 → key word transformation → bài luyện tập Unit 7 (hạn 21/01)."},
   {"type": "missions"},
   {"type": "flip", "front": "w", "title": "Quick Recall 🧠", "sub": "Nói nghĩa tiếng Việt trước, rồi lật thẻ!", "cards": [{"art": "🅰️", "w": "an hour", "vi": "âm đầu nguyên âm → an"}, {"art": "🎹", "w": "play the piano", "vi": "nhạc cụ → the"}, {"art": "💬", "w": "a piece of advice", "vi": "một lời khuyên"}, {"art": "🤏", "w": "a few friends", "vi": "một vài (đếm được)"}, {"art": "🥛", "w": "a little milk", "vi": "một chút (không đếm được)"}, {"art": "📉", "w": "fewer students", "vi": "ít … hơn (đếm được)"}], "mission": "u7-recall"},
   {"type": "section", "n": "1", "title": "Mixed practice 🔀", "sub": "Mạo từ + số lượng", "arts": ["🔤", "⚖️"]},
@@ -20,7 +20,7 @@ window.DECK = {
   {"type": "gap", "q": "I don't have much money. (LITTLE) → I have ___ money.", "opts": ["a few", "very little", "few"], "a": 1, "why": "not much → **very little**."},
   {"type": "gap", "q": "Could you give me some advice? (PIECE) → Could you give me ___ advice?", "opts": ["a piece of", "a piece", "piece of"], "a": 0, "why": "**a piece of** advice."},
   {"type": "rule", "title": "Practice tips 🎯", "say": "none", "sub": "Trước khi làm bài luyện tập Unit 7", "rows": [["Nhìn danh từ phía sau", "đếm được? số ít hay nhiều?"], ["Danh từ có -s nhưng số ít", "news, physics, maths"], ["Luôn số nhiều", "police, glasses, jeans, people"], ["Key word: 2–5 từ", "đếm số từ trước khi nộp"]]},
-  {"type": "link", "mission": "u7-practice", "title": "Unit 7 Practice 🎯", "sub": "34 câu, 6 dạng bài. Cần đạt **60%**. Hạn: hết **Thứ 3, 19/01**.", "href": "quiz.html?id=b1-unit7", "btn": "Start ▶", "art": "🎯", "note": "Có thể bắt đầu trên lớp, phần còn lại làm ở nhà. Đạt 60% trước hết 19/01 → mission tự hoàn thành."},
+  {"type": "link", "mission": "u7-practice", "title": "Unit 7 Practice 🎯", "sub": "34 câu, 6 dạng bài. Cần đạt **60%**. Hạn: hết **Thứ 5, 21/01**.", "href": "quiz.html?id=b1-unit7", "btn": "Start ▶", "art": "🎯", "note": "Có thể bắt đầu trên lớp, phần còn lại làm ở nhà. Đạt 60% trước hết 21/01 → mission tự hoàn thành."},
   {"type": "missions", "report": true},
   {"type": "end", "title": "Unit 7 done, Nhã! 🎉", "sub": "Next: Unit 8 – The media 📺", "art": "🎉📘"}
  ]

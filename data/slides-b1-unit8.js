@@ -1,11 +1,11 @@
-// Slide trình chiếu buổi 19/01 của Nhã. Mở: slides.html?id=b1-unit8
+// Slide trình chiếu buổi 21/01 của Nhã. Mở: slides.html?id=b1-unit8
 // Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. Mission lấy từ data/missions-nha.js (buổi có id trùng "id").
 window.DECK = {
  "id": "b1-unit8",
  "title": "Unit 8 (1/3): The media – từ mới",
  "student": "nha",
  "slides": [
-  {"type": "title", "kicker": "Destination B1 · Unit 8 (1/3)", "title": "In the News 📰", "sub": "The media · Thứ 3, 19/01", "bubble": "What do you watch and read?", "art": "📰📺", "note": "Từ mới Unit 8: báo chí (4 từ) + truyền hình (6 từ) → cặp từ dễ nhầm → viết một bản tin ngắn."},
+  {"type": "title", "kicker": "Destination B1 · Unit 8 (1/3)", "title": "In the News 📰", "sub": "The media · Thứ 5, 21/01", "bubble": "What do you watch and read?", "art": "📰📺", "note": "Từ mới Unit 8: báo chí (4 từ) + truyền hình (6 từ) → cặp từ dễ nhầm → viết một bản tin ngắn."},
   {"type": "missions"},
   {"type": "section", "n": "1", "title": "Newspapers 📰", "sub": "Báo chí", "arts": ["📰", "✍️", "📄", "🗞️"], "note": "Mỗi từ: cho Nhã đoán từ hình → hiện từ, phiên âm → nghĩa, ví dụ. Nhã đọc to câu ví dụ."},
   {"type": "word", "group": "Newspapers", "art": "📰", "w": "headline", "pos": "noun", "vi": "tiêu đề (bài báo)", "ex": "The **headline** on the front page said 'Local Girl Wins Gold'."},
@@ -29,6 +29,6 @@ window.DECK = {
   {"type": "flip", "front": "w", "title": "Media words check ✅", "sub": "Nói nghĩa tiếng Việt trước, rồi lật thẻ!", "cards": [{"art": "📰", "w": "headline", "vi": "tiêu đề (bài báo)"}, {"art": "✍️", "w": "journalist", "vi": "nhà báo"}, {"art": "📄", "w": "article", "vi": "bài báo"}, {"art": "🗞️", "w": "gossip", "vi": "chuyện ngồi lê đôi mách, tin đồn"}, {"art": "🎥", "w": "documentary", "vi": "phim tài liệu"}, {"art": "🎙️", "w": "presenter", "vi": "người dẫn chương trình"}], "mission": "u8-check"},
   {"type": "write", "mission": "u8-news", "title": "Write a news report 📰", "toolsLabel": "New words:", "panels": ["📰", "🎙️", "📺"], "tools": ["headline", "journalist", "article", "audience", "broadcast"], "starters": ["Headline: …", "Yesterday, a journalist / presenter…", "The story was broadcast on… / The audience…"], "note": "Nhã viết một bản tin ngắn (headline + 3 câu) dùng ít nhất 3 từ mới → ✓ Done (hoặc đủ 30 từ)."},
   {"type": "missions", "report": true},
-  {"type": "end", "title": "Great work, Nhã! 📰", "sub": "Thursday: phrasal verbs & collocations", "art": "📰✨"}
+  {"type": "end", "title": "Great work, Nhã! 📰", "sub": "Tuesday: phrasal verbs & collocations", "art": "📰✨"}
  ]
 };

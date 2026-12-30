@@ -1,11 +1,11 @@
-// Slide trình chiếu buổi 28/01 của Nhã. Mở: slides.html?id=b1-review4
+// Slide trình chiếu buổi 02/02 của Nhã. Mở: slides.html?id=b1-review4
 // Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. Mission lấy từ data/missions-nha.js (buổi có id trùng "id").
 window.DECK = {
  "id": "b1-review4",
  "title": "Review 4: Units 7 & 8",
  "student": "nha",
  "slides": [
-  {"type": "title", "kicker": "Destination B1 · Review 4", "title": "Review Day 📝", "sub": "Units 7 & 8 · Thứ 5, 28/01", "bubble": "Last review of January!", "art": "📝🧠", "note": "Ôn nhanh Unit 7 & 8 (khoảng 15′) → mẹo làm bài → Review 4 (khoảng 30′) → chữa lỗi."},
+  {"type": "title", "kicker": "Destination B1 · Review 4", "title": "Review Day 📝", "sub": "Units 7 & 8 · Thứ 3, 02/02", "bubble": "First review of February!", "art": "📝🧠", "note": "Ôn nhanh Unit 7 & 8 (khoảng 15′) → mẹo làm bài → Review 4 (khoảng 30′) → chữa lỗi."},
   {"type": "missions"},
   {"type": "flip", "front": "w", "title": "Quick Recall 🧠", "sub": "Nói nghĩa tiếng Việt trước, rồi lật thẻ!", "cards": [{"art": "💬", "w": "a piece of advice", "vi": "một lời khuyên"}, {"art": "🤏", "w": "a few / a little", "vi": "một vài / một chút"}, {"art": "📉", "w": "fewer", "vi": "ít … hơn (đếm được)"}, {"art": "👥", "w": "audience", "vi": "khán giả (trường quay)"}, {"art": "💿", "w": "come out", "vi": "phát hành"}, {"art": "💡", "w": "find out", "vi": "phát hiện ra"}], "mission": "r4-recall"},
   {"type": "section", "n": "1", "title": "Articles & quantifiers 📘", "sub": "Unit 7 trong 1 phút", "arts": ["🔤", "⚖️"]},
@@ -20,6 +20,6 @@ window.DECK = {
   {"type": "link", "mission": "r4-score", "title": "Review 4 📝", "sub": "30 câu · khoảng 30 phút. Cần đạt **60%** trở lên. Làm xong bấm **Nộp bài**!", "href": "quiz.html?id=review4", "btn": "Start ▶", "art": "📝", "note": "Bài nộp đạt 60% → mission Review 60 tự hoàn thành."},
   {"type": "rule", "mission": "r4-errors", "ask": 1, "say": "b", "title": "Error Hunter 🔍", "sub": "Mỗi câu có MỘT lỗi. Tìm và sửa!", "rows": [["She gave me [[an advice]].", "She gave me **some advice / a piece of advice**."], ["The police [[is]] here.", "The police **are** here."], ["I watched it [[in]] TV.", "I watched it **on** TV."], ["The show was a big [[successful]].", "The show was a big **success**."]], "note": "Sau đó mở bài Review 4 đã nộp, Nhã tự sửa thêm 3 câu sai → ✓ Done."},
   {"type": "missions", "report": true},
-  {"type": "end", "title": "Great January, Nhã! 🌟", "sub": "Next: Unit 9 🚀", "art": "🌟📚"}
+  {"type": "end", "title": "Great work, Nhã! 🌟", "sub": "Next: Unit 9 🚀", "art": "🌟📚"}
  ]
 };

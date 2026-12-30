@@ -1,11 +1,11 @@
-// Slide trình chiếu buổi 05/01 của Nhã. Mở: slides.html?id=b1-review3
+// Slide trình chiếu buổi 07/01 của Nhã. Mở: slides.html?id=b1-review3
 // Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. Mission lấy từ data/missions-nha.js (buổi có id trùng "id").
 window.DECK = {
  "id": "b1-review3",
  "title": "Review 3: Units 5 & 6",
  "student": "nha",
  "slides": [
-  {"type": "title", "kicker": "Destination B1 · Review 3", "title": "Review Day 📝", "sub": "Units 5 & 6 · Thứ 3, 05/01", "bubble": "Happy New Year! Let's see how much you remember.", "art": "📝🧠", "note": "Buổi đầu năm 2027: ôn nhanh Unit 5 & 6 (khoảng 15′) → mẹo làm bài → Review 3 (khoảng 30′) → chữa lỗi."},
+  {"type": "title", "kicker": "Destination B1 · Review 3", "title": "Review Day 📝", "sub": "Units 5 & 6 · Thứ 5, 07/01", "bubble": "Let's see how much you remember!", "art": "📝🧠", "note": "Ôn nhanh Unit 5 & 6 (khoảng 15′) → mẹo làm bài → Review 3 (khoảng 30′) → chữa lỗi."},
   {"type": "missions"},
   {"type": "flip", "front": "w", "title": "Quick Recall 🧠", "sub": "Nói nghĩa tiếng Việt trước, rồi lật thẻ!", "cards": [{"art": "🔮", "w": "be going to", "vi": "dự định, dự đoán có dấu hiệu"}, {"art": "⏳", "w": "will have done", "vi": "sẽ đã làm xong (trước một mốc)"}, {"art": "🧪", "w": "carry out", "vi": "tiến hành (thí nghiệm, nghiên cứu)"}, {"art": "💡", "w": "come up with", "vi": "nghĩ ra (ý tưởng)"}, {"art": "💾", "w": "back up", "vi": "sao lưu"}, {"art": "📈", "w": "make progress", "vi": "tiến bộ"}], "mission": "r3-recall"},
   {"type": "section", "n": "1", "title": "Future time 🔮", "sub": "Unit 5 trong 1 phút", "arts": ["🔮", "⏰", "📅"]},

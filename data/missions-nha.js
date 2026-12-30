@@ -12,7 +12,7 @@
 window.MISSIONS = {
  "sid": "nha",
  "name": "Nhã",
- "goal": {"month": "2026-12", "base": 22, "growth": 0.1, "small": 0.75, "targets": {"2027-01": 20}},
+ "goal": {"month": "2026-12", "base": 22, "growth": 0.1, "small": 0.75, "targets": {"2026-12": 20, "2027-01": 19}},
  "sessions": [
   {"id": "b1-unit3", "date": "2026-12-01", "title": "Unit 3: Past time (học xong trong 1 buổi)", "missions": [
    {"id": "u3-story", "icon": "🗣️", "title": "Story Time", "desc": "Kể một chuyện đã xảy ra, ít nhất 4 câu, có cả past simple và past continuous.", "where": "class"},
@@ -51,57 +51,57 @@ window.MISSIONS = {
    {"id": "u5-wish", "icon": "🎆", "title": "New Year Goals", "desc": "Viết 3 mục tiêu cho năm 2027, mỗi câu dùng một cách nói tương lai khác nhau.", "where": "class"},
    {"id": "u5-practice", "icon": "🎯", "title": "Practice 60", "desc": "Bài luyện tập Unit 5 đạt 60% trở lên, nộp trước hết ngày 29/12.", "where": "hw", "auto": [{"quiz": "b1-unit5", "pct": 0.6, "by": "2026-12-29"}]}
   ]},
-  {"id": "b1-unit6", "date": "2026-12-29", "title": "Unit 6 (1/3): Science and technology – từ mới", "missions": [
+  {"id": "b1-unit6", "date": "2026-12-30", "title": "Unit 6 (1/3): Science and technology – từ mới", "missions": [
    {"id": "u6-words", "icon": "🔬", "title": "Tech Words", "desc": "Nói đúng nghĩa ít nhất 6/8 từ mới về khoa học, công nghệ của Unit 6.", "where": "class"},
    {"id": "u6-gadget", "icon": "📱", "title": "My Gadget", "desc": "Mô tả một thiết bị em dùng hằng ngày trong 4 câu, dùng ít nhất 3 từ mới.", "where": "class"}
   ]},
-  {"id": "b1-unit6-2", "date": "2026-12-30", "title": "Unit 6 (2/3): Phrasal verbs & collocations (học bù 24/12)", "missions": [
+  {"id": "b1-unit6-2", "date": "2026-12-31", "title": "Unit 6 (2/3): Phrasal verbs & collocations", "missions": [
    {"id": "u6-pv", "icon": "👀", "title": "Phrasal Check", "desc": "Chọn đúng ngay lần đầu ít nhất 4/6 câu phrasal verb trên slide.", "where": "class", "deck": {"firstTry": 4}},
    {"id": "u6-phrasal", "icon": "🔧", "title": "Phrasal Power", "desc": "Dùng đúng ít nhất 3 phrasal verb của Unit 6 trong câu của mình.", "where": "class"},
    {"id": "u6-partners", "icon": "🧩", "title": "Word Partners", "desc": "Ghép đúng ít nhất 4/6 cụm từ đi kèm (collocation, giới từ) của Unit 6.", "where": "class", "deck": {"firstTry": 4}}
   ]},
-  {"id": "b1-unit6-3", "date": "2026-12-31", "title": "Unit 6 (3/3): Ôn tập & bài luyện tập", "missions": [
+  {"id": "b1-unit6-3", "date": "2027-01-05", "title": "Unit 6 (3/3): Ôn tập & bài luyện tập", "missions": [
    {"id": "u6-recall", "icon": "🧠", "title": "Tech Recall", "desc": "Nói lại nghĩa ít nhất 6/8 từ, cụm từ của Unit 6 không nhìn sách.", "where": "class"},
-   {"id": "u6-practice", "icon": "🎯", "title": "Practice 60", "desc": "Bài luyện tập Unit 6 đạt 60% trở lên, nộp trước hết ngày 02/01.", "where": "hw", "auto": [{"quiz": "b1-unit6", "pct": 0.6, "by": "2027-01-02"}]}
+   {"id": "u6-practice", "icon": "🎯", "title": "Practice 60", "desc": "Bài luyện tập Unit 6 đạt 60% trở lên, nộp trước hết ngày 07/01.", "where": "hw", "auto": [{"quiz": "b1-unit6", "pct": 0.6, "by": "2027-01-07"}]}
   ]},
-  {"id": "b1-review3", "date": "2027-01-05", "title": "Review 3: Units 5 & 6", "missions": [
+  {"id": "b1-review3", "date": "2027-01-07", "title": "Review 3: Units 5 & 6", "missions": [
    {"id": "r3-recall", "icon": "🧠", "title": "Quick Recall", "desc": "Khởi động: nói đúng nghĩa ít nhất 5/6 cụm từ của Unit 5 và 6.", "where": "class"},
-   {"id": "r3-score", "icon": "📝", "title": "Review 60", "desc": "Bài Review 3 đạt 60% trở lên.", "where": "class", "auto": [{"quiz": "review3", "pct": 0.6, "by": "2027-01-05"}]},
+   {"id": "r3-score", "icon": "📝", "title": "Review 60", "desc": "Bài Review 3 đạt 60% trở lên.", "where": "class", "auto": [{"quiz": "review3", "pct": 0.6, "by": "2027-01-07"}]},
    {"id": "r3-errors", "icon": "🔍", "title": "Error Hunter", "desc": "Tự tìm và sửa ít nhất 3 lỗi sai trong bài Review 3.", "where": "class"}
   ]},
-  {"id": "b1-unit7", "date": "2027-01-07", "title": "Unit 7 (1/3): Articles, countable & uncountable nouns", "missions": [
+  {"id": "b1-unit7", "date": "2027-01-12", "title": "Unit 7 (1/3): Articles, countable & uncountable nouns", "missions": [
    {"id": "u7-articles", "icon": "🔤", "title": "A, An, The", "desc": "Chọn đúng mạo từ ngay lần đầu ít nhất 4/6 câu trên slide.", "where": "class", "deck": {"firstTry": 4}},
    {"id": "u7-count", "icon": "🔢", "title": "Count or Not", "desc": "Chọn đúng ngay lần đầu ít nhất 4/6 câu danh từ đếm được, không đếm được.", "where": "class", "deck": {"firstTry": 4}},
    {"id": "u7-fridge", "icon": "🧊", "title": "My Fridge", "desc": "Viết 4–5 câu về tủ lạnh nhà em, dùng đúng a/an/the/some/any (30 từ trở lên).", "where": "class", "deck": {"words": 30}}
   ]},
-  {"id": "b1-unit7-2", "date": "2027-01-12", "title": "Unit 7 (2/3): Quantifiers", "missions": [
+  {"id": "b1-unit7-2", "date": "2027-01-14", "title": "Unit 7 (2/3): Quantifiers", "missions": [
    {"id": "u7-quant", "icon": "⚖️", "title": "How Much, How Many", "desc": "Chọn đúng từ chỉ số lượng ngay lần đầu ít nhất 4/6 câu.", "where": "class", "deck": {"firstTry": 4}},
    {"id": "u7-fix", "icon": "👥", "title": "Each & Another", "desc": "Chọn đúng cả 2 câu each / another ngay lần đầu.", "where": "class", "deck": {"firstTry": 2}},
    {"id": "u7-shop", "icon": "🛒", "title": "Shopping List", "desc": "Viết danh sách đi chợ 4 câu, dùng ít nhất 4 từ chỉ số lượng khác nhau (30 từ trở lên).", "where": "class", "deck": {"words": 30}}
   ]},
-  {"id": "b1-unit7-3", "date": "2027-01-14", "title": "Unit 7 (3/3): Ôn tập & bài luyện tập", "missions": [
+  {"id": "b1-unit7-3", "date": "2027-01-19", "title": "Unit 7 (3/3): Ôn tập & bài luyện tập", "missions": [
    {"id": "u7-recall", "icon": "🧠", "title": "Grammar Recall", "desc": "Nói đúng cách dùng ít nhất 5/6 thẻ của Unit 7.", "where": "class"},
    {"id": "u7-mixed", "icon": "🔀", "title": "Mixed Master", "desc": "Chọn đúng ngay lần đầu ít nhất 4/6 câu tổng hợp Unit 7.", "where": "class", "deck": {"firstTry": 4}},
-   {"id": "u7-practice", "icon": "🎯", "title": "Practice 60", "desc": "Bài luyện tập Unit 7 đạt 60% trở lên, nộp trước hết ngày 19/01.", "where": "hw", "auto": [{"quiz": "b1-unit7", "pct": 0.6, "by": "2027-01-19"}]}
+   {"id": "u7-practice", "icon": "🎯", "title": "Practice 60", "desc": "Bài luyện tập Unit 7 đạt 60% trở lên, nộp trước hết ngày 21/01.", "where": "hw", "auto": [{"quiz": "b1-unit7", "pct": 0.6, "by": "2027-01-21"}]}
   ]},
-  {"id": "b1-unit8", "date": "2027-01-19", "title": "Unit 8 (1/3): The media – từ mới", "missions": [
+  {"id": "b1-unit8", "date": "2027-01-21", "title": "Unit 8 (1/3): The media – từ mới", "missions": [
    {"id": "u8-words", "icon": "📰", "title": "Media Words", "desc": "Chọn đúng từ ngay lần đầu ít nhất 4/6 câu trên slide.", "where": "class", "deck": {"firstTry": 4}},
    {"id": "u8-check", "icon": "✅", "title": "Word Check", "desc": "Nói đúng nghĩa ít nhất 5/6 từ mới không nhìn slide.", "where": "class"},
    {"id": "u8-news", "icon": "🗞️", "title": "News Reporter", "desc": "Viết một bản tin ngắn (headline + 3 câu), dùng ít nhất 3 từ mới (30 từ trở lên).", "where": "class", "deck": {"words": 30}}
   ]},
-  {"id": "b1-unit8-2", "date": "2027-01-21", "title": "Unit 8 (2/3): Phrasal verbs & collocations", "missions": [
+  {"id": "b1-unit8-2", "date": "2027-01-26", "title": "Unit 8 (2/3): Phrasal verbs & collocations", "missions": [
    {"id": "u8-pv", "icon": "🔧", "title": "Phrasal Check", "desc": "Chọn đúng phrasal verb ngay lần đầu ít nhất 4/6 câu.", "where": "class", "deck": {"firstTry": 4}},
    {"id": "u8-partners", "icon": "🧩", "title": "Word Partners", "desc": "Chọn đúng ngay lần đầu ít nhất 4/6 câu collocation, giới từ.", "where": "class", "deck": {"firstTry": 4}},
    {"id": "u8-spot", "icon": "🔍", "title": "Spot the Mistake", "desc": "Tự tìm đúng cả 4 lỗi trên slide trước khi bấm hiện đáp án.", "where": "class"}
   ]},
-  {"id": "b1-unit8-3", "date": "2027-01-26", "title": "Unit 8 (3/3): Word formation & bài luyện tập", "missions": [
+  {"id": "b1-unit8-3", "date": "2027-01-28", "title": "Unit 8 (3/3): Word formation & bài luyện tập", "missions": [
    {"id": "u8-recall", "icon": "🧠", "title": "Media Recall", "desc": "Nói đúng nghĩa ít nhất 5/6 cụm từ của Unit 8.", "where": "class"},
    {"id": "u8-form", "icon": "🔠", "title": "Word Builder", "desc": "Chọn đúng dạng từ ngay lần đầu ít nhất 4/6 câu.", "where": "class", "deck": {"firstTry": 4}},
-   {"id": "u8-practice", "icon": "🎯", "title": "Practice 60", "desc": "Bài luyện tập Unit 8 đạt 60% trở lên, nộp trước hết ngày 28/01.", "where": "hw", "auto": [{"quiz": "b1-unit8", "pct": 0.6, "by": "2027-01-28"}]}
+   {"id": "u8-practice", "icon": "🎯", "title": "Practice 60", "desc": "Bài luyện tập Unit 8 đạt 60% trở lên, nộp trước hết ngày 02/02.", "where": "hw", "auto": [{"quiz": "b1-unit8", "pct": 0.6, "by": "2027-02-02"}]}
   ]},
-  {"id": "b1-review4", "date": "2027-01-28", "title": "Review 4: Units 7 & 8", "missions": [
+  {"id": "b1-review4", "date": "2027-02-02", "title": "Review 4: Units 7 & 8", "missions": [
    {"id": "r4-recall", "icon": "🧠", "title": "Quick Recall", "desc": "Khởi động: nói đúng nghĩa ít nhất 5/6 cụm từ của Unit 7 và 8.", "where": "class"},
-   {"id": "r4-score", "icon": "📝", "title": "Review 60", "desc": "Bài Review 4 đạt 60% trở lên.", "where": "class", "auto": [{"quiz": "review4", "pct": 0.6, "by": "2027-01-28"}]},
+   {"id": "r4-score", "icon": "📝", "title": "Review 60", "desc": "Bài Review 4 đạt 60% trở lên.", "where": "class", "auto": [{"quiz": "review4", "pct": 0.6, "by": "2027-02-02"}]},
    {"id": "r4-errors", "icon": "🔍", "title": "Error Hunter", "desc": "Tự tìm và sửa ít nhất 3 lỗi sai trong bài Review 4.", "where": "class"}
   ]}
  ]
