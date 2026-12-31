@@ -100,11 +100,20 @@ main.home>.hero{grid-area:hero}main.home>.center{grid-area:c;min-width:0}.sl{gri
 @keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}70%{transform:translateY(2px)}}
 @media(prefers-reduced-motion:reduce){.pet,.pet.hop{animation:none;transition:none}}
 .streak{margin-top:10px;font-size:.88rem;color:var(--mut)}.streak b{color:var(--tx)}
+/* Việc của em: bài về nhà chưa làm, đặt ngay dưới lời chào để mở trang là thấy việc cần làm */
+.todo{margin:0 0 14px;padding:14px 16px;border:2px solid var(--fc1,var(--pri));background:color-mix(in srgb,var(--fc1,var(--pri)) 7%,var(--card))}
+.todo h2{font-size:1.05rem;margin:0 0 6px}.td-r{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px dashed var(--bd)}.td-r:first-of-type{border-top:0}
+.td-r .td-t{flex:1;min-width:0}.td-r .td-t b{display:block;line-height:1.3}.td-r .tag{margin:4px 0 0}
+.td-r a.btn{flex:none;margin:0;padding:11px 20px;font-size:1rem;min-width:118px;background:linear-gradient(135deg,var(--fc1,var(--pri)),var(--fc2,var(--pri2)));color:#fff}
+.td-more{margin:6px 0 0;font-size:.88rem}.td-ok{font-weight:700;padding:4px 0}
+@media(max-width:520px){.td-r{flex-wrap:wrap}.td-r a.btn{width:100%}}
+/* iPad / điện thoại: phần đầu trang gọn hơn để thấy bài ngay */
+@media(max-width:1199px){main.home>.hero{padding:12px 20px}main.home>.hero h1{font-size:1.25rem}main.home>.hero p{display:none}.mq .mq-row+.mq-row{display:none}}
 </style><script src="config.js"></script><script src="theme.js"></script><script src="plan.js"></script><script src="speak.js"></script></head><body><main class="home">
 <div class="hero"><h1 data-site="title">Luyện thi tiếng Anh</h1><p data-site="subtitle">Chọn một bài, làm trực tiếp và nhận kết quả ngay.</p></div>
 <section class="mq" id="mq" aria-label="Từ vựng của các lớp – bấm vào từ để nghe phát âm" hidden></section>
 <aside class="side sl"><div class="card w" id="wNext" hidden></div><div class="card w" id="wNews" hidden></div></aside>
-<div class="center"><div id="who"></div><input id="sr" class="t wide" placeholder="Tìm bài…" style="max-width:100%"><div id="ls"></div>
+<div class="center"><div id="who"></div><div class="card todo" id="todo" hidden></div><input id="sr" class="t wide" placeholder="Tìm bài…" style="max-width:100%"><div id="ls"></div>
 <p class="mut" style="margin-top:28px"><a href="index.html?chon=1">← Trang chủ chung</a></p></div>
 <aside class="side sr"><div class="card w" id="wProg"></div><div class="card w mascot" id="wPet"></div></aside></main>
 <script>document.write('<script src="data/catalog.js?v='+((window.SITE||{}).version||'')+'"><\/script><script src="data/words.js?v='+((window.SITE||{}).version||'')+'"><\/script><script src="data/dict.js?v='+((window.SITE||{}).version||'')+'"><\/script>')</script>
@@ -170,7 +179,18 @@ function draw(){const f=document.getElementById('sr').value.toLowerCase().trim()
    // Bài về nhà đã nộp được thu gọn vào một dòng, bấm để mở
    return `<h3>${SECS[s]||'📚'} ${esc(s)}</h3>${todo.length?`<div class="grid">${todo.map(card).join('')}</div>`:''}${fin.length?`<details class="donebox"><summary>✓ Đã nộp ${fin.length} bài: ${fin.map(x=>esc(x.title)).join(' · ')}</summary><div class="grid">${fin.map(card).join('')}</div></details>`:''}`}).join('')+'</div></details>'});
  const L=document.getElementById('ls');L.innerHTML=h||'<p class="mut">Không có bài phù hợp.</p>';
- L.querySelectorAll('details.fold').forEach(d=>d.addEventListener('toggle',()=>{if(!document.getElementById('sr').value)put('open:'+d.dataset.g,d.open)}))}
+ L.querySelectorAll('details.fold').forEach(d=>d.addEventListener('toggle',()=>{if(!document.getElementById('sr').value)put('open:'+d.dataset.g,d.open)}));if(typeof drawTodo==='function')drawTodo()}
+// ===== Việc của em =====
+// Bài về nhà chưa làm của em đang dùng máy: hạn gần nhất trước (hôm nay, ngày mai…), rồi tới bài quá hạn mới nhất.
+function drawTodo(){const el=document.getElementById('todo');if(!ME||document.getElementById('sr').value){el.hidden=true;return}
+ const g=GROUPS[0]||{},hx=/^#[0-9a-f]{6}$/i.test(g.c1||'')?`--fc1:${g.c1};--fc2:${/^#[0-9a-f]{6}$/i.test(g.c2||'')?g.c2:g.c1}`:'';
+ const hw=LIST.filter(x=>x.due&&visible(x)&&!done(x)),up=hw.filter(x=>dayDiff(x.due)>=0).sort((a,b)=>a.due.localeCompare(b.due)),late=hw.filter(x=>dayDiff(x.due)<0).sort((a,b)=>b.due.localeCompare(a.due));
+ const xs=up.concat(late),top=xs.slice(0,3);
+ el.setAttribute('style',hx);
+ el.innerHTML=`<h2>🎯 Việc của em</h2>`+(top.length?top.map(x=>`<div class="td-r"><div class="td-t"><b>${esc(x.title)}</b>${dueTag(x,null)}</div><a class="btn" href="quiz.html?id=${encodeURIComponent(x.id)}">Làm bài →</a></div>`).join('')
+  +(xs.length>3?`<p class="td-more mut">Còn ${xs.length-3} bài về nhà khác chưa làm – xem trong thư mục bên dưới.</p>`:'')
+  :`<div class="td-ok">🎉 Em đã làm hết bài về nhà. Giỏi lắm!</div>`);
+ el.hidden=false}
 document.getElementById('sr').oninput=draw;draw();
 
 // ===== CỘT HAI BÊN =====
