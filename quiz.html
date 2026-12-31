@@ -20,6 +20,12 @@
 .fstage{max-width:440px;margin:10px auto 0}.fstage .fc{padding:26px 18px 18px;gap:10px;min-height:330px;justify-content:center}.fstage .fc .fa{font-size:5rem;min-height:5.6rem}.fstage .fc.flat .fa{font-size:4.2rem}.fstage .fc .fw{font-size:1.7rem}.fstage .fc .fv{font-size:1.3rem}
 .fnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}.fdots{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:10px}.fdots button{width:28px;height:28px;padding:0;border-radius:50%;font-size:.75rem}.fdots button.cur{outline:2px solid var(--pri)}.fdots button.ok{background:var(--okb);color:var(--ok)}.fdots button.bad{background:var(--badb);color:var(--bad)}.fc.bad{box-shadow:inset 0 0 0 2px var(--bad)}.fc input.t{width:100%;text-align:center}
 .lis{background:var(--soft);border-radius:12px;padding:10px 14px;margin:0 0 12px}.lis .say{font-size:1rem;padding:8px 16px}.lis details{margin-top:8px}
+.me-bar{display:flex;justify-content:space-between;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:0 0 14px;font-size:1.05rem}.me-bar a{font-size:.88rem}
+button.pri.big{font-size:1.1rem;padding:14px 28px;min-width:220px}
+.outh{margin:22px 0 6px;font-size:.95rem;color:var(--mut)}.outl{list-style:none;margin:0;padding:0}
+.outl li{display:grid;grid-template-columns:32px 1fr auto;gap:10px;align-items:baseline;padding:8px 0;border-top:1px dashed var(--bd);font-size:.93rem}
+.outl li b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--soft);color:var(--pri2)}.outl li .mut{white-space:nowrap;font-size:.85rem}
+@media(max-width:520px){button.pri.big{width:100%}}
 </style><script src="config.js"></script><script src="speak.js"></script><script src="nav.js"></script><script src="theme.js"></script><script>document.write('<script src="data/catalog.js?v='+((window.SITE||{}).version||'')+'"><\/script>')</script></head><body><main id="app"></main>
 <script>
 const id=(new URLSearchParams(location.search).get('id')||'').toLowerCase(),A=document.getElementById('app');
@@ -114,7 +120,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(b.dataset.fj!=null)fgo(0,+b.dataset.fj);
  else if(b.dataset.fk){const q=b.dataset.fk;if(!norm(ans[q]))return;ans['k'+q]='1';save();render();upd();if(ok(+q)){const it=secOfQ(+q).items.find(i=>i[0]===+q);if(window.speak)speak(it[1])}}});
 function render(){
- if(view==='start'){const has=Object.keys(ans).length;A.innerHTML=`${home}<h1>${esc(Q.title)}</h1><p class="mut">${esc(Q.desc||'')} · ${Q.sections.reduce((a,s)=>a+qsOf(s).length,0)} câu · ${maxOf()} điểm</p><div class="card">${STU.length?`<b>Bạn là ai?</b><div class="opts who">${STU.map(x=>`<label class="opt"><input type="radio" name="who" value="${esc(x.id)}" ${sid===x.id?'checked':''}>${esc(x.name)}</label>`).join('')}<label class="opt"><input type="radio" name="who" value="" ${sid?'':'checked'}>Người khác</label></div>`:''}<div id="nmw" ${STU.length&&sid?'hidden':''} style="margin-top:10px"><label for="nm"><b>Họ và tên</b></label><br><input id="nm" class="t wide" value="${esc(sid?'':name)}" placeholder="Ví dụ: Nguyễn Văn A – Lớp 9A"></div><p class="mut">Tên này được gửi kèm kết quả để giáo viên biết bài của bạn.</p><button class="pri" id="go">${has?'Tiếp tục bài đang làm':'Bắt đầu làm bài'}</button><div class="fb" id="er"></div></div>`;
+ if(view==='start'){const has=Object.keys(ans).length,me=STU.find(x=>x.id===sid);
+  // Máy đã nhớ học sinh: chỉ hiện "Bài của <tên>" và nút bắt đầu; ô chọn tên ẩn sau link "Không phải …?"
+  const outl=`<ol class="outl">${Q.sections.map(s=>{const n=qsOf(s).length,t=String(s.title||'');return `<li><b>${esc(s.k)}</b><span>${esc(t.length>80?t.slice(0,78)+'…':t)}</span><span class="mut">${s.type==='write'?'Bài viết':n+' câu'}</span></li>`}).join('')}</ol>`;
+  const pick=STU.length?`<b>Bạn là ai?</b><div class="opts who">${STU.map(x=>`<label class="opt"><input type="radio" name="who" value="${esc(x.id)}" ${sid===x.id?'checked':''}>${esc(x.name)}</label>`).join('')}<label class="opt"><input type="radio" name="who" value="" ${sid?'':'checked'}>Người khác</label></div>`:'';
+  A.innerHTML=`${home}<h1>${esc(Q.title)}</h1><p class="mut">${esc(Q.desc||'')} · ${Q.sections.reduce((a,s)=>a+qsOf(s).length,0)} câu · ${maxOf()} điểm</p><div class="card">`+
+   (me?`<div class="me-bar"><span>👋 Bài của <b>${esc(me.name)}</b></span><a href="#" id="notme">Không phải ${esc(me.name)}?</a></div>`:'')+
+   `<div id="pk"${me?' hidden':''}>${pick}<div id="nmw" ${STU.length&&sid?'hidden':''} style="margin-top:10px"><label for="nm"><b>Họ và tên</b></label><br><input id="nm" class="t wide" value="${esc(sid?'':name)}" placeholder="Ví dụ: Nguyễn Văn A – Lớp 9A"></div><p class="mut">Tên này được gửi kèm kết quả để giáo viên biết bài của bạn.</p></div>`+
+   `<button class="pri big" id="go">${has?'Tiếp tục bài đang làm →':'Bắt đầu làm bài →'}</button><div class="fb" id="er"></div>${Q.sections.length>1?`<h3 class="outh">Bài gồm ${Q.sections.length} phần</h3>${outl}`:''}</div>`;
+  const nm=document.getElementById('notme');if(nm)nm.onclick=e=>{e.preventDefault();document.getElementById('pk').hidden=false;nm.parentNode.hidden=true};
   A.querySelectorAll('input[name=who]').forEach(r=>r.onchange=()=>{document.getElementById('nmw').hidden=!!r.value});
   document.getElementById('go').onclick=()=>{const w=(A.querySelector('input[name=who]:checked')||{}).value||'',x=STU.find(s=>s.id===w);
    if(x){sid=x.id;name=x.name;put('sid',sid)}else{const v=document.getElementById('nm').value.trim();if(!v){document.getElementById('er').textContent='Vui lòng nhập họ tên.';return}sid='';name=v}
