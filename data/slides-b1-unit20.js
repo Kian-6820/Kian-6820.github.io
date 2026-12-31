@@ -1,4 +1,4 @@
-// Slide trình chiếu buổi 22/06 của Nhã. Mở: slides.html?id=b1-unit20 · Giáo án: giaoan.html?id=b1-unit20
+// Slide trình chiếu buổi 24/06 của Nhã. Mở: slides.html?id=b1-unit20 · Giáo án: giaoan.html?id=b1-unit20
 // Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. Mission lấy từ data/missions-nha.js (buổi có id trùng "id"). "plan" = giáo án.
 window.DECK = {
  "id": "b1-unit20",
@@ -6,7 +6,7 @@ window.DECK = {
  "student": "nha",
  "plan": {"time": "45 phút", "goals": ["Hiểu và dùng 10 từ về thời tiết và môi trường.", "Phân biệt flood/drought, forecast/climate, recycle/reuse, extinct/endangered.", "Viết về vấn đề môi trường ở Việt Nam."], "steps": [["2′", "Chào, xem mission", "Câu hỏi mở đầu: What's the weather like today? What's the weather like in Vietnam in June?", "1–2"], ["8′", "Từ mới: Weather", "5 từ: đoán từ hình → nghe → đọc câu ví dụ.", "3–8"], ["8′", "Từ mới: Environment", "5 từ tiếp theo.", "9–14"], ["5′", "Cặp từ dễ nhầm", "Slide Easily confused.", "15"], ["10′", "Luyện từ", "6 câu chọn rồi lật thẻ kiểm tra.", "16–22"], ["10′", "Viết", "Our planet: giáo viên sửa cách dùng từ.", "23"], ["2′", "Tổng kết", "Mission report.", "24–25"]], "hw": "Đọc lại phần 1 trong bài giảng Unit 20, bấm 🔊 để nghe phát âm.", "tips": ["Liên hệ thời tiết thật (mùa mưa, bão miền Trung) để Nhã nhớ từ."]},
  "slides": [
-  {"type": "title", "kicker": "Destination B1 · Unit 20 (1/3)", "title": "Save Our Planet 🌍", "sub": "Weather and the environment · Thứ 3, 22/06", "bubble": "What's the weather like today?", "art": "🌍🌦️", "note": "Từ mới Unit 20: thời tiết (5 từ) + môi trường (5 từ) → cặp từ dễ nhầm → viết về vấn đề môi trường ở Việt Nam."},
+  {"type": "title", "kicker": "Destination B1 · Unit 20 (1/3)", "title": "Save Our Planet 🌍", "sub": "Weather and the environment · Thứ 5, 24/06", "bubble": "What's the weather like today?", "art": "🌍🌦️", "note": "Từ mới Unit 20: thời tiết (5 từ) + môi trường (5 từ) → cặp từ dễ nhầm → viết về vấn đề môi trường ở Việt Nam."},
   {"type": "missions"},
   {"type": "section", "n": "1", "title": "Weather 🌦️", "sub": "Thời tiết", "arts": ["🌊", "🏜️", "🌀", "🌫️"], "note": "Mỗi từ: cho Nhã đoán từ hình → hiện từ, phiên âm → nghĩa, ví dụ."},
   {"type": "word", "group": "Weather", "art": "🌊", "w": "flood", "pos": "noun", "vi": "lũ lụt", "ex": "There was a **flood** after the heavy rain."},

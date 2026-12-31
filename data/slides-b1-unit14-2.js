@@ -1,4 +1,4 @@
-// Slide trình chiếu buổi 08/04 của Nhã. Mở: slides.html?id=b1-unit14-2 · Giáo án: giaoan.html?id=b1-unit14-2
+// Slide trình chiếu buổi 13/04 của Nhã. Mở: slides.html?id=b1-unit14-2 · Giáo án: giaoan.html?id=b1-unit14-2
 // Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. Mission lấy từ data/missions-nha.js (buổi có id trùng "id"). "plan" = giáo án.
 window.DECK = {
  "id": "b1-unit14-2",
@@ -6,7 +6,7 @@ window.DECK = {
  "student": "nha",
  "plan": {"time": "45 phút", "goals": ["Dùng phrasal verbs về sức khoẻ (take up, pass out, get over, cut down on, work out, put on…).", "Dùng đúng collocations và giới từ (see a doctor, lose weight, on a diet, allergic to…).", "Tự tìm lỗi giới từ, phrasal verb."], "steps": [["2′", "Chào, xem mission", "Câu hỏi mở đầu: What do you do to keep fit?", "1–2"], ["5′", "Warm-up", "Lật thẻ từ buổi trước.", "3"], ["7′", "Phrasal verbs", "Slide rule: Nhã đoán nghĩa trước khi giáo viên nói.", "4–5"], ["7′", "Luyện phrasal verbs", "6 câu chọn.", "6–11"], ["6′", "Collocations", "Slide rule: Nhã đặt câu với mỗi cụm.", "12–13"], ["8′", "Luyện collocations", "6 câu chọn.", "14–19"], ["6′", "Spot the mistake", "Nhã tìm lỗi trước khi bấm ▶ (câu 3 là câu đúng: bẫy!).", "20"], ["4′", "Tổng kết", "Mission report.", "21–22"]], "hw": "Đọc lại phần 2–4 trong bài giảng Unit 14.", "tips": ["Câu 3 của Spot the mistake không có lỗi: dạy Nhã rằng đề cũng có câu đúng."]},
  "slides": [
-  {"type": "title", "kicker": "Destination B1 · Unit 14 (2/3)", "title": "Get in Shape 🏃", "sub": "Phrasal verbs & collocations · Thứ 5, 08/04", "bubble": "What do you do to keep fit?", "art": "🏃💪", "note": "Ôn từ → phrasal verbs (take up, get over, cut down on…) → collocations (lose weight, on a diet…) → word patterns (allergic to, suffer from…)."},
+  {"type": "title", "kicker": "Destination B1 · Unit 14 (2/3)", "title": "Get in Shape 🏃", "sub": "Phrasal verbs & collocations · Thứ 3, 13/04", "bubble": "What do you do to keep fit?", "art": "🏃💪", "note": "Ôn từ → phrasal verbs (take up, get over, cut down on…) → collocations (lose weight, on a diet…) → word patterns (allergic to, suffer from…)."},
   {"type": "missions"},
   {"type": "flip", "front": "w", "title": "Warm-up 🧠", "sub": "Nói nghĩa tiếng Việt trước, rồi lật thẻ!", "cards": [{"art": "🔪", "w": "operation", "vi": "ca phẫu thuật"}, {"art": "🦶", "w": "twist", "vi": "trẹo, vặn"}, {"art": "😵‍💫", "w": "dizzy", "vi": "chóng mặt"}, {"art": "🗣️", "w": "sore", "vi": "đau, rát"}, {"art": "🩹", "w": "plaster", "vi": "băng dán cá nhân"}, {"art": "🤕", "w": "injury", "vi": "chấn thương"}]},
   {"type": "section", "n": "1", "title": "Phrasal verbs 🔧", "sub": "Sức khoẻ và tập luyện", "arts": ["🧘", "😵", "🤧", "🏋️"]},

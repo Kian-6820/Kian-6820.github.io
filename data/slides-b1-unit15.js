@@ -1,4 +1,4 @@
-// Slide trình chiếu buổi 22/04 của Nhã. Mở: slides.html?id=b1-unit15 · Giáo án: giaoan.html?id=b1-unit15
+// Slide trình chiếu buổi 27/04 của Nhã. Mở: slides.html?id=b1-unit15 · Giáo án: giaoan.html?id=b1-unit15
 // Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. Mission lấy từ data/missions-nha.js (buổi có id trùng "id"). "plan" = giáo án.
 window.DECK = {
  "id": "b1-unit15",
@@ -6,7 +6,7 @@ window.DECK = {
  "student": "nha",
  "plan": {"time": "45 phút", "goals": ["Chữa nhanh 3 lỗi của Progress Test 1.", "Tạo câu bị động be + V3 ở các thì.", "Biết khi nào dùng by + người làm.", "Viết câu bị động về một đồ vật."], "steps": [["2′", "Chào, xem mission", "Câu hỏi mở đầu: Where was your phone made?", "1–2"], ["5′", "Chữa Progress Test 1", "Mở kết quả, Nhã sửa 3 câu.", "3"], ["7′", "Bị động", "Slide rule: Nhã nói thì của mỗi câu.", "4–5"], ["8′", "Luyện bị động", "6 câu chọn.", "6–11"], ["5′", "by + agent", "Slide rule.", "12–13"], ["5′", "Luyện by", "4 câu chọn.", "14–17"], ["8′", "Viết", "Made in…: giáo viên sửa thì của be.", "18"], ["2′", "Tổng kết", "Mission report.", "19–20"]], "hw": "Đọc lại phần The passive trong bài giảng Unit 15.", "tips": ["Lỗi hay gặp: quên be (The bridge built in 2010), dùng from thay cho by."]},
  "slides": [
-  {"type": "title", "kicker": "Destination B1 · Unit 15 (1/3)", "title": "It Was Made… 🏭", "sub": "The passive · Thứ 5, 22/04", "bubble": "Where was your phone made?", "art": "🏭📦", "note": "Chữa nhanh Progress Test 1 (5′) → bị động: be + V3 ở các thì → khi nào dùng by → viết về một đồ vật."},
+  {"type": "title", "kicker": "Destination B1 · Unit 15 (1/3)", "title": "It Was Made… 🏭", "sub": "The passive · Thứ 3, 27/04", "bubble": "Where was your phone made?", "art": "🏭📦", "note": "Chữa nhanh Progress Test 1 (5′) → bị động: be + V3 ở các thì → khi nào dùng by → viết về một đồ vật."},
   {"type": "missions"},
   {"type": "rule", "say": "none", "title": "Progress Test 1: quick fix 🔧", "sub": "Xem lại 3 lỗi sai nhiều nhất", "rows": [["1. Mở kết quả Progress Test 1", "quiz.html?id=progress1"], ["2. Chọn 3 câu sai", "nói lại câu đúng"], ["3. Ghi vào vở lỗi", ""]], "note": "Chỉ khoảng 5 phút. Nhã sửa 3 câu → ✓ Done."},
   {"type": "section", "n": "1", "title": "be + V3 🏭", "sub": "Câu bị động ở các thì", "arts": ["🏭", "🌍", "🌉"]},

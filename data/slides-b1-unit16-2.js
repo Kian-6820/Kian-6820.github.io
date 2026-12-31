@@ -1,4 +1,4 @@
-// Slide trình chiếu buổi 06/05 của Nhã. Mở: slides.html?id=b1-unit16-2 · Giáo án: giaoan.html?id=b1-unit16-2
+// Slide trình chiếu buổi 11/05 của Nhã. Mở: slides.html?id=b1-unit16-2 · Giáo án: giaoan.html?id=b1-unit16-2
 // Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. Mission lấy từ data/missions-nha.js (buổi có id trùng "id"). "plan" = giáo án.
 window.DECK = {
  "id": "b1-unit16-2",
@@ -6,7 +6,7 @@ window.DECK = {
  "student": "nha",
  "plan": {"time": "45 phút", "goals": ["Dùng phrasal verbs về ăn uống (run out of, eat out, go off, eat up, take away…).", "Dùng đúng collocations và giới từ (take an order, set the table, keen on, famous for…).", "Tự tìm lỗi giới từ, collocation."], "steps": [["2′", "Chào, xem mission", "Câu hỏi mở đầu: How often do you eat out? Where?", "1–2"], ["5′", "Warm-up", "Lật thẻ từ buổi trước.", "3"], ["7′", "Phrasal verbs", "Slide rule: Nhã đoán nghĩa trước.", "4–5"], ["7′", "Luyện phrasal verbs", "6 câu chọn.", "6–11"], ["6′", "Collocations", "Slide rule: Nhã đặt câu với mỗi cụm.", "12–13"], ["8′", "Luyện collocations", "6 câu chọn.", "14–19"], ["6′", "Spot the mistake", "Nhã tìm lỗi của 4 câu trước khi bấm ▶.", "20"], ["4′", "Tổng kết", "Mission report.", "21–22"]], "hw": "Đọc lại phần 2–4 trong bài giảng Unit 16.", "tips": ["Kể một bữa ăn ở nhà hàng bằng các cụm vừa học nếu còn thời gian."]},
  "slides": [
-  {"type": "title", "kicker": "Destination B1 · Unit 16 (2/3)", "title": "Eat Out! 🍽️", "sub": "Phrasal verbs & collocations · Thứ 5, 06/05", "bubble": "How often do you eat out?", "art": "🍽️🥡", "note": "Ôn từ → phrasal verbs (run out of, eat out, go off…) → collocations (take an order, set the table…) → word patterns (keen on, famous for…)."},
+  {"type": "title", "kicker": "Destination B1 · Unit 16 (2/3)", "title": "Eat Out! 🍽️", "sub": "Phrasal verbs & collocations · Thứ 3, 11/05", "bubble": "How often do you eat out?", "art": "🍽️🥡", "note": "Ôn từ → phrasal verbs (run out of, eat out, go off…) → collocations (take an order, set the table…) → word patterns (keen on, famous for…)."},
   {"type": "missions"},
   {"type": "flip", "front": "w", "title": "Warm-up 🧠", "sub": "Nói nghĩa tiếng Việt trước, rồi lật thẻ!", "cards": [{"art": "🍳", "w": "pan", "vi": "chảo"}, {"art": "🫖", "w": "kettle", "vi": "ấm đun nước"}, {"art": "🌶️", "w": "spicy", "vi": "cay"}, {"art": "🍋", "w": "sour", "vi": "chua"}, {"art": "🍞", "w": "stale", "vi": "cũ, ôi (bánh mì)"}, {"art": "🥭", "w": "ripe", "vi": "chín (hoa quả)"}]},
   {"type": "section", "n": "1", "title": "Phrasal verbs 🔧", "sub": "Ăn uống", "arts": ["🥛", "🍽️", "🥡", "🍲"]},

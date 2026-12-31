@@ -1,4 +1,4 @@
-// Slide trình chiếu buổi Super test 01/01 của Nhã. Mở: slides.html?id=b1-st1
+// Slide trình chiếu buổi Super test 31/12 của Nhã. Mở: slides.html?id=b1-st1
 // Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. Mission lấy từ data/missions-nha.js (buổi có id trùng "id").
 window.DECK = {
  "id": "b1-st1",
@@ -6,7 +6,7 @@ window.DECK = {
  "student": "nha",
  "plan": {"time": "45 phút", "goals": ["Buổi đầu năm 2027: ôn nhanh 5′.", "Mẹo làm bài.", "Super test 35′ (Unit 1–6).", "Tự chữa lỗi."], "steps": [["1′", "Chào, xem mission", "Câu hỏi mở đầu: Happy New Year, Nhã! Let's see how far you've come. Nhã trả lời bằng tiếng Anh. Slide Today’s missions: nhắc mục tiêu buổi học.", "1–2"], ["2′", "Quick Recall", "Lật 6 thẻ: Nhã nói nghĩa trước khi lật.", "3"], ["2′", "Grammar in 1 minute ⏱", "1 slide quy tắc: Nhã đọc ví dụ, đoán quy tắc trước khi giáo viên giải thích; 2 câu chọn: Nhã nói đáp án và lý do trước khi bấm.", "4–7"], ["1′", "Words in 1 minute", "2 câu chọn: Nhã nói đáp án và lý do trước khi bấm.", "8–10"], ["2′", "Before you start", "Nhã tự nói lại mẹo trước, rồi bấm ▶ để kiểm tra.", "11"], ["35′", "Super test", "28 câu · khoảng 35 phút. Cần đạt 60% trở lên. Làm xong bấm Nộp bài! Bấm T để bật đồng hồ. Bài nộp đạt 60% → mission Super 60 tự hoàn thành.", "12"], ["1′", "Error Hunter", "Nhã tự sửa 3 câu sai → Done.", "13"], ["1′", "Tổng kết", "Mission report: đếm sao của buổi, khen phần làm tốt.", "14–15"]], "hw": "Xem mục Bài về nhà trên trang chủ.", "tips": ["Ghi chú chi tiết cho từng slide ở cuối trang."]},
  "slides": [
-  {"type": "title", "kicker": "Destination B1 · Super test", "title": "Super Test 📝", "sub": "Units 1–6 · Thứ 6, 01/01", "bubble": "Happy New Year, Nhã! Let's see how far you've come.", "art": "📝🏆", "note": "Buổi đầu năm 2027: ôn nhanh 5′ → mẹo làm bài → Super test 35′ (Unit 1–6) → tự chữa lỗi."},
+  {"type": "title", "kicker": "Destination B1 · Super test", "title": "Super Test 📝", "sub": "Units 1–6 · Thứ 5, 31/12", "bubble": "Happy New Year, Nhã! Let's see how far you've come.", "art": "📝🏆", "note": "Buổi đầu năm 2027: ôn nhanh 5′ → mẹo làm bài → Super test 35′ (Unit 1–6) → tự chữa lỗi."},
   {"type": "missions"},
   {"type": "flip", "front": "w", "mission": "bst-recall", "title": "Quick Recall 🧠", "sub": "Nói nghĩa tiếng Việt trước, rồi lật thẻ!", "cards": [{"art": "🔁", "w": "used to", "vi": "đã từng (nay không còn)"}, {"art": "🛫", "w": "set off", "vi": "khởi hành"}, {"art": "📅", "w": "put off", "vi": "hoãn lại"}, {"art": "💡", "w": "come up with", "vi": "nghĩ ra (ý tưởng)"}, {"art": "🧪", "w": "carry out", "vi": "tiến hành"}, {"art": "⏳", "w": "will have done", "vi": "sẽ đã làm xong (trước một mốc)"}]},
   {"type": "section", "n": "1", "title": "Grammar in 1 minute ⏱️", "sub": "Present · Past · Future", "arts": ["⏪", "⏺️", "⏩"]},

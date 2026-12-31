@@ -1,4 +1,4 @@
-// Slide trình chiếu buổi 25/03 của Nhã. Mở: slides.html?id=b1-unit13 · Giáo án: giaoan.html?id=b1-unit13
+// Slide trình chiếu buổi 30/03 của Nhã. Mở: slides.html?id=b1-unit13 · Giáo án: giaoan.html?id=b1-unit13
 // Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. Mission lấy từ data/missions-nha.js (buổi có id trùng "id"). "plan" = giáo án.
 window.DECK = {
  "id": "b1-unit13",
@@ -6,7 +6,7 @@ window.DECK = {
  "student": "nha",
  "plan": {"time": "45 phút", "goals": ["Dùng đúng can, could, be able to cho khả năng.", "Xin phép (can, could, may) và khuyên (should, ought to).", "Viết lời khuyên cho bạn."], "steps": [["2′", "Chào, xem mission", "Câu hỏi mở đầu: What can you do that your parents can't?", "1–2"], ["8′", "Ability", "Slide rule: phân biệt could và was able to bằng ví dụ thật của Nhã.", "3–4"], ["6′", "Luyện ability", "4 câu chọn.", "5–8"], ["7′", "Permission & advice", "Slide rule: Nhã đóng vai xin phép và khuyên.", "9–10"], ["6′", "Luyện", "4 câu chọn.", "11–14"], ["12′", "Viết", "Lời khuyên cho bạn, giáo viên sửa lỗi to/không to.", "15"], ["4′", "Tổng kết", "Mission report.", "16–17"]], "hw": "Đọc lại phần Ability, Permission & advice trong bài giảng Unit 13.", "tips": ["Lỗi hay gặp: must to, Do you can, could cho một việc làm được trong quá khứ."]},
  "slides": [
-  {"type": "title", "kicker": "Destination B1 · Unit 13 (1/3)", "title": "Can, Could, Should 🧭", "sub": "Ability · permission · advice · Thứ 5, 25/03", "bubble": "What can you do that your parents can't?", "art": "🧭💬", "note": "Khả năng (can, could, be able to) → xin phép (can, could, may) → lời khuyên (should, ought to) → viết lời khuyên."},
+  {"type": "title", "kicker": "Destination B1 · Unit 13 (1/3)", "title": "Can, Could, Should 🧭", "sub": "Ability · permission · advice · Thứ 3, 30/03", "bubble": "What can you do that your parents can't?", "art": "🧭💬", "note": "Khả năng (can, could, be able to) → xin phép (can, could, may) → lời khuyên (should, ought to) → viết lời khuyên."},
   {"type": "missions"},
   {"type": "section", "n": "1", "title": "Ability 💪", "sub": "can · could · be able to", "arts": ["💪", "🏊", "🎹"]},
   {"type": "rule", "title": "Ability 💪", "sub": "Khả năng ở hiện tại, quá khứ, tương lai", "rows": [["I [[can]] swim.", "hiện tại"], ["When I was five, I [[could]] swim.", "khả năng chung trong quá khứ"], ["After two hours, they [[were able to]] find the cat.", "xoay xở được **một lần** cụ thể"], ["[[Will]] you [[be able to]] come?", "tương lai"]]},

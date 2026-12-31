@@ -1,4 +1,4 @@
-// Slide trình chiếu buổi 27/05 của Nhã. Mở: slides.html?id=b1-unit18 · Giáo án: giaoan.html?id=b1-unit18
+// Slide trình chiếu buổi 01/06 của Nhã. Mở: slides.html?id=b1-unit18 · Giáo án: giaoan.html?id=b1-unit18
 // Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. Mission lấy từ data/missions-nha.js (buổi có id trùng "id"). "plan" = giáo án.
 window.DECK = {
  "id": "b1-unit18",
@@ -6,7 +6,7 @@ window.DECK = {
  "student": "nha",
  "plan": {"time": "45 phút", "goals": ["Hiểu và dùng 10 từ chủ đề trường lớp, thi cử.", "Phân biệt teach/learn, revise/repeat, pass/succeed, mark/note.", "Viết về trường và cách học của mình."], "steps": [["2′", "Chào, xem mission", "Câu hỏi mở đầu: What's your favourite subject? Why?", "1–2"], ["8′", "Từ mới: School", "5 từ: đoán từ hình → nghe → đọc câu ví dụ.", "3–8"], ["8′", "Từ mới: Exams", "5 từ tiếp theo.", "9–14"], ["5′", "Cặp từ dễ nhầm", "Slide Easily confused.", "15"], ["10′", "Luyện từ", "6 câu chọn rồi lật thẻ kiểm tra.", "16–22"], ["10′", "Viết", "My school: giáo viên sửa cách dùng từ.", "23"], ["2′", "Tổng kết", "Mission report.", "24–25"]], "hw": "Đọc lại phần 1 trong bài giảng Unit 18, bấm 🔊 để nghe phát âm.", "tips": ["Lỗi hay gặp: learn me (→ teach me), succeed the exam (→ pass the exam)."]},
  "slides": [
-  {"type": "title", "kicker": "Destination B1 · Unit 18 (1/3)", "title": "Back to School 🎓", "sub": "Education and learning · Thứ 5, 27/05", "bubble": "What's your favourite subject?", "art": "🎓📚", "note": "Từ mới Unit 18: trường lớp (5 từ) + thi cử, bằng cấp (5 từ) → cặp từ dễ nhầm (teach/learn, revise/repeat, pass/succeed…) → nói về trường của mình."},
+  {"type": "title", "kicker": "Destination B1 · Unit 18 (1/3)", "title": "Back to School 🎓", "sub": "Education and learning · Thứ 3, 01/06", "bubble": "What's your favourite subject?", "art": "🎓📚", "note": "Từ mới Unit 18: trường lớp (5 từ) + thi cử, bằng cấp (5 từ) → cặp từ dễ nhầm (teach/learn, revise/repeat, pass/succeed…) → nói về trường của mình."},
   {"type": "missions"},
   {"type": "section", "n": "1", "title": "At school 🎒", "sub": "Trường lớp", "arts": ["🎒", "📚", "💯", "📝"], "note": "Mỗi từ: cho Nhã đoán từ hình → hiện từ, phiên âm → nghĩa, ví dụ."},
   {"type": "word", "group": "School", "art": "🎒", "w": "pupil", "pos": "noun", "vi": "học sinh", "ex": "There are 30 **pupils** in my class."},

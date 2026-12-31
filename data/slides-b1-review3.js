@@ -1,4 +1,4 @@
-// Slide trình chiếu buổi 07/01 của Nhã. Mở: slides.html?id=b1-review3
+// Slide trình chiếu buổi 12/01 của Nhã. Mở: slides.html?id=b1-review3
 // Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. Mission lấy từ data/missions-nha.js (buổi có id trùng "id").
 window.DECK = {
  "id": "b1-review3",
@@ -6,7 +6,7 @@ window.DECK = {
  "student": "nha",
  "plan": {"time": "45 phút", "goals": ["Ôn nhanh Unit 5 & 6 (khoảng 15′).", "Mẹo làm bài.", "Review 3 (khoảng 30′).", "Chữa lỗi."], "steps": [["1′", "Chào, xem mission", "Câu hỏi mở đầu: Let's see how much you remember! Nhã trả lời bằng tiếng Anh. Slide Today’s missions: nhắc mục tiêu buổi học.", "1–2"], ["2′", "Quick Recall", "Lật 6 thẻ: Nhã nói nghĩa trước khi lật.", "3"], ["4′", "Future time", "1 slide quy tắc: Nhã đọc ví dụ, đoán quy tắc trước khi giáo viên giải thích; 3 câu chọn: Nhã nói đáp án và lý do trước khi bấm.", "4–8"], ["3′", "Science & tech", "4 câu chọn: Nhã nói đáp án và lý do trước khi bấm.", "9–13"], ["2′", "Before you start", "Nhã tự nói lại mẹo trước, rồi bấm ▶ để kiểm tra.", "14–15"], ["30′", "Review 3", "30 câu · khoảng 30 phút. Cần đạt 60% trở lên. Làm xong bấm Nộp bài! Bài nộp đạt 60% → mission Review 60 tự hoàn thành.", "16"], ["2′", "Error Hunter", "Nhã tự tìm lỗi trước, bấm ▶ lần 1 hiện câu sai, lần 2 hiện câu đúng.", "17"], ["1′", "Tổng kết", "Mission report: đếm sao của buổi, khen phần làm tốt.", "18–19"]], "hw": "Xem mục Bài về nhà trên trang chủ.", "tips": ["Ghi chú chi tiết cho từng slide ở cuối trang."]},
  "slides": [
-  {"type": "title", "kicker": "Destination B1 · Review 3", "title": "Review Day 📝", "sub": "Units 5 & 6 · Thứ 5, 07/01", "bubble": "Let's see how much you remember!", "art": "📝🧠", "note": "Ôn nhanh Unit 5 & 6 (khoảng 15′) → mẹo làm bài → Review 3 (khoảng 30′) → chữa lỗi."},
+  {"type": "title", "kicker": "Destination B1 · Review 3", "title": "Review Day 📝", "sub": "Units 5 & 6 · Thứ 3, 12/01", "bubble": "Let's see how much you remember!", "art": "📝🧠", "note": "Ôn nhanh Unit 5 & 6 (khoảng 15′) → mẹo làm bài → Review 3 (khoảng 30′) → chữa lỗi."},
   {"type": "missions"},
   {"type": "flip", "front": "w", "title": "Quick Recall 🧠", "sub": "Nói nghĩa tiếng Việt trước, rồi lật thẻ!", "cards": [{"art": "🔮", "w": "be going to", "vi": "dự định, dự đoán có dấu hiệu"}, {"art": "⏳", "w": "will have done", "vi": "sẽ đã làm xong (trước một mốc)"}, {"art": "🧪", "w": "carry out", "vi": "tiến hành (thí nghiệm, nghiên cứu)"}, {"art": "💡", "w": "come up with", "vi": "nghĩ ra (ý tưởng)"}, {"art": "💾", "w": "back up", "vi": "sao lưu"}, {"art": "📈", "w": "make progress", "vi": "tiến bộ"}], "mission": "r3-recall"},
   {"type": "section", "n": "1", "title": "Future time 🔮", "sub": "Unit 5 trong 1 phút", "arts": ["🔮", "⏰", "📅"]},

@@ -1,4 +1,4 @@
-// Slide trình chiếu buổi 06/04 của Nhã. Mở: slides.html?id=b1-unit14 · Giáo án: giaoan.html?id=b1-unit14
+// Slide trình chiếu buổi 08/04 của Nhã. Mở: slides.html?id=b1-unit14 · Giáo án: giaoan.html?id=b1-unit14
 // Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. Mission lấy từ data/missions-nha.js (buổi có id trùng "id"). "plan" = giáo án.
 window.DECK = {
  "id": "b1-unit14",
@@ -6,7 +6,7 @@ window.DECK = {
  "student": "nha",
  "plan": {"time": "45 phút", "goals": ["Hiểu và dùng 10 từ chủ đề sức khoẻ, bệnh viện, chấn thương.", "Phân biệt injury/wound, fit/healthy, illness/disease.", "Đóng vai bác sĩ – bệnh nhân."], "steps": [["2′", "Chào, xem mission", "Câu hỏi mở đầu: When did you last see a doctor? What was wrong?", "1–2"], ["8′", "Từ mới: Hospital", "5 từ: đoán từ hình → nghe → đọc câu ví dụ.", "3–8"], ["8′", "Từ mới: Injuries", "5 từ tiếp theo.", "9–14"], ["5′", "Cặp từ dễ nhầm", "Slide Easily confused.", "15"], ["10′", "Luyện từ", "6 câu chọn rồi lật thẻ kiểm tra.", "16–22"], ["10′", "Đóng vai", "Slide At the doctor's: đóng vai rồi đổi vai, Nhã tự thêm triệu chứng.", "23"], ["2′", "Tổng kết", "Mission report.", "24–25"]], "hw": "Đọc lại phần 1 trong bài giảng Unit 14, bấm 🔊 để nghe phát âm.", "tips": ["have a temperature = bị sốt (không cần chữ high)."]},
  "slides": [
-  {"type": "title", "kicker": "Destination B1 · Unit 14 (1/3)", "title": "Feeling Better? 🩺", "sub": "Health and fitness · Thứ 3, 06/04", "bubble": "When did you last see a doctor?", "art": "🩺💊", "note": "Từ mới Unit 14: ở bệnh viện (5 từ) + đau, chấn thương (5 từ) → cặp từ dễ nhầm → đóng vai bác sĩ – bệnh nhân."},
+  {"type": "title", "kicker": "Destination B1 · Unit 14 (1/3)", "title": "Feeling Better? 🩺", "sub": "Health and fitness · Thứ 5, 08/04", "bubble": "When did you last see a doctor?", "art": "🩺💊", "note": "Từ mới Unit 14: ở bệnh viện (5 từ) + đau, chấn thương (5 từ) → cặp từ dễ nhầm → đóng vai bác sĩ – bệnh nhân."},
   {"type": "missions"},
   {"type": "section", "n": "1", "title": "At the hospital 🏥", "sub": "Ở bệnh viện", "arts": ["🏥", "💊", "🛏️", "🩺"], "note": "Mỗi từ: cho Nhã đoán từ hình → hiện từ, phiên âm → nghĩa, ví dụ."},
   {"type": "word", "group": "Hospital", "art": "💊", "w": "prescription", "pos": "noun", "vi": "đơn thuốc", "ex": "The doctor gave me a **prescription** for some medicine."},

@@ -1,4 +1,4 @@
-// Slide trình chiếu buổi 16/02 của Nhã. Mở: slides.html?id=b1-unit10 · Giáo án: giaoan.html?id=b1-unit10
+// Slide trình chiếu buổi 18/02 của Nhã. Mở: slides.html?id=b1-unit10 · Giáo án: giaoan.html?id=b1-unit10
 // Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. Mission lấy từ data/missions-nha.js (buổi có id trùng "id"). "plan" = giáo án.
 window.DECK = {
  "id": "b1-unit10",
@@ -6,7 +6,7 @@ window.DECK = {
  "student": "nha",
  "plan": {"time": "45 phút", "goals": ["Hiểu và dùng 10 từ chủ đề xã hội, cộng đồng (population, citizen, community, tradition…).", "Phân biệt các cặp từ dễ nhầm: tradition/custom, crowd/group, neighbour/neighbourhood.", "Viết đoạn ngắn về khu phố, dùng từ mới."], "steps": [["2′", "Chào, xem mission", "Câu hỏi mở đầu: Who do you look up to? (chưa cần dùng đúng phrasal verb).", "1–2"], ["8′", "Từ mới: Society", "5 từ: đoán từ hình → nghe → đọc câu ví dụ.", "3–8"], ["8′", "Từ mới: Community", "5 từ tiếp theo.", "9–14"], ["5′", "Cặp từ dễ nhầm", "Slide Easily confused: Nhã tự đặt câu với từng cặp.", "15"], ["8′", "Luyện từ", "6 câu chọn rồi lật thẻ kiểm tra (Nhã nói nghĩa trước khi lật).", "16–22"], ["12′", "Viết", "Nhã viết về khu phố của mình, giáo viên sửa cách dùng từ.", "23"], ["2′", "Tổng kết", "Mission report.", "24–25"]], "hw": "Đọc lại phần 1 (Topic vocabulary) trong bài giảng Unit 10, bấm 🔊 để nghe phát âm.", "tips": ["Liên hệ với Tết và khu phố của Nhã để từ dễ nhớ hơn."]},
  "slides": [
-  {"type": "title", "kicker": "Destination B1 · Unit 10 (1/3)", "title": "People Around Us 🏘️", "sub": "People and society · Thứ 3, 16/02", "bubble": "Who do you look up to?", "art": "🏘️👥", "note": "Từ mới Unit 10: xã hội (5 từ) + cộng đồng, truyền thống (5 từ) → cặp từ dễ nhầm → viết về khu phố của em."},
+  {"type": "title", "kicker": "Destination B1 · Unit 10 (1/3)", "title": "People Around Us 🏘️", "sub": "People and society · Thứ 5, 18/02", "bubble": "Who do you look up to?", "art": "🏘️👥", "note": "Từ mới Unit 10: xã hội (5 từ) + cộng đồng, truyền thống (5 từ) → cặp từ dễ nhầm → viết về khu phố của em."},
   {"type": "missions"},
   {"type": "section", "n": "1", "title": "Society 👥", "sub": "Xã hội", "arts": ["👥", "🪪", "🏘️", "👴"], "note": "Mỗi từ: cho Nhã đoán từ hình → hiện từ, phiên âm → nghĩa, ví dụ. Nhã đọc to câu ví dụ."},
   {"type": "word", "group": "Society", "art": "👥", "w": "population", "pos": "noun", "vi": "dân số", "ex": "The **population** of Vietnam is over 100 million."},

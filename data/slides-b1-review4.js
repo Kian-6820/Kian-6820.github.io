@@ -1,4 +1,4 @@
-// Slide trình chiếu buổi 02/02 của Nhã. Mở: slides.html?id=b1-review4 · Giáo án: giaoan.html?id=b1-review4
+// Slide trình chiếu buổi 04/02 của Nhã. Mở: slides.html?id=b1-review4 · Giáo án: giaoan.html?id=b1-review4
 // Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. Mission lấy từ data/missions-nha.js (buổi có id trùng "id").
 window.DECK = {
  "id": "b1-review4",
@@ -6,7 +6,7 @@ window.DECK = {
  "student": "nha",
  "plan": {"time": "45 phút", "goals": ["Ôn nhanh Unit 7 (mạo từ, danh từ đếm được, từ chỉ số lượng) và Unit 8 (The media).", "Làm Review 4 đạt 60% trở lên.", "Tự tìm và sửa ít nhất 3 lỗi sai."], "steps": [["2′", "Chào, xem mission", "Slide Today’s missions.", "1–2"], ["5′", "Quick Recall", "Nhã nói nghĩa trước khi lật thẻ.", "3"], ["8′", "Ôn nhanh, mẹo làm bài", "6 câu chọn ôn Unit 7 và 8 (Nhã nói lý do), rồi slide Before you start: nhắc các dạng bài.", "4–12"], ["25′", "Review 4", "Nhã tự làm, không gợi ý. Hết giờ nộp bài, phần còn lại làm ở nhà.", "13"], ["5′", "Chữa lỗi, tổng kết", "Mở kết quả, Nhã tự tìm lỗi của 3 câu sai. Mission report.", "14–16"]], "hw": "Làm nốt Review 4 nếu chưa xong (gộp điểm cao nhất từng phần). Chuẩn bị: Unit 9 – Conditionals.", "tips": ["Nếu Nhã làm chậm, ưu tiên phần viết lại câu (2 điểm mỗi câu)."]},
  "slides": [
-  {"type": "title", "kicker": "Destination B1 · Review 4", "title": "Review Day 📝", "sub": "Units 7 & 8 · Thứ 3, 02/02", "bubble": "First review of February!", "art": "📝🧠", "note": "Ôn nhanh Unit 7 & 8 (khoảng 15′) → mẹo làm bài → Review 4 (khoảng 30′) → chữa lỗi."},
+  {"type": "title", "kicker": "Destination B1 · Review 4", "title": "Review Day 📝", "sub": "Units 7 & 8 · Thứ 5, 04/02", "bubble": "First review of February!", "art": "📝🧠", "note": "Ôn nhanh Unit 7 & 8 (khoảng 15′) → mẹo làm bài → Review 4 (khoảng 30′) → chữa lỗi."},
   {"type": "missions"},
   {"type": "flip", "front": "w", "title": "Quick Recall 🧠", "sub": "Nói nghĩa tiếng Việt trước, rồi lật thẻ!", "cards": [{"art": "💬", "w": "a piece of advice", "vi": "một lời khuyên"}, {"art": "🤏", "w": "a few / a little", "vi": "một vài / một chút"}, {"art": "📉", "w": "fewer", "vi": "ít … hơn (đếm được)"}, {"art": "👥", "w": "audience", "vi": "khán giả (trường quay)"}, {"art": "💿", "w": "come out", "vi": "phát hành"}, {"art": "💡", "w": "find out", "vi": "phát hiện ra"}], "mission": "r4-recall"},
   {"type": "section", "n": "1", "title": "Articles & quantifiers 📘", "sub": "Unit 7 trong 1 phút", "arts": ["🔤", "⚖️"]},
