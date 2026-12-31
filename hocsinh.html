@@ -21,6 +21,7 @@
 .fbody{padding:4px 18px 18px;background:color-mix(in srgb,var(--soft) 35%,var(--card))}
 .fhead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin:12px 0 4px}
 .fbody h3{font-size:1rem;margin:18px 0 10px;font-weight:800}
+.today{background:color-mix(in srgb,var(--fc1,var(--pri)) 10%,transparent);border:2px solid var(--fc1,var(--pri));border-radius:18px;padding:4px 14px 14px;margin:10px 0 6px}.today h3{color:var(--fc1,var(--pri2))}.today .grid .card{border-top-color:#f59e0b}
 /* ===== Dải từ vựng chạy (từ trong data/catalog.js > groups > words; bật/tắt trong config.js > marquee) ===== */
 .mq{grid-area:mq;display:flex;flex-direction:column;gap:0;margin:0 0 12px;padding:4px 0;background:color-mix(in srgb,var(--card) 70%,transparent);border:1px solid var(--bd);border-radius:20px;box-shadow:var(--sh);overflow:hidden}
 .mq-row{display:flex;align-items:center;--c1:color-mix(in srgb,var(--fc1) 82%,var(--tx));--c2:color-mix(in srgb,var(--fc2) 82%,var(--tx))}
@@ -155,14 +156,17 @@ function card(x){const d=done(x);
 function draw(){const f=document.getElementById('sr').value.toLowerCase().trim();let h='';
  GROUPS.forEach(g=>{const all=LIST.filter(x=>x.g===g.id&&visible(x));
   const it=all.filter(x=>(g.name+' '+(g.who||'')+' '+x.sec+' '+x.title+' '+x.desc+' '+(x.pts||[]).join(' ')).toLowerCase().includes(f));if(!it.length)return;
-  const nd=all.filter(done).length,saved=get('open:'+g.id),open=f||(saved==null?g.open:saved);
+  // Bài của buổi học hôm nay (ngày theo lộ trình hoặc trường "date") đưa lên đầu, tự mở thư mục của lớp
+  const tdy=f?[]:it.filter(x=>dateOf(x)===TODAY),rest=it.filter(x=>!tdy.includes(x));
+  const nd=all.filter(done).length,saved=get('open:'+g.id),open=f||tdy.length||(saved==null?g.open:saved);
   const hw=all.filter(x=>x.due&&!done(x)).length;
-  const secs=[...new Set(it.map(x=>x.sec))].sort((a,b)=>Object.keys(SECS).indexOf(a)-Object.keys(SECS).indexOf(b));
+  const secs=[...new Set(rest.map(x=>x.sec))].sort((a,b)=>Object.keys(SECS).indexOf(a)-Object.keys(SECS).indexOf(b));
   const hx=/^#[0-9a-f]{6}$/i,sty=hx.test(g.c1||'')?` style="--fc1:${g.c1};--fc2:${hx.test(g.c2||'')?g.c2:g.c1}"`:'';
   const stk=(g.stickers||[]).slice(0,5).map((e,i)=>`<i class="st st${i}">${esc(e)}</i>`).join('');
   h+=`<details class="fold${sty?' themed':''}" data-g="${esc(g.id)}"${sty}${open?' open':''}><summary><span class="stk" aria-hidden="true">${stk}</span><span class="fi">${g.icon||'📁'}</span><span class="ft"><b>${esc(g.who||g.name)}</b><span class="mut">${g.who?`<span class="lv">${esc(g.name)}</span> · `:''}${secs.map(s=>all.filter(x=>x.sec===s).length+' '+s.toLowerCase()).join(' · ')}${nd?` · <span class="done">đã làm ${nd}/${all.length}</span>`:''}${hw?` · <span class="hwn">🏠 ${hw} bài về nhà chưa làm</span>`:''}</span></span><span class="arr">›</span></summary><div class="fbody">`+
    `<div class="fhead"><span class="mut">${esc(g.desc||'')}${g.days?`<br>🕖 Lịch học: ${g.days.map(n=>WD[n]).join(' & ')}${g.time?' · '+esc(g.time):''}`:''}</span>${(g.links||[]).map(([u,t])=>`<a href="${esc(u)}">${esc(t)}</a>`).join('')}</div>`+
-   secs.map(s=>{const xs=it.filter(x=>x.sec===s).sort((a,b)=>(a.due||dateOf(a)||'').localeCompare(b.due||dateOf(b)||'')),fin=f?[]:xs.filter(x=>x.due&&done(x)),todo=xs.filter(x=>!fin.includes(x));
+   (tdy.length?`<div class="today"><h3>⭐ Hôm nay trên lớp</h3><div class="grid">${tdy.map(card).join('')}</div></div>`:'')+
+   secs.map(s=>{const xs=rest.filter(x=>x.sec===s).sort((a,b)=>(a.due||dateOf(a)||'').localeCompare(b.due||dateOf(b)||'')),fin=f?[]:xs.filter(x=>x.due&&done(x)),todo=xs.filter(x=>!fin.includes(x));
    // Bài về nhà đã nộp được thu gọn vào một dòng, bấm để mở
    return `<h3>${SECS[s]||'📚'} ${esc(s)}</h3>${todo.length?`<div class="grid">${todo.map(card).join('')}</div>`:''}${fin.length?`<details class="donebox"><summary>✓ Đã nộp ${fin.length} bài: ${fin.map(x=>esc(x.title)).join(' · ')}</summary><div class="grid">${fin.map(card).join('')}</div></details>`:''}`}).join('')+'</div></details>'});
  const L=document.getElementById('ls');L.innerHTML=h||'<p class="mut">Không có bài phù hợp.</p>';
@@ -178,10 +182,12 @@ function show(id,html){const e=document.getElementById(id);e.innerHTML=html;e.hi
 function drawNext(){const blocks=GROUPS.filter(g=>g.days&&g.days.length).map(g=>{const S=Plan.sessions(g.id,g)||[],nx=S.find(x=>x.next);
   let t=nx&&nx.date,k=nx?nx.k:'',title=nx?nx.title:'',link=nx?nx.link:'';
   if(!nx){const x=LIST.filter(x=>x.g===g.id&&x.date&&!Plan.over(g,x.date)).sort((a,b)=>a.date.localeCompare(b.date))[0];if(!x)return '';t=x.date;title=x.title;link='lesson.html?id='+encodeURIComponent(x.id)}
+  // Buổi là bài kiểm tra trên lớp (bài có "date" trùng buổi): dẫn thẳng tới bài làm thay cho slide
+  const tq=LIST.find(x=>x.g===g.id&&!x.lesson&&visible(x)&&dateOf(x)===t);let lb='Xem trước bài →';if(tq){link='quiz.html?id='+encodeURIComponent(tq.id);lb=dayDiff(t)===0?'Làm bài →':'Xem bài →'}
   const n=dayDiff(t);
   const c=n===0?'<span class="nx-c today">Hôm nay</span>':n===1?'<span class="nx-c">Ngày mai</span>':`<span class="nx-c">Còn ${n} ngày</span>`;
   const hx=/^#[0-9a-f]{6}$/i.test(g.c1||'')?` style="--fc1:${g.c1}"`:'';
-  return `<div class="nx"${hx}><div class="nx-w">${g.icon||''} ${esc(g.who||g.name)}</div><div class="lvn">${esc(g.name)}</div><div class="nx-d">${dmy(t)}</div><div>${c} <span class="mut">${esc(g.time||'')}</span></div>${title?`<div class="nx-t">${k?`<b>${esc(k)}</b> · `:''}${esc(title)}</div>`:''}<div class="nx-l">${link?`<a class="lk" href="${esc(link)}">Xem trước bài →</a>`:''}${Plan.get(g.id)?`<a class="lk" href="schedule.html?g=${esc(g.id)}">Lộ trình →</a>`:''}</div></div>`}).join('');
+  return `<div class="nx"${hx}><div class="nx-w">${g.icon||''} ${esc(g.who||g.name)}</div><div class="lvn">${esc(g.name)}</div><div class="nx-d">${dmy(t)}</div><div>${c} <span class="mut">${esc(g.time||'')}</span></div>${title?`<div class="nx-t">${k?`<b>${esc(k)}</b> · `:''}${esc(title)}</div>`:''}<div class="nx-l">${link?`<a class="lk" href="${esc(link)}">${lb}</a>`:''}${Plan.get(g.id)?`<a class="lk" href="schedule.html?g=${esc(g.id)}">Lộ trình →</a>`:''}</div></div>`}).join('');
  if(blocks)show('wNext',`<h2>📅 Buổi học tới</h2>${blocks}`)}
 Plan.load(GROUPS.map(g=>g.id),()=>{GROUPS.forEach(g=>(Plan.sessions(g.id,g)||[]).forEach(x=>{if(x.id&&x.date)DATE[x.id]=x.date}));draw();drawNext();drawProg()});
 
