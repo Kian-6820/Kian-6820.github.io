@@ -30,7 +30,7 @@ window.PLAN_flyers = {
   {"k": "Buổi 11", "type": "Skills", "title": "Places & directions (Speaking)", "id": "tan-w7b1"},
   {"k": "Buổi 12", "type": "Skills", "title": "Telling a story (Speaking, Part 7)", "id": "tan-w7b2"},
   {"k": "Thi thử", "type": "Mock test", "title": "Reading & Writing – full test", "id": "tan-w8b1"},
-  {"k": "Chữa đề", "type": "Review", "title": "Review the mock test & next steps", "id": "tan-w8b2"},,
+  {"k": "Chữa đề", "type": "Review", "title": "Review the mock test & next steps", "id": "tan-w8b2"},
   {"k": "Buổi 13", "type": "Listening", "title": "Describing people (Listening Part 1)", "id": "tan-w9b1"},
   {"k": "Buổi 14", "type": "Listening", "title": "Names, numbers & spelling (Listening Part 2)", "id": "tan-w9b2"},
   {"k": "Buổi 15", "type": "Listening", "title": "Presents & shopping (Listening Part 3)", "id": "tan-w10b1"},
