@@ -4,6 +4,7 @@ window.DECK = {
  "id": "tan-st1",
  "title": "Super test: ôn tập tháng 12 (Buổi 2–8)",
  "student": "tan",
+ "plan": {"time": "40 phút", "goals": ["Buổi đầu năm 2027: nhắc mẹo 3 phút.", "Super test 35 phút (Buổi 2–8, đủ 7 phần).", "Nói chuyện sau bài thi."], "steps": [["1′", "Chào, xem mission", "Câu hỏi mở đầu: Happy New Year, Tan! Show what you know! Tan trả lời bằng tiếng Anh. Slide Today’s missions: nhắc mục tiêu buổi học.", "1–2"], ["1′", "Warm-up: December words", "Lật 6 thẻ: Tan nói từ trước khi lật.", "3"], ["1′", "Ready? Remember!", "Tan tự nói lại mẹo trước, rồi bấm ▶ để kiểm tra.", "4"], ["35′", "Super test", "7 phần · 29 câu + viết truyện · 35 phút. Cần đạt 21/29 (70%). Bấm T để bật đồng hồ. Ghi giờ bắt đầu; nộp trong 35 phút → mission Beat the Clock.", "5"], ["1′", "How was it?", "Nộp trong 35 phút → bấm Done mission Beat the Clock.", "6"], ["1′", "Tổng kết", "Mission report: đếm sao của buổi, khen phần làm tốt.", "7–8"]], "hw": "Xem mục Bài về nhà trên trang chủ.", "tips": ["Ghi chú chi tiết cho từng slide ở cuối trang."]},
  "slides": [
   {"type": "title", "kicker": "A2 Flyers · Super test", "title": "Super Test Day", "sub": "Ôn tập tháng 12 · Thứ 6, 01/01", "bubble": "Happy New Year, Tan! Show what you know! 💪", "art": "🏆", "note": "Buổi đầu năm 2027: nhắc mẹo 3 phút → Super test 35 phút (Buổi 2–8, đủ 7 phần) → nói chuyện sau bài thi."},
   {"type": "missions"},

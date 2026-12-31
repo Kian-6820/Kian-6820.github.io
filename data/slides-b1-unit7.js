@@ -4,6 +4,7 @@ window.DECK = {
  "id": "b1-unit7",
  "title": "Unit 7 (1/3): Articles, countable & uncountable nouns",
  "student": "nha",
+ "plan": {"time": "45 phút", "goals": ["Mạo từ a/an/the/không mạo từ.", "Danh từ đếm được / không đếm được.", "Danh từ dễ nhầm (news, advice, police)."], "steps": [["2′", "Chào, xem mission", "Câu hỏi mở đầu: Small words, big difference! Nhã trả lời bằng tiếng Anh. Slide Today’s missions: nhắc mục tiêu buổi học.", "1–2"], ["18′", "Articles", "3 slide quy tắc: Nhã đọc ví dụ, đoán quy tắc trước khi giáo viên giải thích; 6 câu chọn: Nhã nói đáp án và lý do trước khi bấm.", "3–12"], ["13′", "Count or not?", "2 slide quy tắc: Nhã đọc ví dụ, đoán quy tắc trước khi giáo viên giải thích; 6 câu chọn: Nhã nói đáp án và lý do trước khi bấm.", "13–21"], ["10′", "Viết: What's in your fridge?", "Nhã viết 4–5 câu, dùng đúng a/an/the/some/any ít nhất 4 lần → Done (hoặc đủ 30 từ).", "22"], ["2′", "Tổng kết", "Mission report: đếm sao của buổi, khen phần làm tốt.", "23–24"]], "hw": "Xem mục Bài về nhà trên trang chủ.", "tips": ["Ghi chú chi tiết cho từng slide ở cuối trang."]},
  "slides": [
   {"type": "title", "kicker": "Destination B1 · Unit 7 (1/3)", "title": "A, An or The? 📘", "sub": "Articles · countable & uncountable · Thứ 3, 12/01", "bubble": "Small words, big difference!", "art": "🔤📚", "note": "Mạo từ a/an/the/không mạo từ → danh từ đếm được / không đếm được → danh từ dễ nhầm (news, advice, police)."},
   {"type": "missions"},

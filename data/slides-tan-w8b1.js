@@ -4,6 +4,7 @@ window.DECK = {
  "id": "tan-w8b1",
  "title": "Thi thử: Reading & Writing – full test",
  "student": "tan",
+ "plan": {"time": "40 phút", "goals": ["Nhắc mẹo 2 phút.", "Làm đề thi thử 40 phút, không tra từ.", "Nộp bài. Buổi sau chữa đề."], "steps": [["1′", "Chào, xem mission", "Câu hỏi mở đầu: You can do it, Tan! Tan trả lời bằng tiếng Anh. Slide Today’s missions: nhắc mục tiêu buổi học.", "1–2"], ["1′", "Ready? Remember!", "Tan tự nói lại mẹo trước, rồi bấm ▶ để kiểm tra.", "3"], ["1′", "Test rules ⏱", "Bấm T để bật đồng hồ trên slide.", "4"], ["40′", "Start the mock test", "7 phần · 34 câu + viết truyện · 40 phút. Cần đạt 24/34 (70%). Ghi giờ bắt đầu. Nộp trong 40 phút → mission On Time.", "5"], ["1′", "How was it?", "Nộp trong 40 phút → bấm Done mission On Time.", "6"], ["1′", "Tổng kết", "Mission report: đếm sao của buổi, khen phần làm tốt.", "7–8"]], "hw": "Xem mục Bài về nhà trên trang chủ.", "tips": ["Ghi chú chi tiết cho từng slide ở cuối trang."]},
  "slides": [
   {"type": "title", "kicker": "A2 Flyers · Thi thử", "title": "Mock Test Day", "sub": "Reading & Writing · Thứ 5, 21/01", "bubble": "You can do it, Tan! 💪", "art": "📝", "note": "Nhắc mẹo 2 phút → làm đề thi thử 40 phút, không tra từ → nộp bài. Buổi sau chữa đề."},
   {"type": "missions"},

@@ -4,6 +4,7 @@ window.DECK = {
  "id": "b1-unit8-3",
  "title": "Unit 8 (3/3): Word formation & bài luyện tập",
  "student": "nha",
+ "plan": {"time": "45 phút", "goals": ["Ôn từ, phrasal verbs.", "Word formation (advertise, journal, present, inform…).", "Bài luyện tập Unit 8 (hạn 02/02)."], "steps": [["4′", "Chào, xem mission", "Câu hỏi mở đầu: Last step of Unit 8! Nhã trả lời bằng tiếng Anh. Slide Today’s missions: nhắc mục tiêu buổi học.", "1–2"], ["8′", "Quick Recall", "Lật 6 thẻ: Nhã nói nghĩa trước khi lật.", "3"], ["16′", "Word formation", "1 slide quy tắc: Nhã đọc ví dụ, đoán quy tắc trước khi giáo viên giải thích; 6 câu chọn: Nhã nói đáp án và lý do trước khi bấm.", "4–11"], ["5′", "Practice tips", "Trước khi làm bài luyện tập Unit 8", "12"], ["8′", "Unit 8 Practice", "35 câu, 6 dạng bài. Cần đạt 60%. Hạn: hết Thứ 3, 02/02. Có thể bắt đầu trên lớp, phần còn lại làm ở nhà. Đạt 60% trước hết 02/02 → mission tự hoàn thành.", "13"], ["4′", "Tổng kết", "Mission report: đếm sao của buổi, khen phần làm tốt.", "14–15"]], "hw": "Xem mục Bài về nhà trên trang chủ.", "tips": ["Ghi chú chi tiết cho từng slide ở cuối trang."]},
  "slides": [
   {"type": "title", "kicker": "Destination B1 · Unit 8 (3/3)", "title": "Media Check ✅", "sub": "Unit 8 review & practice · Thứ 5, 28/01", "bubble": "Last step of Unit 8!", "art": "✅📺", "note": "Ôn từ, phrasal verbs → word formation (advertise, journal, present, inform…) → bài luyện tập Unit 8 (hạn 02/02)."},
   {"type": "missions"},

@@ -4,6 +4,7 @@ window.DECK = {
  "id": "b1-unit7-3",
  "title": "Unit 7 (3/3): Ôn tập & bài luyện tập",
  "student": "nha",
+ "plan": {"time": "45 phút", "goals": ["Ôn tổng hợp Unit 7.", "Key word transformation.", "Bài luyện tập Unit 7 (hạn 21/01)."], "steps": [["4′", "Chào, xem mission", "Câu hỏi mở đầu: Let's put it all together! Nhã trả lời bằng tiếng Anh. Slide Today’s missions: nhắc mục tiêu buổi học.", "1–2"], ["7′", "Quick Recall", "Lật 6 thẻ: Nhã nói nghĩa trước khi lật.", "3"], ["11′", "Mixed practice", "6 câu chọn: Nhã nói đáp án và lý do trước khi bấm.", "4–10"], ["6′", "Key word", "3 câu chọn: Nhã nói đáp án và lý do trước khi bấm.", "11–14"], ["5′", "Practice tips", "Trước khi làm bài luyện tập Unit 7", "15"], ["8′", "Unit 7 Practice", "34 câu, 6 dạng bài. Cần đạt 60%. Hạn: hết Thứ 5, 21/01. Có thể bắt đầu trên lớp, phần còn lại làm ở nhà. Đạt 60% trước hết 21/01 → mission tự hoàn thành.", "16"], ["4′", "Tổng kết", "Mission report: đếm sao của buổi, khen phần làm tốt.", "17–18"]], "hw": "Xem mục Bài về nhà trên trang chủ.", "tips": ["Ghi chú chi tiết cho từng slide ở cuối trang."]},
  "slides": [
   {"type": "title", "kicker": "Destination B1 · Unit 7 (3/3)", "title": "Grammar Check ✅", "sub": "Unit 7 review & practice · Thứ 3, 19/01", "bubble": "Let's put it all together!", "art": "✅📘", "note": "Ôn tổng hợp Unit 7 → key word transformation → bài luyện tập Unit 7 (hạn 21/01)."},
   {"type": "missions"},
