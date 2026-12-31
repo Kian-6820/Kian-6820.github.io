@@ -4,6 +4,8 @@
 <style>
 /* ===== Khung trình chiếu 16:9 (1600×900, tự co giãn theo cửa sổ) ===== */
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0b1730;font-family:Nunito,system-ui,sans-serif;color:#1e293b}
+/* #vp: khung cố định bằng màn hình, cắt phần thừa – để khung slide 1600px chưa thu nhỏ không làm iPad/điện thoại phóng to cả trang */
+#vp{position:fixed;inset:0;overflow:hidden}
 #stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0;overflow:hidden;border-radius:6px;background:#fff}
 .slide{position:absolute;inset:0;padding:60px 80px;display:flex;flex-direction:column;animation:enter .55s cubic-bezier(.2,.9,.3,1.2)}
 @keyframes enter{from{opacity:0;transform:translateX(60px) scale(.98)}to{opacity:1;transform:none}}
@@ -201,7 +203,7 @@ body.clean{font-family:"Be Vietnam Pro","Noto Emoji",system-ui,sans-serif;backgr
 .clean .spot .dot{background:#2563eb}.clean .spot .lbl{background:#1e3a5f;border-radius:8px}
 .clean .bg-space .sub,.clean .bg-space p{color:#cbd5e1}body.clean #prog{background:#2563eb}.clean .art.crop{background:none;border:0;box-shadow:none}.clean .bg-space .emo text,.clean .sec .emo text{fill:#bfdbfe}
 </style></head><body>
-<div id="prog"></div><div id="stage"></div><div id="notes"></div><div id="clock"></div>
+<div id="prog"></div><div id="vp"><div id="stage"></div></div><div id="notes"></div><div id="clock"></div>
 <div id="bar"><button id="b-home" title="Về trang bài học">🏠</button><button id="b-prev" title="Lùi (←)">◀</button><span id="cnt"></span><span id="mstar" title="Mission buổi này"></span><button id="b-next" title="Tiếp (→ / Space)">▶</button><button id="b-ov" title="Mục lục (O)">🗂</button><button id="b-notes" title="Ghi chú giáo viên (N)">📝</button><button id="b-plan" title="Giáo án buổi này (mở tab mới)">📋</button><button id="b-clock" title="Đồng hồ (T)">⏱</button><button id="b-voice" title="Chọn giọng đọc (mở tab mới)">🎙️</button><button id="b-snd" title="Âm thanh (M)">🔔</button><button id="b-fs" title="Toàn màn hình (F)">⛶</button></div>
 <div id="ov"><div class="g"></div><div id="help">→ / Space / PageDown: tiếp · ← / PageUp: lùi · F: toàn màn hình · O: mục lục · N: ghi chú · T: đồng hồ · M: tắt/bật âm thanh · bấm vào thẻ, đáp án để tương tác</div></div>
 <script src="config.js"></script><script src="speak.js"></script><script src="slides/art.js"></script>
@@ -325,7 +327,7 @@ function next(){const s=D.slides[i];
  if(i<D.slides.length-1){i++;render(1)}}
 function prev(){if(st>0&&!QZ[D.slides[i].type]){st--;apply();return}if(i>0){i--;render(-1)}}
 function go(n){i=Math.max(0,Math.min(D.slides.length-1,n));render(1)}
-function fit(){ST.style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/1600,innerHeight/900)})`;ST.style.transformOrigin='center'}
+function fit(){const V=document.getElementById('vp'),w=V.clientWidth||innerWidth,h=V.clientHeight||innerHeight;ST.style.transform=`translate(-50%,-50%) scale(${Math.min(w/1600,h/900)})`;ST.style.transformOrigin='center'}
 function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
 function ov(show){const o=document.getElementById('ov');if(show===undefined)show=o.style.display!=='block';o.style.display=show?'block':'none';if(show)o.querySelector('.g').innerHTML=D.slides.map((s,k)=>`<button data-g="${k}" class="${k===i?'on':''}"><b>${k+1}</b>${esc(String(s.title||s.w||s.q||s.type).replace(/\*\*|==|\[\[|\]\]/g,''))}</button>`).join(''),o.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{ov(false);go(+b.dataset.g)})}
 const tog=id=>{const e=document.getElementById(id);e.style.display=e.style.display==='block'?'none':'block'};
