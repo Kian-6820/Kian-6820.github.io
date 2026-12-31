@@ -1,0 +1,37 @@
+# Mỗi ngày gọi thử website và web app Apps Script (URL trong config.js).
+# Lỗi → workflow báo đỏ và GitHub gửi email cho chủ repo, để biết ngay khi Google thu hồi quyền của Apps Script
+# (web app trả 403 "You need access": học sinh không nộp được bài, Góc giáo viên báo "Không kết nối được Google Sheet").
+# Chạy tay: tab Actions → Theo dõi web app → Run workflow.
+name: Theo dõi web app
+
+on:
+  schedule:
+    - cron: '17 10 * * *'   # 17:17 giờ Việt Nam mỗi ngày, trước giờ học tối
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: config.js
+          sparse-checkout-cone-mode: false
+      - name: Website mở được?
+        run: |
+          code=$(curl -sL -m 60 -o /dev/null -w '%{http_code}' "https://kian-6820.github.io/?t=$(date +%s)" || true)
+          [ "$code" = "200" ] || { echo "::error title=Website không mở được (HTTP $code)::Kiểm tra GitHub Pages: Settings → Pages, và tab Actions → pages build and deployment."; exit 1; }
+          echo "Website trả HTTP 200."
+      - name: Web app Apps Script trả dữ liệu?
+        run: |
+          U=$(grep -o "https://script.google.com/macros/s/[A-Za-z0-9_-]*/exec" config.js | head -1)
+          [ -n "$U" ] || { echo "::warning::Không thấy URL web app trong config.js – bỏ qua"; exit 0; }
+          for i in 1 2 3; do
+            code=$(curl -sL -m 60 -o webapp.txt -w '%{http_code}' "$U?done=1&t=$(date +%s)" || true)
+            if [ "$code" = "200" ] && grep -q '"ok":true' webapp.txt; then echo "Web app trả dữ liệu bình thường."; exit 0; fi
+            sleep 20
+          done
+          echo "::error title=Web app không truy cập được (HTTP $code)::Học sinh tạm thời không nộp được bài (bài nằm chờ trên máy các em). Google có thể đã thu hồi quyền của Apps Script: mở Apps Script bằng tài khoản chủ sở hữu (cửa sổ InPrivate), chạy hàm xemCauHinh và bấm Cho phép, rồi Triển khai → Quản lý triển khai → ✏️ → Phiên bản mới. Xem apps-script/HUONG-DAN.md, mục Xử lý sự cố."
+          exit 1

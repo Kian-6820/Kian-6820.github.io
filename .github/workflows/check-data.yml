@@ -1,0 +1,26 @@
+# Kiểm tra dữ liệu trước khi lên trang: file data/*.js đúng cú pháp JSON (Apps Script đọc bằng JSON.parse),
+# danh mục / lộ trình / bài giảng / slide / mission trỏ tới file có thật, mọi câu hỏi có đáp án, config.js đọc được.
+# Báo lỗi (dấu ✗ đỏ ở commit/PR, kèm tên file và dòng lỗi). Chạy tay trên máy: python3 tools/check-data.py
+name: Kiểm tra dữ liệu
+
+on:
+  push:
+    branches: [main]
+    paths: ['data/**', 'config.js', 'tools/check-data.py', '.github/workflows/check-data.yml']
+  pull_request:
+    paths: ['data/**', 'config.js', 'tools/check-data.py', '.github/workflows/check-data.yml']
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+      - name: config.js đọc được?
+        run: |
+          node -e "global.window={};eval(require('fs').readFileSync('config.js','utf8'));if(!window.SITE||!window.SITE.version)throw new Error('config.js thiếu SITE.version');console.log('config.js OK, version',window.SITE.version)" \
+            || { echo "::error file=config.js::config.js sai cú pháp – cả website sẽ không chạy. Xem lỗi ở trên (thường là thiếu/dư dấu phẩy hoặc dấu nháy)."; exit 1; }
+      - name: Dữ liệu đúng cú pháp, liên kết đủ, đề đủ đáp án?
+        run: python3 tools/check-data.py
