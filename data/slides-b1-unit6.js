@@ -4,6 +4,7 @@ window.DECK = {
  "id": "b1-unit6",
  "title": "Unit 6 (1/3): Science and technology – từ mới",
  "student": "nha",
+ "plan": {"time": "45 phút", "goals": ["Từ mới Unit 6: 6 từ khoa học + 4 từ công nghệ.", "Invent / discover.", "Kiểm tra nhanh.", "Mô tả thiết bị của em."], "steps": [["2′", "Chào, xem mission", "Câu hỏi mở đầu: Welcome back, Nhã! Ready to experiment? Nhã trả lời bằng tiếng Anh. Slide Today’s missions: nhắc mục tiêu buổi học.", "1–2"], ["15′", "Science", "6 từ mới: đoán từ qua hình → nghe 🔊 → đọc câu ví dụ; 1 slide quy tắc: Nhã đọc ví dụ, đoán quy tắc trước khi giáo viên giải thích.", "3–10"], ["11′", "Technology", "4 từ mới: đoán từ qua hình → nghe 🔊 → đọc câu ví dụ; 2 câu chọn: Nhã nói đáp án và lý do trước khi bấm.", "11–17"], ["5′", "Tech Words check", "Lật 8 thẻ: Nhã nói nghĩa trước khi lật.", "18"], ["10′", "Viết: My gadget", "4 câu, dùng ít nhất 3 từ mới → Done.", "19"], ["2′", "Tổng kết", "Mission report: đếm sao của buổi, khen phần làm tốt.", "20–21"]], "hw": "Xem mục Bài về nhà trên trang chủ.", "tips": ["Ghi chú chi tiết cho từng slide ở cuối trang."]},
  "slides": [
   {"type": "title", "kicker": "Destination B1 · Unit 6 (1/3)", "title": "Lab Time 🔬", "sub": "Science and technology · Thứ 4, 30/12", "bubble": "Welcome back, Nhã! Ready to experiment?", "art": "🔬🧪", "note": "Từ mới Unit 6: 6 từ khoa học + 4 từ công nghệ → invent / discover → kiểm tra nhanh → mô tả thiết bị của em."},
   {"type": "missions"},

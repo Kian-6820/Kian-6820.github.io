@@ -4,6 +4,7 @@ window.DECK = {
  "id": "b1-unit8",
  "title": "Unit 8 (1/3): The media – từ mới",
  "student": "nha",
+ "plan": {"time": "45 phút", "goals": ["Từ mới Unit 8: báo chí (4 từ) + truyền hình (6 từ).", "Cặp từ dễ nhầm.", "Viết một bản tin ngắn."], "steps": [["2′", "Chào, xem mission", "Câu hỏi mở đầu: What do you watch and read? Nhã trả lời bằng tiếng Anh. Slide Today’s missions: nhắc mục tiêu buổi học.", "1–2"], ["7′", "Newspapers", "4 từ mới: đoán từ qua hình → nghe 🔊 → đọc câu ví dụ.", "3–7"], ["21′", "TV & radio", "6 từ mới: đoán từ qua hình → nghe 🔊 → đọc câu ví dụ; 1 slide quy tắc: Nhã đọc ví dụ, đoán quy tắc trước khi giáo viên giải thích; 6 câu chọn: Nhã nói đáp án và lý do trước khi bấm.", "8–21"], ["4′", "Media words check", "Lật 6 thẻ: Nhã nói nghĩa trước khi lật.", "22"], ["9′", "Viết: Write a news report", "Nhã viết một bản tin ngắn (headline + 3 câu) dùng ít nhất 3 từ mới → Done (hoặc đủ 30 từ).", "23"], ["2′", "Tổng kết", "Mission report: đếm sao của buổi, khen phần làm tốt.", "24–25"]], "hw": "Xem mục Bài về nhà trên trang chủ.", "tips": ["Ghi chú chi tiết cho từng slide ở cuối trang."]},
  "slides": [
   {"type": "title", "kicker": "Destination B1 · Unit 8 (1/3)", "title": "In the News 📰", "sub": "The media · Thứ 5, 21/01", "bubble": "What do you watch and read?", "art": "📰📺", "note": "Từ mới Unit 8: báo chí (4 từ) + truyền hình (6 từ) → cặp từ dễ nhầm → viết một bản tin ngắn."},
   {"type": "missions"},

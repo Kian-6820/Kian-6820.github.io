@@ -5,6 +5,7 @@ window.DECK = {
  "id": "tan-w3b2",
  "title": "Review 1: Mini test (Parts 1, 2, 6)",
  "student": "tan",
+ "plan": {"time": "40 phút", "goals": ["Buổi ôn: khởi động.", "Nhắc 3 mẹo.", "Mini test 15 câu (~15′).", "Chữa lỗi."], "steps": [["2′", "Chào, xem mission", "Câu hỏi mở đầu: You can do it, Tan! Tan trả lời bằng tiếng Anh. Slide Today’s missions: nhắc mục tiêu buổi học.", "1–2"], ["6′", "Do you remember?", "Lật 6 thẻ: Tan nói từ trước khi lật.", "3"], ["5′", "Three tricks", "Tan tự nói lại mẹo trước, rồi bấm ▶ để kiểm tra.", "4–5"], ["4′", "Luyện tập", "3 câu chọn: Tan nói đáp án và lý do trước khi bấm.", "6–8"], ["15′", "Mini test", "15 câu · khoảng 15 phút · Part 1, 2, 6. Đọc kỹ, không bỏ trống, rồi bấm Nộp bài! Đạt 11/15 → mission tự hoàn thành (sau khi nộp khoảng 15 giây).", "9"], ["5′", "Spot the mistake!", "Tan tự tìm lỗi trước, bấm ▶ lần 1 hiện câu sai, lần 2 hiện câu đúng.", "10–11"], ["1′", "Giao bài về nhà", "Slide Homework: Bài 7 – Sửa lỗi sai – hạn Thứ 3, 15/12", "12"], ["2′", "Tổng kết", "Mission report: đếm sao của buổi, khen phần làm tốt.", "13–14"]], "hw": "Bài 7 – Sửa lỗi sai (Chọn câu đúng, điền từ Part 6 – các lỗi hay gặp trong mini test. ~10 phút.), hạn hết Thứ 3, 15/12", "tips": ["Ghi chú chi tiết cho từng slide ở cuối trang."]},
  "slides": [
   {"type": "title", "kicker": "A2 Flyers · Review 1", "title": "Mini Test Day", "sub": "Parts 1, 2, 6 · Thứ 5, 10/12", "bubble": "You can do it, Tan! 💪", "art": "trophy", "note": "Buổi ôn: khởi động → nhắc 3 mẹo → mini test 15 câu (~15′) → chữa lỗi."},
   {"type": "missions"},

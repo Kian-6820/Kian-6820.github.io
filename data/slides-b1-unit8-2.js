@@ -4,6 +4,7 @@ window.DECK = {
  "id": "b1-unit8-2",
  "title": "Unit 8 (2/3): Phrasal verbs & collocations",
  "student": "nha",
+ "plan": {"time": "45 phút", "goals": ["Ôn từ buổi trước.", "Phrasal verbs (come out, look up, find out, switch over…).", "Collocations (front page, on TV, live).", "Word patterns."], "steps": [["3′", "Chào, xem mission", "Câu hỏi mở đầu: Let's find out more! Nhã trả lời bằng tiếng Anh. Slide Today’s missions: nhắc mục tiêu buổi học.", "1–2"], ["6′", "Warm-up", "Lật 6 thẻ: Nhã nói nghĩa trước khi lật.", "3"], ["13′", "Phrasal verbs", "1 slide quy tắc: Nhã đọc ví dụ, đoán quy tắc trước khi giáo viên giải thích; 6 câu chọn: Nhã nói đáp án và lý do trước khi bấm.", "4–11"], ["14′", "Word partners", "1 slide quy tắc: Nhã đọc ví dụ, đoán quy tắc trước khi giáo viên giải thích; 6 câu chọn: Nhã nói đáp án và lý do trước khi bấm.", "12–19"], ["6′", "Spot the mistake", "Nhã tự tìm lỗi trước, bấm ▶ lần 1 hiện câu sai, lần 2 hiện câu đúng.", "20"], ["3′", "Tổng kết", "Mission report: đếm sao của buổi, khen phần làm tốt.", "21–22"]], "hw": "Xem mục Bài về nhà trên trang chủ.", "tips": ["Ghi chú chi tiết cho từng slide ở cuối trang."]},
  "slides": [
   {"type": "title", "kicker": "Destination B1 · Unit 8 (2/3)", "title": "Switch On 📺", "sub": "Phrasal verbs & collocations · Thứ 3, 26/01", "bubble": "Let's find out more!", "art": "📺🔧", "note": "Ôn từ buổi trước → phrasal verbs (come out, look up, find out, switch over…) → collocations (front page, on TV, live) → word patterns."},
   {"type": "missions"},
