@@ -1,4 +1,4 @@
-// Slide trình chiếu buổi 04/02 của Nhã. Mở: slides.html?id=b1-unit9 · Giáo án: giaoan.html?id=b1-unit9
+// Slide trình chiếu buổi 09/02 của Nhã. Mở: slides.html?id=b1-unit9 · Giáo án: giaoan.html?id=b1-unit9
 // Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. Mission lấy từ data/missions-nha.js (buổi có id trùng "id"). "plan" = giáo án.
 window.DECK = {
  "id": "b1-unit9",
@@ -6,7 +6,7 @@ window.DECK = {
  "student": "nha",
  "plan": {"time": "45 phút", "goals": ["Phân biệt câu điều kiện loại 0, 1, 2 theo nghĩa (sự thật / có thể xảy ra / không có thật).", "Chia đúng động từ ở hai vế, không dùng will sau if.", "Dùng If I were you… để khuyên, viết câu loại 2 về bản thân."], "steps": [["2′", "Chào, xem mission", "Câu hỏi mở đầu trên slide tiêu đề: Nhã trả lời bằng tiếng Anh.", "1–2"], ["10′", "Loại 0 và loại 1", "Hai slide rule: Nhã đọc câu, nói vì sao dùng thì đó. Slide Spot the mistake: Nhã tìm lỗi trước.", "3–6"], ["8′", "Luyện loại 0, 1", "6 câu chọn: Nhã nói đáp án và lý do trước khi bấm.", "7–12"], ["8′", "Loại 2", "Slide Real or unreal?: so sánh hai câu. Slide rule loại 2, nhấn mạnh If I were you.", "13–15"], ["7′", "Luyện loại 2", "6 câu chọn.", "16–21"], ["8′", "Viết", "Nhã viết 4 câu If I…, giáo viên sửa lỗi chia động từ ngay.", "22"], ["2′", "Tổng kết", "Mission report.", "23–24"]], "hw": "Đọc lại phần Zero, First, Second conditional trong bài giảng Unit 9.", "tips": ["Lỗi hay gặp: will sau if, was thay cho were. Cho Nhã tự sửa trước.", "Hỏi thêm câu loại 2 thật về Nhã để tạo hứng thú (If you could live anywhere…)."]},
  "slides": [
-  {"type": "title", "kicker": "Destination B1 · Unit 9 (1/3)", "title": "What If…? 🤔", "sub": "Conditionals 0, 1, 2 · Thứ 5, 04/02", "bubble": "If you could live anywhere, where would you live?", "art": "🤔🌍", "note": "Câu điều kiện loại 0 (sự thật) → loại 1 (có thể xảy ra) → loại 2 (không có thật) → viết 'If I were…'."},
+  {"type": "title", "kicker": "Destination B1 · Unit 9 (1/3)", "title": "What If…? 🤔", "sub": "Conditionals 0, 1, 2 · Thứ 3, 09/02", "bubble": "If you could live anywhere, where would you live?", "art": "🤔🌍", "note": "Câu điều kiện loại 0 (sự thật) → loại 1 (có thể xảy ra) → loại 2 (không có thật) → viết 'If I were…'."},
   {"type": "missions"},
   {"type": "section", "n": "1", "title": "Real conditionals ✅", "sub": "Loại 0 và loại 1: điều có thật, có thể xảy ra", "arts": ["🧊", "🌧️", "🚌"]},
   {"type": "rule", "title": "Zero conditional 🧊", "sub": "If + present, present: sự thật, quy luật", "rows": [["If you [[heat]] ice, it [[melts]].", "quy luật tự nhiên"], ["If I [[drink]] coffee at night, I [[can't]] sleep.", "luôn luôn như vậy"], ["If the alarm [[rings]], [[leave]] the building.", "hướng dẫn"]]},

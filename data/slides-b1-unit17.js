@@ -1,4 +1,4 @@
-// Slide trình chiếu buổi 18/05 của Nhã. Mở: slides.html?id=b1-unit17 · Giáo án: giaoan.html?id=b1-unit17
+// Slide trình chiếu buổi 20/05 của Nhã. Mở: slides.html?id=b1-unit17 · Giáo án: giaoan.html?id=b1-unit17
 // Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. Mission lấy từ data/missions-nha.js (buổi có id trùng "id"). "plan" = giáo án.
 window.DECK = {
  "id": "b1-unit17",
@@ -6,7 +6,7 @@ window.DECK = {
  "student": "nha",
  "plan": {"time": "45 phút", "goals": ["Dùng V-ing sau enjoy, mind, avoid, can't stand và sau giới từ.", "Dùng to V sau want, decide, hope, agree và để chỉ mục đích.", "Dùng let / make + V.", "Viết về sở thích và kế hoạch."], "steps": [["2′", "Chào, xem mission", "Câu hỏi mở đầu: What do you enjoy doing at the weekend?", "1–2"], ["7′", "Verb + -ing", "Slide rule: Nhã đặt câu thật với mỗi động từ.", "3–4"], ["6′", "Luyện -ing", "4 câu chọn.", "5–8"], ["7′", "Verb + to V", "Slide rule.", "9–10"], ["8′", "Luyện to V", "6 câu chọn.", "11–16"], ["10′", "Viết", "Likes & plans: giáo viên sửa -ing / to V ngay.", "17"], ["2′", "Tổng kết", "Mission report.", "18–19"]], "hw": "Đọc lại phần Verb + -ing, Verb + to V trong bài giảng Unit 17.", "tips": ["Cho Nhã làm danh sách động từ + -ing và + to V trong vở."]},
  "slides": [
-  {"type": "title", "kicker": "Destination B1 · Unit 17 (1/3)", "title": "Love Doing, Want to Do 🎯", "sub": "-ing or infinitive · Thứ 3, 18/05", "bubble": "What do you enjoy doing at the weekend?", "art": "🎯🎧", "note": "Động từ + -ing → động từ + to V → to V chỉ mục đích → let / make + V → viết về sở thích, kế hoạch."},
+  {"type": "title", "kicker": "Destination B1 · Unit 17 (1/3)", "title": "Love Doing, Want to Do 🎯", "sub": "-ing or infinitive · Thứ 5, 20/05", "bubble": "What do you enjoy doing at the weekend?", "art": "🎯🎧", "note": "Động từ + -ing → động từ + to V → to V chỉ mục đích → let / make + V → viết về sở thích, kế hoạch."},
   {"type": "missions"},
   {"type": "section", "n": "1", "title": "Verb + -ing 🎧", "sub": "enjoy, mind, avoid…", "arts": ["🎧", "🪟", "🍔"]},
   {"type": "rule", "title": "Verb + -ing 🎧", "sub": "Sau những động từ và giới từ này", "rows": [["I [[enjoy listening]] to music.", "enjoy"], ["Would you [[mind opening]] the window?", "mind"], ["I [[avoid eating]] junk food.", "avoid"], ["I can't [[stand waiting]] in queues.", "can't stand"], ["I'm interested [[in learning]] Japanese.", "sau **giới từ**"]]},

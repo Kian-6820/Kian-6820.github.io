@@ -1,4 +1,4 @@
-// Slide trình chiếu buổi 04/05 của Nhã. Mở: slides.html?id=b1-unit16 · Giáo án: giaoan.html?id=b1-unit16
+// Slide trình chiếu buổi 06/05 của Nhã. Mở: slides.html?id=b1-unit16 · Giáo án: giaoan.html?id=b1-unit16
 // Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. Mission lấy từ data/missions-nha.js (buổi có id trùng "id"). "plan" = giáo án.
 window.DECK = {
  "id": "b1-unit16",
@@ -6,7 +6,7 @@ window.DECK = {
  "student": "nha",
  "plan": {"time": "45 phút", "goals": ["Hiểu và dùng 10 từ về nhà hàng, nhà bếp, mùi vị.", "Phân biệt bake/roast, stale/rotten/off, ripe/raw.", "Đóng vai gọi món ở nhà hàng."], "steps": [["2′", "Chào, xem mission", "Câu hỏi mở đầu: What's your favourite dish? Who cooks it?", "1–2"], ["9′", "Từ mới: Kitchen", "6 từ: đoán từ hình → nghe → đọc câu ví dụ.", "3–9"], ["6′", "Từ mới: Taste", "4 từ tiếp theo.", "10–14"], ["5′", "Cặp từ dễ nhầm", "Slide Easily confused.", "15"], ["10′", "Luyện từ", "6 câu chọn rồi lật thẻ kiểm tra.", "16–22"], ["10′", "Đóng vai", "Slide At the restaurant: đóng vai rồi đổi vai.", "23"], ["3′", "Tổng kết", "Mission report.", "24–25"]], "hw": "Đọc lại phần 1 trong bài giảng Unit 16, bấm 🔊 để nghe phát âm.", "tips": ["Hỏi Nhã về món ăn Việt Nam để luyện dish, spicy, sour."]},
  "slides": [
-  {"type": "title", "kicker": "Destination B1 · Unit 16 (1/3)", "title": "Bon Appétit! 🍲", "sub": "Food and drink · Thứ 3, 04/05", "bubble": "What's your favourite dish?", "art": "🍲🍜", "note": "Từ mới Unit 16: nhà hàng, dụng cụ (6 từ) + mùi vị, độ tươi (4 từ) → cặp từ dễ nhầm → đóng vai gọi món."},
+  {"type": "title", "kicker": "Destination B1 · Unit 16 (1/3)", "title": "Bon Appétit! 🍲", "sub": "Food and drink · Thứ 5, 06/05", "bubble": "What's your favourite dish?", "art": "🍲🍜", "note": "Từ mới Unit 16: nhà hàng, dụng cụ (6 từ) + mùi vị, độ tươi (4 từ) → cặp từ dễ nhầm → đóng vai gọi món."},
   {"type": "missions"},
   {"type": "section", "n": "1", "title": "Restaurant & kitchen 🍳", "sub": "Nhà hàng và nhà bếp", "arts": ["📋", "🧾", "🍲", "🍳"], "note": "Mỗi từ: cho Nhã đoán từ hình → hiện từ, phiên âm → nghĩa, ví dụ."},
   {"type": "word", "group": "Kitchen", "art": "📋", "w": "menu", "pos": "noun", "vi": "thực đơn", "ex": "Let's look at the **menu** and decide."},

@@ -1,4 +1,4 @@
-// Slide trình chiếu buổi 31/12 của Nhã (học bù 24/12). Mở: slides.html?id=b1-unit6-2
+// Slide trình chiếu buổi 05/01 của Nhã. Mở: slides.html?id=b1-unit6-2
 // Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. Mission lấy từ data/missions-nha.js (buổi có id trùng "id").
 window.DECK = {
  "id": "b1-unit6-2",
@@ -6,7 +6,7 @@ window.DECK = {
  "student": "nha",
  "plan": {"time": "45 phút", "goals": ["Ôn từ buổi trước.", "Phrasal verbs.", "Viết câu.", "Collocations & word patterns.", "6 câu thử thách."], "steps": [["2′", "Chào, xem mission", "Câu hỏi mở đầu: Let's figure out some phrasal verbs! Nhã trả lời bằng tiếng Anh. Slide Today’s missions: nhắc mục tiêu buổi học.", "1–2"], ["4′", "Warm-up: Lab words", "Lật 6 thẻ: Nhã nói nghĩa trước khi lật.", "3"], ["14′", "Phrasal verbs", "4 slide quy tắc: Nhã đọc ví dụ, đoán quy tắc trước khi giáo viên giải thích; 6 câu chọn: Nhã nói đáp án và lý do trước khi bấm.", "4–14"], ["7′", "Viết: Your turn", "Dùng đúng ít nhất 3 phrasal verb trong câu của mình → Done.", "15"], ["7′", "Collocations & word patterns", "1 slide quy tắc: Nhã đọc ví dụ, đoán quy tắc trước khi giáo viên giải thích; 6 câu chọn: Nhã nói đáp án và lý do trước khi bấm.", "16–23"], ["5′", "More partners", "1 slide quy tắc: Nhã đọc ví dụ, đoán quy tắc trước khi giáo viên giải thích; 3 câu chọn: Nhã nói đáp án và lý do trước khi bấm.", "24–27"], ["4′", "Spot the mistake", "Nhã tự tìm lỗi trước, bấm ▶ lần 1 hiện câu sai, lần 2 hiện câu đúng.", "28"], ["2′", "Tổng kết", "Mission report: đếm sao của buổi, khen phần làm tốt.", "29–30"]], "hw": "Xem mục Bài về nhà trên trang chủ.", "tips": ["Ghi chú chi tiết cho từng slide ở cuối trang."]},
  "slides": [
-  {"type": "title", "kicker": "Destination B1 · Unit 6 (2/3)", "title": "Tech Talk 🔧", "sub": "Science and technology · Thứ 5, 31/12", "bubble": "Let's figure out some phrasal verbs! 🤖", "art": "🔧🤖", "note": "Ôn từ buổi trước → phrasal verbs → viết câu → collocations & word patterns → 6 câu thử thách."},
+  {"type": "title", "kicker": "Destination B1 · Unit 6 (2/3)", "title": "Tech Talk 🔧", "sub": "Science and technology · Thứ 3, 05/01", "bubble": "Let's figure out some phrasal verbs! 🤖", "art": "🔧🤖", "note": "Ôn từ buổi trước → phrasal verbs → viết câu → collocations & word patterns → 6 câu thử thách."},
   {"type": "missions"},
   {"type": "flip", "front": "w", "title": "Warm-up: Lab words 🧠", "sub": "Nói nghĩa, rồi lật thẻ!", "cards": [{"art": "🧪", "w": "experiment", "vi": "thí nghiệm"}, {"art": "⚙️", "w": "invention", "vi": "phát minh"}, {"art": "💡", "w": "discovery", "vi": "sự khám phá"}, {"art": "⌚", "w": "gadget", "vi": "đồ công nghệ nhỏ"}, {"art": "💾", "w": "software", "vi": "phần mềm"}, {"art": "🔎", "w": "evidence", "vi": "bằng chứng"}]},
   {"type": "section", "n": "1", "title": "Phrasal verbs 🔧", "sub": "Động từ hai, ba thành phần", "arts": ["🔌", "💻", "🤔"]},

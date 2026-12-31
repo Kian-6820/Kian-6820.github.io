@@ -1,4 +1,4 @@
-// Slide trình chiếu buổi 16/03 của Nhã. Mở: slides.html?id=b1-unit12-2 · Giáo án: giaoan.html?id=b1-unit12-2
+// Slide trình chiếu buổi 18/03 của Nhã. Mở: slides.html?id=b1-unit12-2 · Giáo án: giaoan.html?id=b1-unit12-2
 // Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. Mission lấy từ data/missions-nha.js (buổi có id trùng "id"). "plan" = giáo án.
 window.DECK = {
  "id": "b1-unit12-2",
@@ -6,7 +6,7 @@ window.DECK = {
  "student": "nha",
  "plan": {"time": "45 phút", "goals": ["Dùng phrasal verbs về tội phạm (break into, run off, get away with, look into, own up…).", "Dùng đúng collocations và giới từ (commit a crime, accused of, charged with…).", "Tự tìm lỗi steal/rob, giới từ, collocation."], "steps": [["2′", "Chào, xem mission", "Câu hỏi mở đầu: Did the thief get away?", "1–2"], ["5′", "Warm-up", "Lật thẻ từ buổi trước.", "3"], ["7′", "Phrasal verbs", "Slide rule: Nhã đoán nghĩa trước khi giáo viên nói.", "4–5"], ["7′", "Luyện phrasal verbs", "6 câu chọn.", "6–11"], ["6′", "Collocations", "Slide rule: Nhã đặt câu với mỗi cụm.", "12–13"], ["8′", "Luyện collocations", "6 câu chọn.", "14–19"], ["6′", "Spot the mistake", "Nhã tìm lỗi của 4 câu trước khi bấm ▶.", "20"], ["4′", "Tổng kết", "Mission report.", "21–22"]], "hw": "Đọc lại phần 2–4 trong bài giảng Unit 12.", "tips": ["Kể một vụ án ngắn bằng các phrasal verb vừa học nếu còn thời gian."]},
  "slides": [
-  {"type": "title", "kicker": "Destination B1 · Unit 12 (2/3)", "title": "Case Closed 🕵️", "sub": "Phrasal verbs & collocations · Thứ 3, 16/03", "bubble": "Did the thief get away?", "art": "🕵️🔒", "note": "Ôn từ → phrasal verbs (break into, get away with, look into…) → collocations (commit a crime, break the law…) → word patterns (accuse of, charge with…)."},
+  {"type": "title", "kicker": "Destination B1 · Unit 12 (2/3)", "title": "Case Closed 🕵️", "sub": "Phrasal verbs & collocations · Thứ 5, 18/03", "bubble": "Did the thief get away?", "art": "🕵️🔒", "note": "Ôn từ → phrasal verbs (break into, get away with, look into…) → collocations (commit a crime, break the law…) → word patterns (accuse of, charge with…)."},
   {"type": "missions"},
   {"type": "flip", "front": "w", "title": "Warm-up 🧠", "sub": "Nói nghĩa tiếng Việt trước, rồi lật thẻ!", "cards": [{"art": "👁️", "w": "witness", "vi": "nhân chứng"}, {"art": "⚖️", "w": "judge", "vi": "thẩm phán"}, {"art": "👥", "w": "jury", "vi": "bồi thẩm đoàn"}, {"art": "🔍", "w": "clue", "vi": "manh mối"}, {"art": "💵", "w": "fine", "vi": "tiền phạt"}, {"art": "🔒", "w": "prison", "vi": "nhà tù"}]},
   {"type": "section", "n": "1", "title": "Phrasal verbs 🔧", "sub": "Tội phạm và điều tra", "arts": ["🚪", "🏃", "🔍", "🙋"]},

@@ -1,4 +1,4 @@
-// Slide trình chiếu buổi 01/06 của Nhã. Mở: slides.html?id=b1-unit18-2 · Giáo án: giaoan.html?id=b1-unit18-2
+// Slide trình chiếu buổi 03/06 của Nhã. Mở: slides.html?id=b1-unit18-2 · Giáo án: giaoan.html?id=b1-unit18-2
 // Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. Mission lấy từ data/missions-nha.js (buổi có id trùng "id"). "plan" = giáo án.
 window.DECK = {
  "id": "b1-unit18-2",
@@ -6,7 +6,7 @@ window.DECK = {
  "student": "nha",
  "plan": {"time": "45 phút", "goals": ["Dùng phrasal verbs về học tập (hand in, catch up, drop out, go over, work out…).", "Dùng đúng collocations và giới từ (take an exam, make a mistake, by heart, apply for…).", "Tự tìm lỗi teach/learn, make/do, pass/succeed."], "steps": [["2′", "Chào, xem mission", "Câu hỏi mở đầu: Do you always hand in your homework on time?", "1–2"], ["5′", "Warm-up", "Lật thẻ từ buổi trước.", "3"], ["7′", "Phrasal verbs", "Slide rule: Nhã đoán nghĩa trước.", "4–5"], ["7′", "Luyện phrasal verbs", "6 câu chọn.", "6–11"], ["6′", "Collocations", "Slide rule: Nhã đặt câu thật về việc học.", "12–13"], ["8′", "Luyện collocations", "6 câu chọn.", "14–19"], ["6′", "Spot the mistake", "Nhã tìm lỗi trước khi bấm ▶.", "20"], ["4′", "Tổng kết", "Mission report.", "21–22"]], "hw": "Đọc lại phần 2–4 trong bài giảng Unit 18.", "tips": ["Hỏi Nhã về cách học thuộc từ để dùng learn by heart, go over."]},
  "slides": [
-  {"type": "title", "kicker": "Destination B1 · Unit 18 (2/3)", "title": "Hand It In! 📝", "sub": "Phrasal verbs & collocations · Thứ 3, 01/06", "bubble": "Do you always hand in your homework on time?", "art": "📝🎓", "note": "Ôn từ → phrasal verbs (hand in, catch up, drop out, go over…) → collocations (take an exam, make a mistake, by heart…) → word patterns."},
+  {"type": "title", "kicker": "Destination B1 · Unit 18 (2/3)", "title": "Hand It In! 📝", "sub": "Phrasal verbs & collocations · Thứ 5, 03/06", "bubble": "Do you always hand in your homework on time?", "art": "📝🎓", "note": "Ôn từ → phrasal verbs (hand in, catch up, drop out, go over…) → collocations (take an exam, make a mistake, by heart…) → word patterns."},
   {"type": "missions"},
   {"type": "flip", "front": "w", "title": "Warm-up 🧠", "sub": "Nói nghĩa tiếng Việt trước, rồi lật thẻ!", "cards": [{"art": "🎒", "w": "pupil", "vi": "học sinh"}, {"art": "📚", "w": "subject", "vi": "môn học"}, {"art": "💯", "w": "mark", "vi": "điểm"}, {"art": "🏅", "w": "scholarship", "vi": "học bổng"}, {"art": "🔁", "w": "revise", "vi": "ôn bài"}, {"art": "🗓️", "w": "term", "vi": "học kỳ"}]},
   {"type": "section", "n": "1", "title": "Phrasal verbs 🔧", "sub": "Học tập", "arts": ["📝", "🏃", "📖"]},

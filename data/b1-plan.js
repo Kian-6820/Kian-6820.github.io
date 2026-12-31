@@ -12,7 +12,7 @@ window.PLAN_b1 = {
  "start": "2026-12-01",
  "days": [2, 4],
  "skip": ["2026-12-08", "2026-12-10", "2026-12-24", "2026-12-29"],
- "extra": ["2026-12-05", "2026-12-12", "2026-12-19", "2026-12-30", "2027-01-01"],
+ "extra": ["2026-12-05", "2026-12-12", "2026-12-19", "2026-12-30"],
  "done": [
   {"k": "Unit 1", "type": "Grammar", "title": "Present time", "link": "lesson.html?id=b1-unit1"},
   {"k": "Unit 2", "type": "Vocabulary", "title": "Travel and transport", "link": "lesson.html?id=b1-unit2"},
@@ -28,8 +28,8 @@ window.PLAN_b1 = {
   {"k": "Unit 5 (2/3)", "type": "Grammar", "title": "Future time / present tenses in time clauses / prepositions of time and place · Luyện tập", "link": "lesson.html?id=b1-unit5"},
   {"k": "Unit 5 (3/3)", "type": "Grammar", "title": "Future time / present tenses in time clauses / prepositions of time and place · Ôn tập & bài luyện tập", "link": "lesson.html?id=b1-unit5"},
   {"k": "Unit 6 (1/3)", "type": "Vocabulary", "title": "Science and technology · Học từ mới", "id": "b1-unit6"},
-  {"k": "Unit 6 (2/3)", "type": "Vocabulary", "title": "Science and technology · Luyện tập", "link": "lesson.html?id=b1-unit6"},
   {"k": "Super test", "type": "Test", "title": "Ôn tập Unit 1–6 (35 phút)", "link": "slides.html?id=b1-st1"},
+  {"k": "Unit 6 (2/3)", "type": "Vocabulary", "title": "Science and technology · Luyện tập", "link": "lesson.html?id=b1-unit6"},
   {"k": "Unit 6 (3/3)", "type": "Vocabulary", "title": "Science and technology · Ôn tập & bài luyện tập", "link": "lesson.html?id=b1-unit6"},
   {"k": "Review 3", "type": "Review", "title": "Units 5 and 6", "id": "", "link": "slides.html?id=b1-review3"},
   {"k": "Unit 7 (1/3)", "type": "Grammar", "title": "Articles / countable and uncountable nouns / quantifiers · Lý thuyết", "id": "", "link": "slides.html?id=b1-unit7"},

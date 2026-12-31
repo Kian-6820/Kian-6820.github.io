@@ -1,4 +1,4 @@
-// Slide trình chiếu buổi 14/01 của Nhã. Mở: slides.html?id=b1-unit7-2
+// Slide trình chiếu buổi 19/01 của Nhã. Mở: slides.html?id=b1-unit7-2
 // Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. Mission lấy từ data/missions-nha.js (buổi có id trùng "id").
 window.DECK = {
  "id": "b1-unit7-2",
@@ -6,7 +6,7 @@ window.DECK = {
  "student": "nha",
  "plan": {"time": "45 phút", "goals": ["Ôn nhanh a/an/the.", "Much/many, a few/a little, few/little.", "All/each/most/none, another/other.", "Đoạn văn đi chợ."], "steps": [["2′", "Chào, xem mission", "Câu hỏi mở đầu: A few or a little? Nhã trả lời bằng tiếng Anh. Slide Today’s missions: nhắc mục tiêu buổi học.", "1–2"], ["4′", "Warm-up: count or not?", "Lật 6 thẻ: Nhã nói nghĩa trước khi lật.", "3"], ["13′", "Quantifiers", "2 slide quy tắc: Nhã đọc ví dụ, đoán quy tắc trước khi giáo viên giải thích; 6 câu chọn: Nhã nói đáp án và lý do trước khi bấm.", "4–12"], ["5′", "All, each, none", "1 slide quy tắc: Nhã đọc ví dụ, đoán quy tắc trước khi giáo viên giải thích; 2 câu chọn: Nhã nói đáp án và lý do trước khi bấm.", "13–16"], ["4′", "Spot the mistake", "Nhã tự tìm lỗi trước, bấm ▶ lần 1 hiện câu sai, lần 2 hiện câu đúng.", "17"], ["6′", "Đọc: Shopping for a picnic", "Nhã đọc to, trả lời câu hỏi trước khi hiện đáp án.", "18"], ["9′", "Viết: My shopping list", "Nhã viết 4 câu dùng đúng ít nhất 4 từ chỉ số lượng khác nhau → Done (hoặc đủ 30 từ).", "19"], ["2′", "Tổng kết", "Mission report: đếm sao của buổi, khen phần làm tốt.", "20–21"]], "hw": "Xem mục Bài về nhà trên trang chủ.", "tips": ["Ghi chú chi tiết cho từng slide ở cuối trang."]},
  "slides": [
-  {"type": "title", "kicker": "Destination B1 · Unit 7 (2/3)", "title": "How Much? How Many? ⚖️", "sub": "Quantifiers · Thứ 5, 14/01", "bubble": "A few or a little?", "art": "⚖️🛒", "note": "Ôn nhanh a/an/the → much/many, a few/a little, few/little → all/each/most/none, another/other → đoạn văn đi chợ."},
+  {"type": "title", "kicker": "Destination B1 · Unit 7 (2/3)", "title": "How Much? How Many? ⚖️", "sub": "Quantifiers · Thứ 3, 19/01", "bubble": "A few or a little?", "art": "⚖️🛒", "note": "Ôn nhanh a/an/the → much/many, a few/a little, few/little → all/each/most/none, another/other → đoạn văn đi chợ."},
   {"type": "missions"},
   {"type": "flip", "front": "w", "title": "Warm-up: count or not? 🧠", "sub": "Nói nghĩa tiếng Việt trước, rồi lật thẻ!", "cards": [{"art": "💬", "w": "advice", "vi": "không đếm được · some advice"}, {"art": "📰", "w": "news", "vi": "không đếm được · the news is"}, {"art": "🛋️", "w": "furniture", "vi": "không đếm được"}, {"art": "👮", "w": "police", "vi": "luôn số nhiều · the police are"}, {"art": "🍞", "w": "loaf → loaves", "vi": "ổ bánh mì"}, {"art": "👓", "w": "glasses", "vi": "kính · luôn số nhiều"}]},
   {"type": "section", "n": "1", "title": "Quantifiers ⚖️", "sub": "Từ chỉ số lượng", "arts": ["🔢", "⚖️"]},

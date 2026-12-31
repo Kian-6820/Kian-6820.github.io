@@ -1,4 +1,4 @@
-// Slide trình chiếu buổi 10/06 của Nhã. Mở: slides.html?id=b1-unit19 · Giáo án: giaoan.html?id=b1-unit19
+// Slide trình chiếu buổi 15/06 của Nhã. Mở: slides.html?id=b1-unit19 · Giáo án: giaoan.html?id=b1-unit19
 // Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. Mission lấy từ data/missions-nha.js (buổi có id trùng "id"). "plan" = giáo án.
 window.DECK = {
  "id": "b1-unit19",
@@ -6,7 +6,7 @@ window.DECK = {
  "student": "nha",
  "plan": {"time": "45 phút", "goals": ["Đặt câu hỏi Wh- đúng trật tự (trợ động từ + S + V).", "Dùng How long / How often / How far, Whose.", "Phân biệt câu hỏi về chủ ngữ (Who broke…?) và tân ngữ (Who did you call?)."], "steps": [["2′", "Chào, xem mission", "Câu hỏi mở đầu: What did you do last weekend?", "1–2"], ["7′", "Wh- questions", "Slide rule: Nhã đặt câu hỏi thật cho giáo viên.", "3"], ["6′", "Luyện Wh-", "4 câu chọn.", "4–9"], ["7′", "Subject questions", "Slide cols: so sánh có did / không có did.", "10"], ["6′", "Luyện", "4 câu chọn.", "11–14"], ["12′", "Phỏng vấn", "Nhã viết 5 câu hỏi rồi phỏng vấn giáo viên.", "15"], ["3′", "Tổng kết", "Mission report.", "16–17"]], "hw": "Đọc lại phần Wh- questions, Subject questions trong bài giảng Unit 19.", "tips": ["Lỗi hay gặp: Where you went? · Who did win?"]},
  "slides": [
-  {"type": "title", "kicker": "Destination B1 · Unit 19 (1/3)", "title": "Who? What? How? ❓", "sub": "Questions · Thứ 5, 10/06", "bubble": "What did you do last weekend?", "art": "❓🔍", "note": "Wh- questions → How long / How often / How far → câu hỏi về chủ ngữ (Who broke…?) → phỏng vấn nhau."},
+  {"type": "title", "kicker": "Destination B1 · Unit 19 (1/3)", "title": "Who? What? How? ❓", "sub": "Questions · Thứ 3, 15/06", "bubble": "What did you do last weekend?", "art": "❓🔍", "note": "Wh- questions → How long / How often / How far → câu hỏi về chủ ngữ (Who broke…?) → phỏng vấn nhau."},
   {"type": "missions"},
   {"type": "section", "n": "1", "title": "Wh- questions ❓", "sub": "What, Where, How…", "arts": ["❓", "📍", "⏱️"]},
   {"type": "rule", "title": "Wh- questions ❓", "sub": "Wh- + trợ động từ + S + V", "rows": [["[[What did]] you do last weekend?", "quá khứ → did"], ["[[Where does]] she live?", "hiện tại → do / does"], ["[[How long]] does it take to get to school?", "bao lâu"], ["[[How often]] do you go swimming?", "bao nhiêu lần"], ["[[Whose]] book is this?", "của ai"]]},

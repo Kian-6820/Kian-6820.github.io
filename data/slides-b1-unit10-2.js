@@ -1,4 +1,4 @@
-// Slide trình chiếu buổi 18/02 của Nhã. Mở: slides.html?id=b1-unit10-2 · Giáo án: giaoan.html?id=b1-unit10-2
+// Slide trình chiếu buổi 23/02 của Nhã. Mở: slides.html?id=b1-unit10-2 · Giáo án: giaoan.html?id=b1-unit10-2
 // Cách viết slide: xem data/slides-tan-w1b1.js và slides.html. Mission lấy từ data/missions-nha.js (buổi có id trùng "id"). "plan" = giáo án.
 window.DECK = {
  "id": "b1-unit10-2",
@@ -6,7 +6,7 @@ window.DECK = {
  "student": "nha",
  "plan": {"time": "45 phút", "goals": ["Dùng 12 phrasal verbs về quan hệ (bring up, get on with, fall out, look up to…).", "Dùng đúng collocations (lend a hand, keep in touch…) và giới từ đi kèm (jealous of, famous for…).", "Tự tìm lỗi giới từ, collocation."], "steps": [["2′", "Chào, xem mission", "Câu hỏi mở đầu: Do you get on with your family?", "1–2"], ["5′", "Warm-up", "Lật thẻ từ buổi trước.", "3"], ["8′", "Phrasal verbs", "Hai slide rule: Nhã đọc câu, đoán nghĩa trước khi giáo viên nói. Đặt câu về gia đình mình.", "4–6"], ["7′", "Luyện phrasal verbs", "6 câu chọn.", "7–12"], ["6′", "Collocations", "Slide rule: Nhã nói một câu với mỗi cụm.", "13–14"], ["8′", "Luyện collocations, giới từ", "6 câu chọn.", "15–20"], ["6′", "Spot the mistake", "Nhã tìm lỗi của 4 câu trước khi bấm ▶.", "21"], ["3′", "Tổng kết", "Mission report.", "22–23"]], "hw": "Đọc lại phần 2–4 trong bài giảng Unit 10.", "tips": ["take after (giống) dễ nhầm với look after (chăm sóc): cho Nhã tự nói câu với cả hai."]},
  "slides": [
-  {"type": "title", "kicker": "Destination B1 · Unit 10 (2/3)", "title": "Getting On 🤝", "sub": "Phrasal verbs & collocations · Thứ 5, 18/02", "bubble": "Do you get on with your family?", "art": "🤝👨‍👩‍👧", "note": "Ôn từ buổi trước → phrasal verbs về quan hệ (bring up, get on, fall out, look up to…) → collocations (lend a hand, keep in touch…) → word patterns."},
+  {"type": "title", "kicker": "Destination B1 · Unit 10 (2/3)", "title": "Getting On 🤝", "sub": "Phrasal verbs & collocations · Thứ 3, 23/02", "bubble": "Do you get on with your family?", "art": "🤝👨‍👩‍👧", "note": "Ôn từ buổi trước → phrasal verbs về quan hệ (bring up, get on, fall out, look up to…) → collocations (lend a hand, keep in touch…) → word patterns."},
   {"type": "missions"},
   {"type": "flip", "front": "w", "title": "Warm-up 🧠", "sub": "Nói nghĩa tiếng Việt trước, rồi lật thẻ!", "cards": [{"art": "🙋", "w": "volunteer", "vi": "tình nguyện viên"}, {"art": "❤️", "w": "charity", "vi": "tổ chức từ thiện"}, {"art": "🧧", "w": "tradition", "vi": "truyền thống"}, {"art": "👟", "w": "custom", "vi": "phong tục, tập quán"}, {"art": "🧑‍🤝‍🧑", "w": "crowd", "vi": "đám đông"}, {"art": "⚖️", "w": "duty", "vi": "nghĩa vụ, bổn phận"}]},
   {"type": "section", "n": "1", "title": "Phrasal verbs 🔧", "sub": "Quan hệ gia đình, bạn bè", "arts": ["👶", "🤝", "😤", "🙏"]},
