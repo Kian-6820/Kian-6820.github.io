@@ -19,7 +19,9 @@ Cấu trúc thư mục và cách thêm bài: xem README.md.
   sửa cách gộp thì sửa **cả hai** cho giống nhau. Link xem bài đã gộp gửi `parts` (câu trả lời từng lần), `quiz.html` tự chọn lần tốt nhất cho mỗi phần.
 
 - Sửa hay thêm file trong `data/` thì **tăng `version` trong `config.js`**.
-- File `data/*.js` viết đúng cú pháp JSON bên trong `window.X = {...}`.
+- File `data/*.js` viết đúng cú pháp JSON bên trong `window.X = {...}`. Trước khi đẩy, chạy `python3 tools/check-data.py`
+  (cú pháp JSON, liên kết tới bài/slide/mission có file, đề đủ đáp án); workflow "Kiểm tra dữ liệu" báo đỏ nếu còn lỗi.
+  Workflow "Theo dõi web app" gọi thử website và Apps Script mỗi ngày 17:17 (giờ VN), lỗi thì GitHub gửi email.
 - Giữ nguyên mã bài (`tan-w1b1`, `tan-hw1`…) và mã mission: bài đã nộp trong Google Sheet và tiến độ mission gắn với các mã này.
   Muốn đổi tên hiển thị thì chỉ sửa `title`.
 - Các buổi của Tan được đánh số theo ngày học: Buổi 1 là buổi kiểm tra đầu vào ngày 01/12/2026.

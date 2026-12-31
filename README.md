@@ -30,7 +30,7 @@ data/           Nội dung bài: đề luyện tập, bài giảng, lộ trình;
 img/            Ảnh (ảnh nền, ảnh minh họa trong đề)
 apps-script/    Mã Google Apps Script để lưu bảng điểm vào Google Sheet
 giao-an/        Giáo án theo tuần cho từng học sinh (đọc trực tiếp trên GitHub)
-tools/          Công cụ kiểm tra dữ liệu (chạy tự động bằng GitHub Actions)
+tools/          Công cụ kiểm tra (chạy tự động bằng GitHub Actions): check-data.py (dữ liệu), check-dict.py (phiên âm)
 ```
 
 ## Thêm một bài luyện tập mới
